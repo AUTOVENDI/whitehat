@@ -1,0 +1,24 @@
+{
+  "name": "whitehat-design-studio",
+  "version": "1.0.0",
+  "description": "White Hat Design Studio - Robotics & Automation Solutions",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vite": "^5.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6"
+  },
+  "keywords": ["robotics", "automation", "startup", "website"],
+  "author": "White Hat Design Studio",
+  "license": "MIT"
+}
