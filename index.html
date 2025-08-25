@@ -7,51 +7,54 @@
     <meta name="description" content="Innovating Robotics & Automation Solutions for the Future. White Hat Design Studio specializes in cutting-edge robotics development, industrial automation, IoT solutions, and AI integration.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/feather-icons"></script>
 </head>
-<body class="bg-dark-950 text-white font-tech">
+<body class="bg-black text-white font-tech overflow-x-hidden">
     <div id="app">
+        <!-- Particle Background -->
+        <div id="particles-js" class="fixed inset-0 z-0"></div>
+        
         <!-- Navigation -->
-        <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-dark-950/80 backdrop-blur-sm">
+        <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-black/90 backdrop-blur-xl border-b border-white/10">
             <div class="container-custom">
-                <div class="flex items-center justify-between py-4">
+                <div class="flex items-center justify-between py-6">
                     <!-- Logo -->
-                    <div class="flex items-center space-x-2">
-                        <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
-                            <i data-feather="cpu" class="w-6 h-6 text-white"></i>
+                    <div class="flex items-center space-x-3 group cursor-pointer">
+                        <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-lg shadow-white/20">
+                            <i data-feather="cpu" class="w-7 h-7 text-black"></i>
                         </div>
-                        <span class="text-xl font-bold gradient-text">White Hat</span>
+                        <span class="text-2xl font-black tracking-tight">WhiteHat</span>
                     </div>
 
                     <!-- Desktop Navigation -->
-                    <div class="hidden md:flex items-center space-x-8">
-                        <a href="#home" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Home</a>
-                        <a href="#about" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">About</a>
-                        <a href="#services" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Services</a>
-                        <a href="#portfolio" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Portfolio</a>
-                        <a href="#contact" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Contact</a>
+                    <div class="hidden lg:flex items-center space-x-12">
+                        <a href="#home" class="nav-link">Home</a>
+                        <a href="#about" class="nav-link">About</a>
+                        <a href="#services" class="nav-link">Services</a>
+                        <a href="#portfolio" class="nav-link">Portfolio</a>
+                        <a href="#contact" class="nav-link">Contact</a>
                     </div>
 
                     <!-- CTA Button -->
-                    <div class="hidden md:block">
+                    <div class="hidden lg:block">
                         <a href="#contact" class="btn-primary">Get in Touch</a>
                     </div>
 
                     <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-primary-400">
-                        <i data-feather="menu" class="w-6 h-6"></i>
+                    <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-gray-300 transition-colors duration-300">
+                        <i data-feather="menu" class="w-7 h-7"></i>
                     </button>
                 </div>
 
                 <!-- Mobile Menu -->
-                <div id="mobile-menu" class="hidden md:hidden pb-4">
-                    <div class="flex flex-col space-y-4">
-                        <a href="#home" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Home</a>
-                        <a href="#about" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">About</a>
-                        <a href="#services" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Services</a>
-                        <a href="#portfolio" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Portfolio</a>
-                        <a href="#contact" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Contact</a>
+                <div id="mobile-menu" class="hidden lg:hidden pb-6">
+                    <div class="flex flex-col space-y-6">
+                        <a href="#home" class="nav-link-mobile">Home</a>
+                        <a href="#about" class="nav-link-mobile">About</a>
+                        <a href="#services" class="nav-link-mobile">Services</a>
+                        <a href="#portfolio" class="nav-link-mobile">Portfolio</a>
+                        <a href="#contact" class="nav-link-mobile">Contact</a>
                         <a href="#contact" class="btn-primary w-full text-center">Get in Touch</a>
                     </div>
                 </div>
@@ -60,29 +63,38 @@
 
         <!-- Hero Section -->
         <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden section-padding">
-            <!-- Background Elements -->
-            <div class="absolute inset-0 bg-gradient-to-br from-dark-950 via-dark-900 to-dark-800"></div>
-            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23047585%22%20fill-opacity%3D%220.1%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%221%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30"></div>
+            <!-- Animated Background -->
+            <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
             
             <!-- Floating Elements -->
-            <div class="absolute top-20 left-20 w-32 h-32 bg-primary-500/10 rounded-full blur-xl animate-pulse"></div>
-            <div class="absolute bottom-20 right-20 w-40 h-40 bg-accent-500/10 rounded-full blur-xl animate-pulse delay-1000"></div>
+            <div class="absolute top-32 left-32 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-32 right-32 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
             
             <div class="container-custom text-center relative z-10">
-                <div class="max-w-4xl mx-auto">
-                    <h1 class="text-5xl md:text-7xl font-bold mb-6 text-shadow">
-                        <span class="gradient-text">White Hat</span>
+                <div class="max-w-5xl mx-auto">
+                    <!-- Animated Badge -->
+                    <div class="inline-flex items-center px-6 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full mb-8 animate-fade-in">
+                        <div class="w-2 h-2 bg-white rounded-full mr-3 animate-pulse"></div>
+                        <span class="text-white/80 text-sm font-medium">Innovating the Future</span>
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-8xl font-black mb-8 tracking-tight">
+                        <span class="text-white">WhiteHat</span>
                         <br>
-                        <span class="text-white">Design Studio</span>
+                        <span class="text-white/80">Design Studio</span>
                     </h1>
-                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    
+                    <p class="text-2xl md:text-3xl text-white/70 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
                         Innovating Robotics & Automation Solutions for the Future
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                        <a href="#contact" class="btn-primary text-lg px-10 py-4">
-                            Get in Touch
+                    
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                        <a href="#contact" class="btn-primary text-xl px-12 py-5 group">
+                            <span class="mr-3">Get in Touch</span>
+                            <i data-feather="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></i>
                         </a>
-                        <a href="#services" class="btn-secondary text-lg px-10 py-4">
+                        <a href="#services" class="btn-secondary text-xl px-12 py-5">
                             Explore Services
                         </a>
                     </div>
@@ -90,62 +102,106 @@
             </div>
 
             <!-- Scroll Indicator -->
-            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-                <i data-feather="chevron-down" class="w-6 h-6 text-primary-400"></i>
+            <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+                    <div class="w-1 h-3 bg-white/60 rounded-full mt-2 animate-pulse"></div>
+                </div>
             </div>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="section-padding bg-dark-900 relative">
+        <section id="about" class="section-padding bg-white/5 relative">
             <div class="container-custom">
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div class="space-y-6">
-                        <h2 class="text-4xl md:text-5xl font-bold">
-                            About <span class="gradient-text">White Hat</span>
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-8">
+                        <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-sm font-medium text-white/80 mb-6">
+                            About Us
+                        </div>
+                        
+                        <h2 class="text-5xl md:text-6xl font-black tracking-tight">
+                            Building the <span class="text-white">Future</span>
                         </h2>
-                        <p class="text-lg text-gray-300 leading-relaxed">
+                        
+                        <p class="text-xl text-white/70 leading-relaxed">
                             We are a forward-thinking robotics and automation startup dedicated to transforming industries through cutting-edge technology solutions. Our mission is to bridge the gap between human potential and technological innovation.
                         </p>
-                        <p class="text-lg text-gray-300 leading-relaxed">
+                        
+                        <p class="text-xl text-white/70 leading-relaxed">
                             With a team of passionate engineers and designers, we create intelligent systems that enhance productivity, safety, and efficiency across various sectors. From industrial automation to AI-powered robotics, we're building the future today.
                         </p>
-                        <div class="flex flex-wrap gap-4">
-                            <div class="flex items-center space-x-2">
-                                <div class="w-3 h-3 bg-primary-500 rounded-full"></div>
-                                <span class="text-gray-300">Innovation First</span>
+                        
+                        <!-- Services Grid -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16">
+                            <div class="text-center p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-feather="cpu" class="w-6 h-6 text-black"></i>
+                                </div>
+                                <h3 class="font-bold text-white mb-1 text-sm">Innovation First</h3>
+                                <p class="text-xs text-white/60">Cutting-edge solutions</p>
                             </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-3 h-3 bg-accent-500 rounded-full"></div>
-                                <span class="text-gray-300">Quality Driven</span>
+                            
+                            <div class="text-center p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-feather="award" class="w-6 h-6 text-black"></i>
+                                </div>
+                                <h3 class="font-bold text-white mb-1 text-sm">Quality Driven</h3>
+                                <p class="text-xs text-white/60">Excellence in execution</p>
                             </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-3 h-3 bg-primary-500 rounded-full"></div>
-                                <span class="text-gray-300">Future Ready</span>
+                            
+                            <div class="text-center p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-feather="rocket" class="w-6 h-6 text-black"></i>
+                                </div>
+                                <h3 class="font-bold text-white mb-1 text-sm">Future Ready</h3>
+                                <p class="text-xs text-white/60">Tomorrow's technology</p>
+                            </div>
+                            
+                            <div class="text-center p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-feather="zap" class="w-6 h-6 text-black"></i>
+                                </div>
+                                <h3 class="font-bold text-white mb-1 text-sm">Fast & Efficient</h3>
+                                <p class="text-xs text-white/60">Quick delivery</p>
                             </div>
                         </div>
                     </div>
+                    
                     <div class="relative">
-                        <div class="bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-2xl p-8 backdrop-blur-sm border border-primary-500/30">
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="text-center p-4 bg-dark-800/50 rounded-lg">
-                                    <i data-feather="cpu" class="w-8 h-8 text-primary-400 mx-auto mb-2"></i>
-                                    <h3 class="font-semibold text-white">Robotics</h3>
-                                    <p class="text-sm text-gray-400">Advanced Systems</p>
-                                </div>
-                                <div class="text-center p-4 bg-dark-800/50 rounded-lg">
-                                    <i data-feather="zap" class="w-8 h-8 text-accent-400 mx-auto mb-2"></i>
-                                    <h3 class="font-semibold text-white">Automation</h3>
-                                    <p class="text-sm text-gray-400">Smart Solutions</p>
-                                </div>
-                                <div class="text-center p-4 bg-dark-800/50 rounded-lg">
-                                    <i data-feather="wifi" class="w-8 h-8 text-primary-400 mx-auto mb-2"></i>
-                                    <h3 class="font-semibold text-white">IoT</h3>
-                                    <p class="text-sm text-gray-400">Connected World</p>
-                                </div>
-                                <div class="text-center p-4 bg-dark-800/50 rounded-lg">
-                                    <i data-feather="brain" class="w-8 h-8 text-accent-400 mx-auto mb-2"></i>
-                                    <h3 class="font-semibold text-white">AI</h3>
-                                    <p class="text-sm text-gray-400">Intelligent Future</p>
+                        <div class="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/20 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <div class="relative z-10">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                            <i data-feather="cpu" class="w-6 h-6 text-black"></i>
+                                        </div>
+                                        <h3 class="font-bold text-white text-sm">Robotics</h3>
+                                        <p class="text-xs text-white/60">Advanced Systems</p>
+                                    </div>
+                                    
+                                    <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                            <i data-feather="zap" class="w-6 h-6 text-black"></i>
+                                        </div>
+                                        <h3 class="font-bold text-white text-sm">Automation</h3>
+                                        <p class="text-xs text-white/60">Smart Solutions</p>
+                                    </div>
+                                    
+                                    <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                            <i data-feather="wifi" class="w-6 h-6 text-black"></i>
+                                        </div>
+                                        <h3 class="font-bold text-white text-sm">IoT</h3>
+                                        <p class="text-xs text-white/60">Connected World</p>
+                                    </div>
+                                    
+                                    <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                                            <i data-feather="brain" class="w-6 h-6 text-black"></i>
+                                        </div>
+                                        <h3 class="font-bold text-white text-sm">AI</h3>
+                                        <p class="text-xs text-white/60">Intelligent Future</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -155,165 +211,198 @@
         </section>
 
         <!-- Services Section -->
-        <section id="services" class="section-padding bg-dark-950 relative">
+        <section id="services" class="section-padding bg-black relative">
             <div class="container-custom">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
-                        Our <span class="gradient-text">Services</span>
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-sm font-medium text-white/80 mb-6">
+                        Our Services
+                    </div>
+                    
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 tracking-tight">
+                        What We <span class="text-white">Offer</span>
                     </h2>
-                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    
+                    <p class="text-2xl text-white/70 max-w-4xl mx-auto">
                         Comprehensive solutions that drive innovation and efficiency across industries
                     </p>
                 </div>
 
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- Robotics Development -->
-                    <div class="card hover-lift group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                            <i data-feather="cpu" class="w-8 h-8 text-white"></i>
+                <!-- Services Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-16 max-w-6xl mx-auto">
+                    <div class="text-center p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
+                        <div>
+                            <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                                <i data-feather="cpu" class="w-10 h-10 text-black"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-6">Robotics Development</h3>
+                            <p class="text-white/70 leading-relaxed mb-6">
+                                Advanced robotic systems for manufacturing, healthcare, and automation. Custom solutions tailored to your specific needs.
+                            </p>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-4">Robotics Development</h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Custom robotic solutions designed for specific industry needs, from manufacturing to healthcare applications.
-                        </p>
+                        <a href="#contact" class="inline-flex items-center text-white font-medium hover:text-white/80 transition-colors duration-300">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
                     </div>
-
-                    <!-- Industrial Automation -->
-                    <div class="card hover-lift group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                            <i data-feather="zap" class="w-8 h-8 text-white"></i>
+                    
+                    <div class="text-center p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
+                        <div>
+                            <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                                <i data-feather="zap" class="w-10 h-10 text-black"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-6">Industrial Automation</h3>
+                            <p class="text-white/70 leading-relaxed mb-6">
+                                Smart automation solutions that increase efficiency, reduce costs, and improve safety in industrial environments.
+                            </p>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-4">Industrial Automation</h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Streamline production processes with intelligent automation systems that boost efficiency and reduce costs.
-                        </p>
+                        <a href="#contact" class="inline-flex items-center text-white font-medium hover:text-white/80 transition-colors duration-300">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
                     </div>
-
-                    <!-- IoT Solutions -->
-                    <div class="card hover-lift group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                            <i data-feather="wifi" class="w-8 h-8 text-white"></i>
+                    
+                    <div class="text-center p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
+                        <div>
+                            <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                                <i data-feather="wifi" class="w-10 h-10 text-black"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-6">IoT Solutions</h3>
+                            <p class="text-white/70 leading-relaxed mb-6">
+                                Connected devices and smart systems that collect data and enable intelligent decision-making across your operations.
+                            </p>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-4">IoT Solutions</h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Connected devices and systems that provide real-time data and intelligent control for smart environments.
-                        </p>
+                        <a href="#contact" class="inline-flex items-center text-white font-medium hover:text-white/80 transition-colors duration-300">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
                     </div>
-
-                    <!-- AI Integration -->
-                    <div class="card hover-lift group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                            <i data-feather="brain" class="w-8 h-8 text-white"></i>
+                    
+                    <div class="text-center p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
+                        <div>
+                            <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                                <i data-feather="brain" class="w-10 h-10 text-black"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-6">AI Integration</h3>
+                            <p class="text-white/70 leading-relaxed mb-6">
+                                Machine learning and artificial intelligence solutions that optimize processes and provide predictive insights.
+                            </p>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-4">AI Integration</h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Machine learning and AI systems that adapt and optimize operations for maximum performance and insights.
-                        </p>
+                        <a href="#contact" class="inline-flex items-center text-white font-medium hover:text-white/80 transition-colors duration-300">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Portfolio Section -->
-        <section id="portfolio" class="section-padding bg-dark-900 relative">
+        <section id="portfolio" class="section-padding bg-white/5 relative">
             <div class="container-custom">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
-                        Our <span class="gradient-text">Portfolio</span>
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-sm font-medium text-white/80 mb-6">
+                        Our Work
+                    </div>
+                    
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 tracking-tight">
+                        Featured <span class="text-white">Projects</span>
                     </h2>
-                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    
+                    <p class="text-2xl text-white/70 max-w-4xl mx-auto">
                         Showcasing innovative projects that demonstrate our expertise and creativity
                     </p>
                 </div>
 
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Project 1 -->
-                    <div class="card hover-lift group overflow-hidden">
-                        <div class="h-48 bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-lg mb-4 flex items-center justify-center">
-                            <i data-feather="robot" class="w-16 h-16 text-primary-400"></i>
+                    <div class="portfolio-card group">
+                        <div class="h-56 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <i data-feather="robot" class="w-20 h-20 text-white/60 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Smart Manufacturing Robot</h3>
-                        <p class="text-gray-300 text-sm mb-4">
+                        <h3 class="text-xl font-bold text-white mb-3">Smart Manufacturing Robot</h3>
+                        <p class="text-white/70 text-sm mb-4 leading-relaxed">
                             Advanced robotic arm system for precision manufacturing with AI-powered quality control.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs rounded-full">Robotics</span>
-                            <span class="px-3 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-full">AI</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Robotics</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">AI</span>
                         </div>
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="card hover-lift group overflow-hidden">
-                        <div class="h-48 bg-gradient-to-br from-accent-500/20 to-primary-500/20 rounded-lg mb-4 flex items-center justify-center">
-                            <i data-feather="factory" class="w-16 h-16 text-accent-400"></i>
+                    <div class="portfolio-card group">
+                        <div class="h-56 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <i data-feather="factory" class="w-20 h-20 text-white/60 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Automated Assembly Line</h3>
-                        <p class="text-gray-300 text-sm mb-4">
+                        <h3 class="text-xl font-bold text-white mb-3">Automated Assembly Line</h3>
+                        <p class="text-white/70 text-sm mb-4 leading-relaxed">
                             Complete automation solution for high-volume production with real-time monitoring.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs rounded-full">Automation</span>
-                            <span class="px-3 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-full">IoT</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Automation</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">IoT</span>
                         </div>
                     </div>
 
                     <!-- Project 3 -->
-                    <div class="card hover-lift group overflow-hidden">
-                        <div class="h-48 bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-lg mb-4 flex items-center justify-center">
-                            <i data-feather="smartphone" class="w-16 h-16 text-primary-400"></i>
+                    <div class="portfolio-card group">
+                        <div class="h-56 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <i data-feather="smartphone" class="w-20 h-20 text-white/60 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Smart City Platform</h3>
-                        <p class="text-gray-300 text-sm mb-4">
+                        <h3 class="text-xl font-bold text-white mb-3">Smart City Platform</h3>
+                        <p class="text-white/70 text-sm mb-4 leading-relaxed">
                             IoT-based monitoring system for urban infrastructure and environmental management.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs rounded-full">IoT</span>
-                            <span class="px-3 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-full">Data</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">IoT</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Data</span>
                         </div>
                     </div>
 
                     <!-- Project 4 -->
-                    <div class="card hover-lift group overflow-hidden">
-                        <div class="h-48 bg-gradient-to-br from-accent-500/20 to-primary-500/20 rounded-lg mb-4 flex items-center justify-center">
-                            <i data-feather="brain" class="w-16 h-16 text-accent-400"></i>
+                    <div class="portfolio-card group">
+                        <div class="h-56 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <i data-feather="brain" class="w-20 h-20 text-white/60 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Predictive Analytics System</h3>
-                        <p class="text-gray-300 text-sm mb-4">
+                        <h3 class="text-xl font-bold text-white mb-3">Predictive Analytics System</h3>
+                        <p class="text-white/70 text-sm mb-4 leading-relaxed">
                             Machine learning platform for predictive maintenance and operational optimization.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs rounded-full">AI</span>
-                            <span class="px-3 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-full">ML</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">AI</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">ML</span>
                         </div>
                     </div>
 
                     <!-- Project 5 -->
-                    <div class="card hover-lift group overflow-hidden">
-                        <div class="h-48 bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-lg mb-4 flex items-center justify-center">
-                            <i data-feather="shield" class="w-16 h-16 text-primary-400"></i>
+                    <div class="portfolio-card group">
+                        <div class="h-56 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <i data-feather="shield" class="w-20 h-20 text-white/60 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Security Robot</h3>
-                        <p class="text-gray-300 text-sm mb-4">
+                        <h3 class="text-xl font-bold text-white mb-3">Security Robot</h3>
+                        <p class="text-white/70 text-sm mb-4 leading-relaxed">
                             Autonomous security system with advanced surveillance and threat detection capabilities.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs rounded-full">Robotics</span>
-                            <span class="px-3 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-full">Security</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Robotics</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Security</span>
                         </div>
                     </div>
 
                     <!-- Project 6 -->
-                    <div class="card hover-lift group overflow-hidden">
-                        <div class="h-48 bg-gradient-to-br from-accent-500/20 to-primary-500/20 rounded-lg mb-4 flex items-center justify-center">
-                            <i data-feather="trending-up" class="w-16 h-16 text-accent-400"></i>
+                    <div class="portfolio-card group">
+                        <div class="h-56 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <i data-feather="trending-up" class="w-20 h-20 text-white/60 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Energy Management System</h3>
-                        <p class="text-gray-300 text-sm mb-4">
+                        <h3 class="text-xl font-bold text-white mb-3">Energy Management System</h3>
+                        <p class="text-white/70 text-sm mb-4 leading-relaxed">
                             Smart grid solution for efficient energy distribution and consumption optimization.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs rounded-full">IoT</span>
-                            <span class="px-3 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-full">Energy</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">IoT</span>
+                            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Energy</span>
                         </div>
                     </div>
                 </div>
@@ -321,88 +410,102 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="section-padding bg-dark-950 relative">
+        <section id="contact" class="section-padding bg-black relative">
             <div class="container-custom">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
-                        Get in <span class="gradient-text">Touch</span>
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-sm font-medium text-white/80 mb-6">
+                        Get In Touch
+                    </div>
+                    
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 tracking-tight">
+                        Let's <span class="text-white">Connect</span>
                     </h2>
-                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    
+                    <p class="text-2xl text-white/70 max-w-4xl mx-auto">
                         Ready to transform your business with cutting-edge robotics and automation solutions?
                     </p>
                 </div>
 
-                <div class="grid lg:grid-cols-2 gap-12">
+                <div class="grid lg:grid-cols-2 gap-16">
                     <!-- Contact Form -->
-                    <div class="card">
-                        <form id="contact-form" class="space-y-6">
+                    <div class="contact-form-card">
+                        <form id="contact-form" class="space-y-8">
                             <div>
-                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                                <label for="name" class="block text-sm font-medium text-white/80 mb-3">Name</label>
                                 <input type="text" id="name" name="name" required 
-                                       class="w-full px-4 py-3 bg-dark-800 border border-dark-700 rounded-lg focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:outline-none transition-colors duration-300 text-white placeholder-gray-400">
+                                       class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-white placeholder-white/40 backdrop-blur-sm">
                             </div>
                             <div>
-                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                <label for="email" class="block text-sm font-medium text-white/80 mb-3">Email</label>
                                 <input type="email" id="email" name="email" required 
-                                       class="w-full px-4 py-3 bg-dark-800 border border-dark-700 rounded-lg focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:outline-none transition-colors duration-300 text-white placeholder-gray-400">
+                                       class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-white placeholder-white/40 backdrop-blur-sm">
                             </div>
                             <div>
-                                <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                                <textarea id="message" name="message" rows="5" required 
-                                          class="w-full px-4 py-3 bg-dark-800 border border-dark-700 rounded-lg focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:outline-none transition-colors duration-300 text-white placeholder-gray-400 resize-none"></textarea>
+                                <label for="message" class="block text-sm font-medium text-white/80 mb-3">Message</label>
+                                <textarea id="message" name="message" rows="6" required 
+                                          class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-white placeholder-white/40 resize-none backdrop-blur-sm"></textarea>
                             </div>
-                            <button type="submit" class="btn-primary w-full py-4 text-lg">
-                                Send Message
+                            <button type="submit" class="btn-primary w-full py-5 text-xl group">
+                                <span class="mr-3">Send Message</span>
+                                <i data-feather="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></i>
                             </button>
                         </form>
                     </div>
 
                     <!-- Contact Information -->
                     <div class="space-y-8">
-                        <div class="card">
-                            <h3 class="text-2xl font-bold text-white mb-6">Contact Information</h3>
-                            <div class="space-y-4">
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center">
-                                        <i data-feather="mail" class="w-6 h-6 text-primary-400"></i>
+                        <div class="contact-info-card">
+                            <h3 class="text-3xl font-bold text-white mb-8">Contact Information</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-6">
+                                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center">
+                                        <i data-feather="mail" class="w-8 h-8 text-black"></i>
                                     </div>
                                     <div>
-                                        <p class="text-sm text-gray-400">Email</p>
-                                        <a href="mailto:ahyanahmed40@gmail.com" class="text-white hover:text-primary-400 transition-colors duration-300">
+                                        <p class="text-sm text-white/60">Email</p>
+                                        <a href="mailto:ahyanahmed40@gmail.com" class="text-white hover:text-white/80 transition-colors duration-300 text-lg font-medium">
                                             ahyanahmed40@gmail.com
                                         </a>
                                     </div>
                                 </div>
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center">
-                                        <i data-feather="clock" class="w-6 h-6 text-primary-400"></i>
+                                <div class="flex items-center space-x-6">
+                                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center">
+                                        <i data-feather="clock" class="w-8 h-8 text-black"></i>
                                     </div>
                                     <div>
-                                        <p class="text-sm text-gray-400">Business Hours</p>
-                                        <p class="text-white">Mon - Fri: 9:00 AM - 6:00 PM</p>
+                                        <p class="text-sm text-white/60">Business Hours</p>
+                                        <p class="text-white text-lg font-medium">Mon - Fri: 9:00 AM - 6:00 PM</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="card">
-                            <h3 class="text-2xl font-bold text-white mb-6">Why Choose Us?</h3>
-                            <div class="space-y-3">
-                                <div class="flex items-center space-x-3">
-                                    <i data-feather="check-circle" class="w-5 h-5 text-primary-400"></i>
-                                    <span class="text-gray-300">Cutting-edge technology solutions</span>
+                        <div class="contact-info-card">
+                            <h3 class="text-3xl font-bold text-white mb-8">Why Choose Us?</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                                        <i data-feather="check" class="w-4 h-4 text-black"></i>
+                                    </div>
+                                    <span class="text-white/80">Cutting-edge technology solutions</span>
                                 </div>
-                                <div class="flex items-center space-x-3">
-                                    <i data-feather="check-circle" class="w-5 h-5 text-primary-400"></i>
-                                    <span class="text-gray-300">Expert team with industry experience</span>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                                        <i data-feather="check" class="w-4 h-4 text-black"></i>
+                                    </div>
+                                    <span class="text-white/80">Expert team with industry experience</span>
                                 </div>
-                                <div class="flex items-center space-x-3">
-                                    <i data-feather="check-circle" class="w-5 h-5 text-primary-400"></i>
-                                    <span class="text-gray-300">Custom solutions for your needs</span>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                                        <i data-feather="check" class="w-4 h-4 text-black"></i>
+                                    </div>
+                                    <span class="text-white/80">Custom solutions for your needs</span>
                                 </div>
-                                <div class="flex items-center space-x-3">
-                                    <i data-feather="check-circle" class="w-5 h-5 text-primary-400"></i>
-                                    <span class="text-gray-300">24/7 support and maintenance</span>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                                        <i data-feather="check" class="w-4 h-4 text-black"></i>
+                                    </div>
+                                    <span class="text-white/80">24/7 support and maintenance</span>
                                 </div>
                             </div>
                         </div>
@@ -412,67 +515,70 @@
         </section>
 
         <!-- Footer -->
-        <footer class="bg-dark-900 border-t border-dark-800 py-12">
+        <footer class="bg-white/5 border-t border-white/10 py-16">
             <div class="container-custom">
-                <div class="grid md:grid-cols-4 gap-8">
+                <div class="grid md:grid-cols-4 gap-12">
                     <!-- Company Info -->
                     <div class="md:col-span-2">
-                        <div class="flex items-center space-x-2 mb-4">
-                            <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
-                                <i data-feather="cpu" class="w-5 h-5 text-white"></i>
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-10 h-10 bg-white rounded-2xl flex items-center justify-center">
+                                <i data-feather="cpu" class="w-6 h-6 text-black"></i>
                             </div>
-                            <span class="text-lg font-bold gradient-text">White Hat</span>
+                            <span class="text-2xl font-black">WHITE HAT</span>
                         </div>
-                        <p class="text-gray-300 mb-4 max-w-md">
+                        <p class="text-white/70 mb-8 max-w-md text-lg leading-relaxed">
                             Innovating robotics and automation solutions for the future. We're building tomorrow's technology today.
                         </p>
                         <div class="flex space-x-4">
-                            <a href="#" class="w-10 h-10 bg-dark-800 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors duration-300">
-                                <i data-feather="linkedin" class="w-5 h-5 text-gray-400 hover:text-white"></i>
+                            <a href="#" class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 border border-white/20">
+                                <i data-feather="linkedin" class="w-6 h-6"></i>
                             </a>
-                            <a href="#" class="w-10 h-10 bg-dark-800 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors duration-300">
-                                <i data-feather="twitter" class="w-5 h-5 text-gray-400 hover:text-white"></i>
+                            <a href="#" class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 border border-white/20">
+                                <i data-feather="twitter" class="w-6 h-6"></i>
                             </a>
-                            <a href="#" class="w-10 h-10 bg-dark-800 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors duration-300">
-                                <i data-feather="github" class="w-5 h-5 text-gray-400 hover:text-white"></i>
+                            <a href="#" class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 border border-white/20">
+                                <i data-feather="github" class="w-6 h-6"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Quick Links -->
                     <div>
-                        <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
-                        <ul class="space-y-2">
-                            <li><a href="#home" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Home</a></li>
-                            <li><a href="#about" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">About</a></li>
-                            <li><a href="#services" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Services</a></li>
-                            <li><a href="#portfolio" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Portfolio</a></li>
-                            <li><a href="#contact" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Contact</a></li>
+                        <h3 class="text-xl font-bold text-white mb-6">Quick Links</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#home" class="text-white/70 hover:text-white transition-colors duration-300">Home</a></li>
+                            <li><a href="#about" class="text-white/70 hover:text-white transition-colors duration-300">About</a></li>
+                            <li><a href="#services" class="text-white/70 hover:text-white transition-colors duration-300">Services</a></li>
+                            <li><a href="#portfolio" class="text-white/70 hover:text-white transition-colors duration-300">Portfolio</a></li>
+                            <li><a href="#contact" class="text-white/70 hover:text-white transition-colors duration-300">Contact</a></li>
                         </ul>
                     </div>
 
                     <!-- Services -->
                     <div>
-                        <h3 class="text-lg font-semibold text-white mb-4">Services</h3>
-                        <ul class="space-y-2">
-                            <li><a href="#services" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Robotics Development</a></li>
-                            <li><a href="#services" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">Industrial Automation</a></li>
-                            <li><a href="#services" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">IoT Solutions</a></li>
-                            <li><a href="#services" class="text-gray-300 hover:text-primary-400 transition-colors duration-300">AI Integration</a></li>
+                        <h3 class="text-xl font-bold text-white mb-6">Services</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#services" class="text-white/70 hover:text-white transition-colors duration-300">Robotics Development</a></li>
+                            <li><a href="#services" class="text-white/70 hover:text-white transition-colors duration-300">Industrial Automation</a></li>
+                            <li><a href="#services" class="text-white/70 hover:text-white transition-colors duration-300">IoT Solutions</a></li>
+                            <li><a href="#services" class="text-white/70 hover:text-white transition-colors duration-300">AI Integration</a></li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="border-t border-dark-800 mt-8 pt-8 text-center">
-                    <p class="text-gray-400">
+                <div class="border-t border-white/10 mt-12 pt-12 text-center">
+                    <p class="text-white/50">
                         © 2024 White Hat Design Studio. All rights reserved. | 
-                        <a href="#" class="text-primary-400 hover:text-primary-300 transition-colors duration-300">Privacy Policy</a> | 
-                        <a href="#" class="text-primary-400 hover:text-primary-300 transition-colors duration-300">Terms of Service</a>
+                        <a href="#" class="text-white/70 hover:text-white transition-colors duration-300">Privacy Policy</a> | 
+                        <a href="#" class="text-white/70 hover:text-white transition-colors duration-300">Terms of Service</a>
                     </p>
                 </div>
             </div>
         </footer>
     </div>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>
