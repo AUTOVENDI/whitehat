@@ -68,7 +68,7 @@
         color: black;
     }
     
-    .btn-secondary:focus {
+    .btn-secondary:hover:focus {
         outline: none;
         box-shadow: 0 0 0 2px white, 0 0 0 4px black;
     }
@@ -141,6 +141,17 @@
         width: 100%;
     }
     
+    .nav-link-mobile {
+        color: rgba(255, 255, 255, 0.7);
+        transition: all 0.3s;
+        font-weight: 500;
+        font-size: 1.125rem;
+    }
+    
+    .nav-link-mobile:hover {
+        color: white;
+    }
+    
     .service-card {
         background-color: rgba(0, 0, 0, 0.5);
         backdrop-filter: blur(20px);
@@ -200,18 +211,86 @@
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 0.5rem;
         padding: 0.75rem 1rem;
-        color: white;
+        color: black !important;
         transition: all 0.3s;
+        font-size: 16px;
     }
     
     .form-input:focus {
         outline: none;
         border-color: white;
         background-color: rgba(255, 255, 255, 0.1);
+        color: black !important;
     }
     
     .form-input::placeholder {
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(0, 0, 0, 0.4) !important;
+        font-weight: 300;
+    }
+    
+    .form-input:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: black !important;
+    }
+    
+    .section-padding {
+        padding: 6rem 0;
+    }
+    
+    .container-custom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+    
+    /* Icon alignment fixes */
+    [data-feather] {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 1;
+    }
+    
+    .icon-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+    
+    /* Button icon alignment */
+    .btn-primary i,
+    .btn-secondary i {
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 0.5rem;
+    }
+    
+    /* Send message button specific alignment */
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .btn-primary span {
+        display: inline-block;
+    }
+    
+    .btn-primary i {
+        display: inline-block;
+        margin-left: 0;
+    }
+    
+    /* Service card icon alignment */
+    .service-card .icon-container {
+        margin: 0 auto;
+    }
+    
+    /* Portfolio card icon alignment */
+    .portfolio-card .icon-container {
+        margin: 0 auto;
     }
 }
 
@@ -328,4 +407,35 @@
 
 .btn-secondary:hover, .btn-secondary:hover * {
     color: black !important;
+}
+
+/* Form input specific overrides */
+input, textarea {
+    color: black !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(0, 0, 0, 0.4) !important;
+    font-weight: 300;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 4rem 0;
+    }
+    
+    .container-custom {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .section-padding {
+        padding: 3rem 0;
+    }
+    
+    .container-custom {
+        padding: 0 1rem;
+    }
 }
