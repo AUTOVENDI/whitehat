@@ -13,18 +13,51 @@
 <body class="bg-black text-white font-tech overflow-x-hidden">
     <div id="app">
         <!-- Particle Background -->
-        <div id="particles-js" class="fixed inset-0 z-0"></div>
+        <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none"></div>
+        
+        <!-- Innovative Background Animations -->
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        
+        <div class="gradient-wave"></div>
+        <div class="gradient-wave"></div>
+        
+        <div class="glow-element"></div>
+        <div class="glow-element"></div>
         
         <!-- Navigation -->
         <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-black/90 backdrop-blur-xl border-b border-white/10">
             <div class="container-custom px-6 lg:px-8">
                 <div class="flex items-center justify-between py-6">
                     <!-- Logo -->
-                    <div class="flex items-center space-x-3 group cursor-pointer">
-                        <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-lg shadow-white/20">
-                            <i data-feather="cpu" class="w-7 h-7 text-black"></i>
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-lg shadow-white/20">
+                            <!-- Custom WhiteHat Logo SVG - Exact Replica -->
+                            <svg class="w-10 h-10 text-black" viewBox="0 0 100 100" fill="currentColor">
+                                <!-- Hat Crown - Rounded dome -->
+                                <path d="M25 35 Q50 15 75 35 L70 50 Q50 40 30 50 Z" fill="currentColor"/>
+                                
+                                <!-- Hat Band - Horizontal band below crown -->
+                                <path d="M30 45 Q50 38 70 45 L65 52 Q50 48 35 52 Z" fill="currentColor"/>
+                                
+                                <!-- Hat Brim - Wide curved brim with upward curves -->
+                                <path d="M18 50 Q50 45 82 50 L78 62 Q50 58 22 62 Z" fill="currentColor"/>
+                                
+                                <!-- Internal shading lines for depth -->
+                                <path d="M35 42 Q50 38 65 42" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.7"/>
+                                <path d="M40 48 Q50 45 60 48" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.5"/>
+                                <path d="M45 54 Q50 52 55 54" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.3"/>
+                                
+                                <!-- Right side detail lines for shading -->
+                                <path d="M65 38 L68 42" stroke="currentColor" stroke-width="1" fill="none" opacity="0.6"/>
+                                <path d="M68 45 L70 48" stroke="currentColor" stroke-width="1" fill="none" opacity="0.4"/>
+                            </svg>
                         </div>
-                        <span class="text-2xl font-black tracking-tight">WhiteHat</span>
+                        <div class="flex flex-col">
+                            <span class="text-2xl font-black tracking-tight">WHITEHAT</span>
+                            <span class="text-sm font-medium tracking-wider text-white/80">DESIGN STUDIO</span>
+                        </div>
                     </div>
 
                     <!-- Desktop Navigation -->
@@ -455,28 +488,30 @@
                     <div class="contact-form-card">
                         <h3 class="text-3xl font-bold text-white mb-8 text-center">Send Us a Message</h3>
                         <form id="contact-form" class="space-y-8">
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-white/80 mb-3">Full Name</label>
-                                <input type="text" id="name" name="name" required 
-                                       class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-white placeholder-white/40 backdrop-blur-sm"
-                                       placeholder="Enter your full name">
-                            </div>
-                            <div>
-                                <label for="email" class="block text-sm font-medium text-white/80 mb-3">Email Address</label>
-                                <input type="email" id="email" name="email" required 
-                                       class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-white placeholder-white/40 backdrop-blur-sm"
-                                       placeholder="Enter your email address">
-                            </div>
-                            <div>
-                                <label for="message" class="block text-sm font-medium text-white/80 mb-3">Message</label>
-                                <textarea id="message" name="message" rows="6" required 
-                                          class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-white placeholder-white/40 resize-none backdrop-blur-sm"
-                                          placeholder="Tell us about your project or inquiry"></textarea>
-                            </div>
-                            <button type="submit" class="btn-primary w-full py-5 text-xl group">
-                                <span class="mr-3">Send Message</span>
-                                <i data-feather="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></i>
-                            </button>
+                                                         <div>
+                                 <label for="name" class="block text-sm font-medium text-white/80 mb-3">Full Name</label>
+                                 <input type="text" id="name" name="name" required 
+                                        class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-black placeholder-white/40 backdrop-blur-sm"
+                                        placeholder="Enter your full name">
+                             </div>
+                             <div>
+                                 <label for="email" class="block text-sm font-medium text-white/80 mb-3">Email Address</label>
+                                 <input type="email" id="email" name="email" required 
+                                        class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-black placeholder-white/40 backdrop-blur-sm"
+                                        placeholder="Enter your email address">
+                             </div>
+                             <div>
+                                 <label for="message" class="block text-sm font-medium text-white/80 mb-3">Message</label>
+                                 <textarea id="message" name="message" rows="6" required 
+                                           class="w-full px-6 py-4 bg-white/5 border border-white/20 rounded-2xl focus:border-white focus:ring-2 focus:ring-white/20 focus:outline-none transition-all duration-300 text-black placeholder-white/40 resize-none backdrop-blur-sm"
+                                           placeholder="Tell us about your project or inquiry"></textarea>
+                             </div>
+                                                         <button type="submit" class="btn-primary w-full py-5 text-xl group">
+                                 <div class="flex items-center justify-center space-x-3">
+                                     <span>Send Message</span>
+                                     <i data-feather="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></i>
+                                 </div>
+                             </button>
                         </form>
                     </div>
 

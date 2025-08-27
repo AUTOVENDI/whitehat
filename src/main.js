@@ -6,43 +6,46 @@ document.addEventListener('DOMContentLoaded', function() {
         feather.replace();
     }
 
-    // Initialize Particles.js
+    // Initialize Particles.js with enhanced innovative animations
     if (typeof particlesJS !== 'undefined') {
         particlesJS('particles-js', {
             particles: {
                 number: {
-                    value: 80,
+                    value: 120,
                     density: {
                         enable: true,
                         value_area: 800
                     }
                 },
                 color: {
-                    value: '#ffffff'
+                    value: ['#ffffff', '#00ffff', '#ff00ff', '#ffff00']
                 },
                 shape: {
-                    type: 'circle',
+                    type: ['circle', 'triangle', 'star'],
                     stroke: {
                         width: 0,
                         color: '#000000'
+                    },
+                    polygon: {
+                        nb_sides: 5
                     }
                 },
                 opacity: {
-                    value: 0.1,
-                    random: false,
+                    value: 0.3,
+                    random: true,
                     anim: {
-                        enable: false,
+                        enable: true,
                         speed: 1,
                         opacity_min: 0.1,
                         sync: false
                     }
                 },
                 size: {
-                    value: 3,
+                    value: 4,
                     random: true,
                     anim: {
-                        enable: false,
-                        speed: 40,
+                        enable: true,
+                        speed: 2,
                         size_min: 0.1,
                         sync: false
                     }
@@ -51,19 +54,24 @@ document.addEventListener('DOMContentLoaded', function() {
                     enable: true,
                     distance: 150,
                     color: '#ffffff',
-                    opacity: 0.1,
-                    width: 1
+                    opacity: 0.2,
+                    width: 1,
+                    shadow: {
+                        enable: true,
+                        blur: 5,
+                        color: '#000000'
+                    }
                 },
                 move: {
                     enable: true,
-                    speed: 2,
+                    speed: 3,
                     direction: 'none',
-                    random: false,
+                    random: true,
                     straight: false,
-                    out_mode: 'out',
-                    bounce: false,
+                    out_mode: 'bounce',
+                    bounce: true,
                     attract: {
-                        enable: false,
+                        enable: true,
                         rotateX: 600,
                         rotateY: 1200
                     }
@@ -74,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 events: {
                     onhover: {
                         enable: true,
-                        mode: 'repulse'
+                        mode: ['grab', 'bubble', 'repulse']
                     },
                     onclick: {
                         enable: true,
@@ -101,14 +109,22 @@ document.addEventListener('DOMContentLoaded', function() {
                         duration: 0.4
                     },
                     push: {
-                        particles_nb: 4
+                        particles_nb: 6
                     },
                     remove: {
                         particles_nb: 2
                     }
                 }
             },
-            retina_detect: true
+            retina_detect: true,
+            fps_limit: 60,
+            background: {
+                color: 'transparent',
+                image: '',
+                position: '50% 50%',
+                repeat: 'no-repeat',
+                size: 'cover'
+            }
         });
     }
 
@@ -293,24 +309,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Typing effect for hero title
-    const heroTitle = document.querySelector('#home h1');
-    if (heroTitle) {
-        const text = heroTitle.textContent;
-        heroTitle.textContent = '';
-        
-        let i = 0;
-        const typeWriter = () => {
-            if (i < text.length) {
-                heroTitle.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 100);
-            }
-        };
-        
-        // Start typing effect after a delay
-        setTimeout(typeWriter, 1000);
-    }
+    // Typing effect removed - text appears immediately loaded
 
     // Smooth reveal animations for sections
     const revealElements = document.querySelectorAll('.reveal-on-scroll');
