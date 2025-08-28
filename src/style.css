@@ -12,14 +12,21 @@
         line-height: 1.6;
         background: #000000;
         color: white;
+        overflow-x: hidden;
+        width: 100%;
     }
     
     h1, h2, h3, h4, h5, h6 {
         color: white;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
     }
     
     p, span, div, a {
         color: white;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
     }
 }
 
@@ -28,14 +35,20 @@
         background-color: white;
         color: black;
         font-weight: bold;
-        padding: 1rem 2rem;
+        padding: 0.75rem 1.5rem;
         border-radius: 1rem;
         transition: all 0.5s;
         transform: scale(1);
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         text-decoration: none;
         border: none;
         cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        gap: 0.75rem;
     }
     
     .btn-primary:hover {
@@ -52,14 +65,19 @@
         border: 2px solid white;
         color: white;
         font-weight: bold;
-        padding: 1rem 2rem;
+        padding: 0.75rem 1.5rem;
         border-radius: 1rem;
         transition: all 0.5s;
         transform: scale(1);
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         text-decoration: none;
         background: transparent;
         cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     
     .btn-secondary:hover {
@@ -120,6 +138,7 @@
         transition: all 0.3s;
         font-weight: 500;
         position: relative;
+        font-size: 0.875rem;
     }
     
     .nav-link:hover {
@@ -145,7 +164,9 @@
         color: rgba(255, 255, 255, 0.7);
         transition: all 0.3s;
         font-weight: 500;
-        font-size: 1.125rem;
+        font-size: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     
     .nav-link-mobile:hover {
@@ -160,6 +181,8 @@
         padding: 2rem;
         transition: all 0.5s;
         color: white;
+        height: auto;
+        min-height: 250px;
     }
     
     .service-card:hover {
@@ -177,6 +200,8 @@
         padding: 2rem;
         transition: all 0.5s;
         color: white;
+        height: auto;
+        min-height: 300px;
     }
     
     .portfolio-card:hover {
@@ -214,6 +239,8 @@
         color: black !important;
         transition: all 0.3s;
         font-size: 16px;
+        width: 100% !important;
+        box-sizing: border-box !important;
     }
     
     .form-input:focus {
@@ -234,13 +261,14 @@
     }
     
     .section-padding {
-        padding: 6rem 0;
+        padding: 3rem 0;
     }
     
     .container-custom {
         max-width: 1200px;
         margin: 0 auto;
         padding: 0 1rem;
+        overflow: hidden;
     }
     
     /* Icon alignment fixes */
@@ -256,6 +284,7 @@
         justify-content: center;
         width: 100%;
         height: 100%;
+        margin: 0 auto;
     }
     
     /* Button icon alignment */
@@ -267,13 +296,6 @@
     }
     
     /* Send message button specific alignment */
-    .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.75rem;
-    }
-    
     .btn-primary span {
         display: inline-block;
     }
@@ -281,16 +303,6 @@
     .btn-primary i {
         display: inline-block;
         margin-left: 0;
-    }
-    
-    /* Service card icon alignment */
-    .service-card .icon-container {
-        margin: 0 auto;
-    }
-    
-    /* Portfolio card icon alignment */
-    .portfolio-card .icon-container {
-        margin: 0 auto;
     }
 }
 
@@ -499,35 +511,370 @@ input::placeholder, textarea::placeholder {
     font-weight: 300;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .section-padding {
-        padding: 4rem 0;
-    }
-    
-    .container-custom {
-        padding: 0 1.5rem;
-    }
-
-    .floating-orb {
-        display: none;
-    }
-    
-    .glow-element {
-        display: none;
-    }
-    
-    .gradient-wave {
-        display: none;
+/* Enhanced responsive logo sizing */
+@media (max-width: 480px) {
+    .logo-container {
+        width: 5rem;
+        height: 4rem;
     }
 }
 
+@media (min-width: 481px) and (max-width: 640px) {
+    .logo-container {
+        width: 6rem;
+        height: 4.5rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .logo-container {
+        width: 7rem;
+        height: 5.5rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    .logo-container {
+        width: 8rem;
+        height: 6rem;
+    }
+}
+
+/* Mobile-first responsive text sizes */
+.text-responsive-xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+}
+
+@media (min-width: 640px) {
+    .text-responsive-xl {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .text-responsive-xl {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .text-responsive-xl {
+        font-size: 3rem;
+        line-height: 1;
+    }
+}
+
+/* Comprehensive responsive fixes to prevent overlapping */
 @media (max-width: 640px) {
+    /* Navigation fixes */
+    #navbar {
+        padding: 0.5rem 0 !important;
+    }
+    
+    .logo-container {
+        margin-right: 0.5rem !important;
+    }
+    
+    /* Hero section fixes */
+    #home h1 {
+        font-size: 2.5rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    #home p {
+        font-size: 1rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    /* Button fixes */
+    .btn-primary, .btn-secondary {
+        width: 100% !important;
+        margin-bottom: 0.75rem !important;
+        padding: 0.75rem 1rem !important;
+        font-size: 0.875rem !important;
+    }
+    
+    /* Section spacing fixes */
     .section-padding {
-        padding: 3rem 0;
+        padding: 2rem 0 !important;
+    }
+    
+    /* Grid fixes */
+    .grid {
+        gap: 1rem !important;
+    }
+    
+    /* Card fixes */
+    .portfolio-card, .service-card {
+        padding: 1rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .portfolio-card {
+        min-height: 250px !important;
+    }
+    
+    .service-card {
+        min-height: 200px !important;
+    }
+    
+    /* Contact form fixes */
+    .contact-form-card, .contact-info-card {
+        padding: 1.5rem !important;
+    }
+    
+    /* Footer fixes */
+    footer {
+        padding: 2rem 0 !important;
+    }
+    
+    footer .grid {
+        gap: 2rem !important;
+    }
+    
+    /* Ensure proper button spacing in hero section */
+    #home .flex {
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+    }
+    
+    /* Portfolio grid single column */
+    #portfolio .grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Services grid single column */
+    #services .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Extra small screen fixes */
+    .container-custom {
+        padding: 0 0.75rem !important;
+    }
+    
+    #home h1 {
+        font-size: 2rem !important;
+        padding: 0 0.5rem !important;
+    }
+    
+    #home p {
+        font-size: 0.875rem !important;
+        padding: 0 0.5rem !important;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 0.625rem 0.875rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    /* Tablet fixes */
+    .container-custom {
+        padding: 0 1.5rem !important;
+    }
+    
+    #home h1 {
+        font-size: 3.5rem !important;
+    }
+    
+    #home p {
+        font-size: 1.25rem !important;
+    }
+    
+    /* Two column layouts */
+    #about .grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+    
+    #contact .grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Small desktop fixes */
+    .container-custom {
+        padding: 0 2rem !important;
+    }
+    
+    #home h1 {
+        font-size: 4.5rem !important;
+    }
+    
+    #home p {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Ensure proper spacing between sections */
+section {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Fix navigation spacing */
+#navbar .container-custom {
+    padding: 0 1rem !important;
+}
+
+@media (min-width: 640px) {
+    #navbar .container-custom {
+        padding: 0 1.5rem !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #navbar .container-custom {
+        padding: 0 2rem !important;
+    }
+}
+
+/* Fix mobile menu alignment */
+#mobile-menu {
+    padding: 1rem 0 !important;
+}
+
+#mobile-menu a {
+    padding: 0.75rem 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Ensure proper grid behavior */
+.grid {
+    display: grid !important;
+    gap: 1.5rem !important;
+}
+
+@media (min-width: 640px) {
+    .grid {
+        gap: 2rem !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid {
+        gap: 2.5rem !important;
+    }
+}
+
+/* Fix about section grid alignment */
+#about .grid {
+    align-items: start !important;
+}
+
+@media (max-width: 1024px) {
+    #about .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Fix contact section layout */
+#contact .grid {
+    align-items: start !important;
+}
+
+@media (max-width: 1024px) {
+    #contact .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Ensure footer doesn't overlap */
+footer {
+    margin-top: 0 !important;
+    position: relative !important;
+}
+
+/* Fix any remaining z-index issues */
+#navbar {
+    z-index: 1000 !important;
+}
+
+.floating-orb, .gradient-wave, .glow-element {
+    z-index: 1 !important;
+}
+
+@media (min-width: 1200px) {
+    .container-custom {
+        max-width: 1200px !important;
+    }
+}
+
+/* Responsive utilities for floating elements */
+@media (max-width: 640px) {
+    .floating-orb {
+        display: none !important;
+    }
+    
+    .gradient-wave {
+        display: none !important;
+    }
+    
+    .glow-element {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .floating-orb {
+        display: none !important;
+    }
+    
+    .gradient-wave {
+        display: none !important;
+    }
+    
+    .glow-element {
+        display: none !important;
+    }
+    
+    .section-padding {
+        padding: 4rem 0 !important;
     }
     
     .container-custom {
-        padding: 0 1rem;
+        padding: 0 1.5rem !important;
+    }
+}
+
+@media (min-width: 640px) {
+    .section-padding {
+        padding: 4rem 0 !important;
+    }
+    
+    .container-custom {
+        padding: 0 1.5rem !important;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 1rem 2rem !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .section-padding {
+        padding: 6rem 0 !important;
+    }
+    
+    .container-custom {
+        padding: 0 2rem !important;
+    }
+    
+    .nav-link {
+        font-size: 1rem !important;
+    }
+    
+    .nav-link-mobile {
+        font-size: 1.125rem !important;
     }
 }
