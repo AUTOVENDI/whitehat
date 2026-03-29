@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Projects - White Hat Design Studio</title>
+    <meta name="description" content="View our portfolio of innovative robotics and automation projects.">
+    <link rel="icon" type="image/png" href="logo23.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-black text-white font-tech overflow-x-hidden">
+    <div id="app">
+        <!-- Particle Background -->
+        <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none"></div>
+        
+        <!-- Background Animations -->
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        
+        <div class="gradient-wave"></div>
+        <div class="gradient-wave"></div>
+        
+        <div class="glow-element"></div>
+        <div class="glow-element"></div>
+
+        <!-- Navigation -->
+        <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-black/90 backdrop-blur-xl border-b border-white/10">
+            <div class="container-custom px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between py-3 sm:py-4">
+                    <!-- Logo Links to Home -->
+                    <div class="flex items-center space-x-2 sm:space-x-4 group cursor-pointer">
+                        <a href="index.html" class="logo-container rounded-2xl bg-white flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-lg shadow-white/20 overflow-hidden w-20 h-20 sm:w-40 sm:h-20">
+                            <img src="logo.png" alt="WhiteHat Design Studio Logo" class="w-full h-full object-contain p-1 sm:p-2">
+                        </a>
+                    </div>
+
+                    <!-- Desktop Navigation -->
+                    <div class="hidden lg:flex items-center space-x-8 xl:space-x-12">
+                        <a href="index.html#home" class="nav-link">Home</a>
+                        <a href="index.html#about" class="nav-link">About</a>
+                        <a href="index.html#services" class="nav-link">Services</a>
+                        <a href="projects.html" class="nav-link text-white">Portfolio</a>
+                        <a href="index.html#contact" class="nav-link">Contact</a>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="hidden lg:block">
+                        <a href="index.html#contact" class="btn-secondary">Get in Touch</a>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-gray-300 transition-colors duration-300 p-2">
+                        <i data-feather="menu" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu -->
+                <div id="mobile-menu" class="hidden lg:hidden pb-6">
+                    <div class="flex flex-col space-y-4 sm:space-y-6">
+                        <a href="index.html#home" class="nav-link-mobile">Home</a>
+                        <a href="index.html#about" class="nav-link-mobile">About</a>
+                        <a href="index.html#services" class="nav-link-mobile">Services</a>
+                        <a href="projects.html" class="nav-link-mobile">Portfolio</a>
+                        <a href="index.html#contact" class="nav-link-mobile">Contact</a>
+                        <a href="index.html#contact" class="btn-secondary w-full text-center">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="projects-hero" class="min-h-screen flex items-center justify-center relative overflow-hidden section-padding pt-40">
+            <!-- Animated Background -->
+            <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-16 sm:top-32 left-8 sm:left-32 w-32 h-32 sm:w-64 sm:h-64 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-16 sm:bottom-32 right-8 sm:right-32 w-40 h-40 sm:w-80 sm:h-80 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            
+            <div class="container-custom text-center relative z-10 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-5xl mx-auto">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black mb-4 sm:mb-6 lg:mb-8 tracking-tight px-4">
+                        <span class="text-white">Our</span>
+                        <br>
+                        <span class="text-white/80">Projects</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-white/70 mb-6 sm:mb-8 lg:mb-12 max-w-4xl mx-auto leading-relaxed font-light px-4">
+                        Showcasing our most innovative robotics and automation projects
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid Section -->
+        <section id="portfolio" class="section-padding bg-white/5 relative">
+            <div class="container-custom px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 sm:mb-16 lg:mb-20">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 sm:mb-8 tracking-tight px-4">
+                        Featured <span class="text-white">Projects</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+                    <!-- Project 1: Autonomous Delivery Bot -->
+                    <div class="portfolio-card group h-full">
+                        <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <img src="bot.jpg" alt="Autonomous Delivery Bot" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Autonomous Delivery Bot (AUTOVENDI)</h3>
+                        <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                            Designed a terrain-friendly autonomous delivery robot using D*, ORB-SLAM3, YOLO, ROS 2 & Gazebo. Achieved robust obstacle avoidance and real-time coordination.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Robotics</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">AI</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">SLAM</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Urban Concept Car -->
+                    <div class="portfolio-card group h-full">
+                        <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <img src="car.jpg" alt="Urban Concept Car" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Urban Concept Car – Shell Eco-Marathon 2025</h3>
+                        <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                            Designed and fabricated a fully indigenous single-seater electric vehicle for the Urban Concept category, optimized for energy efficiency.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Automotive</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Design</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Efficiency</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: ReFlex Intelligent Prosthetic Hand -->
+                    <div class="portfolio-card group h-full">
+                        <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <img src="hand.png" alt="ReFlex Intelligent Prosthetic Hand" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">ReFlex: Intelligent Prosthetic Hand</h3>
+                        <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                            Developed a lightweight, 3D-printed soft robotic prosthetic hand with tendon-driven actuation and embedded control. Combined EMG, encoder feedback, and YOLO-based vision.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Biomedical</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Robotics</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">AI</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Hybrid Car Simulink Model -->
+                    <div class="portfolio-card group h-full">
+                        <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <img src="hybrid.jpg" alt="Hybrid Car Simulink Model" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Advanced Hybrid Car Simulink Model</h3>
+                        <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                            Advanced simulation with dual powertrain control, realistic tire dynamics using Magic Formula, custom gear ratios, and torque vectoring.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Automotive</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Simulation</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Control</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: FPV Drone -->
+                    <div class="portfolio-card group h-full">
+                        <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <img src="drone.jpg" alt="FPV Drone" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">FPV Drone with Safety Detonation Circuit</h3>
+                        <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                            Built an FPV drone for specialized applications with real-time video and control. Developed a multi-layered detonation safety system.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Aerospace</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">FPV</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Safety</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Snowdog Remote Control System -->
+                    <div class="portfolio-card group h-full">
+                        <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+                            <img src="snowdog.png" alt="Snowdog Remote Control System" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Snowdog Remote Control System</h3>
+                        <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                            Designed and fabricated remote control steering, braking, and acceleration system for a snowmobile, enabling safe and precise remote operation.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Automotive</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Remote</span>
+                            <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Control</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white/5 border-t border-white/10 py-12 sm:py-16">
+            <div class="container-custom px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-8 sm:gap-12">
+                    <!-- Company Info -->
+                    <div class="md:col-span-2">
+                        <div class="flex items-center space-x-2 sm:space-x-3 mb-4 sm:mb-6">
+                            <div class="w-8 h-8 sm:w-80 sm:h-40 bg-white rounded-2xl flex items-center justify-center overflow-hidden">
+                                <img src="logo.png" alt="WhiteHat Design Studio Logo" class="w-full h-full object-contain p-1">
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 sm:space-x-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20">
+                                <i data-feather="mail" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                            </div>
+                            <span class="text-white/70 text-sm sm:text-base">services@whitehatdesignstudio.com</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Quick Links</h3>
+                        <ul class="space-y-2 sm:space-y-3">
+                            <li><a href="index.html#home" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Home</a></li>
+                            <li><a href="index.html#about" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">About</a></li>
+                            <li><a href="index.html#services" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Services</a></li>
+                            <li><a href="projects.html" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Portfolio</a></li>
+                            <li><a href="index.html#contact" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Services -->
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Services</h3>
+                        <ul class="space-y-2 sm:space-y-3">
+                            <li><a href="index.html#services" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Robotics Development</a></li>
+                            <li><a href="index.html#services" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Industrial Automation</a></li>
+                            <li><a href="index.html#services" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">IoT Solutions</a></li>
+                            <li><a href="index.html#services" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">AI Integration</a></li>
+                            <li><a href="index.html#services" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Website Design</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/10 mt-8 sm:mt-12 pt-8 sm:pt-12 text-center">
+                    <p class="text-white/50 text-sm sm:text-base">
+                        © 2024 WhiteHat Design Studio. All rights reserved. | 
+                        <a href="#" class="text-white/70 hover:text-white transition-colors duration-300">Privacy Policy</a> | 
+                        <a href="#" class="text-white/70 hover:text-white transition-colors duration-300">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

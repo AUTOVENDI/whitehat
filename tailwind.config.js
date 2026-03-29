@@ -2,7 +2,8 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./projects.html",
+    "./src/**/*.{js,ts,jsx,tsx,html}",
   ],
   theme: {
     extend: {
@@ -30,7 +31,23 @@ export default {
           70: 'rgba(0, 0, 0, 0.7)',
           80: 'rgba(0, 0, 0, 0.8)',
           90: 'rgba(0, 0, 0, 0.9)',
-        }
+        },
+        'dark': {
+          '950': '#0a0a0a',
+          '900': '#1a1a1a',
+          '800': '#2a2a2a',
+          '700': '#3a3a3a',
+        },
+        'primary': {
+          '400': '#3b82f6',
+          '500': '#2563eb',
+          '600': '#1d4ed8',
+        },
+        'accent': {
+          '400': '#f59e0b',
+          '500': '#f97316',
+          '600': '#ea580c',
+        },
       },
       animation: {
         'fade-in': 'fadeIn 1s ease-out forwards',

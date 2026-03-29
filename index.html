@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>White Hat Design Studio - Robotics & Automation Solutions</title>
     <meta name="description" content="Innovating Robotics & Automation Solutions for the Future. White Hat Design Studio specializes in cutting-edge robotics development, industrial automation, IoT solutions, and AI integration.">
     <link rel="icon" type="image/png" href="logo23.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="main.js"></script>
 </head>
 <body class="bg-black text-white font-tech overflow-x-hidden">
     <div id="app">
@@ -43,7 +45,7 @@
                         <a href="#home" class="nav-link">Home</a>
                         <a href="#about" class="nav-link">About</a>
                         <a href="#services" class="nav-link">Services</a>
-                        <a href="#portfolio" class="nav-link">Portfolio</a>
+                       <a href="project_details.html" class="nav-link">Portfolio</a>
                         <a href="#contact" class="nav-link">Contact</a>
                     </div>
 
@@ -93,16 +95,16 @@
                      </h1>
                     
                                          <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-white/70 mb-6 sm:mb-8 lg:mb-12 max-w-4xl mx-auto leading-relaxed font-light px-4">
-                         Innovating Robotics & Automation Solutions for the Future
+                        AI-powered robotic vision and automation systems for real-world deployment
                      </p>
-                    
+                     
                                          <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center px-4">
-                         <a href="#contact" class="btn-secondary text-base sm:text-lg lg:text-xl px-6 sm:px-8 lg:px-12 py-3 sm:py-4 lg:py-5 group w-full sm:w-auto">
-                             <span class="mr-2 sm:mr-3">Get in Touch</span>
+                         <a href="project_details.html" class="btn-secondary text-base sm:text-lg lg:text-xl px-6 sm:px-8 lg:px-12 py-3 sm:py-4 lg:py-5 group w-full sm:w-auto">
+                             <span class="mr-2 sm:mr-3">View Projects</span>
                              <i data-feather="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300"></i>
                          </a>
-                         <a href="#services" class="btn-secondary text-base sm:text-lg lg:text-xl px-6 sm:px-8 lg:px-12 py-3 sm:py-4 lg:py-5 w-full sm:w-auto">
-                             Explore Services
+                         <a href="mailto:services@whitehatdesignstudio.com" class="btn-secondary text-base sm:text-lg lg:text-xl px-6 sm:px-8 lg:px-12 py-3 sm:py-4 lg:py-5 w-full sm:w-auto">
+                            Book a Call
                          </a>
                      </div>
                 </div>
@@ -119,18 +121,23 @@
                         <div class="inline-flex items-center px-3 sm:px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-xs sm:text-sm font-medium text-white/80 mb-4 sm:mb-6">
                             About Us
                         </div>
-                        
+                     
+
+
                         <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight">
                             Building the <span class="text-white">Future</span>
                         </h2>
                         
                         <p class="text-base sm:text-lg lg:text-xl text-white/70 leading-relaxed">
-                            We are a forward-thinking robotics and automation startup dedicated to transforming industries through cutting-edge technology solutions. Our mission is to bridge the gap between human potential and technological innovation.
+                             We are a robotics and AI engineering studio specializing in real-time vision, control systems, and autonomous platforms.
                         </p>
                         
-                        <p class="text-base sm:text-lg lg:text-xl text-white/70 leading-relaxed">
-                            With a team of passionate engineers and designers, we create intelligent systems that enhance productivity, safety, and efficiency across various sectors. From industrial automation to AI-powered robotics, we're building the future today.
+                        <p class="text-base sm:text-lg lg:text-xl text-white/70 leading-relaxed">    
+                            Our work focuses on building systems that operate in real environments — from tracking and navigation to embedded control and full system integration
                         </p>
+                          <p class="text-base sm:text-lg lg:text-xl text-white/70 leading-relaxed">    
+                            We combine ROS 2, computer vision, embedded systems, and mechanical design into deployable solutions — not just prototypes.
+                          </p>
                         
                                                  <!-- Services Grid -->
                          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-12 sm:mt-16">
@@ -218,10 +225,18 @@
                                          <i data-feather="zap" class="w-8 h-8 sm:w-10 sm:h-10 text-black"></i>
                                      </div>
                                  </div>
-                                 <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Autonomous Robotics Solutions</h3>
+                                 <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Autonomous Systems Development</h3>
                                  <p class="text-white/70 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                                     Custom autonomous robots with AI-based navigation, LiDAR, sensor fusion, obstacle avoidance, and 3D mapping (SLAM).
+                                     End-to-end development of autonomous robotic systems with navigation, perception, and control.
                                  </p>
+                                  <div class="flex flex-wrap justify-center gap-2">
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">ROS2</span>
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">SLAM</span>
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Sensor Fusion</span>
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Motion Control</span>
+
+
+        </div>
                              </div>
                          </div>
                          
@@ -234,8 +249,16 @@
                                  </div>
                                  <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Embedded Systems Development</h3>
                                  <p class="text-white/70 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                                     Custom PCB design and fabrication, microcontroller programming (STM32, ESP32, Arduino), IoT device development, and power management systems.
+                                    High-performance embedded systems for robotics and automation.
                                  </p>
+                                 <br>
+                                                     <div class="flex flex-wrap justify-center gap-2">
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">STM32/ESP32</span>
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Motor Control</span>
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Communications System</span>
+
+
+        </div>
                              </div>
                          </div>
                          
@@ -243,13 +266,22 @@
                              <div>
                                  <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
                                      <div class="icon-container">
-                                         <i data-feather="settings" class="w-8 h-8 sm:w-10 sm:h-10 text-black"></i>
+                                         <i data-feather="layers" class="w-8 h-8 sm:w-10 sm:h-10 text-black"></i>
                                      </div>
                                  </div>
-                                 <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Mechanical Design for Robotics & Embedded Projects</h3>
+                                 <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">AI Vision & Tracking Systems</h3>
                                  <p class="text-white/70 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                                     CAD modeling, 3D printing, mechanical simulation, and actuation system integration.
+                                    Real-time object detection, tracking, and decision-making systems.
                                  </p>
+                                                              
+                                 <br>
+                                  <div class="flex flex-wrap justify-center gap-2">
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">YOLO-based Detection</span>
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Multi-Object Training</span>
+            <span class="px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Edge Deployment</span>
+
+
+        </div>
                              </div>
                          </div>
                      </div>
@@ -327,128 +359,80 @@
              </div>
          </section>
 
-        <!-- Portfolio Section -->
-        <section id="portfolio" class="section-padding bg-white/5 relative">
-            <div class="container-custom px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12 sm:mb-16 lg:mb-20">
-                    <div class="inline-flex items-center px-3 sm:px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-xs sm:text-sm font-medium text-white/80 mb-4 sm:mb-6">
-                        Our Work
-                    </div>
+        <section id="portfolio" class="py-20 bg-white/5 relative">
+    <div class="container-custom px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-sm font-medium text-white/80 mb-6">
+                Our Work
+            </div>
+            <a href="project_details.html">
+
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black mb-8 text-white tracking-tight">
+                    Featured Projects
+                </h2>
+            </a>
+        </div>
+            <!--prj1-->
+            <a href="project_details.html">
+
+                <div class="flex flex-col md:flex-row gap-6 lg:gap-8 max-w-6xl mx-auto">
                     
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 sm:mb-8 tracking-tight px-4">
-                        Featured <span class="text-white">Projects</span>
-                    </h2>
-                    
-                    <p class="text-lg sm:text-xl lg:text-2xl text-white/70 max-w-4xl mx-auto px-4">
-                        Showcasing innovative projects that demonstrate our expertise and creativity
-                    </p>
+                    <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+                        <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
+                            <img src="bot.jpg" alt="Autonomous Bot" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Autonomous Delivery Bot</h3>
+                        <ul>
+                            <li>Built using ROS2, SLAM, and onboard vision systems</li>
+                            <li>Real-time obstacle avoidance and path planning</li>
+                            <li>Designed for controlled environment deployment</li>
+                        </ul>
+                        <div class="flex gap-2">
+                        </div>
+                    </a>
+                </a>
+            <!--prj2-->
+            <a href="project_details.html">
+
+            <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+                <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
+                    <img src="gun.jpeg" alt="AI Tracking" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">AI Object Tracking</h3>
+                <ul>
+                    <li>Real-time detection and multi-object tracking using YOLO</li>
+                    <li>Optimized for low-latency performance</li>
+                    <li>Integrated with control systems for active response</li>
+                </ul>
+                
+                <div class="flex gap-2">
+                </div>
+            </a>
+            </a>
+            <!--prj3-->
+            <a href="project_details.html">
+
+            <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+                <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
+                    <img src="car.jpg" alt="Motor Control" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                 </div>
 
-                                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-                     <!-- Project 1: Autonomous Delivery Bot -->
-                     <div class="portfolio-card group h-full">
-                                                   <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
-                              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
-                              <img src="bot.jpg" alt="Autonomous Delivery Bot" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
-                          </div>
-                         <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Autonomous Delivery Bot (AUTOVENDI)</h3>
-                         <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
-                             Designed a terrain-friendly autonomous delivery robot using D*, ORB-SLAM3, YOLO, ROS 2 & Gazebo. Achieved robust obstacle avoidance and real-time coordination across navigation and perception modules.
-                         </p>
-                         <div class="flex flex-wrap gap-2">
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Robotics</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">AI</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">SLAM</span>
-                         </div>
-                     </div>
 
-                     <!-- Project 2: Urban Concept Car -->
-                     <div class="portfolio-card group h-full">
-                                                   <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
-                              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
-                              <img src="car.jpg" alt="Urban Concept Car" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
-                          </div>
-                         <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Urban Concept Car – Shell Eco-Marathon 2025</h3>
-                         <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
-                             Designed and fabricated a fully indigenous single-seater electric vehicle for the Urban Concept category, optimized for energy efficiency, weight reduction, and compact design.
-                         </p>
-                         <div class="flex flex-wrap gap-2">
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Automotive</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Design</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Efficiency</span>
-                         </div>
-                     </div>
+                <h3 class="text-xl font-bold text-white mb-3">Motor Control System</h3>
+                <ul class="text-sm text-white/70 leading-relaxed mb-4">
+                <li>STM32-based control architecture</li>
+                    <li>High-precision motor control with feedback loops</li>
+                    <li>Designed for robotics and automation use cases</li>
+                </ul>
+                <div class="flex gap-2">
+            
 
-                     <!-- Project 3: ReFlex Intelligent Prosthetic Hand -->
-                     <div class="portfolio-card group h-full">
-                                                   <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
-                              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
-                              <img src="hand.png" alt="ReFlex Intelligent Prosthetic Hand" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
-                          </div>
-                         <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">ReFlex: Intelligent Prosthetic Hand</h3>
-                         <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
-                             Developed a lightweight, 3D-printed soft robotic prosthetic hand with tendon-driven actuation and embedded control. Combined EMG, encoder feedback, and YOLO-based vision for sensor fusion, enabling accurate grip classification and intuitive, user-friendly operation.
-                         </p>
-                         <div class="flex flex-wrap gap-2">
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Biomedical</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Robotics</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">AI</span>
-                         </div>
-                     </div>
-
-                     <!-- Project 4: Hybrid Car Simulink Model -->
-                     <div class="portfolio-card group h-full">
-                                                   <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
-                              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
-                              <img src="hybrid.jpg" alt="Hybrid Car Simulink Model" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
-                          </div>
-                         <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Advanced Hybrid Car Simulink Model</h3>
-                         <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
-                             This advanced simulation features dual powertrain control with seamless integration of electric and combustion systems, realistic tire dynamics using Magic Formula, custom gear ratios & differential settings, torque vectoring & brake control, and fully parameterized design for real-world testing.
-                         </p>
-                         <div class="flex flex-wrap gap-2">
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Automotive</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Simulation</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Control Systems</span>
-                         </div>
-                     </div>
-
-                     <!-- Project 5: FPV Drone with Safety Detonation Circuit -->
-                     <div class="portfolio-card group h-full">
-                                                   <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
-                              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
-                              <img src="drone.jpg" alt="FPV Drone with Safety Detonation Circuit" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
-                          </div>
-                         <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">FPV Drone with Safety Detonation Circuit</h3>
-                         <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
-                             Built an FPV drone for kamikaze applications with real-time video and control. Developed a multi-layered detonation safety system with telemetry-based failsafe activation for enhanced operational safety and control.
-                         </p>
-                         <div class="flex flex-wrap gap-2">
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Aerospace</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">FPV</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Safety Systems</span>
-                         </div>
-                     </div>
-
-                     <!-- Project 6: Snowdog Remote Control System -->
-                     <div class="portfolio-card group h-full">
-                                                   <div class="h-56 sm:h-72 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center relative overflow-hidden">
-                              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
-                              <img src="snowdog.png" alt="Snowdog Remote Control System" class="w-full h-full object-cover rounded-2xl relative z-10 group-hover:scale-110 transition-transform duration-300">
-                          </div>
-                         <h3 class="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">Snowdog Remote Control System</h3>
-                         <p class="text-white/70 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
-                             Designed and fabricated remote control steering, braking, and acceleration system for a snowmobile, enabling safe and precise remote operation in challenging winter conditions.
-                         </p>
-                         <div class="flex flex-wrap gap-2">
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Automotive</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Remote Control</span>
-                             <span class="px-2 sm:px-3 py-1 bg-white/10 text-white/80 text-xs rounded-full border border-white/20">Control Systems</span>
-                         </div>
-                     </div>
-                 </div>
-            </div>
-        </section>
+                </div>
+            </a>
+            </a>
+        </div>
+    </div>
+</section>
 
         <!-- Contact Section -->
         <section id="contact" class="section-padding bg-black relative">
@@ -510,15 +494,15 @@
                         </div>
 
                         <div class="contact-info-card">
-                            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-6 sm:mb-8">Why Choose Us?</h3>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-6 sm:mb-8">Why Work with Us?</h3>
                             <div class="space-y-4 sm:space-y-6">
                                 <div class="flex items-start space-x-3 sm:space-x-4">
                                     <div class="w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                                         <i data-feather="check" class="w-3 h-3 sm:w-4 sm:h-4 text-black"></i>
                                     </div>
                                     <div>
-                                        <span class="text-white/80 font-medium text-sm sm:text-base">Application-based solutions</span>
-                                        <p class="text-white/60 text-xs sm:text-sm mt-1">Tailored solutions that address specific business needs and challenges</p>
+                                        <span class="text-white/80 font-medium text-sm sm:text-base">Engineering-first approach</span>
+                                        <p class="text-white/60 text-xs sm:text-sm mt-1"> We build deployable systems, not concepts</p>
                                     </div>
                                 </div>
                                 <div class="flex items-start space-x-3 sm:space-x-4">
@@ -526,8 +510,8 @@
                                         <i data-feather="check" class="w-3 h-3 sm:w-4 sm:h-4 text-black"></i>
                                     </div>
                                     <div>
-                                        <span class="text-white/80 font-medium text-sm sm:text-base">Expert team with industry experience</span>
-                                        <p class="text-white/60 text-xs sm:text-sm mt-1">Skilled professionals with proven track record</p>
+                                        <span class="text-white/80 font-medium text-sm sm:text-base">Full-stack robotics capability</span>
+                                        <p class="text-white/60 text-xs sm:text-sm mt-1"> Hardware + Software + AI</p>
                                     </div>
                                 </div>
                                 <div class="flex items-start space-x-3 sm:space-x-4">
@@ -535,8 +519,8 @@
                                         <i data-feather="check" class="w-3 h-3 sm:w-4 sm:h-4 text-black"></i>
                                     </div>
                                     <div>
-                                        <span class="text-white/80 font-medium text-sm sm:text-base">Custom solutions for your needs</span>
-                                        <p class="text-white/60 text-xs sm:text-sm mt-1">Tailored to your specific requirements</p>
+                                        <span class="text-white/80 font-medium text-sm sm:text-base">Real-world tested systems</span>
+                                        <p class="text-white/60 text-xs sm:text-sm mt-1"> not just simulations Fast prototyping to deployment pipeline</p>
                                     </div>
                                 </div>
                             </div>
@@ -569,10 +553,10 @@
                     <div>
                         <h3 class="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Quick Links</h3>
                         <ul class="space-y-2 sm:space-y-3">
-                            <li><a href="#home" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Home</a></li>
+                            <li><a href="index.html" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Home</a></li>
                             <li><a href="#about" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">About</a></li>
                             <li><a href="#services" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Services</a></li>
-                            <li><a href="#portfolio" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Portfolio</a></li>
+                            <li><a href="project_details.html" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Portfolio</a></li>
                             <li><a href="#contact" class="text-white/70 hover:text-white transition-colors duration-300 text-sm sm:text-base">Contact</a></li>
                         </ul>
                     </div>
@@ -602,7 +586,7 @@
     </div>
     
     <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script type="module" src="/src/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script type="module" src="./src/main.js"></script>
 </body>
 </html>

@@ -8,7 +8,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize Particles.js with enhanced innovative animations
     if (typeof particlesJS !== 'undefined') {
-        particlesJS('particles-js', {
+        try {
+            particlesJS('particles-js', {
             particles: {
                 number: {
                     value: 120,
@@ -126,6 +127,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 size: 'cover'
             }
         });
+        } catch (error) {
+            console.warn('Particles.js failed to initialize:', error);
+        }
+    } else {
+        console.warn('Particles.js library not loaded');
     }
 
     // Smooth scrolling for navigation
