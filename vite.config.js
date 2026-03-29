@@ -9,7 +9,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: './index.html',
-        projects: './src/projects.html'
+        projects: './src/projects.html',
+        project_details: './project_details.html'
       },
       output: {
         manualChunks: undefined
