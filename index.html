@@ -76,14 +76,14 @@
         <!-- Hero Section -->
         <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden section-padding pt-40">
             <!-- Animated Background -->
-            <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)] pointer-events-none"></div>
             
             <!-- Floating Elements -->
-            <div class="absolute top-16 sm:top-32 left-8 sm:left-32 w-32 h-32 sm:w-64 sm:h-64 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
-            <div class="absolute bottom-16 sm:bottom-32 right-8 sm:right-32 w-40 h-40 sm:w-80 sm:h-80 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div class="absolute top-16 sm:top-32 left-8 sm:left-32 w-32 h-32 sm:w-64 sm:h-64 bg-white/5 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
+            <div class="absolute bottom-16 sm:bottom-32 right-8 sm:right-32 w-40 h-40 sm:w-80 sm:h-80 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000 pointer-events-none"></div>
             
-            <div class="container-custom text-center relative z-10 px-4 sm:px-6 lg:px-8">
+            <div class="container-custom text-center relative z-20 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-5xl mx-auto">
                     
                     
@@ -97,7 +97,7 @@
                         AI-powered robotic vision and automation systems for real-world deployment
                      </p>
                      
-                                         <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center px-4">
+                                         <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center px-4 relative z-20">
                          <a href="project_details.html" class="btn-secondary text-base sm:text-lg lg:text-xl px-6 sm:px-8 lg:px-12 py-3 sm:py-4 lg:py-5 group w-full sm:w-auto">
                              <span class="mr-2 sm:mr-3">View Projects</span>
                              <i data-feather="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300"></i>
@@ -286,69 +286,7 @@
                      </div>
                  </div>
 
-                <!-- Value-Added Services -->
-                <div class="mb-12 sm:mb-16">
-                    <h3 class="text-2xl sm:text-3xl font-bold text-white mb-6 sm:mb-8 text-center">Value-Added Services</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-6xl mx-auto">
-                         <div class="text-center p-6 sm:p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
-                             <div>
-                                 <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
-                                     <div class="icon-container">
-                                         <i data-feather="eye" class="w-8 h-8 sm:w-10 sm:h-10 text-black"></i>
-                                     </div>
-                                 </div>
-                                 <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Sensor Integration and Testing</h3>
-                                 <p class="text-white/70 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                                     IMUs, LiDAR, depth cameras, and comprehensive testing protocols.
-                                 </p>
-                             </div>
-                         </div>
-                         
-                         <div class="text-center p-6 sm:p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
-                             <div>
-                                 <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
-                                     <div class="icon-container">
-                                         <i data-feather="trending-up" class="w-8 h-8 sm:w-10 sm:h-10 text-black"></i>
-                                     </div>
-                                 </div>
-                                 <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">AI & Computer Vision</h3>
-                                 <p class="text-white/70 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                                     Navigation and automation solutions powered by advanced AI and computer vision technologies.
-                                 </p>
-                             </div>
-                         </div>
-                         
-                        <div class="text-center p-6 sm:p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
-                            <div>
-                                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
-                                    <div class="icon-container">
-                                        <i data-feather="tool" class="w-8 h-8 sm:w-10 sm:h-10 text-black"></i>
-                                    </div>
-                                </div>
-                                <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">PCB Assembly, Soldering & Functional Testing</h3>
-                                <p class="text-white/70 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                                    Professional PCB assembly, precision soldering, and comprehensive functional testing.
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <div class="text-center p-6 sm:p-8 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 group h-full flex flex-col justify-between">
-                            <div>
-                                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
-                                    <div class="icon-container">
-                                        <i data-feather="monitor" class="w-8 h-8 sm:w-10 sm:h-10 text-black"></i>
-                                    </div>
-                                </div>
-                                <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">Website Design and Deployment</h3>
-                                <p class="text-white/70 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                                    Professional website design, development, and deployment services for businesses looking to establish their online presence.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
+ 
                  <!-- CTA Button -->
                  <div class="text-center">
                      <a href="#contact" class="btn-secondary text-base sm:text-lg lg:text-xl px-8 sm:px-10 lg:px-12 py-4 sm:py-5 lg:py-6 group w-full sm:w-auto">
@@ -371,65 +309,43 @@
                 </h2>
             </a>
         </div>
-            <!--prj1-->
-            <a href="project_details.html">
-
-                <div class="flex flex-col md:flex-row gap-6 lg:gap-8 max-w-6xl mx-auto">
-                    
-                    <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
-                        <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
-                            <img src="bot.jpg" alt="Autonomous Bot" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Autonomous Delivery Bot</h3>
-                        <ul>
-                            <li>Built using ROS2, SLAM, and onboard vision systems</li>
-                            <li>Real-time obstacle avoidance and path planning</li>
-                            <li>Designed for controlled environment deployment</li>
-                        </ul>
-                        <div class="flex gap-2">
-                        </div>
-                    </a>
+            <div class="flex flex-col md:flex-row gap-6 lg:gap-8 max-w-6xl mx-auto">
+                <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+                    <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
+                        <img src="bot.jpg" alt="Autonomous Bot" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Autonomous Delivery Bot</h3>
+                    <ul>
+                        <li>Built using ROS2, SLAM, and onboard vision systems</li>
+                        <li>Real-time obstacle avoidance and path planning</li>
+                        <li>Designed for controlled environment deployment</li>
+                    </ul>
+                    <div class="flex gap-2">
+                    </div>
                 </a>
-            <!--prj2-->
-            <a href="project_details.html">
 
-            <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
-                <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
-                    <img src="gun.jpeg" alt="AI Tracking" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3">AI Object Tracking</h3>
-                <ul>
-                    <li>Real-time detection and multi-object tracking using YOLO</li>
-                    <li>Optimized for low-latency performance</li>
-                    <li>Integrated with control systems for active response</li>
-                </ul>
-                
-                <div class="flex gap-2">
-                </div>
-            </a>
-            </a>
-            <!--prj3-->
-            <a href="project_details.html">
+                <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+                    <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
+                        <img src="gun.jpeg" alt="AI Tracking" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">AI Object Tracking</h3>
+                    <ul>
+                        <li>Real-time detection and multi-object tracking using YOLO</li>
+                        <li>Optimized for low-latency performance</li>
+                        <li>Integrated with control systems for active response</li>
+                    </ul>
 
-            <a href="project_details.html" class="flex-1 portfolio-card group bg-white/5 p-4 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
-                <div class="h-56 lg:h-64 bg-white/5 rounded-2xl mb-6 overflow-hidden relative">
-                    <img src="car.jpg" alt="Motor Control" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                </div>
+                    <div class="flex gap-2">
+                    </div>
+                </a>
+            </div>
 
-
-                <h3 class="text-xl font-bold text-white mb-3">Motor Control System</h3>
-                <ul class="text-sm text-white/70 leading-relaxed mb-4">
-                <li>STM32-based control architecture</li>
-                    <li>High-precision motor control with feedback loops</li>
-                    <li>Designed for robotics and automation use cases</li>
-                </ul>
-                <div class="flex gap-2">
-            
-
-                </div>
-            </a>
+        <div class="text-center mt-10">
+            <a href="project_details.html" class="btn-secondary text-base sm:text-lg lg:text-xl px-8 sm:px-10 lg:px-12 py-4 sm:py-5 lg:py-6 group w-full sm:w-auto">
+                View More
             </a>
         </div>
+
     </div>
 </section>
 
