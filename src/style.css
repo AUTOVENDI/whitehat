@@ -234,7 +234,203 @@
         transition: all 0.5s;
         color: white;
     }
-    
+
+
+    .office-directory {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .office-directory-heading {
+        margin-bottom: 0.5rem;
+    }
+
+    .office-directory-heading h3 {
+        color: white;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0.35rem 0 0.75rem;
+    }
+
+    .office-directory-heading > p:last-child {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+    }
+
+    .office-eyebrow {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .office-contact-card {
+        position: relative;
+        overflow: hidden;
+        padding: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 1.5rem;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.025));
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(18px);
+        transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .office-contact-card::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.15));
+    }
+
+    .office-contact-card::after {
+        content: '';
+        position: absolute;
+        width: 11rem;
+        height: 11rem;
+        right: -5rem;
+        top: -6rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        filter: blur(4px);
+        pointer-events: none;
+    }
+
+    .office-contact-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.32);
+    }
+
+    .office-card-header {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .office-location-label {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+    }
+
+    .office-card-header h4 {
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 750;
+        margin-top: 0.2rem;
+    }
+
+    .office-code {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.85rem;
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+    }
+
+    .office-contact-links {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .office-contact-link {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        min-width: 0;
+        padding: 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        background: rgba(0, 0, 0, 0.2);
+        transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .office-contact-link:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .office-contact-link > span:last-child,
+    .business-hours-bar > div {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .office-contact-link small,
+    .business-hours-bar small {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-bottom: 0.15rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .office-contact-link strong,
+    .business-hours-bar strong {
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+    }
+
+    .office-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.8rem;
+        background: white;
+        color: black;
+    }
+
+    .office-icon svg {
+        width: 1.1rem;
+        height: 1.1rem;
+    }
+
+    .business-hours-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.15rem;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(12px);
+    }
+
+    @media (max-width: 640px) {
+        .office-contact-card {
+            padding: 1.2rem;
+        }
+
+        .office-contact-links {
+            grid-template-columns: 1fr;
+        }
+    }
     .form-input {
         background-color: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.2);
