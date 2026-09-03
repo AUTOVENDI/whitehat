@@ -411,6 +411,36 @@
         height: 1.1rem;
     }
 
+
+    .office-icon > i,
+    .office-icon > svg:not(.office-symbol) {
+        display: none;
+    }
+
+    .office-icon::before {
+        display: block;
+        color: #050505;
+        font-family: Arial, sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .office-contact-link[href^="mailto:"] .office-icon::before {
+        content: '\2709';
+        transform: translateY(-1px);
+    }
+
+    .office-contact-link[href^="tel:"] .office-icon::before {
+        content: '\260E';
+        font-size: 1.3rem;
+        transform: rotate(-8deg);
+    }
+
+    .business-hours-bar .office-icon::before {
+        content: '\25F7';
+        font-size: 1.45rem;
+    }
     .business-hours-bar {
         display: flex;
         align-items: center;
