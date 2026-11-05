@@ -1,6 +1,7 @@
 ---
 // The inputs a project used, as the brand book's case study plate reads:
-// "Inputs: A hardware, B software". Static, so the pads are ink, not lime.
+// "Inputs: A hardware, B software". Static, so the marks are ink, not lime, and
+// square: only pads are round, and the brand book allows three of those in a view.
 import { INPUTS, type InputKey } from '../lib/site';
 interface Props {
   inputs: InputKey[];
@@ -25,7 +26,6 @@ const text = INPUTS.filter((i) => inputs.includes(i.key)).map((i) => `${i.key} $
     width: 22px;
     height: 22px;
     border: 1px solid var(--line-strong);
-    border-radius: var(--radius-pad);
     font-family: var(--font-legend);
     font-size: 11px;
     line-height: 1;

@@ -20,10 +20,10 @@
   "clips": [
     { "id": "autovendi-corridor", "src": "video/autovendi-navigation-demo.mp4", "posterAt": 6, "origin": "https://www.techxpert.io/assets/portfolio/autovendi-navigation-demo.mp4" },
     { "id": "autovendi-delivery", "src": "video/autovendi-delivery-demo.mp4", "posterAt": 30, "origin": "https://www.techxpert.io/assets/portfolio/autovendi-delivery-demo.mp4" },
-    { "id": "harp-interaction", "src": "video/harp-demo.mp4", "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/harp-demo.mp4" },
+    { "id": "harp-interaction", "src": "video/harp-demo.mp4", "duration": 30, "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/harp-demo.mp4" },
     { "id": "harp-face-tracking", "src": "video/harp-face-tracking.mp4", "posterAt": 4, "origin": "https://www.techxpert.io/assets/portfolio/harp-face-tracking.mp4" },
-    { "id": "harp-mobility", "src": "video/harp-mobility.mp4", "posterAt": 20, "origin": "https://www.techxpert.io/assets/portfolio/harp-mobility.mp4" },
-    { "id": "nerc-arena", "src": "video/nerc-demo.mp4", "posterAt": 9, "origin": "https://www.techxpert.io/assets/portfolio/nerc-demo.mp4" },
+    { "id": "harp-mobility", "src": "video/harp-mobility.mp4", "duration": 30, "posterAt": 20, "origin": "https://www.techxpert.io/assets/portfolio/harp-mobility.mp4" },
+    { "id": "nerc-arena", "src": "video/nerc-demo.mp4", "duration": 30, "posterAt": 9, "origin": "https://www.techxpert.io/assets/portfolio/nerc-demo.mp4" },
     { "id": "scenescribe-outdoors", "src": "video/scenescribe-demo.mp4", "start": 58, "duration": 28, "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-demo.mp4" }
   ]
 }

@@ -34,6 +34,99 @@ for (const path of pages) {
   });
 }
 
+// Brief section 8: 48 px targets. Links set inside running text are exempt,
+// as in WCAG 2.5.8. Everything else is at least 48 px tall. A short name in a
+// list with commas ("HARP, ReFlex") is 48 px tall but as wide as its word.
+for (const path of pages) {
+  test(`standalone targets are at least 48 px: ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path, { waitUntil: 'load' });
+    const small = await page.evaluate(() => {
+      const out: string[] = [];
+      const hasTextBeside = (el: Element) =>
+        Array.from(el.parentElement!.childNodes)
+          .filter((n) => n !== el)
+          .map((n) => n.textContent || '')
+          .join('')
+          .trim().length > 0;
+      for (const el of Array.from(document.querySelectorAll('main a, main button, main summary, main select, header a, header button, footer a, footer button'))) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (el.closest('.vh, .skip, [hidden], [aria-hidden="true"]')) continue;
+        const beside = hasTextBeside(el);
+        if (beside && getComputedStyle(el).display === 'inline') continue;
+        if (r.height < 47.5 || (!beside && r.width < 47.5)) out.push(`${el.tagName} "${(el.textContent || '').trim().slice(0, 40)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
+      }
+      return out;
+    });
+    expect(small, small.join('\n')).toEqual([]);
+  });
+}
+
+// Brand book, Graphic language: one big hat per page, low on a black panel,
+// the brim off the right edge, at least a third of the panel, nothing on it.
+for (const path of pages) {
+  // The style guide shows both hat states as specimens.
+  if (path === '/style-guide/') continue;
+  test(`the big hat follows the brand book: ${path}`, async ({ page }) => {
+    test.setTimeout(90_000);
+    for (const width of [320, 390, 768, 1024, 1440, 1920, 2560]) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+      await page.goto(path, { waitUntil: 'load' });
+      const report = await page.evaluate(() => {
+        const hats = Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-hat]'));
+        if (!hats.length) return { count: 0, problems: [] as string[] };
+        const hat = hats[0];
+        const shape = hat.querySelector('path') as SVGPathElement;
+        const panel = hat.closest('section') as HTMLElement;
+        const h = hat.getBoundingClientRect();
+        const p = panel.getBoundingClientRect();
+        const problems: string[] = [];
+        const visible = (Math.min(h.right, p.right) - h.left) / p.width;
+        if (visible < 1 / 3) problems.push(`spans ${(visible * 100).toFixed(1)}% of the panel`);
+        if (h.right <= p.right) problems.push('brim does not run off the right edge');
+        // On phones the switches sit under the brim, so the hat is low but not last.
+        if (p.bottom - h.bottom > 200 && (p.bottom - h.bottom) / p.height > 0.33) problems.push(`sits ${Math.round(p.bottom - h.bottom)} px above the bottom of a ${Math.round(p.height)} px panel`);
+        if (getComputedStyle(panel).backgroundColor !== 'rgb(0, 0, 0)') problems.push('panel is not black');
+        const inverse = hat.getScreenCTM()!.inverse();
+        const onHat = (x: number, y: number) => {
+          const pt = new DOMPoint(x, y).matrixTransform(inverse);
+          return shape.isPointInFill(pt);
+        };
+        const hitsHat = (r: DOMRect | { left: number; top: number; width: number; height: number }) => {
+          for (let i = 0; i <= 8; i++) {
+            for (let j = 0; j <= 3; j++) {
+              if (onHat(r.left + (r.width * i) / 8, r.top + (r.height * j) / 3)) return true;
+            }
+          }
+          return false;
+        };
+        const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const text = (n.textContent || '').trim();
+          const el = n.parentElement;
+          if (!text || !el || el.closest('svg, .vh, [hidden], noscript')) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const r of Array.from(range.getClientRects())) {
+            if (r.width && r.height && hitsHat(r)) {
+              problems.push(`text on the hat: "${text.slice(0, 40)}"`);
+              break;
+            }
+          }
+        }
+        for (const el of Array.from(panel.querySelectorAll('a, button'))) {
+          const r = el.getBoundingClientRect();
+          if (r.width && r.height && hitsHat(r)) problems.push(`control on the hat: "${(el.textContent || '').trim().slice(0, 40)}"`);
+        }
+        return { count: hats.length, problems };
+      });
+      expect(report.count, `${path} at ${width}: number of big hats`).toBe(1);
+      expect(report.problems, `${path} at ${width}: ${report.problems.join('; ')}`).toEqual([]);
+    }
+  });
+}
+
 test('header action: outlined while another lime element is on screen, lime otherwise', async ({ page }) => {
   await page.goto('/');
   const action = page.locator('[data-header-action]');
@@ -44,24 +137,49 @@ test('header action: outlined while another lime element is on screen, lime othe
   await expect(action).toHaveAttribute('data-state', 'quiet');
 });
 
-test('at most one lime button in the viewport at any scroll position', async ({ page }) => {
-  await page.goto('/');
-  const height = await page.evaluate(() => document.body.scrollHeight);
-  for (let y = 0; y < height; y += 300) {
-    await page.evaluate((top) => window.scrollTo(0, top), y);
-    await page.waitForTimeout(60);
-    const count = await page.evaluate(() => {
-      const lime = 'rgb(198, 244, 50)';
-      return Array.from(document.querySelectorAll('.btn')).filter((b) => {
-        const r = b.getBoundingClientRect();
-        if (r.bottom <= 80 && !b.closest('header')) return false;
-        if (r.bottom <= 0 || r.top >= window.innerHeight || r.width === 0) return false;
-        return getComputedStyle(b, '::before').backgroundColor === lime;
-      }).length;
-    });
-    expect(count, `lime buttons visible at scroll ${y}`).toBeLessThanOrEqual(1);
-  }
-});
+// CLAUDE.md: one lime button per viewport, so the header action is outlined
+// while another lime button or band is visible.
+for (const path of pages) {
+  // The style guide is a specimen sheet: it shows the button on each ground.
+  if (path === '/style-guide/') continue;
+  test(`at most one lime button in view at any scroll position: ${path}`, async ({ page }) => {
+    test.setTimeout(90_000);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await page.goto(path, { waitUntil: 'load' });
+      const height = await page.evaluate(() => document.body.scrollHeight);
+      for (let y = 0; y < height; y += 300) {
+        await page.evaluate((top) => window.scrollTo(0, top), y);
+        await page.waitForTimeout(60);
+        const seen = await page.evaluate(() => {
+          const lime = 'rgb(198, 244, 50)';
+          const inView = (r: DOMRect) => r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+          const header = document.querySelector('header');
+          const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+          let buttons = 0;
+          let headerLime = false;
+          for (const b of Array.from(document.querySelectorAll('.btn'))) {
+            const r = b.getBoundingClientRect();
+            if (!inView(r)) continue;
+            const inHeader = Boolean(b.closest('header'));
+            // Anything scrolled behind the sticky header is not on screen.
+            if (!inHeader && r.bottom <= headerBottom) continue;
+            if (getComputedStyle(b, '::before').backgroundColor !== lime) continue;
+            buttons++;
+            if (inHeader) headerLime = true;
+          }
+          const band = Array.from(document.querySelectorAll('[data-theme="lime"]')).some((el) => {
+            const r = el.getBoundingClientRect();
+            return inView(r) && r.bottom > headerBottom;
+          });
+          return { buttons, headerLime, band };
+        });
+        expect(seen.buttons, `${path} at ${width}, scroll ${y}: lime buttons in view`).toBeLessThanOrEqual(1);
+        expect(seen.headerLime && seen.band, `${path} at ${width}, scroll ${y}: header action lime beside the lime band`).toBe(false);
+      }
+    }
+  });
+}
 
 test('phone menu opens, traps the page and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

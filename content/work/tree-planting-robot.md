@@ -9,8 +9,8 @@ inputs: [A]
 builtWith:
   - QTR-8A line sensor array
   - PID control
-  - Grid map selection
-  - Purpose-built payload mechanism
+  - grid map selection
+  - purpose-built payload mechanism
 does: Follows the arena's lines, plans on a grid and places blocks with its own mechanism.
 facts: tree-planting-robot
 photos:
@@ -41,10 +41,8 @@ sources:
   - label: TechXpert engineering portfolio, tree-planting robot
     url: https://www.techxpert.io/portfolio
 seo:
-  title: A tree-planting robot for NERC
-  description: A competition robot that follows a line grid with a QTR-8A array and PID control and places tree-marked blocks with its own mechanism. Best Engineering Design Award at the National Engineering Robotics Contest.
+  title: Tree-planting competition robot
+  description: A competition robot that follows a line grid with a QTR-8A array and PID control, and places tree-marked blocks with its own mechanism.
 ---
 
 The National Engineering Robotics Contest set a planting course: a walled arena, a grid of black lines and blocks marked as trees. The robot had to find its way around the grid and put each block where it belonged.
-
-It won the Best Engineering Design Award, selected from 22 teams.

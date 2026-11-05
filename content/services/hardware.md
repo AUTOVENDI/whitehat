@@ -5,11 +5,11 @@ order: 1
 line: Machines that survive the real world.
 includes: Robotics and autonomous platforms, embedded systems on STM32 and ESP32, motor control, sensors and communications, IoT devices, mechanical design and industrial automation.
 without: The board fails in the field.
-intro: We design the boards, the firmware and the mechanics, and we test them where they will run. Prototypes are easy. Deployments are the job.
+intro: We design the boards, the firmware and the mechanics for the day they leave the lab. Prototypes are easy. Deployments are the job.
 audiences:
   - who: Founders and CTOs at robotics and device companies
     fear: The prototype never becomes a product.
-    answer: We take the demo and make it survive the real world, starting with the riskiest part and testing it where it will live.
+    answer: You have a demo. We make it survive the real world, starting with the riskiest part.
   - who: Software companies meeting hardware
     fear: Firmware is unknown territory.
     answer: We write the firmware and the interface your app talks to, so your team works with messages, not registers.
@@ -47,7 +47,7 @@ faqs:
       text: STM32 and ESP32 for embedded control and communications, and Raspberry Pi 5 where a system needs Linux and onboard AI. HARP and the ReFlex hand both run on a Raspberry Pi 5.
   - q: Can you take our prototype and make it reliable?
     a:
-      text: Yes. We agree what working means first, prototype the riskiest part, and test it where it will be used. Prototypes are easy. Deployments are the job.
+      text: You have a demo. We make it survive the real world. We define what working means, prototype the riskiest part first, and test it where it will live.
   - q: Do you do mechanical design as well as electronics?
     a:
       text: Yes. Mechanical design is part of input A. The ReFlex fingers were designed in Fusion 360 and SolidWorks and printed in TPU 95A, and the tree-planting robot carried its own payload mechanism.
@@ -58,6 +58,6 @@ faqs:
     a:
       claim: hardware-no-volume
 seo:
-  title: Hardware design for robots, embedded systems and IoT
-  description: Robotics, embedded systems on STM32 and ESP32, motor control, sensors, IoT devices and mechanical design, tested where they will run. WhiteHat Design Studio, offices in Pakistan and the UK.
+  title: Robotics and embedded systems design
+  description: Robotics, embedded systems on STM32 and ESP32, motor control, sensors, IoT devices and mechanical design. WhiteHat Design Studio, Pakistan and the UK.
 ---

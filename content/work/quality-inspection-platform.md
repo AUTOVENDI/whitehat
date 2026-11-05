@@ -34,8 +34,8 @@ sources:
   - label: WhiteHat Design Studio, project page, 2026
     url: https://www.whitehatdesignstudio.com/project_details.html
 seo:
-  title: Quality inspection and production monitoring software
-  description: A factory-floor system that logs defects, marks fault locations and classifies items as accepted, rework or rejected, with dashboards, audit logs and Excel and PDF exports.
+  title: Quality inspection system for factories
+  description: A factory-floor system that logs defects, marks fault locations and classifies items as accepted, rework or rejected, with dashboards and Excel and PDF exports.
 ---
 
 Quality data is only useful if it is recorded where the defect is found, by the person who found it, and reaches the manager before the shift ends. This system puts inspection on the floor and the picture on the manager's screen.

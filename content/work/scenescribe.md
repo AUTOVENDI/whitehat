@@ -7,11 +7,11 @@ summary: A headset and a cane that answer a spoken question about what is in fro
 sector: Assistive technology
 inputs: [A, B, C]
 builtWith:
-  - Vision-language models
-  - Multi-agent workflow
+  - vision-language models
+  - multi-agent workflow
   - Raspberry Pi and camera in a headset
   - ESP32 in the cane
-  - Speech to text and text to speech
+  - speech to text and text to speech
 does: Describes what the camera sees, in answer to the wearer's own question, through earphones.
 facts: scenescribe
 photos:
@@ -33,13 +33,13 @@ how:
     text: An ESP32 in the cane joins the headset's own Wi-Fi access point and handles obstacle detection.
 notClaimed:
   - SceneScribe is a prototype. No user trial results are published.
-  - It describes; it does not replace a cane, a guide dog or a person.
+  - It describes what the camera sees. It does not replace a guide dog or a person.
 sources:
   - label: TechXpert engineering portfolio, SceneScribe
     url: https://www.techxpert.io/portfolio
 seo:
-  title: SceneScribe, a wearable assistant for visually impaired people
-  description: A headset and cane prototype that answers a spoken question about what is in front of the wearer, using a camera, vision-language models and a chain of agents. Hardware, software and AI by WhiteHat Design Studio.
+  title: SceneScribe wearable scene assistant
+  description: A headset and cane prototype that answers a spoken question about what is in front of the wearer, using a camera, vision-language models and a chain of agents.
 ---
 
 A description is only useful if it answers the question that was asked. Someone at a shelf wants to know which chocolates are there, not a paragraph about the shop. SceneScribe keeps its answers short by putting the wearer's question first: the agents read the image through that question, and only what matters comes back.

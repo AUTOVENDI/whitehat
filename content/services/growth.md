@@ -54,6 +54,6 @@ faqs:
     a:
       claim: growth-no-links
 seo:
-  title: Growth for engineering products, websites, search and campaigns
-  description: Brand, websites, search, paid media and content for products that have to work, reported against enquiries and sales. WhiteHat Design Studio, offices in Pakistan and the UK.
+  title: Marketing for engineering companies
+  description: Brand, websites, search, paid media and content for products that have to work, reported against enquiries and sales. WhiteHat Design Studio, Pakistan and the UK.
 ---

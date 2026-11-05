@@ -11,12 +11,14 @@ import TruthTable from '../components/TruthTable.astro';
 import OfficePlate from '../components/OfficePlate.astro';
 import BigHat from '../components/BigHat.astro';
 import { office } from '../lib/facts';
+import { accent } from '../lib/site';
 import type { IconName } from '../lib/icons';
 
 const colours = [
   ['brand-black', '#000000'], ['brand-white', '#FFFFFF'], ['grey-900', '#1A1A1A'], ['grey-800', '#333333'],
   ['grey-600', '#595959'], ['grey-400', '#8C8C8C'], ['grey-200', '#D4D4D4'], ['grey-100', '#EDEDED'],
-  ['lime', '#C6F432'], ['lime-hover', '#A9D61F'], ['on-lime', '#000000'],
+  // The black and white comparison build has no accent to document.
+  ...(accent === 'mono' ? [] : [['lime', '#C6F432'], ['lime-hover', '#A9D61F'], ['on-lime', '#000000']]),
 ];
 const icons: IconName[] = ['chip', 'board', 'robot-arm', 'motor', 'sensor', 'production-line', 'code', 'phone-app', 'dashboard', 'cloud', 'workflow', 'vision', 'model', 'agent', 'edge', 'search', 'megaphone', 'content', 'analytics', 'design', 'test-log', 'handover', 'person', 'lock', 'check', 'close', 'fault', 'arrow-right', 'arrow-up-right', 'download', 'mail', 'phone', 'location', 'menu', 'plus', 'minus'];
 const grounds = ['black', 'white', 'lime'] as const;
@@ -68,14 +70,16 @@ const sampleRows = [
           <a class="btn btn--quiet" href="#main">Talk to an engineer</a>
         </div>
         <p>Body text with <a href="#main">a link that is never coloured</a>, and <span class="soft">soft text</span>.</p>
-        <div class="sg__row">
-          <SpecPlate rows={sampleRows} title="Spec plate" />
-          <InputTag inputs={['A', 'C']} />
-        </div>
+        {g !== 'lime' && (
+          <div class="sg__row">
+            <SpecPlate rows={sampleRows} title="Spec plate" />
+            <InputTag inputs={['A', 'C']} />
+          </div>
+        )}
         {g !== 'lime' && (<>
         <div class="sg__row">
-          <span class="status status--pass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L9 17L20 6" /></svg>pass</span>
-          <span class="status status--fault"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z" /><path d="M12 10V15M12 17V19" /></svg>fault</span>
+          <span class="status status--pass"><Icon name="check" size={16} />pass</span>
+          <span class="status status--fault"><Icon name="fault" size={16} />fault</span>
         </div>
         <div class="field sg__field">
           <label class="field__label" for={`sg-in-${g}`}>Work email</label>
@@ -84,13 +88,15 @@ const sampleRows = [
         <div class="field sg__field" data-invalid>
           <label class="field__label" for={`sg-bad-${g}`}>Work email</label>
           <input class="input" id={`sg-bad-${g}`} type="email" value="name@" aria-invalid="true" aria-describedby={`sg-bad-${g}-e`} />
-          <p class="field__error" id={`sg-bad-${g}-e`}><svg class="icon icon--s" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z"/><path d="M12 10V15M12 17V19"/></svg>Enter an email address in the form name@company.com.</p>
+          <p class="field__error" id={`sg-bad-${g}-e`}><Icon name="fault" size={16} />Enter an email address in the form name@company.com.</p>
         </div>
         </>)}
         {g === 'lime' && <p class="small">Test results, form errors and fields never sit on lime: pass and fault keep their own colours, with their word and icon.</p>}
-        <ul class="sg__icons" role="list">
-          {icons.map((name) => <li><Icon name={name} /><span class="legend-small">{name}</span></li>)}
-        </ul>
+        {g !== 'lime' && (
+          <ul class="sg__icons" role="list">
+            {icons.map((name) => <li><Icon name={name} /><span class="legend-small">{name}</span></li>)}
+          </ul>
+        )}
       </div>
     </section>
   ))}

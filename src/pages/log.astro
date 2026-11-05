@@ -5,6 +5,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Clip from '../components/Clip.astro';
+import Icon from '../components/Icon.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import { allLog, allWork, logFacts, inputsText } from '../lib/content';
 
@@ -14,7 +15,7 @@ const byId = Object.fromEntries(work.map((w) => [w.id, w]));
 const entries = log.map((c) => ({ clip: c, f: logFacts(c.id), project: byId[c.data.project] }));
 ---
 <BaseLayout
-  title="The log: test clips from the bench and the field"
+  title="The log: test clips"
   description="Short clips of real robot, wearable and competition tests by WhiteHat Design Studio, each with what it shows. Dated entries and results are added as they are confirmed."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'The log', path: '/log/' }]}
 >
@@ -27,11 +28,10 @@ const entries = log.map((c) => ({ clip: c, f: logFacts(c.id), project: byId[c.da
   <section class="band" data-theme="white" aria-label="Log entries">
     <div class="wrap">
       <ol class="loglist" role="list">
-        {entries.map(({ clip, f, project }, i) => (
+        {entries.map(({ clip, f, project }) => (
           <li class="log__entry" id={clip.id}>
             <div class="log__meta">
               <p class="log log__line">
-                <span>#{String(entries.length - i).padStart(3, '0')}</span>
                 {f.date && <span>{f.date}</span>}
                 <span>{clip.data.kind}</span>
                 <span>{inputsText(clip.data.inputs)}</span>
@@ -48,9 +48,9 @@ const entries = log.map((c) => ({ clip: c, f: logFacts(c.id), project: byId[c.da
                     <dd>
                       <span class:list={['status', f.result === 'pass' ? 'status--pass' : 'status--fault']}>
                         {f.result === 'pass' ? (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L9 17L20 6" /></svg>
+                          <Icon name="check" size={16} />
                         ) : (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z" /><path d="M12 10V15M12 17V19" /></svg>
+                          <Icon name="fault" size={16} />
                         )}
                         {f.result}
                       </span>
@@ -84,6 +84,6 @@ const entries = log.map((c) => ({ clip: c, f: logFacts(c.id), project: byId[c.da
   .log__meta { display: grid; gap: var(--space-4); align-content: start; }
   .log__line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); color: var(--ink-soft); }
   .log__title { margin: 0; }
-  .log__meta .pairs a { display: inline-flex; align-items: center; min-height: 48px; margin-block: -14px; }
+  .log__meta .pairs a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; margin-block: -14px; }
   .log__clip { max-width: 360px; }
 </style>

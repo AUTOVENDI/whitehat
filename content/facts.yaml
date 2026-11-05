@@ -81,6 +81,9 @@ securityContact: null
 
 # The three commitments (brand book, Brand strategy: "Confirm these three
 # commitments before publishing them").
+# Steps 3 and 4 of the approved sequence ("share the log", "hand over the
+# files") say the same as the last two commitments. If you do not confirm one,
+# change the step title in src/lib/steps.ts too.
 commitments:
   named-engineers:
     title: Named engineers
@@ -91,8 +94,8 @@ commitments:
     text: Pass criteria agreed before we build, then the log, including what failed.
     confirmed: false
   files-handover:
-    title: Your files
-    text: Your source code, firmware, drawings, bills of materials and credentials, handed over at the end.
+    title: Your source files, firmware, drawings and credentials
+    text: Source code, firmware, design files, bills of materials and credentials, handed over at the end.
     confirmed: false
 
 # Other sentences about how WhiteHat works.
@@ -119,7 +122,9 @@ claims:
     text: We do not offer penetration testing or security audits. The white hat in our name is the engineer's hard hat.
     confirmed: false
   no-emotion-recognition:
-    text: We do not build or sell emotion recognition. HARP tracks faces only so it can turn towards the person speaking.
+    # The old site listed gender classification and emotion detection on HARP.
+    # Confirm this is now true before setting it, or remove it.
+    text: We do not offer emotion recognition or gender classification as a feature of anything we build.
     confirmed: false
   hardware-no-volume:
     text: We do not run volume manufacturing. We hand over files your manufacturer can build from, and we can work with them.
@@ -216,10 +221,13 @@ projects:
     tested: null
   reflex:
     attributionConfirmed: false
-    # The two ICRAI 2024 papers: title, authors as they should appear, link.
+    # As stated on techxpert.io/portfolio. Shown only once attribution is
+    # confirmed. Correct the wording if it is not exact.
+    recognition:
+      - Two conference papers at ICRAI 2024, on soft robotic fabrication with embedded vision and on a lightweight network for grasp classification.
+      - An appreciation award at COMPECC for the intelligent prosthetic hand.
+    # The two papers: title, authors as they should appear, link.
     papers: []
-    # "Appreciation Award, COMPECC": year and exact award name.
-    award: null
     year: null
     result: null
   bovine-sense:
@@ -227,6 +235,10 @@ projects:
     year: null
   tree-planting-robot:
     attributionConfirmed: false
+    # As stated on techxpert.io/portfolio. Shown only once attribution is
+    # confirmed.
+    recognition:
+      - Best Engineering Design Award at the National Engineering Robotics Contest, selected from 22 teams.
     # Who built it: a WhiteHat team, a university team, or both?
     team: null
 

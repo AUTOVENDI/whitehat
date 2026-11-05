@@ -70,8 +70,8 @@ const groups = [
 ];
 ---
 <BaseLayout
-  title="Handover checklist for hardware and software projects"
-  description="What to demand when any supplier finishes a product: native design files, firmware source, bills of materials, accounts, model files and test results. A printable checklist."
+  title="Handover checklist"
+  description="What to demand when any supplier finishes a product: native design files, firmware source, bills of materials, accounts and test results. A printable checklist."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Handover checklist', path: '/handover-checklist/' }]}
 >
   <PageHero
@@ -83,7 +83,7 @@ const groups = [
   </PageHero>
 
   <section class="band" data-theme="white" aria-label="The checklist">
-    <div class="wrap checklist">
+    <div class="wrap"><div class="checklist">
       <p class="small soft checklist__note" data-progress aria-live="polite">Tick each line as you receive it. Nothing you tick is stored or sent anywhere.</p>
       {groups.map((g) => (
         <fieldset class="bom">
@@ -105,7 +105,7 @@ const groups = [
         </fieldset>
       ))}
       <p class="checklist__end small soft">whitehatdesignstudio.com/handover-checklist, rev 1.0. Free to copy into your own contracts.</p>
-    </div>
+    </div></div>
   </section>
 
   <ClosingBand />
@@ -130,13 +130,12 @@ const groups = [
 <style>
   .checklist { display: grid; gap: var(--space-8); max-width: 980px; }
   .bom { margin: 0; padding: 0; border: 0; border-top: 2px solid var(--ink); }
-  .bom__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
+  .bom__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-4) var(--space-4) 0; }
   .bom__pin {
     display: inline-grid;
     place-items: center;
     width: 32px;
     height: 32px;
-    border-radius: var(--radius-pad);
     background: var(--ink);
     color: var(--surface);
     font-family: var(--font-legend);
@@ -177,7 +176,7 @@ const groups = [
   }
   .bom__box:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .bom__ref { color: var(--ink-soft); padding-top: 3px; }
-  .bom__text { max-width: 40em; }
+  .bom__text { max-width: 34em; }
 
   @media print {
     .bom { break-inside: avoid-page; }

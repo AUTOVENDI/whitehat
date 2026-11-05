@@ -48,7 +48,7 @@ const questions = [
 
   <section class="band" data-theme="white" aria-label="The four questions">
     <div class="wrap check">
-      <form class="check__form" action="/contact/" method="get" data-check>
+      <form class="check__form" data-check>
         {questions.map((item) => {
           const input = INPUTS.find((i) => i.key === item.key)!;
           return (
@@ -64,10 +64,10 @@ const questions = [
             </fieldset>
           );
         })}
-        <input type="hidden" name="inputs" value="" data-check-inputs />
-        <input type="hidden" name="brief" value="" data-check-brief />
-        <p class="check__nojs small soft" data-check-nojs>Answer all four, then send them to an engineer as your brief.</p>
-        <button type="submit" class="btn btn--outline check__submit" data-check-submit>{ACTIONS.brief}</button>
+        <noscript>
+          <p class="small soft">Without JavaScript this page cannot add up your answers. Note which ones are not yet true, and tell an engineer in your brief.</p>
+          <p class="check__nojs"><a class="btn btn--outline" href="/contact/">{ACTIONS.brief}</a></p>
+        </noscript>
       </form>
 
       <aside class="check__out" data-check-out hidden aria-labelledby="result-title">
@@ -91,8 +91,6 @@ const questions = [
   const out = document.querySelector<HTMLElement>('[data-check-out]');
   if (form && out) {
     out.hidden = false;
-    form.querySelector<HTMLElement>('[data-check-nojs]')!.hidden = true;
-    form.querySelector<HTMLElement>('[data-check-submit]')!.hidden = true;
     const bits = out.querySelector<HTMLElement>('[data-bits]')!;
     const result = out.querySelector<HTMLElement>('[data-result]')!;
     const weak = out.querySelector<HTMLElement>('[data-weak]')!;
@@ -128,6 +126,7 @@ const questions = [
       send.href = `/contact/${params.toString() ? `?${params}` : ''}`;
     };
     form.addEventListener('change', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
     update();
   }
 </script>
@@ -154,7 +153,7 @@ const questions = [
   .check__answer input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }
   .check__answer:has(input:checked) { border: 2px solid var(--ink); padding: 7px 11px; }
   .check__answer:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .check__submit { justify-self: start; }
+  .check__nojs { margin-top: var(--space-3); }
 
   .check__out { display: grid; gap: var(--space-4); position: sticky; top: calc(var(--header-h) + 24px); }
   .check__out .h3 { margin: 0; }

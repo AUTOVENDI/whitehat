@@ -14,7 +14,7 @@ const people = facts.people.filter((p) => p.permission);
 ---
 <BaseLayout
   title="About the studio"
-  description="WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the UK. What the name means and how we work."
+  description="WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the UK. What the name means."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }]}
 >
   <PageHero
@@ -107,11 +107,11 @@ const people = facts.people.filter((p) => p.permission);
           <Claim id="growth-no-links" as="li" />
         </ul>
       </div>
-      <div class="notdo__q">
+      <div class="plate notdo__plate"><div class="plate__in notdo__q">
         <h2 class="h3">Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr, or the marketing agencies with similar names?</h2>
         <p>No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. The name comes from the engineer's hard hat.</p>
         <p><a class="notdo__link" href="/procurement/">Company facts for procurement teams</a></p>
-      </div>
+      </div></div>
     </div>
   </section>
 
@@ -141,8 +141,9 @@ const people = facts.people.filter((p) => p.permission);
 
   .notdo { display: grid; gap: var(--space-8); }
   @media (min-width: 1024px) { .notdo { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-6); } }
-  .notdo__list { display: grid; gap: var(--space-3); margin: var(--space-6) 0 0; padding-left: 1.2em; max-width: 36em; }
-  .notdo__q { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-5); border: 1px solid var(--line-strong); }
+  .notdo__list { display: grid; gap: var(--space-3); margin: var(--space-6) 0 0; padding-left: 1.2em; max-width: 34em; }
+  .notdo__plate { align-self: start; }
+  .notdo__q { display: grid; gap: var(--space-4); align-content: start; }
   .notdo__q .h3 { margin: 0; }
   .notdo__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 </style>

@@ -85,6 +85,23 @@ test.describe('without JavaScript', () => {
     const html = await res.text();
     expect(html).toContain('Enter an email address in the form name@company.com.');
     expect(html).toContain('Keep this text safe.');
+    expect(html).toContain('<form method="post" action="/api/brief">');
+  });
+
+  test('the fallback page sends: fix one field and the brief goes through', async ({ page, baseURL }) => {
+    await page.goto('/form-fallback.css'); // same origin, so the post below is allowed
+    await page.setContent(
+      `<form method="post" action="${baseURL}/api/brief"><input type="hidden" name="form" value="brief"><input name="brief" value="Fix one field."><input name="email" value="not-an-email"><input type="checkbox" name="inputs" value="C" checked><button>go</button></form>`,
+    );
+    await page.locator('button').click();
+    await expect(page.locator('h1')).toHaveText('Some details need fixing');
+    await expect(page.locator('#f-brief')).toHaveValue('Fix one field.');
+    await expect(page.locator('input[name="inputs"][value="C"]')).toBeChecked();
+    await page.locator('#f-email').fill('fixed@example.com');
+    await page.getByRole('button', { name: 'Send your brief' }).click();
+    await expect(page).toHaveURL(/\/contact\/sent\/$/);
+    expect(latest()?.values.brief).toBe('Fix one field.');
+    expect(latest()?.values.inputs).toEqual(['C']);
   });
 });
 

@@ -5,21 +5,21 @@ order: 3
 line: Intelligence that runs where the work is.
 includes: Real-time computer vision, detection and tracking, onboard language models and edge deployment.
 without: The model works in the lab and not on the floor.
-intro: We put models on the device that needs them, whether that is a robot, a hand, a headset or a camera on a line. A model only counts when it works on data from where it will run.
+intro: We put models on the device that needs them. HARP runs its language model on the robot itself, and ReFlex runs its grip model on a Raspberry Pi 5 in the hand. A model only counts when it works on data from where it will run.
 audiences:
   - who: Founders and CTOs at robotics and device companies
     fear: The prototype never becomes a product.
     answer: Models sized for the robot's own computer, so the machine still works when the network does not.
   - who: Heads of operations and quality leads
     fear: A model that works in the lab and not on the floor.
-    answer: Your line's cameras and light are what the model has to handle, so that is what it is tested on.
+    answer: A model only counts when it works with your cameras, in your light. That is the standard for input C.
 build:
   - title: Real-time computer vision
-    text: Cameras that understand what they see, fast enough to act on. HARP finds faces and turns its head towards the person in front of it.
+    text: Cameras that understand what they see, fast enough to act on. HARP finds faces and turns its head towards the person in front of it, and SceneScribe answers a spoken question about what its camera sees.
   - title: Detection and tracking
     text: Finding objects in each frame and following each one between frames, so a system can count, follow or avoid them. Auto Vendi runs YOLOv8 detection alongside its mapping.
   - title: Onboard language models
-    text: Conversation and description close to the person. HARP holds a conversation on its own Raspberry Pi 5, and SceneScribe answers a spoken question about what its camera sees.
+    text: Conversation that happens on the machine. HARP holds a conversation on its own Raspberry Pi 5.
   - title: Edge deployment
     text: Models sized for the hardware they run on. ReFlex runs a custom-trained MobileNetV2 through TensorFlow Lite on a Raspberry Pi 5 to choose a grip.
 evidence: [harp, auto-vendi, reflex, scenescribe]
@@ -44,10 +44,10 @@ faqs:
   - q: How do you measure accuracy?
     a:
       claim: ai-conditions
-  - q: Do you build face or emotion recognition?
+  - q: Do you offer emotion recognition?
     a:
       claim: no-emotion-recognition
 seo:
-  title: Computer vision, edge AI and onboard language models
-  description: Real-time computer vision, detection and tracking, onboard language models and edge deployment on robots, wearables and production lines. WhiteHat Design Studio, offices in Pakistan and the UK.
+  title: Computer vision and edge AI
+  description: Real-time computer vision, detection and tracking, onboard language models and edge deployment on robots and wearables. WhiteHat Design Studio, Pakistan and the UK.
 ---

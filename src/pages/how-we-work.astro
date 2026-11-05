@@ -4,15 +4,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Claim from '../components/Claim.astro';
+import Icon from '../components/Icon.astro';
 import { STEPS } from '../lib/steps';
 import { ACTIONS } from '../lib/site';
-import { commitments } from '../lib/facts';
+import { commitment, commitments, claim } from '../lib/facts';
 
 const promised = commitments();
+const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.commitment) : s.claim ? claim(s.claim) : null);
 ---
 <BaseLayout
-  title="How we work, from prototype to deployment"
-  description="Five steps from the first conversation to a product working in the market: define what working means, prototype the riskiest part first, test where it will live, hand over, then launch and measure."
+  title="How we take products to deployment"
+  description="Five steps to a product working in the market: define what working means, prototype the riskiest part first, test where it will live, hand over, launch and measure."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'How we work', path: '/how-we-work/' }]}
 >
   <PageHero title="Built to leave the lab." lead="Prototypes are easy. Deployments are the job. Five steps, in this order, with one team across every input the product needs.">
@@ -33,6 +35,11 @@ const promised = commitments();
             <h3 class="h2 seq__title">{s.title}</h3>
             <div class="seq__body">
               <p class="lead">{s.happens}</p>
+              {promiseFor(s) && (
+                <p class:list={['seq__promise', { 'to-confirm': promiseFor(s)!.unconfirmed }]}>
+                  {promiseFor(s)!.unconfirmed && <span class="to-confirm-tag">To confirm</span>} {promiseFor(s)!.text}
+                </p>
+              )}
               <dl class="pairs seq__pairs">
                 <dt>We need</dt>
                 <dd>{s.need}</dd>
@@ -55,9 +62,8 @@ const promised = commitments();
     <div class="wrap one">
       <div class="stack">
         <h2 id="one-title" class="h1">One plan across every input.</h2>
-        <p class="lead">The firmware, the app, the model and the launch are planned together, because that is where products fail: in the gaps between suppliers.</p>
+        <p class="lead">The firmware, the app, the model and the launch are designed as one system, because that is where products fail: in the gaps between suppliers.</p>
         <Claim id="one-lead" class="lead" />
-        <Claim id="pass-criteria" />
       </div>
       {promised.length > 0 && (
         <div class="one__commit">
@@ -65,7 +71,7 @@ const promised = commitments();
           <ul class="ticks">
             {promised.map((c) => (
               <li class:list={{ 'to-confirm': c.unconfirmed }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L9 17L20 6" /></svg>
+                <Icon name="check" />
                 <span><strong>{c.title}.</strong> {c.text}</span>
               </li>
             ))}
@@ -87,7 +93,8 @@ const promised = commitments();
   .seq__no { color: var(--ink-soft); }
   .seq__title { margin: 0; }
   .seq__body { display: grid; gap: var(--space-4); }
-  .seq__pairs { max-width: 36em; }
+  .seq__pairs { max-width: 34em; }
+  .seq__promise { max-width: 34em; }
   .seq__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
   @media (min-width: 1024px) {
     .seq { padding-left: 64px; }

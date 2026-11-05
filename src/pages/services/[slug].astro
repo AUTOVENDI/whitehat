@@ -62,6 +62,7 @@ const path = `/services/${service.id}/`;
     switchable={[s.letter]}
     links
     help={`Switch ${input.lower} off and see what happens to the product. The other inputs link to their own pages.`}
+    noscript={`The switch needs JavaScript. Without ${input.lower}: ${s.without}`}
   >
     <p class="legend soft">Input {s.letter}</p>
     <h1 id="svc-title" class="display-l">{s.name}. {s.line}</h1>
@@ -220,20 +221,14 @@ const path = `/services/${service.id}/`;
   @media (min-width: 900px) { .conn__row { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); } }
   .conn__pins { display: flex; align-items: center; margin-top: 4px; }
   .conn__pin {
-    display: inline-grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-pad);
-    background: var(--ink);
-    color: var(--surface);
     font-family: var(--font-legend);
-    font-size: 13px;
+    font-size: 24px;
+    line-height: 1;
     font-weight: 700;
   }
-  .conn__trace { flex: 0 1 96px; height: var(--stroke-trace); background: var(--trace); }
+  .conn__trace { flex: 0 1 96px; height: var(--stroke-trace); margin-inline: var(--space-2); background: var(--trace); }
   .conn__row .h3 { margin: 0 0 var(--space-2); }
-  .conn__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .conn__link { min-width: 48px; display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 
   .limits { display: grid; gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0 0 0 1.2em; max-width: 44em; }
   .faqwrap { display: grid; gap: var(--space-6); }

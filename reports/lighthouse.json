@@ -15,9 +15,8 @@
       "fcp": "1.7 s"
     },
     "failing": [
-      "first-contentful-paint (0.92)",
+      "first-contentful-paint (0.93)",
       "largest-contentful-paint (0.99)",
-      "mainthread-work-breakdown (0.5)",
       "cache-insight (0.5)",
       "document-latency-insight (0.5)",
       "image-delivery-insight (0.5)",
@@ -43,7 +42,6 @@
     "failing": [
       "cache-insight (0.5)",
       "document-latency-insight (0.5)",
-      "image-delivery-insight (0.5)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"
     ]

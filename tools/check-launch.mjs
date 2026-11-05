@@ -27,7 +27,11 @@ if (empty(f.profiles.linkedin)) need('Profiles', 'LinkedIn company page (for sam
 if (empty(f.securityContact)) need('Security', 'Address for security reports (security.txt), or confirm the Pakistan services address', 'securityContact');
 
 // Commitments and claims
-for (const [id, v] of Object.entries(f.commitments)) if (!v.confirmed) need('Commitments', `Confirm "${v.title}": ${v.text}`, `commitments.${id}.confirmed`);
+for (const [id, v] of Object.entries(f.commitments)) {
+  const steps = { 'test-results': ' Approved step 3 ("share the log") says the same: change it if this is not true.', 'files-handover': ' Approved step 4 ("hand over the files") says the same: change it if this is not true.' };
+  if (!v.confirmed) need('Commitments', `Confirm "${v.title}": ${v.text}${steps[id] ?? ''}`, `commitments.${id}.confirmed`);
+}
+if (Object.values(f.projects).every((p) => empty(p.tested))) need('Proof', 'At least one published test record. Until then the home and work pages say "clips of them running" instead of the approved "how they were tested"', 'projects.*.tested');
 for (const [id, v] of Object.entries(f.claims)) if (!v.confirmed) need('Claims', `Confirm or reword: "${v.text}"`, `claims.${id}.confirmed`);
 
 // Proof
@@ -43,7 +47,6 @@ for (const [id, p] of Object.entries(f.projects)) {
   if ('acronym' in p && empty(p.acronym)) need('Projects', `${id}: which expansion of HARP is right`, `projects.${id}.acronym`);
   if ('client' in p && empty(p.client)) need('Projects', `${id}: is Auto Vendi a client, or the robot's name?`, `projects.${id}.client`);
   if ('papers' in p && empty(p.papers)) need('Projects', `${id}: the two ICRAI 2024 papers (title, authors, link)`, `projects.${id}.papers`);
-  if ('award' in p && empty(p.award)) need('Projects', `${id}: the COMPECC award's exact name and year`, `projects.${id}.award`);
   if ('team' in p && empty(p.team)) need('Projects', `${id}: who built it (WhiteHat team, university team or both)`, `projects.${id}.team`);
 }
 for (const [id, l] of Object.entries(f.log)) {

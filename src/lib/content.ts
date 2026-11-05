@@ -33,9 +33,20 @@ export function workFacts(w: Work) {
     year: str('year'),
     client: str('client') ?? str('clientName'),
     acronym: str('acronym'),
-    award: str('award'),
     papers: (Array.isArray(f.papers) ? f.papers : []) as { title: string; authors?: string; url?: string }[],
+    // Awards and papers name who did the work, so they wait for attribution.
+    recognition: (f.attributionConfirmed === true || reviewMode) && Array.isArray(f.recognition) ? (f.recognition as string[]) : [],
+    recognitionUnconfirmed: f.attributionConfirmed !== true,
   };
+}
+
+function sentence(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** True once any project has a published test record. */
+export async function anyTested() {
+  return (await allWork()).some((w) => workFacts(w).tested);
 }
 
 export function inputsText(inputs: string[]) {
@@ -50,7 +61,7 @@ export function specRows(w: Work) {
     { label: 'Type', value: KIND_LABEL[w.data.kind] },
     { label: 'Sector', value: w.data.sector },
     { label: 'Inputs', value: inputsText(w.data.inputs) },
-    { label: 'Built with', value: w.data.builtWith.join(', ') },
+    { label: 'Built with', value: sentence(w.data.builtWith.join(', ')) },
     { label: 'Does', value: w.data.does },
     { label: 'Year', value: f.year },
     { label: 'Result', value: f.result },

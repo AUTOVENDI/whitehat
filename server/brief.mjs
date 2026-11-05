@@ -19,7 +19,6 @@ import { LIMITS, clean, oneLine, validate } from './validate.mjs';
 
 export { validate };
 const SENT = { brief: '/contact/sent/', capability: '/capability-statement/sent/' };
-const BACK = { brief: '/contact/', capability: '/capability-statement/' };
 const recent = new Map();
 
 async function readFields(request) {
@@ -124,20 +123,57 @@ async function deliver(values, env) {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+const INPUT_NAMES = { A: 'Hardware', B: 'Software', C: 'AI', D: 'Growth' };
+
+/** One form field for the fallback page, holding what was sent. */
+function field(name, label, value, { type = 'text', rows = 0, required = false, max = 0, auto = '' } = {}) {
+  const attrs = `id="f-${name}" name="${name}"${required ? ' required' : ''}${max ? ` maxlength="${max}"` : ''}${auto ? ` autocomplete="${auto}"` : ''}`;
+  const control = rows
+    ? `<textarea ${attrs} rows="${rows}">${esc(value)}</textarea>`
+    : `<input ${attrs} type="${type}" value="${esc(value)}">`;
+  return `<p class="field"><label for="f-${name}">${esc(label)}</label>${control}</p>`;
+}
+
 /** The page someone without JavaScript sees when the server cannot accept
- *  what they sent. It keeps what they typed so nothing is lost. */
+ *  what they sent. It is the form again, filled in with what they typed, so
+ *  they fix one thing and send it without typing anything twice. */
 function errorPage(kind, title, items, values, contact) {
-  const typed = kind === 'brief' ? values.brief : values.purpose;
+  const fields =
+    kind === 'brief'
+      ? [
+          field('brief', 'What has to work?', values.brief, { rows: 6, required: true, max: LIMITS.brief }),
+          field('email', 'Work email', values.email, { type: 'email', required: true, max: LIMITS.email, auto: 'email' }),
+          field('name', 'Your name (optional)', values.name, { max: LIMITS.name, auto: 'name' }),
+          `<fieldset><legend>Which inputs are involved? (optional)</legend>${Object.entries(INPUT_NAMES)
+            .map(([k, n]) => `<label class="check"><input type="checkbox" name="inputs" value="${k}"${values.inputs.includes(k) ? ' checked' : ''}> ${n}</label>`)
+            .join('')}</fieldset>`,
+          field('company', 'Company (optional)', values.company, { max: LIMITS.company, auto: 'organization' }),
+          field('phone', 'Phone (optional)', values.phone, { type: 'tel', max: LIMITS.phone, auto: 'tel' }),
+        ]
+      : [
+          field('company', 'Organisation', values.company, { required: true, max: LIMITS.company, auto: 'organization' }),
+          field('email', 'Work email', values.email, { type: 'email', required: true, max: LIMITS.email, auto: 'email' }),
+          field('name', 'Your name', values.name, { required: true, max: LIMITS.name, auto: 'name' }),
+          field('role', 'Role (optional)', values.role, { max: LIMITS.role, auto: 'organization-title' }),
+          field('country', 'Country (optional)', values.country, { max: LIMITS.country, auto: 'country-name' }),
+          field('purpose', 'What is it for? (optional)', values.purpose, { rows: 3, max: LIMITS.purpose }),
+          field('phone', 'Phone (optional)', values.phone, { type: 'tel', max: LIMITS.phone, auto: 'tel' }),
+        ];
+  const action = kind === 'brief' ? 'Send your brief' : 'Request the capability statement';
   return `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>${esc(title)} | WhiteHat Design Studio</title>
 <link rel="stylesheet" href="/form-fallback.css"></head>
 <body><main>
-<p class="legend">WhiteHat Design Studio</p>
+<p class="legend">WhiteHat Design Studio. Hardware, software, AI and growth.</p>
 <h1>${esc(title)}</h1>
 <ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-${typed ? `<label for="typed">What you typed, so you can copy it</label><textarea id="typed" rows="6" readonly>${esc(typed)}</textarea>` : ''}
-<p><a href="${BACK[kind]}">Go back to the form</a></p>
+<p>Everything you typed is still here.</p>
+<form method="post" action="/api/brief">
+<input type="hidden" name="form" value="${kind}">
+${fields.join('\n')}
+<p><button type="submit">${action}</button></p>
+</form>
 <p>Or email an engineer: <a href="mailto:${esc(contact)}">${esc(contact)}</a></p>
 </main></body></html>`;
 }
@@ -184,7 +220,7 @@ export async function handleBrief(request, env = {}) {
     if (result === 'unconfigured' || result === 'failed') {
       const msg = `The form could not send this just now. Please email ${contact} instead.`;
       if (json) return new Response(JSON.stringify({ ok: false, error: msg, email: contact }), { status: 503, headers: { 'Content-Type': 'application/json' } });
-      return new Response(errorPage(kind, 'Your brief was not sent', [msg], values, contact), {
+      return new Response(errorPage(kind, kind === 'brief' ? 'Your brief was not sent' : 'Your request was not sent', [msg], values, contact), {
         status: 503,
         headers: { 'Content-Type': 'text/html; charset=utf-8' },
       });

@@ -8,10 +8,10 @@ sector: Assistive robotics
 inputs: [A, C]
 builtWith:
   - Raspberry Pi 5
-  - Visual odometry and SLAM
-  - Onboard language model
-  - Face tracking
-  - Gamepad remote control
+  - visual odometry and SLAM
+  - onboard language model
+  - face tracking
+  - gamepad remote control
 does: Navigates a mapped building, tracks faces and holds a conversation, all on a Raspberry Pi 5.
 facts: harp
 anchors: [harp]
@@ -32,7 +32,7 @@ clips: [harp-interaction, harp-face-tracking, harp-mobility]
 diagram: harp
 how:
   - title: Find its way
-    text: Visual odometry and SLAM build a map, and HARP drives itself through the building on it. A gamepad takes over when an operator needs it.
+    text: HARP drives itself on a predefined map, using visual odometry and SLAM. A gamepad takes over when an operator needs it.
   - title: Face the person
     text: A camera in the head finds faces, and the head turns to follow the person in front of it.
   - title: Hold a conversation
@@ -41,17 +41,16 @@ how:
     text: Two screens, an expressive face and a display on the body, show people what the robot is doing.
 notClaimed:
   - No measured result is published yet. Navigation accuracy, response time and running time will appear here once measured, with their conditions.
-  - HARP's camera is used to find and follow faces. It does not classify people.
 sources:
   - label: WhiteHat Design Studio, project page, 2026
     url: https://www.whitehatdesignstudio.com/project_details.html
   - label: TechXpert engineering portfolio, HARP
     url: https://www.techxpert.io/portfolio
 seo:
-  title: HARP, an assistive humanoid robot
+  title: HARP assistive humanoid robot
   description: HARP navigates a mapped building, tracks faces and holds a conversation on an onboard language model, all on a Raspberry Pi 5. Hardware and AI by WhiteHat Design Studio.
 ---
 
 HARP is a platform for reception, guidance and research into how people and robots work together. It is modular, built to be set up for different settings.
 
-It joins two inputs. A is the robot itself: the base, the head, the screens and the Raspberry Pi 5 that runs it. C is what lets it behave like a host rather than a kiosk: navigation that builds its own map, a camera that finds the person in front of it, and a language model that answers without leaving the robot.
+It joins two inputs. A is the robot itself: the base, the head, the screens and the Raspberry Pi 5 that runs it. C is what lets it behave like a host rather than a kiosk: navigation on a predefined map, a camera that finds the person in front of it, and a language model that answers without leaving the robot.

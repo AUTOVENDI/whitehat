@@ -5,11 +5,10 @@ kind: prototype
 order: 6
 summary: An ear tag prototype for cattle, designed around temperature monitoring and a distinct identity for every animal.
 sector: Agriculture
-inputs: [A, B]
+inputs: [A]
 builtWith:
   - 3D-printed tag
   - QR code and tag ID
-  - Phone app concept
 does: Gives each animal a tag with its own ID and QR code, as the base for temperature alerts and herd records on a phone.
 facts: bovine-sense
 photos:
@@ -30,7 +29,7 @@ sources:
   - label: TechXpert engineering portfolio, Bovine Sense
     url: https://www.techxpert.io/portfolio
 seo:
-  title: Bovine Sense, a livestock ear tag prototype
+  title: Bovine Sense livestock ear tag
   description: A 3D-printed cattle ear tag with its own ID and QR code, designed around temperature monitoring and herd records on a phone. A prototype by WhiteHat Design Studio.
 ---
 

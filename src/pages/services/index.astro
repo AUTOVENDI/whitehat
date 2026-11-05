@@ -52,7 +52,7 @@ const site = Astro.site!;
           const evidence = s.data.evidence.map((id) => byId[id]).filter(Boolean);
           return (
             <li class="svc__item">
-              <p class="svc__pin legend"><span class="svc__pad" aria-hidden="true"></span>Input {s.data.letter}</p>
+              <p class="svc__pin legend">Input {s.data.letter}</p>
               <h3 class="h2 svc__name"><a href={input.href}>{s.data.name}</a></h3>
               <p class="lead">{s.data.line}</p>
               <p class="small soft">{s.data.includes}</p>
@@ -103,10 +103,9 @@ const site = Astro.site!;
   .svc { display: grid; gap: var(--space-8) var(--space-6); margin: 0; padding: 0; }
   @media (min-width: 900px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .svc__item { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--ink); }
-  .svc__pin { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-soft); }
-  .svc__pad { width: 12px; height: 12px; border-radius: var(--radius-pad); background: var(--pad); }
+  .svc__pin { color: var(--ink-soft); }
   .svc__name { margin: 0; }
-  .svc__name a { text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .svc__name a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
   .svc__pairs { margin-top: var(--space-3); }
 
   .gaps__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
@@ -115,7 +114,7 @@ const site = Astro.site!;
   .gaps th, .gaps td { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   .gaps thead th { font-family: var(--font-legend); font-size: 13px; font-weight: 400; color: var(--ink-soft); border-bottom-color: var(--line-strong); }
   .gaps tbody th { font-family: var(--font-legend); font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .gaps a { display: inline-block; padding-block: 2px; }
+  .gaps a { display: inline-flex; align-items: center; min-height: 48px; margin-block: -12px; }
   @media (max-width: 699.98px) {
     .gaps thead { display: none; }
     .gaps tr { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }

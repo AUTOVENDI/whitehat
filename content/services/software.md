@@ -8,8 +8,8 @@ without: The app does not talk to the machine.
 intro: We build the software people use to run the work, from the inspector's tablet to the manager's dashboard and the app that calls a robot. It is built to talk to real machines and real records.
 audiences:
   - who: Heads of operations and quality leads
-    fear: Paper records, and vendors who blame each other.
-    answer: Inspection recorded on the floor, dashboards for managers, an audit log behind every change, and exports to Excel and PDF.
+    fear: Downtime, paper records, vendors who blame each other.
+    answer: Connect the line, the data and the people running it. Our quality platform records inspection on the floor, with dashboards for managers, an audit log behind every change, and exports to Excel and PDF.
   - who: Product leads and CTOs at software companies meeting hardware
     fear: Firmware is unknown territory.
     answer: Your software is ready. Now it has to talk to a machine. We build both ends of that conversation.
@@ -39,7 +39,7 @@ limits: [software-real-machine, software-no-lock-in]
 faqs:
   - q: Can your software talk to our machines?
     a:
-      text: That is the point of input B. The quality platform takes inspection records from the factory floor, and Auto Vendi's app opens the robot's compartment.
+      text: That is the point of input B. Auto Vendi's phone app takes the order and opens the robot's compartment.
   - q: Which stack do you use?
     a:
       text: On the web, React and TypeScript with Node.js and Express behind them and PostgreSQL for data, as in the quality platform. Android for phone apps. We choose per project and say why.
@@ -50,6 +50,6 @@ faqs:
     a:
       claim: software-no-lock-in
 seo:
-  title: Software for operations, dashboards and connected machines
-  description: Web and Android apps, dashboards, admin portals and workflow automation that talk to real machines and real records. WhiteHat Design Studio, offices in Pakistan and the UK.
+  title: Dashboards, web apps and automation
+  description: Web and Android apps, dashboards, admin portals and workflow automation for the people who run the work. WhiteHat Design Studio, Pakistan and the UK.
 ---

@@ -102,6 +102,8 @@ await withServer(dir, async (base) => {
     const dur = all.match(/\b\d+\s*(?:business|working)\s+days?\b|\b\d+\s*(?:weeks?|months?|years?)\b/i);
     if (dur) add(p, 'duration', `"${dur[0]}": give durations in calendar days`);
     if (!data.title.includes('WhiteHat Design Studio')) add(p, 'title', `title "${data.title}" lacks the full name`);
+    if (data.title.length > 70) add(p, 'title', `title is ${data.title.length} characters, over 70: "${data.title}"`);
+    if (data.description.length > 170) add(p, 'description', `description is ${data.description.length} characters, over 170`);
     const first = data.body.search(/WhiteHat/);
     if (first >= 0 && !data.body.slice(first).startsWith('WhiteHat Design Studio')) {
       add(p, 'first mention', `first "WhiteHat" in the text is not "WhiteHat Design Studio": "${data.body.slice(first, first + 50)}"`);

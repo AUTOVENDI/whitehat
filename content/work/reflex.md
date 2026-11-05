@@ -10,7 +10,7 @@ builtWith:
   - Raspberry Pi 5
   - MobileNetV2 on TensorFlow Lite
   - EMG sensing
-  - Encoder feedback
+  - encoder feedback
   - TPU 95A printed fingers
   - Fusion 360, SolidWorks, Prusa Slicer
   - Python, C and C++
@@ -37,17 +37,15 @@ how:
     text: The next signal drives the motors back until the fingers reach their rest position.
 notClaimed:
   - ReFlex is a laboratory research prototype. It is not a medical device.
-  - Grip accuracy is not quoted here. The two ICRAI 2024 papers will be listed once their details are confirmed.
+  - Grip accuracy is not quoted here.
 sources:
   - label: TechXpert engineering portfolio, ReFlex
     url: https://www.techxpert.io/portfolio
 seo:
-  title: ReFlex, a prosthetic hand research prototype
-  description: A prosthetic hand that starts moving on EMG muscle signals, chooses a grip with a palm camera and a MobileNetV2 model on a Raspberry Pi 5, and stops each finger on encoder feedback.
+  title: ReFlex prosthetic hand prototype
+  description: A prosthetic hand prototype that moves on EMG muscle signals, chooses a grip with a palm camera and a model on a Raspberry Pi 5, and stops fingers on encoder feedback.
 ---
 
 The hard part of a hand is not any one input. It is coordinating three: what the wearer intends, what the object in front of them is, and where each finger actually is. ReFlex connects the mechanical design, the electronics and the control software into one working loop on the bench.
 
 The fingers are 3D-printed in TPU 95A, a flexible material, and pulled closed by strings, much as tendons close a hand. A custom sleeve holds the assembly on the forearm.
-
-The work led to two conference papers at ICRAI 2024, one on soft robotic fabrication with embedded vision and one on a lightweight network for grasp classification, and to an appreciation award at COMPECC.

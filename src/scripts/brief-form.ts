@@ -54,7 +54,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
         const err = f.querySelector<HTMLElement>('[data-error]');
         if (err) {
           err.innerHTML =
-            '<svg class="icon icon--s" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z"/><path d="M12 10V15M12 17V19"/></svg>';
+            '<svg class="icon icon--s" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z"/><path d="M12 9.5V15M12 16.5V18.5"/></svg>';
           err.append(document.createTextNode(message));
           err.hidden = false;
         }

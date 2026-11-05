@@ -1,6 +1,8 @@
 ---
 // Questions buyers ask. Native details and summary: works without JavaScript,
 // keyboard and screen reader friendly, and the answers stay in the page.
+import Icon from './Icon.astro';
+
 interface Item {
   q: string;
   a: string;
@@ -16,7 +18,7 @@ const { items } = Astro.props;
     <details class="faq__item">
       <summary class="faq__q">
         <span>{item.q}</span>
-        <svg class="faq__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12H19M12 5V19" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        <span class="faq__icon"><Icon name="plus" /></span>
       </summary>
       <div class="faq__a">
         {item.unconfirmed && <p class="to-confirm-tag">To confirm</p>}

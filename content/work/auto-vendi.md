@@ -7,10 +7,10 @@ summary: A delivery robot that takes an order from a phone app, drives itself th
 sector: Last-mile logistics
 inputs: [A, B, C]
 builtWith:
-  - Visual SLAM
+  - visual SLAM
   - YOLOv8 object detection
   - Gazebo simulation
-  - Phone app with compartment locks
+  - phone app with compartment locks
 does: Maps its route, avoids obstacles and delivers to a locked compartment opened from a phone.
 facts: auto-vendi
 anchors: [auto-vendi]
@@ -34,7 +34,7 @@ how:
   - title: See
     text: YOLOv8 object detection runs alongside the mapping.
   - title: Hand over
-    text: When the robot arrives, the person opens the compartment from the app and the lid lifts.
+    text: The compartment locks from the app, and the cargo lid opens when the delivery arrives.
 notClaimed:
   - The published tests are indoors, in corridors and a lobby. The chassis is built for smooth and rough ground, but no outdoor test is published yet.
   - No measured result is published yet.
@@ -44,8 +44,8 @@ sources:
   - label: TechXpert engineering portfolio, Auto Vendi
     url: https://www.techxpert.io/portfolio
 seo:
-  title: Auto Vendi, an autonomous delivery robot
-  description: A delivery robot that takes an order from a phone app, maps its route with visual SLAM, avoids obstacles and opens a locked compartment on arrival. Hardware, software and AI by WhiteHat Design Studio.
+  title: Auto Vendi autonomous delivery robot
+  description: A delivery robot that takes an order from a phone app, maps its route with visual SLAM, avoids obstacles and brings a locked compartment to the person who ordered.
 ---
 
 A delivery robot fails in the gaps. The robot can drive perfectly and still be useless if the app cannot tell it where to go, or if the compartment will not open for the right person. Auto Vendi joins three inputs in one prototype: A, the robot and its locks; B, the app that takes the order and opens the lid; C, the mapping and detection that get it there.

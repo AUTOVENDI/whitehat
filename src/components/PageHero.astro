@@ -56,11 +56,13 @@ const hasAside = Astro.slots.has('aside');
     width: var(--hat-w);
     margin: var(--space-7) calc(var(--hat-w) * -0.085) var(--space-6) auto;
   }
-  .phero--short :global(.phero__hat) { --hat-w: min(80vw, 60vw + 40px, 420px); }
+  @media (max-width: 1023.98px) {
+    .phero--short :global(.phero__hat) { --hat-w: min(80vw, 60vw + 40px, 420px); }
+  }
 
   @media (min-width: 1024px) {
     .phero {
-      --hat-w: clamp(440px, 40vw, 680px);
+      --hat-w: max(440px, 42vw);
       min-height: calc(var(--hat-w) * 0.6228 + 260px);
       padding-bottom: calc(var(--hat-w) * 0.6228 * 0.35 + 64px);
     }
@@ -77,8 +79,8 @@ const hasAside = Astro.slots.has('aside');
       margin: 0;
     }
     .phero--short {
-      --hat-w: clamp(360px, 30vw, 500px);
-      min-height: calc(var(--hat-w) * 0.6228 + 120px);
+      --hat-w: max(400px, 38vw);
+      min-height: calc(var(--hat-w) * 0.6228 + 96px);
       padding-bottom: 64px;
     }
     .phero--short .phero__copy { max-width: calc(100% - var(--hat-w) * 0.8); padding-bottom: 0; }

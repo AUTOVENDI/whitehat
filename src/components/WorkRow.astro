@@ -31,7 +31,7 @@ const href = `/work/${work.id}/`;
     <H id={`wrow-${work.id}`} class="h3">{d.title}</H>
     <p class="measure">{d.summary}</p>
     <SpecPlate rows={specRows(work)} />
-    <p><a class="wrow__link" href={href}>{d.kind === 'case-study' ? ACTIONS.caseStudy : `Read about ${d.name}`}</a></p>
+    <p><a class="wrow__link" href={href}>{ACTIONS.caseStudy}<span class="vh">: {d.name}</span></a></p>
   </div>
 </article>
 

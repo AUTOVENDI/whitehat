@@ -1,7 +1,7 @@
 ---
 // A true system diagram, drawn the way the brand draws everything: plates
-// joined by 2 px traces at 0, 45 and 90 degrees, ending on pads, labelled in
-// B612. Built only from facts on the page. Specs live in src/diagrams.
+// joined by 2 px traces at 0, 45 and 90 degrees, ending on what they connect,
+// labelled in B612. Built only from facts on the page. Specs live in src/diagrams.
 import { diagrams, type Diagram } from '../diagrams';
 
 interface Props {
@@ -50,8 +50,6 @@ const descId = `board-${id}-desc`;
       {d.wires.map((w) => (
         <g>
           <path d={wirePath(w.points)} class="board__wire" />
-          <circle cx={w.points[0][0]} cy={w.points[0][1]} r="4" class="board__pad" />
-          <circle cx={w.points[w.points.length - 1][0]} cy={w.points[w.points.length - 1][1]} r="4" class="board__pad" />
           {w.label && (
             <text x={w.label.x} y={w.label.y} class="board__wlabel" text-anchor={w.label.anchor ?? 'start'}>{w.label.text}</text>
           )}
@@ -78,7 +76,6 @@ const descId = `board-${id}-desc`;
   .board { display: grid; gap: var(--space-3); }
   .board__svg { width: 100%; height: auto; max-width: 560px; overflow: visible; }
   .board__wire { fill: none; stroke: var(--trace); stroke-width: 2; stroke-linejoin: miter; }
-  .board__pad { fill: var(--trace); }
   .board__plate { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; }
   .board__node--core .board__plate { fill: var(--ink); stroke: var(--ink); }
   .board__label { font-family: var(--font-legend); font-size: 14px; font-weight: 700; fill: var(--ink); }

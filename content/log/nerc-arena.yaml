@@ -4,6 +4,6 @@ inputs: [A]
 kind: demonstration
 tested: Following the grid and handling the blocks on the contest arena.
 shows: Filmed from above, the robot follows the black grid lines of the contest arena and moves between the tree-marked blocks set out on the course.
-duration: 37
+duration: 30
 order: 6
 source: https://www.techxpert.io/portfolio
