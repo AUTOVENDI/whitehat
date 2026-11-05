@@ -1,0 +1,13 @@
+/* The page the form endpoint returns to someone without JavaScript when it
+   cannot accept what they sent. Plain, readable, black and white. */
+@font-face { font-family: "Archivo"; src: url("/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "Archivo Expanded"; src: url("/fonts/ArchivoExpanded-Variable.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "B612"; src: url("/fonts/B612-Regular.woff2") format("woff2"); }
+body { margin: 0; background: #fff; color: #000; font: 17px/1.55 Archivo, Arial, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+h1 { font: 650 34px/1.1 "Archivo Expanded", Archivo, Arial, sans-serif; letter-spacing: -0.018em; margin: 8px 0 24px; }
+.legend, label { font: 13px/1.4 B612, Arial, sans-serif; }
+ul { padding-left: 1.2em; color: #B42318; }
+textarea { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px; border: 1px solid #767676; border-radius: 0; font: 16px/1.4 Archivo, Arial, sans-serif; }
+a { color: #000; text-underline-offset: 0.22em; }
+a:focus-visible, textarea:focus-visible { outline: 2px solid #000; outline-offset: 2px; }

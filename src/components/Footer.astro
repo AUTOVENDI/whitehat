@@ -1,0 +1,104 @@
+---
+// Footer: logo, tagline, both offices and the legal line. The legal line
+// renders only once the registered details are in content/facts.yaml.
+import OfficePlate from './OfficePlate.astro';
+import { FOOTER_NAV, LEGAL_NAV, TAGLINE, REVISION, BUILD_DATE, formatDate } from '../lib/site';
+import { legalLine, office } from '../lib/facts';
+
+const line = legalLine();
+const year = BUILD_DATE.getUTCFullYear();
+---
+<footer class="site-footer" data-theme="black">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="/">
+          <img src="/brand/whitehat-logo-on-black.svg" alt="WhiteHat Design Studio, home" width="200" height="52" loading="lazy" decoding="async" />
+        </a>
+        <p class="site-footer__tagline">{TAGLINE}</p>
+        <p class="small soft">Hardware, software, AI and growth, designed as one system.</p>
+      </div>
+      <nav class="site-footer__nav" id="footer-nav" aria-label="Site" tabindex="-1">
+        <ul role="list">
+          {FOOTER_NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-footer__offices">
+        <OfficePlate office={office('uk')} />
+        <OfficePlate office={office('pk')} />
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      {line && <p class="legend">{line}</p>}
+      <p class="legend site-footer__legal-links">
+        <span>© {year} WhiteHat Design Studio</span>
+        {LEGAL_NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+      </p>
+      <p class="legend-small soft">whitehatdesignstudio.com, rev {REVISION}, built {formatDate(BUILD_DATE)}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-8) var(--space-6);
+  }
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .site-footer__logo img { width: 180px; height: auto; }
+  .site-footer__brand { display: grid; gap: var(--space-3); align-content: start; }
+  .site-footer__tagline {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 21px;
+    line-height: 1.25;
+    margin-top: var(--space-3);
+  }
+  .site-footer__nav:focus { outline: none; }
+  .site-footer__nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-5);
+    margin: 0;
+  }
+  .site-footer__nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .site-footer__nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .site-footer__offices { display: grid; gap: var(--space-4); align-content: start; }
+  .site-footer__legal {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .site-footer__legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    align-items: center;
+  }
+  .site-footer__legal-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .site-footer__offices { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1200px) {
+    .site-footer__top { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); }
+    .site-footer__offices { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+    .site-footer__logo img { width: 200px; }
+  }
+</style>

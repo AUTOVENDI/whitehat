@@ -1,0 +1,250 @@
+# Facts only WhiteHat can supply.
+#
+# This is the one file to fill in before launch. Leave a value as null and the
+# row or section that needs it does not render. `npm run check:launch` lists
+# every null, every unconfirmed claim and every missing permission, and fails
+# until none remain.
+#
+# Claims are sentences about how WhiteHat works. Each one has draft wording.
+# Read it, change it until it is true, then set `confirmed: true`. Until then
+# it does not appear on the live site. A review build (`npm run build:review`)
+# shows them with a "To confirm" mark so you can see where each one goes.
+#
+# Never type square-bracket placeholders here: the build refuses them.
+
+company:
+  tradingName: WhiteHat Design Studio
+  # Registered company name, exactly as on the register. Companies House lists
+  # WHITEHAT DESIGN LIMITED, 17358494 (Hayes, England). Confirm it is yours
+  # before entering it here.
+  legalName: null
+  # "England and Wales", "Scotland" or "Northern Ireland"
+  registeredIn: null
+  companyNumber: null
+  # Registered office, on one line
+  registeredOffice: null
+  # Only if VAT registered
+  vatNumber: null
+  # The Pakistan entity, if there is one
+  pakistanLegalName: null
+  pakistanRegistration: null
+
+domains:
+  web: https://www.whitehatdesignstudio.com
+  # Confirmed by the owner on 5 November 2026: both domains are WhiteHat's.
+  owned:
+    - whitehatdesignstudio.com
+    - whitehatdesign.co.uk
+  # The brand book asks for one main email domain, with the other redirected.
+  # Write "whitehatdesignstudio.com" or "whitehatdesign.co.uk".
+  mainEmailDomain: null
+
+offices:
+  - id: uk
+    country: United Kingdom
+    city: null
+    address: null
+    email: contact@whitehatdesign.co.uk
+    phone: "+44 7922 236102"
+    # For example "Monday to Friday, 09:00 to 18:00 UK time"
+    hours: null
+  - id: pk
+    country: Pakistan
+    city: null
+    address: null
+    email: services@whitehatdesignstudio.com
+    phone: "+92 311 6391007"
+    hours: null
+
+profiles:
+  linkedin: null
+  clutch: null
+  github: null
+
+# Where security reports go (shown in /.well-known/security.txt).
+securityContact: null
+
+# The three commitments (brand book, Brand strategy: "Confirm these three
+# commitments before publishing them").
+commitments:
+  named-engineers:
+    title: Named engineers
+    text: You talk to the people doing the work, from the first call to handover.
+    confirmed: false
+  test-results:
+    title: Test results you can read
+    text: Pass criteria agreed before we build, then the log, including what failed.
+    confirmed: false
+  files-handover:
+    title: Your files
+    text: Your source code, firmware, drawings, bills of materials and credentials, handed over at the end.
+    confirmed: false
+
+# Other sentences about how WhiteHat works.
+claims:
+  reply-time:
+    text: An engineer replies within 2 calendar days.
+    confirmed: false
+  nda:
+    text: We sign your NDA before you send drawings, code or data. If you do not have one, we send ours.
+    confirmed: false
+  ip:
+    text: Once the work is paid for, you own what we build for you, including the code, firmware, designs and data.
+    confirmed: false
+  certifications:
+    text: We do not hold ISO 9001 or ISO 27001 certification today. Ask what your project needs, and we will show you how we work instead.
+    confirmed: false
+  pass-criteria:
+    text: We agree the pass criteria with you in writing before we build, and test where the product will be used.
+    confirmed: false
+  one-lead:
+    text: Each project has one named lead, one plan and one schedule across every input it uses.
+    confirmed: false
+  no-pen-testing:
+    text: We do not offer penetration testing or security audits. The white hat in our name is the engineer's hard hat.
+    confirmed: false
+  no-emotion-recognition:
+    text: We do not build or sell emotion recognition. HARP tracks faces only so it can turn towards the person speaking.
+    confirmed: false
+  hardware-no-volume:
+    text: We do not run volume manufacturing. We hand over files your manufacturer can build from, and we can work with them.
+    confirmed: false
+  hardware-no-certify:
+    text: We do not certify products. We design for the standard you need and work with your test house.
+    confirmed: false
+  software-real-machine:
+    text: We do not call software finished until it reads from and writes to the real machine, not a test file.
+    confirmed: false
+  software-no-lock-in:
+    text: We do not lock you into our hosting. The code, the database and the accounts are in your name.
+    confirmed: false
+  ai-conditions:
+    text: We do not quote a model's accuracy without the data and conditions it was measured in.
+    confirmed: false
+  ai-real-data:
+    text: We do not ship a model that has only seen its training set. It is tested on data from where it will run.
+    confirmed: false
+  growth-real-numbers:
+    text: We do not report reach, impressions or followers on their own. Every report ties to enquiries or sales.
+    confirmed: false
+  growth-no-links:
+    text: We do not buy links, reviews or followers.
+    confirmed: false
+
+# Engineers, named only with their agreement.
+#   - name: Full name
+#     role: Role
+#     inputs: [A, C]
+#     bio: One or two sentences about the work they lead.
+#     photo: null        # file in media-src/photos, with written permission
+#     permission: true   # written permission to publish name and photo
+people: []
+
+# Named customer quotes, with written permission.
+#   - text: The customer's own words.
+#     name: Full name
+#     role: Role
+#     company: Company
+#     country: Country
+#     project: harp      # optional, a work id
+#     date: 2026-11-01
+#     permission: true
+quotes: []
+
+# Facts about each project that only WhiteHat or its client can supply.
+projects:
+  quality-inspection-platform:
+    # The client agrees to be described (sector, country) and, separately,
+    # to the dashboard recording being published.
+    clientPermission: false
+    clientName: null
+    clientSector: null
+    recordingPermission: false
+    year: null
+    # A measured result, with its unit and condition.
+    result: null
+    # What was tested, how and where.
+    tested: null
+  harp:
+    # The two sites expand HARP differently: "Humanoid Assistive Robotic
+    # Platform" and "Humanoid Autonomous Response Platform". Which is right?
+    acronym: null
+    year: null
+    result: null
+    tested: null
+  auto-vendi:
+    # The old site says "for Auto Vendi". Is Auto Vendi a client, or the
+    # robot's own name?
+    client: null
+    year: null
+    result: null
+    tested: null
+  scenescribe:
+    # These four projects appear on techxpert.io/portfolio. Confirm WhiteHat
+    # may present them as its own work.
+    attributionConfirmed: false
+    year: null
+    result: null
+    tested: null
+  reflex:
+    attributionConfirmed: false
+    # The two ICRAI 2024 papers: title, authors as they should appear, link.
+    papers: []
+    # "Appreciation Award, COMPECC": year and exact award name.
+    award: null
+    year: null
+    result: null
+  bovine-sense:
+    attributionConfirmed: false
+    year: null
+  tree-planting-robot:
+    attributionConfirmed: false
+    # Who built it: a WhiteHat team, a university team, or both?
+    team: null
+
+# The log: when each clip was recorded and what it showed.
+#   result: pass or fault, only against pass criteria agreed beforehand.
+log:
+  autovendi-corridor: { date: null, conditions: null, result: null }
+  autovendi-delivery: { date: null, conditions: null, result: null }
+  harp-interaction: { date: null, conditions: null, result: null }
+  harp-face-tracking: { date: null, conditions: null, result: null }
+  harp-mobility: { date: null, conditions: null, result: null }
+  nerc-arena: { date: null, conditions: null, result: null }
+  scenescribe-outdoors: { date: null, conditions: null, result: null }
+
+# Written permission for people and places in photographs and clips.
+# Set true once you hold it in writing.
+permissions:
+  harp-front: { people: none, place: null }
+  auto-vendi: { people: none, place: none }
+  harp-demo: { people: false, place: null }
+  harp-face-tracking: { people: none, place: null }
+  harp-mobility: { people: none, place: null }
+  autovendi-delivery: { people: none, place: null }
+  autovendi-corridor: { people: false, place: null }
+  nerc-arena: { people: none, place: null }
+  nerc-navigation: { people: none, place: null }
+  nerc-payload: { people: none, place: null }
+  nerc-robot: { people: none, place: null }
+  reflex-hand: { people: false, place: none }
+  reflex-lab: { people: none, place: null }
+  scenescribe-wearer: { people: false, place: null }
+  bovine-tag: { people: none, place: none }
+  clip-harp-interaction: { people: false, place: null }
+  clip-autovendi-corridor: { people: false, place: null }
+  clip-scenescribe-outdoors: { people: false, place: null }
+
+# Growth results, published only with the client's agreement.
+#   - client: Client name
+#     what: What was done
+#     result: Number, with unit and condition
+#     period: Calendar dates
+#     permission: true
+growthResults: []
+
+# Specialist review of the legal pages and policies.
+reviews:
+  privacy: { reviewed: false, by: null, date: null }
+  terms: { reviewed: false, by: null, date: null }
+  cookies: { reviewed: false, by: null, date: null }

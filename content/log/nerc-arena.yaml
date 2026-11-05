@@ -1,0 +1,9 @@
+title: Tree-planting robot, arena run
+project: tree-planting-robot
+inputs: [A]
+kind: demonstration
+tested: Following the grid and handling the blocks on the contest arena.
+shows: Filmed from above, the robot follows the black grid lines of the contest arena and moves between the tree-marked blocks set out on the course.
+duration: 37
+order: 6
+source: https://www.techxpert.io/portfolio

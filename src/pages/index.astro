@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroGate from '../components/HeroGate.astro';
+import TruthTable from '../components/TruthTable.astro';
+import { ACTIONS } from '../lib/site';
+---
+<BaseLayout
+  title="Hardware, software, AI and growth"
+  fullTitle="WhiteHat Design Studio: hardware, software, AI and growth, designed as one system"
+  description="WhiteHat Design Studio designs hardware, software, AI and growth as one system, so nothing falls between suppliers. Engineering studio with offices in Pakistan and the UK."
+  og="home"
+>
+  <HeroGate labelledby="hero-title">
+    <h1 id="hero-title" class="display-xl">For when it all has to work.</h1>
+    <p class="lead">We design hardware, software, AI and growth as one system, so nothing falls between suppliers.</p>
+    <div class="cluster">
+      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+    </div>
+  </HeroGate>
+
+  <section class="band" data-theme="white" id="about" aria-labelledby="idea-title">
+    <div class="wrap idea">
+      <div class="stack">
+        <h2 id="idea-title" class="h1">Every input has to be true.</h2>
+        <p class="lead">An AND gate switches on only when all its inputs are on. Products are the same. Switch them and see.</p>
+      </div>
+      <TruthTable />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .idea {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 1024px) {
+    .idea { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+// The AND logic as a table. Four rows where one input is 0, and the one row
+// where every input is 1. The row that matches the gate above is lit; when
+// the gate is in a state the table does not list, a sixth row shows it.
+// Each row links to the page about the input that is missing.
+import { INPUTS, ALL_ON, gateMessage } from '../lib/site';
+
+const rows = INPUTS.map((input) => ({
+  bits: INPUTS.map((i) => (i.key === input.key ? 0 : 1)),
+  y: 0,
+  text: input.without,
+  href: input.href,
+  link: input.name,
+}));
+rows.push({ bits: [1, 1, 1, 1], y: 1, text: ALL_ON, href: '/work/', link: 'See the work' });
+const allOn = gateMessage({ A: true, B: true, C: true, D: true });
+---
+<div class="tt" data-truth-table>
+  <table class="tt__table">
+    <caption class="vh">Truth table: the output Y is 1 only when inputs A, B, C and D are all 1.</caption>
+    <thead>
+      <tr>
+        {INPUTS.map((i) => <th scope="col" class="tt__bit"><abbr title={i.name}>{i.key}</abbr></th>)}
+        <th scope="col" class="tt__bit">Y</th>
+        <th scope="col">What happens</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr data-bits={row.bits.join('')} data-lit={row.y === 1 ? '1' : undefined}>
+          {row.bits.map((b) => <td class="tt__bit">{b}</td>)}
+          <td class="tt__bit tt__y">{row.y}</td>
+          <td class="tt__what"><span>{row.text}</span> <a href={row.href}>{row.link}</a></td>
+        </tr>
+      ))}
+      <tr data-live-row hidden>
+        {INPUTS.map(() => <td class="tt__bit">0</td>)}
+        <td class="tt__bit tt__y">0</td>
+        <td class="tt__what"><span data-live-text>{allOn.missing}</span> <a href="/input-check/">Check your inputs</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  type State = Record<'A' | 'B' | 'C' | 'D', boolean>;
+  const tables = document.querySelectorAll<HTMLElement>('[data-truth-table]');
+  const keys = ['A', 'B', 'C', 'D'] as const;
+  window.addEventListener('gate:change', (e) => {
+    const state = (e as CustomEvent<State>).detail;
+    const bits = keys.map((k) => (state[k] ? '1' : '0')).join('');
+    const off = keys.filter((k) => !state[k]);
+    tables.forEach((table) => {
+      let matched = false;
+      table.querySelectorAll<HTMLTableRowElement>('tr[data-bits]').forEach((row) => {
+        const hit = row.dataset.bits === bits;
+        matched ||= hit;
+        if (hit) row.dataset.lit = '1';
+        else delete row.dataset.lit;
+      });
+      const live = table.querySelector<HTMLTableRowElement>('[data-live-row]')!;
+      live.hidden = matched;
+      if (!matched) {
+        live.dataset.lit = '1';
+        live.querySelectorAll('.tt__bit').forEach((cell, i) => {
+          if (i < 4) cell.textContent = bits[i];
+        });
+        const names = { A: 'A hardware', B: 'B software', C: 'C AI', D: 'D growth' };
+        const list = off.map((k) => names[k]);
+        const text = off.length === 4 ? 'Missing: every input.' : `Missing: ${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}.`;
+        live.querySelector('[data-live-text]')!.textContent = `${text} Your switches above.`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .tt { overflow-x: auto; }
+  .tt__table {
+    width: 100%;
+    min-width: 0;
+    font-family: var(--font-legend);
+    font-size: 13px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .tt__table th,
+  .tt__table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .tt__table th { color: var(--ink-soft); border-bottom-color: var(--line-strong); }
+  .tt__table abbr { text-decoration: none; }
+  .tt__bit { width: 28px; text-align: center !important; }
+  .tt__y { font-weight: 700 !important; }
+  .tt__table td { vertical-align: middle; }
+  .tt__what {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+  }
+  .tt__what a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tt__table td.tt__what { padding-block: 0; }
+  tr[data-lit] td {
+    background: var(--lit-row);
+    color: var(--on-lit-row);
+    border-bottom-color: var(--lit-row);
+  }
+  tr[data-lit] a { color: var(--on-lit-row); }
+  @media (max-width: 599.98px) {
+    .tt__table { min-width: 0; }
+    .tt__table th, .tt__table td { padding: 10px 4px; }
+  }
+</style>

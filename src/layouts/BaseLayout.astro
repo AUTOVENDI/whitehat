@@ -1,0 +1,110 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME, accent } from '../lib/site';
+import { reviewMode } from '../lib/facts';
+import { organizationLd, websiteLd, breadcrumbLd, type Crumb } from '../lib/seo';
+
+interface Props {
+  /** Page name; the full company name is added to every title. */
+  title: string;
+  /** Replaces the whole title (home page). */
+  fullTitle?: string;
+  description: string;
+  /** OG image path under /og/, without extension. Defaults to the page slug. */
+  og?: string;
+  ogAlt?: string;
+  noindex?: boolean;
+  breadcrumbs?: Crumb[];
+  jsonLd?: object[];
+  /** Header action stays outlined on this page (contact). */
+  quietHeader?: boolean;
+}
+
+const {
+  title,
+  fullTitle,
+  description,
+  og,
+  ogAlt,
+  noindex = false,
+  breadcrumbs,
+  jsonLd = [],
+  quietHeader = false,
+} = Astro.props;
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const pageTitle = fullTitle ?? `${title} | ${SITE_NAME}`;
+const slug = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
+const ogPath = `/og/${og ?? slug}.png`;
+const ogImage = new URL(ogPath, site).href;
+
+const ld = [organizationLd(site), websiteLd(site), ...(breadcrumbs ? [breadcrumbLd(site, breadcrumbs)] : []), ...jsonLd];
+
+const analyticsDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.tagged-events.js';
+---
+<!doctype html>
+<html lang="en-GB" data-accent={accent} data-review={reviewMode ? '1' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preload" href="/fonts/ArchivoExpanded-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/B612-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt ?? `${title}. ${SITE_NAME}.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    {analyticsDomain && <script defer data-domain={analyticsDomain} src={analyticsSrc} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {reviewMode && (
+      <p class="review-banner legend" data-theme="white">
+        Review build. Marked items are not confirmed yet and do not appear on the live site.
+      </p>
+    )}
+    <Header quiet={quietHeader} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { --header-h: 64px; }
+  @media (min-width: 1024px) { :root { --header-h: 80px; } }
+  main:focus { outline: none; }
+  .review-banner {
+    margin: 0;
+    padding: var(--space-2) var(--page-gutter);
+    border-bottom: 2px dashed var(--ink);
+  }
+</style>

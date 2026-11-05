@@ -1,0 +1,90 @@
+/* The kit's WOFF2 files (fonts/web), self-hosted under /fonts/.
+   Archivo Expanded is Archivo pinned at 112% width, loaded as its own family.
+   Each family has a metric-matched local fallback so text barely moves when
+   the web font arrives. Overrides come from the font files' own metrics
+   (tools/font-metrics.mjs) against Arial and Courier New. */
+
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url("/fonts/ArchivoExpanded-Variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/Archivo-Variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612";
+  src: url("/fonts/B612-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612";
+  src: url("/fonts/B612-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612 Mono";
+  src: url("/fonts/B612Mono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Fallbacks */
+@font-face {
+  font-family: "Archivo Expanded fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 500 800;
+  size-adjust: 112.4%;
+  ascent-override: 78.1%;
+  descent-override: 18.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Expanded fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 117.6%;
+  ascent-override: 74.7%;
+  descent-override: 17.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 103.3%;
+  ascent-override: 85%;
+  descent-override: 20.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 500 800;
+  size-adjust: 97.6%;
+  ascent-override: 90%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "B612 fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 110.7%;
+  ascent-override: 87.2%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "B612 Mono fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 108.3%;
+  ascent-override: 89.1%;
+  descent-override: 23.1%;
+  line-gap-override: 0%;
+}

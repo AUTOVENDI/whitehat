@@ -1,0 +1,9 @@
+title: HARP, driving the base by gamepad
+project: harp
+inputs: [A]
+kind: test
+tested: Remote control of the mobile base.
+shows: HARP's mobile base, a black frame carrying a laptop, is driven across a tiled floor by someone holding a gamepad in the foreground.
+duration: 38
+order: 5
+source: https://www.techxpert.io/portfolio

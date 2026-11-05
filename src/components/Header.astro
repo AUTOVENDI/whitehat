@@ -1,0 +1,155 @@
+---
+// Header: logo, four links, one action. Always black.
+// The action starts outlined. The site script fills it lime only while no
+// other lime button or band is on screen (at most one lime button per
+// viewport, brief section 4). On phones, "Menu" is a link to the footer
+// navigation until the script turns it into a button that opens a panel.
+import { NAV, ACTIONS } from '../lib/site';
+import { office, telHref } from '../lib/facts';
+
+interface Props {
+  quiet?: boolean;
+}
+const { quiet = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const uk = office('uk');
+const pk = office('pk');
+---
+<header class="site-header" data-theme="black" data-header>
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href="/">
+      <img src="/brand/whitehat-logo-on-black.svg" alt="WhiteHat Design Studio, home" width="200" height="52" />
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? (path === item.href ? 'page' : 'true') : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a
+      class="btn btn--quiet site-header__action"
+      href="/contact/"
+      data-header-action
+      data-quiet-always={quiet ? '1' : undefined}
+      data-track="talk"
+      data-track-place="header"
+      aria-current={path === '/contact/' ? 'page' : undefined}
+    >{ACTIONS.talk}</a>
+    <a class="btn btn--outline site-header__menu" href="#footer-nav" data-menu-link>Menu</a>
+    <button type="button" class="btn btn--outline site-header__menu" data-menu-button aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+  </div>
+  <div class="site-menu" id="site-menu" data-menu hidden>
+    <div class="wrap site-menu__inner">
+      <nav aria-label="Main">
+        <ul role="list" class="site-menu__links">
+          <li><a href="/">Home</a></li>
+          {NAV.map((item) => (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'true' : undefined}>{item.label}</a></li>
+          ))}
+          <li><a href="/log/">The log</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--action site-menu__action" href="/contact/" data-track="talk" data-track-place="menu">{ACTIONS.talk}</a>
+      <dl class="pairs site-menu__contact">
+        <dt>United Kingdom</dt>
+        <dd><a href={`mailto:${uk.email}`}>{uk.email}</a><br /><a href={telHref(uk.phone)}>{uk.phone}</a></dd>
+        <dt>Pakistan</dt>
+        <dd><a href={`mailto:${pk.email}`}>{pk.email}</a><br /><a href={telHref(pk.phone)}>{pk.phone}</a></dd>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: var(--header-h);
+  }
+  .site-header__logo {
+    display: block;
+    flex: none;
+    margin-right: auto;
+  }
+  .site-header__logo img {
+    width: 180px;
+    height: auto;
+  }
+  .site-nav,
+  .site-header__action {
+    display: none;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-6);
+    margin: 0;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .site-header__menu[hidden] { display: none; }
+
+  @media (min-width: 1024px) {
+    .site-header__logo img { width: 200px; }
+    .site-nav { display: block; }
+    .site-header__action { display: inline-flex; }
+    .site-header__menu { display: none !important; }
+  }
+
+  .site-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    overflow-y: auto;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .site-menu[hidden] { display: none; }
+  .site-menu__inner {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-8);
+  }
+  .site-menu__links {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .site-menu__links a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 24px;
+    letter-spacing: -0.008em;
+    text-decoration: none;
+  }
+  .site-menu__links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .site-menu__action { justify-self: start; }
+  @media (min-width: 1024px) {
+    .site-menu { display: none !important; }
+  }
+</style>

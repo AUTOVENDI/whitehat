@@ -1,0 +1,9 @@
+title: HARP, face tracking on the bench
+project: harp
+inputs: [A, C]
+kind: test
+tested: Finding a face with the head camera and following it.
+shows: HARP's head sits on a bench next to a laptop. The laptop shows the head camera's view of a person's face, with the tracking output beside it, while the face moves in front of the camera.
+duration: 10
+order: 4
+source: https://www.techxpert.io/portfolio

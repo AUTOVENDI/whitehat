@@ -1,0 +1,9 @@
+title: Auto Vendi, corridor navigation
+project: auto-vendi
+inputs: [A, C]
+kind: test
+tested: Driving itself along an indoor corridor.
+shows: Auto Vendi drives down a long indoor corridor, under its own control, while a person walks along beside it and past it.
+duration: 15
+order: 1
+source: https://www.techxpert.io/portfolio

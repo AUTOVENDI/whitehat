@@ -1,0 +1,201 @@
+/* WhiteHat Design Studio: the site's token layer.
+
+   Kit values come from WhiteHat-brand-kit/tokens/whitehat-tokens.css (v1.0,
+   November 2026), copied exactly. The one addition is the website-only accent
+   in WEBSITE-BRIEF.md section 4: lime means live.
+
+   Every colour on the site resolves through this file. To change or remove
+   the accent, edit the three lime values below, or build with
+   PUBLIC_ACCENT=mono, which maps every live and action token back to the
+   kit's own black and white primary states. */
+
+:root {
+  /* Core palette (kit) */
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --grey-900: #1A1A1A;
+  --grey-800: #333333;
+  --grey-600: #595959;
+  --grey-400: #8C8C8C;
+  --grey-200: #D4D4D4;
+  --grey-100: #EDEDED;
+
+  /* Website accent (brief section 4). Fills and live marks only. */
+  --lime: #C6F432;
+  --lime-hover: #A9D61F;
+  --on-lime: #000000;
+
+  /* Spacing (kit) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Pin 1 cut (kit): one corner, top left, 45 degrees */
+  --chamfer-s: 8px;
+  --chamfer-m: 16px;
+  --chamfer-l: 32px;
+  --radius-none: 0;
+  --radius-pad: 9999px;
+
+  /* Strokes (kit) */
+  --stroke-trace: 2px;
+  --stroke-icon: 2px;
+
+  /* Families (kit) */
+  --font-display: "Archivo Expanded", "Archivo Expanded fallback", Archivo, Arial, sans-serif;
+  --font-text: Archivo, "Archivo fallback", Arial, sans-serif;
+  --font-legend: B612, "B612 fallback", Archivo, Arial, sans-serif;
+  --font-mono: "B612 Mono", "B612 Mono fallback", Consolas, monospace;
+
+  /* Motion (brand book, System rules): 180 ms state changes, no bounce */
+  --state-time: 180ms;
+  --state-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout: 12 columns, space-6 gutters, space-9 between sections */
+  --page-gutter: clamp(16px, 4.57vw - 1.8px, 64px);
+  --page-max: 1312px;
+  --section-gap: clamp(64px, 3.05vw + 52.1px, 96px);
+}
+
+/* Themes (kit). A section sets data-theme and everything inside follows. */
+:root,
+[data-theme="black"] {
+  --surface: #000000;
+  --surface-raised: #1A1A1A;
+  --surface-sunken: #0D0D0D;
+  --ink: #FFFFFF;
+  --ink-soft: #BFBFBF;
+  --line: #333333;
+  --line-strong: #8C8C8C;
+  --accent: #FFFFFF;
+  --accent-hover: #D9D9D9;
+  --on-accent: #000000;
+  --trace: #8C8C8C;
+  --focus: #FFFFFF;
+  --pass: #7EE2B0;
+  --fault: #FFA899;
+  /* Site layer, black ground */
+  --action: var(--lime);
+  --action-hover: var(--lime-hover);
+  --on-action: var(--on-lime);
+  --action-edge: transparent;
+  --live: var(--lime);
+  --live-text: var(--lime);
+  --off: var(--grey-600);
+  --hat-on: var(--brand-white);
+  --hat-off: var(--grey-600);
+  --pad: var(--brand-white);
+  --lit-row: var(--lime);
+  --on-lit-row: var(--on-lime);
+  --selection: var(--lime);
+  --on-selection: var(--on-lime);
+}
+
+[data-theme="white"] {
+  --surface: #FFFFFF;
+  --surface-raised: #F7F7F7;
+  --surface-sunken: #EDEDED;
+  --ink: #000000;
+  --ink-soft: #525252;
+  --line: #D4D4D4;
+  --line-strong: #767676;
+  --accent: #000000;
+  --accent-hover: #333333;
+  --on-accent: #FFFFFF;
+  --trace: #000000;
+  --focus: #000000;
+  --pass: #0A6B40;
+  --fault: #B42318;
+  /* Site layer, white ground. Lime on white is only a fill holding black
+     text, and controls get a 2 px black outline (brief section 4). */
+  --action: var(--lime);
+  --action-hover: var(--lime-hover);
+  --on-action: var(--on-lime);
+  --action-edge: var(--brand-black);
+  --live: var(--brand-black);
+  --live-text: var(--brand-black);
+  --off: var(--grey-400);
+  --hat-on: var(--brand-white);
+  --hat-off: var(--grey-600);
+  --pad: var(--brand-black);
+  --lit-row: var(--lime);
+  --on-lit-row: var(--on-lime);
+  --selection: var(--lime);
+  --on-selection: var(--on-lime);
+}
+
+/* The closing band: the one lime ground on the site. Its button is black
+   with a white label (brief section 4). */
+[data-theme="lime"] {
+  --surface: var(--lime);
+  --surface-raised: var(--lime);
+  --surface-sunken: var(--lime);
+  --ink: var(--on-lime);
+  --ink-soft: var(--on-lime);
+  --line: var(--on-lime);
+  --line-strong: var(--on-lime);
+  --accent: var(--brand-black);
+  --accent-hover: var(--grey-800);
+  --on-accent: var(--brand-white);
+  --trace: var(--on-lime);
+  --focus: var(--on-lime);
+  --action: var(--brand-black);
+  --action-hover: var(--grey-800);
+  --on-action: var(--brand-white);
+  --action-edge: transparent;
+  --live: var(--on-lime);
+  --live-text: var(--on-lime);
+  --off: var(--on-lime);
+  --pad: var(--on-lime);
+  --selection: var(--brand-black);
+  --on-selection: var(--lime);
+}
+
+/* Comparison build (PUBLIC_ACCENT=mono): the kit's black and white primary
+   states, with no accent anywhere. */
+[data-accent="mono"],
+[data-accent="mono"] [data-theme="black"] {
+  --action: var(--brand-white);
+  --action-hover: #D9D9D9;
+  --on-action: var(--brand-black);
+  --live: var(--brand-white);
+  --live-text: var(--brand-white);
+  --lit-row: var(--brand-white);
+  --on-lit-row: var(--brand-black);
+  --selection: var(--brand-white);
+  --on-selection: var(--brand-black);
+}
+[data-accent="mono"] [data-theme="white"] {
+  --action: var(--brand-black);
+  --action-hover: #333333;
+  --on-action: var(--brand-white);
+  --action-edge: transparent;
+  --live: var(--brand-black);
+  --live-text: var(--brand-black);
+  --lit-row: var(--brand-black);
+  --on-lit-row: var(--brand-white);
+  --selection: var(--brand-black);
+  --on-selection: var(--brand-white);
+}
+[data-accent="mono"] [data-theme="lime"] {
+  --surface: var(--brand-white);
+  --surface-raised: var(--brand-white);
+  --surface-sunken: var(--grey-100);
+  --ink: var(--brand-black);
+  --ink-soft: #525252;
+  --line: var(--grey-200);
+  --line-strong: #767676;
+  --focus: var(--brand-black);
+  --action: var(--brand-black);
+  --action-hover: #333333;
+  --on-action: var(--brand-white);
+  --selection: var(--brand-black);
+  --on-selection: var(--brand-white);
+}

@@ -1,0 +1,43 @@
+---
+// The big hat: the one big gesture of the brand (brand book, Graphic language).
+// Taken from the logo's own mark, set low on a black panel with the tail of
+// its brim running off the right edge. Once per page. White when lit,
+// grey-600 when switched off. Nothing overlaps it.
+import { HAT_PATH } from '../lib/hat';
+import { HAT_VIEWBOX } from '../lib/hat-geometry';
+
+interface Props {
+  /** Lit (white) or switched off (grey-600). */
+  lit?: boolean;
+  class?: string;
+  label?: string;
+}
+const { lit = true, class: className, label } = Astro.props;
+---
+<svg
+  class:list={['bighat', className]}
+  data-hat
+  data-lit={lit ? '1' : '0'}
+  viewBox={`0 0 ${HAT_VIEWBOX.width} ${HAT_VIEWBOX.height}`}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <path class="bighat__shape" d={HAT_PATH} />
+</svg>
+
+<style>
+  .bighat {
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .bighat__shape {
+    fill: var(--hat-on);
+    transition: fill var(--state-time) var(--state-ease);
+  }
+  .bighat[data-lit='0'] .bighat__shape {
+    fill: var(--hat-off);
+  }
+</style>
