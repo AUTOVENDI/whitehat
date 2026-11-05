@@ -1,0 +1,9 @@
+title: SKYLOCK, following a drone in auto track
+project: skylock
+inputs: [A, B, C]
+kind: demonstration
+tested: Finding a drone in the live camera feed and keeping the gimbal on it.
+shows: The SKYLOCK console in auto track. A small drone crosses a pale sky; a red box marks it with its detection score, and a small circle shows where the software predicts it is going. An inset then shows the camera gimbal on its tripod outdoors as it follows. By the end the drone sits at the centre of the view.
+duration: 21
+order: 0
+source: https://www.whitehatdesignstudio.com/project_details.html

@@ -327,7 +327,7 @@ html.menu-open { overflow: hidden; }
   .phero { min-height: 0 !important; padding: 0 !important; }
   a { text-decoration: underline; }
   .prose a[href^="http"]::after, .facts__list a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
-  .photo img { max-width: 70%; }
+  .photo .photo__frame { max-width: 70%; }
   h1, h2, h3 { break-after: avoid; }
   figure, .plate, .board { break-inside: avoid; }
 }

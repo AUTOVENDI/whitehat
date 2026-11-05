@@ -13,7 +13,8 @@ const force = process.argv.includes('--force');
 
 let fetched = 0;
 let failed = 0;
-for (const item of [...config.photos, ...config.clips]) {
+// Stills taken from a clip (frameOf) come with the clip.
+for (const item of [...config.photos.filter((p) => !p.frameOf), ...config.clips]) {
   const file = path.join(root, 'media-src', item.src);
   if (!force && fs.existsSync(file)) continue;
   if (!item.origin) {

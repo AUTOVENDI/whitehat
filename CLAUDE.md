@@ -6,13 +6,13 @@ The full brief is `WEBSITE-BRIEF.md`. Re-read it at the start of each phase. The
 
 - Logo: use the supplied SVGs as they are. Never recolour, retype or redraw. Header logo at least 180 px wide.
 - Hat: always white when on, `grey-600` (#595959) when off. One big hat per page, low on a black panel, brim off the right edge.
-- Truth: invent nothing. No results, clients, quotes, people, part numbers, certifications, logos, statistics or headcount. No stock or generated images. Photos are real, in high-contrast black and white. Where no photo exists, draw a true system diagram with traces.
+- Truth: invent nothing. No results, clients, quotes, people, part numbers, certifications, logos, statistics or headcount. No stock or generated images. Photos are real. They rest in high-contrast black and white and show their real colour on hover, focus or play (owner, 5 Nov 2026). Where no photo exists, draw a true system diagram with traces.
 - Every fact only WhiteHat can supply lives in `content/facts.yaml`. An empty fact means the row or section does not render. Square-bracket placeholders never reach a build.
 - Voice: chief engineer explaining the job to the person paying. We and you. Sentence case. No exclamation marks, emoji, em dashes or en dashes.
 - Banned words: cutting-edge, innovative, next-gen, revolutionary, seamless, world-class, leading, synergy, unlock, empower, transform, zero downtime, flawless, "solutions" as a noun on its own. No weapons language (target, kill, lethal, tactical, battle-tested).
 - Name: WhiteHat Design Studio on first mention and in every page title, then WhiteHat. Never White Hat or Whitehat. Keep "Hardware, software, AI and growth" near the name.
 - Actions, word for word: Talk to an engineer. See the work. Send your brief. Read the case study. Request the capability statement.
-- Defence work stays off the public site. SKYLOCK appears only in the capability statement on request. The automated gun appears nowhere. No emotion recognition or gender classification claims.
+- SKYLOCK is the lead case study (owner, 5 Nov 2026), shown as the drone detection and tracking system, from WhiteHat's own tracking recording. The automated gun appears nowhere: no footage, still or poster that shows it, and no weapon specifications. Other defence work stays in the capability statement on request. No emotion recognition or gender classification claims.
 
 ## Lime means live
 
@@ -36,4 +36,4 @@ Lime `#C6F432`, hover `#A9D61F`, text on lime `#000000`. Tokens live only in `sr
 
 - Record every non-obvious decision in `docs/DECISIONS.md`.
 - Commit at each milestone.
-- Design rules: Archivo Expanded, Archivo, B612, B612 Mono only. One cut corner (top left, 45 degrees), no rounded corners, no shadows. Traces at 0, 45 and 90 degrees only, ending on a pad. Flush left. Alternate black and white bands. One motion moment per page, 180 ms state changes, reduced motion respected.
+- Design rules: Archivo Expanded, Archivo, B612, B612 Mono only. One cut corner (top left, 45 degrees), no rounded corners, no shadows. Traces at 0, 45 and 90 degrees only, ending on a pad. Flush left. Alternate black and white bands. Motion (owner, 5 Nov 2026): heroes rise in, pages cross-fade, content rises in on scroll and fades away near the header, photos scan in, diagrams draw, photos and clips turn to colour on hover. It lives in `src/styles/motion.css` and `src/scripts/motion.ts`. 180 ms state changes. Reduced motion stops all of it, nothing is hidden without JavaScript, and lime is never faded.

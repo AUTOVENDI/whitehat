@@ -57,10 +57,14 @@ Copy `content/work/harp.md` to a new file, change every field, and add its photo
 
 1. Put the original in `media-src/photos/` (or `media-src/video/`).
 2. Add a line for it in `tools/media.config.json`.
-3. Run `npm run media`. It makes the high-contrast black and white version the brand book asks for. Clips need ffmpeg: set `FFMPEG_PATH` or have `ffmpeg` on your PATH. The original clips are too large for git; on a new machine, `node tools/fetch-media.mjs` downloads them from the addresses in that file.
+3. Run `npm run media`. It makes the high-contrast black and white master the brand book asks for (used for search results and sharing) and a colour master; the page shows the colour one through a black and white filter until someone points at it. A still can come straight from a clip: give it `frameOf` with the clip, the second and the crop. Clips need ffmpeg: set `FFMPEG_PATH` or have `ffmpeg` on your PATH. The original clips are too large for git; on a new machine, `node tools/fetch-media.mjs` downloads them from the addresses in that file.
 4. Name the photo by its id in the content file, with alt text that says what is in it.
 
 Only real photographs of real work, with written permission from every person and client site in them. No stock photos and no generated images.
+
+### Motion
+
+Pages cross-fade, heroes rise in, blocks rise into place as they scroll in and fade away near the header, photographs scan in and turn to colour on hover, diagrams draw their traces. It is all in `src/styles/motion.css` (timings are tokens in `src/styles/tokens.css`) and `src/scripts/motion.ts`. To keep any block still, give it `data-no-reveal`. Reduced motion stops all of it, and without JavaScript nothing is hidden.
 
 ## Check it
 
@@ -84,7 +88,7 @@ Runs every automated gate against the production build:
 | Copy lint: banned words, dashes, exclamation marks, name spelling, placeholders, sentence case | `npm run check:copy` |
 | Internal links and anchors | `npm run check:links` |
 | Lime share under 10% on every page, at 1440 and 390 px | `npm run check:lime` |
-| axe on every page, the gate (all 16 combinations), keyboard, reduced motion, no JavaScript, forms, header action swap, one lime button per screen, the big hat's rules, 48 px targets, layout at six widths, redirects, CSP | `npm run check:e2e` |
+| axe on every page, the gate (all 16 combinations), keyboard, reduced motion, no JavaScript, forms, header action swap, one lime button per screen, the big hat's rules, 48 px targets, layout at six widths, redirects, CSP, the scroll motion (only unseen blocks wait, all arrive, nothing hidden without JavaScript or with reduced motion, lime never faded), colour on hover and on touch screens | `npm run check:e2e` |
 | Lighthouse, mobile and desktop | `npm run check:lighthouse` |
 
 Results are written to `reports/`. Launch readiness is separate:

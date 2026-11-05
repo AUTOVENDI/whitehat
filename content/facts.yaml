@@ -186,6 +186,21 @@ quotes: []
 
 # Facts about each project that only WhiteHat or its client can supply.
 projects:
+  skylock:
+    # SKYLOCK is defence work, on the public site at the owner's request (5 Nov
+    # 2026). The page does not name who it was built for. Set true once they
+    # agree in writing to it being shown.
+    publishPermission: false
+    # Set true once an export control adviser confirms the page, the stills and
+    # the clip can be published (UK Strategic Export Control Lists).
+    exportCleared: false
+    # What computer runs the detector and the console, and is the STM32 the
+    # control hardware that turns the gimbal, as the page says? Once filled,
+    # this appears in the spec plate as Computing.
+    computing: null
+    year: null
+    result: null
+    tested: null
   quality-inspection-platform:
     # The client agrees to be described (sector, country) and, separately,
     # to the dashboard recording being published.
@@ -249,6 +264,7 @@ projects:
 # The log: when each clip was recorded and what it showed.
 #   result: pass or fault, only against pass criteria agreed beforehand.
 log:
+  skylock-tracking: { date: null, conditions: null, result: null }
   # Conditions for the corridor run should say whether it drove itself or was
   # driven from the phone in the person's hand. Until then it says "navigating".
   autovendi-corridor: { date: null, conditions: null, result: null }
@@ -268,6 +284,10 @@ media:
 # Written permission for people and places in photographs and clips.
 # Set true once you hold it in writing.
 permissions:
+  # The SKYLOCK stills and clip come from WhiteHat's own recording, published
+  # on the current site. The outdoor shots show a garden and buildings.
+  skylock-console: { people: none, place: null }
+  skylock-gimbal: { people: none, place: null }
   harp-front: { people: none, place: null }
   auto-vendi: { people: none, place: none }
   harp-demo: { people: false, place: null }

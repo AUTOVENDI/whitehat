@@ -21,7 +21,7 @@ const promised = commitments();
 const byId = Object.fromEntries(work.map((w) => [w.id, w]));
 const tested = await anyTested();
 const log = await allLog();
-const filmed = ['autovendi-delivery', 'harp-interaction'].map((id) => log.find((c) => c.id === id)!).filter(Boolean);
+const filmed = ['skylock-tracking', 'autovendi-delivery'].map((id) => log.find((c) => c.id === id)!).filter(Boolean);
 ---
 <BaseLayout
   title="Hardware, software, AI and growth"

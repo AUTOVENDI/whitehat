@@ -1,8 +1,11 @@
 // Photos and clip posters by id. Content files name a photo by its id
-// ("harp-front"); this finds the black and white master in src/assets.
+// ("harp-front"); this finds its masters in src/assets: the black and white
+// one for search results and sharing, and the colour one the page shows
+// through a black and white filter until hover (tools/media.mjs).
 import type { ImageMetadata } from 'astro';
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.jpg', { eager: true });
+const colours = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos-colour/*.jpg', { eager: true });
 const posters = import.meta.glob<{ default: ImageMetadata }>('/src/assets/posters/*.jpg', { eager: true });
 
 function byId(map: Record<string, { default: ImageMetadata }>, folder: string, id: string): ImageMetadata {
@@ -12,6 +15,7 @@ function byId(map: Record<string, { default: ImageMetadata }>, folder: string, i
 }
 
 export const photo = (id: string) => byId(photos, 'photos', id);
+export const photoColour = (id: string) => byId(colours, 'photos-colour', id);
 export const poster = (id: string) => byId(posters, 'posters', id);
 export const clipSrc = (id: string) => `/media/clips/${id}.mp4`;
 

@@ -24,7 +24,7 @@ build:
     text: Records that used to live on paper, moved into a system with sign-in, audit logs and exports to Excel and PDF.
   - title: IT and cloud
     text: Databases, authentication and hosting, with PostgreSQL and Supabase where they fit.
-evidence: [quality-inspection-platform, auto-vendi, scenescribe]
+evidence: [skylock, quality-inspection-platform, auto-vendi, scenescribe]
 connections:
   - to: A
     title: Software and hardware

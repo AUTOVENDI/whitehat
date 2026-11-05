@@ -191,6 +191,36 @@
   },
   {
     "area": "Projects",
+    "what": "skylock: a measured result with unit and condition",
+    "where": "projects.skylock.result"
+  },
+  {
+    "area": "Projects",
+    "what": "skylock: what was tested, how and where",
+    "where": "projects.skylock.tested"
+  },
+  {
+    "area": "Projects",
+    "what": "skylock: the year the work was done",
+    "where": "projects.skylock.year"
+  },
+  {
+    "area": "Projects",
+    "what": "skylock: what computer runs the detector and the console, and whether the STM32 is the control hardware that turns the gimbal",
+    "where": "projects.skylock.computing"
+  },
+  {
+    "area": "Permissions",
+    "what": "skylock: written agreement from whoever it was built for that it can be shown on the public site (the page does not name them)",
+    "where": "projects.skylock.publishPermission"
+  },
+  {
+    "area": "Legal review",
+    "what": "skylock: an export control adviser confirms the page, the stills and the clip can be published (UK Strategic Export Control Lists)",
+    "where": "projects.skylock.exportCleared"
+  },
+  {
+    "area": "Projects",
     "what": "quality-inspection-platform: a measured result with unit and condition",
     "where": "projects.quality-inspection-platform.result"
   },
@@ -321,6 +351,11 @@
   },
   {
     "area": "Log",
+    "what": "skylock-tracking: the date the clip was recorded",
+    "where": "log.skylock-tracking.date"
+  },
+  {
+    "area": "Log",
     "what": "autovendi-corridor: the date the clip was recorded",
     "where": "log.autovendi-corridor.date"
   },
@@ -363,6 +398,16 @@
     "area": "Media",
     "what": "Captions or transcripts for every clip, so the sound can be restored",
     "where": "media.clipCaptions"
+  },
+  {
+    "area": "Permissions",
+    "what": "skylock-console: is this a client or third-party site? If so, written permission",
+    "where": "permissions.skylock-console.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "skylock-gimbal: is this a client or third-party site? If so, written permission",
+    "where": "permissions.skylock-gimbal.place"
   },
   {
     "area": "Permissions",

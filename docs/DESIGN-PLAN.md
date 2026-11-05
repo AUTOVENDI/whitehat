@@ -280,7 +280,15 @@ Long reading on white under a short black hero with the hat. No band.
 
 ## 7. Motion
 
-One moment per page, 180 ms state changes, nothing under reduced motion.
+One moment per page, 180 ms state changes, nothing under reduced motion. Since 5 November 2026 the owner has asked for more ("scroll in, fade in, fade out and everything"), which overrides the brief's "avoid fade-and-slide on every section". The moments below stay; the rest is calm and the same everywhere (`src/styles/motion.css`):
+
+- Page heroes rise in on arrival, the hat switches on, and the hero drifts up and fades as the page scrolls on.
+- Pages cross-fade into each other.
+- Blocks rise into place as they scroll in, a few at a time in reading order, and fade and lift away as they near the header. Only blocks the reader has not reached are hidden, and only with JavaScript.
+- Photographs scan in from the left and settle from a slight zoom; large ones drift a little inside their frames. They rest in black and white and show their real colour on hover, on focus, and on phones while they cross the middle of the screen. Clips do the same, and stay in colour while they play.
+- Diagrams draw their traces after their plates rise in.
+- Lime never fades: lime buttons, the truth table and the band's text rise without fading.
+- Reduced motion stops all of it; colour still changes, at once.
 
 | Page | The moment |
 |---|---|
@@ -312,7 +320,7 @@ Read against `docs/research/02-category.md` (the Torq and Neoner Framer template
 | Floating dashboard cards over the hero | A template staple | The gate's switches sit on the panel like parts on a board; no card floats over the hat |
 | Lime underline on the active nav item | Lime as decoration | A 2 px white underline |
 | A lime-tinted photograph in the work section | Tinted photographs are banned | High-contrast black and white, untinted |
-| Fade-in on every section | Banned by the brief | One motion moment per page: the signals run into the hat |
+| Fade-in on every section | The brief said avoid it; the owner asked for it on 5 Nov 2026 | Long, soft rises with no bounce, only for what the reader has not reached, never on lime |
 | "Mission" in the studio copy | Defence voice | "What the name means": the white hard hat and the person accountable |
 | A bento grid of the four services | Identical card grids are banned | Four equal rows with the input letter, a pad and the truth table consequence |
 | Lime on the truth table's Y column | Lime on white as text | The one lit row is a lime fill holding black text, as the brief allows |

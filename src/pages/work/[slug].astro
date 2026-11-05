@@ -54,7 +54,7 @@ const leadImage = lead ? photo(lead.id).src : undefined;
       <div class="intro">
         <div class="intro__media">
           {lead ? (
-            <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 560px, 100vw" priority />
+            <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 560px, 100vw" priority drift />
           ) : d.diagram ? (
             <Board id={d.diagram} />
           ) : null}
@@ -90,8 +90,8 @@ const leadImage = lead ? photo(lead.id).src : undefined;
 
   {more.length > 0 && (
     <section class="band band--tight" data-theme="white" aria-label="More photographs">
-      <div class="wrap gallery">
-        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" crop={photo(p.id).height > photo(p.id).width ? '45' : undefined} sizes="(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw" />)}
+      <div class:list={['wrap', 'gallery', { 'gallery--one': more.length === 1 }]}>
+        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" crop={photo(p.id).height > photo(p.id).width ? '45' : undefined} sizes={more.length === 1 ? (photo(p.id).height > photo(p.id).width ? '(min-width: 600px) 480px, 100vw' : '(min-width: 1024px) 760px, 100vw') : '(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw'} />)}
       </div>
     </section>
   )}
@@ -177,6 +177,9 @@ const leadImage = lead ? photo(lead.id).src : undefined;
   .gallery { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1024px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* One extra photograph gets room, not a third of the row. */
+  @media (min-width: 600px) { .gallery--one { grid-template-columns: minmax(0, 760px); } }
+  .gallery--one :global(.photo--crop45) { max-width: 480px; }
 
   .filmhead { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
   .film { display: grid; gap: var(--space-6); }

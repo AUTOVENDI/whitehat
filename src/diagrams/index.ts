@@ -32,6 +32,28 @@ const node = (x: number, y: number, w: number, h: number, label: string, sub: st
 const down = (x: number, y1: number, y2: number): [number, number][] => [[x, y1], [x, y2]];
 
 export const diagrams: Record<string, Diagram> = {
+  skylock: {
+    title: 'How SKYLOCK fits together',
+    desc: 'The camera on the gimbal streams live video over RTSP to the ground control station. There a YOLO26 model, from Ultralytics and run through TensorRT, finds the drone in each frame, and a Kalman filter predicts where it is going. The STM32 control hardware turns the gimbal towards the prediction, which moves the camera, and the loop starts again. The operator console, a PySide6 desktop application, shows the live view and the tracking readouts and offers a joystick, pointer tracking and auto track.',
+    width: 440,
+    height: 322,
+    nodes: [
+      node(24, 0, 176, 66, 'Gimbal camera', ['Live video', 'over RTSP']),
+      node(240, 0, 200, 66, 'Operator console', ['PySide6: joystick,', 'pointer, auto track']),
+      node(24, 116, 416, 66, 'Ground control station', ['YOLO26 on TensorRT finds the drone,', 'a Kalman filter predicts its path'], { core: true }),
+      node(24, 236, 176, 82, 'Control hardware', ['STM32: turns', 'the gimbal to', 'the prediction']),
+      node(240, 236, 200, 66, 'Console readouts', ['Detection score,', 'tracking error']),
+    ],
+    wires: [
+      { points: down(112, 66, 116) },
+      { points: down(340, 66, 116), label: { x: 352, y: 96, text: 'mode, steering' } },
+      { points: down(112, 182, 236) },
+      { points: down(340, 182, 236) },
+      { points: [[24, 277], [8, 277], [8, 33], [24, 33]], label: { x: 14, y: 96, text: 'loop' } },
+    ],
+    caption: 'Drawn from the project descriptions and what the console shows on screen.',
+  },
+
   'quality-platform': {
     title: 'How the quality inspection platform fits together',
     desc: 'Inspection on the floor feeds a web app built in React and TypeScript. The web app talks to an API in Node.js and Express, with secure sign-in and audit logs, which stores records in PostgreSQL with Supabase. From the API come the managers\' dashboards, the admin portal for teams, bag models, shifts and QR codes, and reports exported to Excel and PDF.',

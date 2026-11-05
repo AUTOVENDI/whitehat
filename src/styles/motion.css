@@ -1,0 +1,179 @@
+/* Motion, as the owner asked on 5 Nov 2026.
+   - Photographs and clips rest in black and white and show their real colour
+     on hover, on focus, while a clip plays, and on phones while they cross
+     the middle of the screen.
+   - Pages cross-fade into each other.
+   - Page heroes rise in on arrival, the hat switches on, and the hero drifts
+     up and fades as the page scrolls on. The gate heroes (home, services)
+     keep their own intro and nothing else.
+   - Content rises into place as it scrolls in and fades and lifts away as
+     it nears the header. Photographs and clips scan in from the left; diagrams draw
+     their traces; the lime band switches on from the left.
+   All of it is decoration on a page that is complete without it. With
+   JavaScript off nothing is hidden; with reduced motion nothing moves and
+   the colour still changes, at once. State changes stay at 180 ms
+   (tokens.css). Lime is never faded, only wiped in, so it is never seen
+   through. The script half is src/scripts/motion.ts. */
+
+/* ---- Colour on hover ---------------------------------------------------- */
+
+[data-tone='photo'] img {
+  filter: var(--tone-photo);
+  transition: filter var(--tone-time) var(--ease-out), scale var(--zoom-time) var(--ease-out);
+}
+[data-tone='clip'] video {
+  filter: var(--tone-clip);
+  transition: filter var(--tone-time) var(--ease-out);
+}
+@media (hover: hover) {
+  [data-tone='photo']:hover img,
+  [data-tone-group]:hover [data-tone='photo'] img { filter: var(--tone-photo-live); }
+  [data-tone='clip']:hover video { filter: var(--tone-clip-live); }
+}
+[data-tone='photo'].is-lit img,
+[data-tone-group]:focus-within [data-tone='photo'] img { filter: var(--tone-photo-live); }
+[data-tone='clip'].is-lit video,
+[data-tone='clip'].is-playing video,
+[data-tone='clip']:focus-within video { filter: var(--tone-clip-live); }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  [data-tone='photo']:hover img,
+  [data-tone-group]:hover [data-tone='photo'] img { scale: var(--zoom); }
+}
+
+/* ---- Small state changes ---------------------------------------------- */
+
+a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: color var(--state-time) var(--state-ease), translate var(--state-time) var(--state-ease); }
+  .btn:active { translate: 0 1px; }
+}
+
+/* ---- Page to page ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+}
+::view-transition-old(root) { animation: 200ms var(--state-ease) both page-out; }
+::view-transition-new(root) { animation: 460ms var(--ease-out) both page-in; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: 0 16px; } }
+
+/* ---- Heroes ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .phero__copy > * { animation: rise-in var(--rise-time) var(--ease-out) both; }
+  .phero__copy > :nth-child(2) { animation-delay: 80ms; }
+  .phero__copy > :nth-child(3) { animation-delay: 160ms; }
+  .phero__copy > :nth-child(4) { animation-delay: 240ms; }
+  .phero__copy > :nth-child(n + 5) { animation-delay: 320ms; }
+  .phero__aside { animation: rise-in var(--rise-time) var(--ease-out) 240ms both; }
+  /* The heading and the lead rise without fading, so the largest text on
+     the page paints at once. Lime, and switches that can turn lime, rise
+     without fading too. */
+  .phero__copy > :is(h1, .lead),
+  .phero__copy > :is(.btn--action, [data-lime]),
+  .phero__copy > :has(.btn--action, [data-lime], .fswitch) { animation-name: rise-in-solid; }
+  /* The hat switches on: grey-600 to white, as Output Y goes to 1. */
+  .phero .bighat[data-lit='1'] .bighat__shape { animation: hat-on 520ms var(--state-ease) 420ms both; }
+}
+@keyframes rise-in { from { opacity: 0; translate: 0 var(--rise); } }
+@keyframes rise-in-solid { from { translate: 0 var(--rise); } }
+@keyframes hat-on { from { fill: var(--hat-off); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .phero { view-timeline: --phero block; }
+    .phero__grid { animation: hero-out linear both; animation-timeline: --phero; animation-range: exit 0% exit 80%; }
+    /* A hero holding lime drifts up without fading. */
+    .phero__grid:has(.btn--action, [data-lime], .fswitch) { animation-name: hero-drift; }
+    .phero .phero__hat { animation: hat-sink linear both; animation-timeline: --phero; animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes hero-out { to { opacity: 0; translate: 0 -48px; } }
+@keyframes hero-drift { to { translate: 0 -48px; } }
+@keyframes hat-sink { to { translate: 0 16%; } }
+
+/* ---- Scrolling in and out ---------------------------------------------- */
+/* The script marks blocks below the fold with .rv and adds .is-in as each
+   one scrolls into view, a few at a time in reading order. Short blocks
+   also get .fx, and .is-out once they have nearly reached the header, so
+   they fade and lift away; scrolling back brings them back. Plain opacity
+   and translate transitions, so the browser composites them off the main
+   thread. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rv, .fx {
+    transition:
+      opacity var(--rise-time) var(--ease-out) var(--rv-delay, 0ms),
+      translate var(--rise-time) var(--ease-out) var(--rv-delay, 0ms);
+  }
+  .rv:not(.is-in) { opacity: 0; translate: 0 var(--rise); }
+  .fx.is-out { opacity: 0; translate: 0 calc(var(--rise) * -0.5); }
+
+  /* Photographs and clips scan in from the left and settle from a slight
+     zoom. The picture inside is clipped, never the block itself: a block
+     clipped to nothing would never count as on screen. */
+  .rv--scan:not(.is-in), .rv--lift:not(.is-in), .rv--draw:not(.is-in) { opacity: 1; }
+  .rv--scan:not(.is-in), .rv--draw:not(.is-in) { translate: none; }
+  .rv--scan img, .rv--scan video {
+    transition:
+      filter var(--tone-time) var(--ease-out),
+      scale var(--zoom-time) var(--ease-out),
+      clip-path var(--scan-time) var(--ease-out) var(--rv-delay, 0ms);
+  }
+  .rv--scan.is-in img, .rv--scan.is-in video { clip-path: inset(0 0 0 0); }
+  .rv--scan:not(.is-in) img, .rv--scan:not(.is-in) video { clip-path: inset(0 100% 0 0); }
+  .rv--scan:not(.is-in) img { scale: 1.12; }
+  .rv--scan figcaption { transition: opacity var(--rise-time) var(--ease-out) calc(var(--rv-delay, 0ms) + 300ms); }
+  .rv--scan:not(.is-in) figcaption { opacity: 0; }
+  /* The grey loading ground waits until the scan has passed. */
+  .rv--scan .photo__frame { transition: background-color 0s linear calc(var(--scan-time) + var(--rv-delay, 0ms)); }
+  .rv--scan:not(.is-in) .photo__frame { background-color: transparent; }
+
+  /* Lime, and the truth table with its lit row, rise without fading, so
+     lime is never seen through. */
+  .rv--lift { transition: translate var(--rise-time) var(--ease-out) var(--rv-delay, 0ms); }
+
+  /* Diagrams: the plates rise one after another, then the traces draw. */
+  .rv--draw .board__node { transition: opacity 500ms var(--ease-out), translate 700ms var(--ease-out); }
+  .rv--draw:not(.is-in) .board__node { opacity: 0; translate: 0 12px; }
+  .rv--draw .board__node:nth-of-type(3) { transition-delay: 70ms; }
+  .rv--draw .board__node:nth-of-type(4) { transition-delay: 140ms; }
+  .rv--draw .board__node:nth-of-type(5) { transition-delay: 210ms; }
+  .rv--draw .board__node:nth-of-type(6) { transition-delay: 280ms; }
+  .rv--draw .board__node:nth-of-type(7) { transition-delay: 350ms; }
+  .rv--draw .board__node:nth-of-type(n + 8) { transition-delay: 420ms; }
+  .rv--draw .board__wire { stroke-dasharray: 1; transition: stroke-dashoffset 1100ms var(--ease-out) 380ms; }
+  .rv--draw:not(.is-in) .board__wire { stroke-dashoffset: 1; }
+  .rv--draw .board__wlabel { transition: opacity 400ms var(--ease-out) 1000ms; }
+  .rv--draw:not(.is-in) .board__wlabel { opacity: 0; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Large photographs drift a little inside their frames. */
+    .photo--drift .photo__frame { view-timeline: --frame block; }
+    .photo--drift img { scale: 1.08; animation: drift linear both; animation-timeline: --frame; animation-range: cover; }
+    @media (hover: hover) {
+      .photo--drift:hover img,
+      [data-tone-group]:hover .photo--drift img { scale: calc(1.08 * var(--zoom)); }
+    }
+  }
+}
+@keyframes drift { from { translate: 0 -3%; } to { translate: 0 3%; } }
+
+/* ---- Print: everything in place, nothing moving ------------------------- */
+
+@media print {
+  .rv, .fx, .phero__grid, .phero__copy > *, .phero__aside, .phero__hat {
+    opacity: 1 !important;
+    translate: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .rv--draw .board__node, .rv--draw .board__wlabel { opacity: 1 !important; translate: none !important; }
+  .rv--draw .board__wire { stroke-dashoffset: 0 !important; }
+  [data-tone] img, [data-tone] video { scale: none !important; translate: none !important; animation: none !important; }
+}

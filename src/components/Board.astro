@@ -49,7 +49,7 @@ const descId = `board-${id}-desc`;
     <g class="board__wires">
       {d.wires.map((w) => (
         <g>
-          <path d={wirePath(w.points)} class="board__wire" />
+          <path d={wirePath(w.points)} class="board__wire" pathLength="1" />
           {w.label && (
             <text x={w.label.x} y={w.label.y} class="board__wlabel" text-anchor={w.label.anchor ?? 'start'}>{w.label.text}</text>
           )}

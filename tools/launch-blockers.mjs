@@ -71,7 +71,7 @@ Stop and agree each of these before doing it: they cost money or change DNS.
 | Privacy notice and website terms: review the drafts on the site. | Data protection specialist and company lawyer |
 | Pakistan Companies Act 2017 section 22 and any Pakistan Engineering Council rules on advertising engineering services. | Pakistani corporate lawyer |
 | EU AI Act wording for every robot vision feature, before any EU marketing. | EU AI regulatory lawyer |
-| UK export controls: every defence-related item before it goes into the capability statement. | Export control adviser |
+| UK export controls: the SKYLOCK case study, its stills and its clip, and every defence-related item before it goes into the capability statement. | Export control adviser |
 | Trademark clearance for the word mark and the hat in Pakistan, the UK, the US and the EU (brand book, Logo). | Trademark attorney |
 
 ### Media
@@ -88,7 +88,7 @@ Stop and agree each of these before doing it: they cost money or change DNS.
 |---|---|
 | Publish typical durations and price bands? | Research (03): pricing is the top reason engineers make contact. A business choice. |
 | Block AI training crawlers in \`robots.txt\`? | Search and assistant fetchers are allowed today; training crawlers are a separate choice. |
-| Founders' personal LinkedIn posts about defence work. | Research (03): assistants currently describe the studio from a defence post, against the brand book's commercial-only public channels. |
+| SKYLOCK as the lead project. | The owner asked on 5 Nov 2026 for SKYLOCK on the site and first. The brand book kept defence work to the capability statement, and research (03) found assistants already describe the studio from a defence post. The page shows only the tracking system: its exhibition film, v1 clip and both portfolio posters stay off because they show the automated gun. Confirm this is the position you want buyers and assistants to take away. |
 | External profiles: LinkedIn company page, Clutch, Google Business Profile per staffed office, GitHub, YouTube for the log. | Research (03): buyers and assistants check them; the same name, descriptor and logo everywhere. |
 | Certifications: Cyber Essentials first for UK work, ISO 9001 if Pakistani tenders matter, ISO 27001 when a client asks. | Research (03). State plainly what is not held. |
 `;

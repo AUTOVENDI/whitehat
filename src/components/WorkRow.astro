@@ -1,6 +1,7 @@
 ---
 // One project as a row: its real photograph (or, where none can be shown,
-// its system diagram), what it does, and its spec plate.
+// its system diagram), what it does, and its spec plate. Pointing anywhere on
+// the row brings the photograph into colour (data-tone-group).
 import Photo from './Photo.astro';
 import Board from './Board.astro';
 import SpecPlate from './SpecPlate.astro';
@@ -19,10 +20,10 @@ const d = work.data;
 const lead = d.photos[0];
 const href = `/work/${work.id}/`;
 ---
-<article class:list={['wrow', { 'wrow--flip': flip }]} id={d.anchors[0]} aria-labelledby={`wrow-${work.id}`}>
+<article class:list={['wrow', { 'wrow--flip': flip }]} id={d.anchors[0]} aria-labelledby={`wrow-${work.id}`} data-tone-group>
   <div class="wrow__media">
     {lead ? (
-      <Photo id={lead.id} alt={lead.alt} sizes="(min-width: 1024px) 560px, 100vw" crop={photo(lead.id).height > photo(lead.id).width ? '45' : undefined} />
+      <Photo id={lead.id} alt={lead.alt} sizes="(min-width: 1024px) 560px, 100vw" crop={photo(lead.id).height > photo(lead.id).width ? '45' : undefined} drift />
     ) : d.diagram ? (
       <Board id={d.diagram} />
     ) : null}

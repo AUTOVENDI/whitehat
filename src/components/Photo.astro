@@ -1,9 +1,13 @@
 ---
-// A real photograph, published in high-contrast black and white (brand book,
-// Imagery), with the pin 1 cut and a silkscreen caption. Never shown wider
-// than its source allows on a 2x screen, so nothing is upscaled.
+// A real photograph with the pin 1 cut and a silkscreen caption. It rests in
+// high-contrast black and white (brand book, Imagery) and shows its real
+// colour on hover or focus, and on phones while it crosses the middle of the
+// screen (owner's request, 5 Nov 2026; src/styles/motion.css). The page loads
+// one colour master and draws the black and white with a filter, so the
+// colour costs nothing extra. Never shown wider than its source allows on a
+// 2x screen, so nothing is upscaled.
 import { Picture } from 'astro:assets';
-import { photo } from '../lib/media';
+import { photoColour } from '../lib/media';
 
 interface Props {
   id: string;
@@ -15,35 +19,40 @@ interface Props {
   priority?: boolean;
   /** Crop tall photographs to 4:5 (brand book: crop tight). */
   crop?: '45';
+  /** Large photographs drift a little inside their frame as the page scrolls. */
+  drift?: boolean;
   class?: string;
 }
-const { id, alt, caption, sizes = '(min-width: 1024px) 50vw, 100vw', cut = 'l', priority = false, crop, class: className } = Astro.props;
-const img = photo(id);
+const { id, alt, caption, sizes = '(min-width: 1024px) 50vw, 100vw', cut = 'l', priority = false, crop, drift = false, class: className } = Astro.props;
+const img = photoColour(id);
 const candidates = [360, 480, 640, 800, 960, 1200, 1600].filter((w) => w < img.width);
 const widths = [...candidates, img.width];
 // Never show a photograph much wider than its source: small sources stay small.
 const sizeClass = img.width <= 600 ? 'photo--s' : img.width <= 1100 ? 'photo--m' : 'photo--l';
 ---
-<figure class:list={['photo', sizeClass, crop && 'photo--crop45', className]}>
-  <Picture
-    src={img}
-    alt={alt}
-    widths={widths}
-    sizes={sizes}
-    formats={['avif', 'webp']}
-    fallbackFormat="jpg"
-    quality={72}
-    class:list={['photo__img', cut !== 'none' && `cut-${cut}`]}
-    loading={priority ? 'eager' : 'lazy'}
-    fetchpriority={priority ? 'high' : undefined}
-    decoding="async"
-  />
+<figure class:list={['photo', sizeClass, crop && 'photo--crop45', drift && 'photo--drift', className]} data-tone="photo">
+  <div class:list={['photo__frame', cut !== 'none' && `cut-${cut}`]}>
+    <Picture
+      src={img}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      quality={72}
+      class="photo__img"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding="async"
+    />
+  </div>
   {caption && <figcaption class="legend-small photo__cap">{caption}</figcaption>}
 </figure>
 
 <style>
   .photo { display: grid; gap: var(--space-2); }
-  .photo :global(img) { width: 100%; height: auto; background: var(--grey-100); }
+  .photo__frame { overflow: hidden; background: var(--grey-100); }
+  .photo :global(img) { width: 100%; height: auto; }
   .photo__cap { color: var(--ink-soft); }
   .photo--s { max-width: 380px; }
   .photo--m { max-width: 640px; }

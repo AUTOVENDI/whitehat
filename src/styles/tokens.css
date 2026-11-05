@@ -57,6 +57,23 @@
   /* Motion (brand book, System rules): 180 ms state changes, no bounce */
   --state-time: 180ms;
   --state-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Scroll and page motion (owner's request, 5 Nov 2026, src/styles/motion.css).
+     Long, soft settles with no overshoot. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rise-time: 900ms;
+  --scan-time: 1100ms;
+  --rise: 32px;
+  /* Photographs and clips rest in black and white and show their real
+     colour on hover, focus or play. The rest filters match tools/media.mjs:
+     photos at 1.18 contrast, clips at 1.15. Not colours: they only remove
+     or keep the photograph's own. */
+  --tone-photo: grayscale(1) contrast(1.18);
+  --tone-photo-live: grayscale(0) contrast(1.02);
+  --tone-clip: grayscale(1) contrast(1.15) brightness(1.01);
+  --tone-clip-live: grayscale(0) contrast(1) brightness(1);
+  --tone-time: 700ms;
+  --zoom: 1.045;
+  --zoom-time: 1200ms;
 
   /* Layout: 12 columns, space-6 gutters, space-9 between sections */
   --page-gutter: clamp(16px, 4.57vw - 1.8px, 64px);

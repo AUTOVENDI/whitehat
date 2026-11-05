@@ -4,18 +4,18 @@ The evidence for every gate in brief section 9, run against the production build
 
 ## Result
 
-Every automated gate passes on all 29 pages. Launch is blocked only by facts, confirmations, permissions and reviews that WhiteHat has to supply: `npm run check:launch` lists them, and `LAUNCH-BLOCKERS.md` says who supplies each one and where it goes.
+Every automated gate passes on all 30 pages. Launch is blocked only by facts, confirmations, permissions and reviews that WhiteHat has to supply: `npm run check:launch` lists them, and `LAUNCH-BLOCKERS.md` says who supplies each one and where it goes.
 
 | Gate | Pass means (brief section 9) | Result | Evidence |
 |---|---|---|---|
-| Build | Clean production build, no console errors | Pass. 29 pages, 29 Open Graph images, 0 type errors (`astro check`), 0 console errors on any page | `npm run build`, `tests/site.spec.ts` |
-| Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 29 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
+| Build | Clean production build, no console errors | Pass. 30 pages, 30 Open Graph images, 0 type errors (`astro check`), 0 console errors on any page | `npm run build`, `tests/site.spec.ts` |
+| Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 30 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
-| Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 29 pages at 1440 and 390 px. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 169 Playwright tests, listed below | `reports/e2e.json` |
+| Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 30 pages at 1440 and 390 px. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 181 Playwright tests, listed below | `reports/e2e.json` |
 | Lighthouse | Mobile and desktop, home and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0 everywhere | `reports/lighthouse.json` |
-| Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 29 pages at all six widths. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
-| Links | No broken internal links or anchors | Pass. Every internal reference resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
+| Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 30 pages at all six widths. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
+| Links | No broken internal links or anchors | Pass. Every one of 2,233 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
 | Visual | Every page at 390 and 1440 px, looked at, weak things fixed | Done. Screenshots in `docs/qa/screens/`; what was fixed is listed below | This report |
 | Comparison | The home page beside the five best sites, honest weaknesses, then fixes | Done, below | `docs/qa/comparison-home.jpg` |
 | Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Two reviews found 23 gaps between them; each was checked, fixed, and every gate run again | This report |
@@ -26,7 +26,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 3.58% | 3.09% |
+| `/` | 3.13% | 2.95% |
 | `/404.html` | 0.35% | 0.84% |
 | `/accessibility/` | 0.20% | 0.00% |
 | `/capability-statement/` | 0.61% | 0.89% |
@@ -36,27 +36,28 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/handover-checklist/` | 6.01% | 4.77% |
 | `/how-we-work/` | 6.89% | 6.42% |
 | `/input-check/` | 0.84% | 1.10% |
-| `/log/` | 3.50% | 3.11% |
+| `/log/` | 3.13% | 2.89% |
 | `/privacy/` | 0.15% | 0.00% |
 | `/procurement/` | 8.02% | 6.89% |
-| `/services/` | 7.35% | 5.54% |
-| `/services/ai/` | 4.85% | 3.85% |
+| `/services/` | 7.35% | 5.51% |
+| `/services/ai/` | 4.83% | 3.67% |
 | `/services/growth/` | 5.19% | 4.52% |
-| `/services/hardware/` | 4.48% | 3.28% |
-| `/services/software/` | 4.96% | 3.96% |
+| `/services/hardware/` | 4.21% | 3.15% |
+| `/services/software/` | 4.61% | 3.77% |
 | `/studio/` | 7.53% | 6.30% |
 | `/style-guide/` | 7.43% | 5.99% |
 | `/terms/` | 0.20% | 0.00% |
-| `/work/` | 3.21% | 2.37% |
+| `/work/` | 2.81% | 2.25% |
 | `/work/auto-vendi/` | 4.39% | 3.40% |
 | `/work/bovine-sense/` | 6.30% | 5.55% |
 | `/work/harp/` | 4.22% | 2.94% |
 | `/work/quality-inspection-platform/` | 6.33% | 5.44% |
-| `/work/reflex/` | 5.12% | 4.39% |
+| `/work/reflex/` | 5.03% | 4.39% |
 | `/work/scenescribe/` | 4.71% | 3.87% |
+| `/work/skylock/` | 4.45% | 4.20% |
 | `/work/tree-planting-robot/` | 4.86% | 4.16% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 8.02% (1440 px), because it is short while its facts are missing; it falls as they arrive. Across every page and both widths, weighted by page length, 42.4% of the pixels are black, 44.9% white and 3.9% lime; the rest are greys and photographs. The brief asks for about 90% black and white, split roughly evenly, and treats 10% lime as a ceiling.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 8.02% (1440 px), because it is short while its facts are missing; it falls as they arrive. Across every page and both widths, weighted by page length, 42.0% of the pixels are black, 45.2% white and 3.9% lime; the rest are greys and photographs. The brief asks for about 90% black and white, split roughly evenly, and treats 10% lime as a ceiling.
 
 ## Lime and the black and white build
 
@@ -83,17 +84,19 @@ What lime adds: the primary action is unmistakable, and only one shows per scree
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 99 | 100 | 100 | 100 | 1.7 s | 0 ms | 0 |
+| `/` | mobile | 98 | 100 | 100 | 100 | 1.8 s | 0 ms | 0 |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
 | `/work/harp/` | mobile | 100 | 100 | 100 | 100 | 1.5 s | 0 ms | 0 |
-| `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0 |
+| `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
 
 ## Behaviour tests
 
 Playwright runs against the production build, served the way a static host serves it (`tools/serve.mjs`):
 
 - **Gate:** all 16 switch combinations, checking each switch's `aria-pressed`, its number and word, the output Y, the missing-input message, the consequence, the hat's lit state and the matching truth table row (or the live sixth row). The output is a polite live region. Keyboard: focus, Space, Enter, Tab order and accessible names. Every input has a trace, routed into the speed lines at 1440 px.
-- **Motion:** with motion, the intro runs and ends with the hat lit; with reduced motion there is no intro and the final state shows at once. On How we work the trace through the steps draws once when it comes into view; under reduced motion it is simply there.
+- **Motion:** with motion, the gate's intro runs and ends with the hat lit; with reduced motion there is no intro and the final state shows at once. On How we work the trace through the steps draws once when it comes into view; under reduced motion it is simply there. On a case study only blocks below the fold wait at arrival, none that is on screen, and every one arrives as the page is scrolled; diagrams draw their traces as they arrive. With JavaScript off, and with reduced motion on four pages, nothing waits at all.
+- **Lime is never seen through:** on six pages (home, studio, work, SKYLOCK, a service page and the 404), at 1440 and 390 px, on arrival and at every 350 px of scroll, the opacity of every lime element on screen, multiplied up through all its ancestors, is 1.
+- **Colour:** photographs and clips rest in black and white and show their colour on hover; a work row colours its photograph from anywhere on the row; on a touch screen a photograph shows its colour while it crosses the middle of the screen and goes back to black and white when it leaves.
 - **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, exactly one big hat, low on a black panel, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
 - **Service pages:** one switch for the page's own input, the other three as links; switching it off shows that input's consequence.
 - **Without JavaScript:** the hero reads, the gate shows its on state and a note, the truth table's all-on row is lit; the contact form posts and the server redirects to the thank-you page; when the server cannot accept a form it answers with the form again, filled in, and fixing the one field sends the brief with everything else as typed.
@@ -132,8 +135,16 @@ Every page was screenshotted at 1440 and 390 px and looked at. What looked weak,
 | The home hat stopped growing at 880 px, so on a 2560 px screen it spanned under a third of the panel | It grows with the screen |
 | Breadcrumb links reached 48 px only by running under the separator, so part of each link was covered | The separator sits inside the link, and the target test now fails any target that something else covers |
 | Clip descriptions, case study photos and diagrams were checked against each other and the sources, page by page | Copy corrected where it said more than the sources (see the first review, item 4) |
+| SKYLOCK's footage, frame by frame: the portfolio's exhibition film, v1 clip and posters show the automated gun, its fire specifications and other organisations' logos | Not used. The case study is built from WhiteHat's own tracking recording, which shows only the console and the camera gimbal |
+| A person in uniform walks through the camera view in the tracking recording | The clip starts after it, at 0:26 |
+| With motion on, SKYLOCK's lead photograph never arrived: Chrome's IntersectionObserver counts a block's own clip-path, so a block clipped to nothing is never on screen | The scan clips the picture inside the block; a test scrolls the page and requires every waiting block to arrive |
+| During the scan the grey loading ground showed beside the picture | It waits until the scan has passed |
+| SKYLOCK's one extra photograph sat in a third of the gallery row | A single extra photograph gets 760 px, or 480 px when it is portrait |
+| Heroes holding lime (home, studio, work's filter, the 404) faded it as they rose in and as they scrolled away | They rise and drift without fading; the lime test above covers it |
+| An arrow added to "Read the case study" on hover | Removed: the brief's avoid list rules out arrows on actions, and the owner did not ask for them |
+| Lighthouse on the first motion build: home mobile 93 (Total Blocking Time 270 ms), HARP mobile 93 (LCP 3.2 s, the header logo, because the fading heading did not count) | The fade away moved from a main-thread custom-property animation to observers and composited transitions; the setup reads no layout and waits for idle; the hero heading and lead rise without fading. Home mobile 98 and HARP 100 after |
 
-Screenshots: `docs/qa/screens/<page>-1440.jpg` and `<page>-390.jpg` for all 29 pages.
+Screenshots: `docs/qa/screens/<page>-1440.jpg` and `<page>-390.jpg` for all 30 pages.
 
 ## Comparison with the five best sites
 
@@ -202,6 +213,9 @@ It could not check the live source sites (it had no external access, so it used 
 ## Known limits
 
 - The clips are muted until captions exist; each has a full text description.
+- The hero and photograph drift use CSS scroll-driven animations, which Chrome, Edge and Safari 26 have and Firefox does not yet; Firefox shows everything else, the reveal, the fade away and the colour on hover included.
+- The test browser cannot play H.264, so "a clip stays in colour while it plays, and returns to black and white when paused" was checked once in Microsoft Edge, which can, rather than in the test suite.
+- The page's black and white is a CSS filter over the colour photograph. A browser with CSS turned off shows colour.
 - Real email sending is not exercised: there are no provider credentials yet. The forms are tested end to end against a local outbox, and the endpoint's Resend, Postmark and Cloudflare paths wait for their keys. Send one real brief with and without JavaScript after deploying.
 - The procurement record, the footer legal line and parts of the privacy notice wait on facts and specialist review.
 - Lighthouse and axe are automated. They catch a large share of problems, not all. The keyboard and visual checks above were done by test and by eye; a pass with a screen reader by a regular screen reader user is recommended before launch.

@@ -215,7 +215,129 @@ for (const path of pages) {
   });
 }
 
-test.describe('how we work: the one motion moment', () => {
+// Motion (owner's request, 5 Nov 2026): blocks rise in as they scroll into
+// view, photographs and clips turn to colour on hover. Decoration only:
+// nothing on screen at arrival is hidden, nothing waits with reduced motion
+// or without JavaScript, and lime is never seen through.
+test.describe('motion, with motion allowed', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('only blocks below the fold wait, and every one arrives as it scrolls in', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/work/skylock/', { waitUntil: 'networkidle' });
+    const arrival = await page.evaluate(() => {
+      const waiting = Array.from(document.querySelectorAll('.rv:not(.is-in)'));
+      return {
+        waiting: waiting.length,
+        onScreen: waiting.filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.92).length,
+        limeSeeThrough: Array.from(document.querySelectorAll('.btn--action, [data-theme="lime"]')).filter((el) => getComputedStyle(el).opacity !== '1').length,
+      };
+    });
+    expect(arrival.waiting).toBeGreaterThan(5);
+    expect(arrival.onScreen, 'a block on screen at arrival was hidden').toBe(0);
+    expect(arrival.limeSeeThrough, 'lime faded').toBe(0);
+    const height = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y < height; y += 500) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(60);
+    }
+    await expect.poll(() => page.evaluate(() => document.querySelectorAll('.rv:not(.is-in)').length)).toBe(0);
+  });
+
+  test('lime is never seen through, not even through a fading parent', async ({ page }) => {
+    const seeThrough = () => page.evaluate(() => {
+      const out: string[] = [];
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>('main .btn--action, main [data-lime], header .btn--action'))) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || r.bottom < 0 || r.top > window.innerHeight) continue;
+        let o = 1;
+        for (let n: HTMLElement | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
+        if (o < 0.999) out.push(`${(el.textContent || el.className).trim().slice(0, 30)} at ${o.toFixed(2)}`);
+      }
+      return out;
+    });
+    for (const path of ['/', '/studio/', '/work/', '/work/skylock/', '/services/hardware/', '/no-such-page/']) {
+      for (const width of [1440, 390]) {
+        await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+        await page.goto(path, { waitUntil: 'commit' });
+        await page.waitForLoadState('domcontentloaded');
+        for (const wait of [50, 300, 900]) {
+          await page.waitForTimeout(wait);
+          expect(await seeThrough(), `${path} at ${width}, arrival`).toEqual([]);
+        }
+        const height = await page.evaluate(() => document.body.scrollHeight);
+        for (let y = 200; y < height; y += 350) {
+          await page.evaluate((top) => window.scrollTo(0, top), y);
+          await page.waitForTimeout(40);
+          expect(await seeThrough(), `${path} at ${width}, scrolled to ${y}`).toEqual([]);
+        }
+      }
+    }
+  });
+
+  test('diagrams draw their traces as they arrive', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/work/skylock/', { waitUntil: 'networkidle' });
+    const board = page.locator('.how__board .board');
+    await expect(board).toHaveClass(/rv--draw/);
+    const wire = board.locator('.board__wire').first();
+    await expect.poll(() => wire.evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset))).toBe(1);
+    await board.scrollIntoViewIfNeeded();
+    await expect.poll(() => wire.evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset)), { timeout: 5000 }).toBe(0);
+  });
+
+  test('with JavaScript off nothing is hidden', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto('/work/skylock/', { waitUntil: 'load' });
+    await expect(page.locator('.rv')).toHaveCount(0);
+    for (const sel of ['main h1', 'main h2', '.intro__media .photo', '.film .clip', '.band-cta']) {
+      await expect(page.locator(sel).first()).toHaveCSS('opacity', '1');
+    }
+    await expect(page.locator('.intro__media img')).toHaveCSS('clip-path', 'none');
+    await ctx.close();
+  });
+});
+
+test('with reduced motion nothing waits to appear', async ({ page }) => {
+  for (const path of ['/', '/work/', '/work/skylock/', '/log/']) {
+    await page.goto(path, { waitUntil: 'load' });
+    await expect(page.locator('.rv'), path).toHaveCount(0);
+  }
+});
+
+test('photographs and clips rest in black and white and show their colour on hover', async ({ page }) => {
+  await page.goto('/work/skylock/', { waitUntil: 'load' });
+  const img = page.locator('.intro__media img');
+  await expect(img).toHaveCSS('filter', /grayscale\(1\)/);
+  await img.hover();
+  await expect(img).toHaveCSS('filter', /grayscale\(0\)/);
+  const video = page.locator('.film video').first();
+  await expect(video).toHaveCSS('filter', /grayscale\(1\)/);
+  await video.hover();
+  await expect(video).toHaveCSS('filter', /grayscale\(0\)/);
+  // A work row brings its photograph into colour from anywhere on the row.
+  await page.goto('/work/', { waitUntil: 'load' });
+  const row = page.locator('.wrow').first();
+  await expect(row.locator('img')).toHaveCSS('filter', /grayscale\(1\)/);
+  await row.locator('.wrow__body h3').hover();
+  await expect(row.locator('img')).toHaveCSS('filter', /grayscale\(0\)/);
+});
+
+test('on touch screens a photograph shows its colour while it crosses the middle of the screen', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/work/skylock/', { waitUntil: 'load' });
+  const figure = page.locator('.intro__media .photo');
+  await figure.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await expect(figure).toHaveClass(/is-lit/);
+  await expect(figure.locator('img')).toHaveCSS('filter', /grayscale\(0\)/);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(figure).not.toHaveClass(/is-lit/);
+  await ctx.close();
+});
+
+test.describe('how we work: the trace draws', () => {
   test.use({ reducedMotion: 'no-preference' });
   test('the trace draws once when it comes into view', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 700 });
@@ -250,7 +372,7 @@ test('phone menu opens, traps the page and closes with Escape', async ({ page })
 });
 
 test('old URLs redirect permanently', async ({ request }) => {
-  for (const [from, to] of [['/project_details.html', '/work/'], ['/index.html', '/']]) {
+  for (const [from, to] of [['/project_details.html', '/work/'], ['/index.html', '/'], ['/assets/SKYLOCK-CN0ACqkM.mp4', '/work/skylock/']]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect(res.status()).toBe(301);
     expect(res.headers()['location']).toBe(to);

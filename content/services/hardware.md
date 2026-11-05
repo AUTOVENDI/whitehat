@@ -29,7 +29,7 @@ build:
     text: Small connected devices and the records they feed. Bovine Sense is an ear tag prototype built around animal identity and temperature.
   - title: Mechanical design
     text: Frames, enclosures, mechanisms and printed parts. The ReFlex fingers are 3D-printed in TPU 95A and pulled closed by strings, like tendons.
-evidence: [harp, auto-vendi, reflex, scenescribe, bovine-sense, tree-planting-robot]
+evidence: [skylock, harp, auto-vendi, reflex, scenescribe, bovine-sense, tree-planting-robot]
 connections:
   - to: B
     title: Hardware and software

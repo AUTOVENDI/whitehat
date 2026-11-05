@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_NAME, accent } from '../lib/site';
@@ -100,6 +101,7 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <Footer />
     <script>
       import '../scripts/site';
+      import '../scripts/motion';
     </script>
   </body>
 </html>

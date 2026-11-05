@@ -85,5 +85,5 @@ const entries = log.map((c) => ({ clip: c, f: logFacts(c.id), project: byId[c.da
   .log__line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); color: var(--ink-soft); }
   .log__title { margin: 0; }
   .log__meta .pairs a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; margin-block: -14px; }
-  .log__clip { max-width: 360px; }
+  .log__clip:not(.clip--wide) { max-width: 360px; }
 </style>

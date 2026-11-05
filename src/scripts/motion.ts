@@ -1,0 +1,135 @@
+// Motion, the script half (owner's request, 5 Nov 2026). The styles, and the
+// reasons, are in src/styles/motion.css.
+//   - Clips stay in colour while they play.
+//   - On touch screens, which cannot hover, photographs and clips show their
+//     colour while they cross the middle of the screen.
+//   - Blocks below the fold rise into place as they scroll into view, a few
+//     at a time in reading order; short blocks fade and lift away as they near
+//     the header. Only blocks the reader has not seen yet are hidden, so nothing
+//     already on screen disappears, and without this script nothing is hidden.
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = window.matchMedia('(hover: none)').matches;
+const canObserve = 'IntersectionObserver' in window;
+
+// ---- Colour while a clip plays -------------------------------------------
+for (const video of Array.from(document.querySelectorAll<HTMLVideoElement>('[data-tone="clip"] video'))) {
+  const figure = video.closest('[data-tone]');
+  if (!figure) continue;
+  const set = () => figure.classList.toggle('is-playing', !video.paused && !video.ended);
+  for (const type of ['play', 'pause', 'ended']) video.addEventListener(type, set);
+}
+
+// ---- Colour on touch screens ---------------------------------------------
+if (touch && canObserve) {
+  const middle = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) e.target.classList.toggle('is-lit', e.isIntersecting);
+    },
+    { rootMargin: '-38% 0px -38% 0px' },
+  );
+  document.querySelectorAll('[data-tone]').forEach((el) => middle.observe(el));
+}
+
+// ---- Scrolling in and out ------------------------------------------------
+// Blocks, smallest first in meaning: a heading, a paragraph, a list item, a
+// plate, a photograph. A block inside another block moves with it.
+const BLOCKS = [
+  'h2', 'h3', 'h4', 'p', 'li', 'dl', 'table', 'figure', 'form', 'details', 'blockquote', 'pre', 'hr',
+  '.plate', '.cluster', '.btn', '.board', '.photo', '.clip',
+].join(', ');
+// Heroes have their own entrance, the how-we-work sequence draws its own
+// trace, and anything marked data-no-reveal stays put.
+const SKIP = '.phero, [data-gate], [data-seq], [data-no-reveal], .vh, noscript, [hidden]';
+// Lime fills, switches that can turn lime, and the truth table with its lit
+// row: never faded, so lime is never seen through.
+const LIME = '[data-lime], .btn--action, table, [aria-pressed], .fswitch';
+
+function variant(el: HTMLElement) {
+  if (el.matches('.board')) return 'rv--draw';
+  if (el.matches('.photo, .clip')) return 'rv--scan';
+  if (el.matches(LIME) || el.querySelector(LIME)) return 'rv--lift';
+  return '';
+}
+
+// Set up once the page has painted and the browser is idle: blocks below the
+// fold are off screen anyway, and the first paint never waits for this.
+function setUpReveal() {
+  const main = document.getElementById('main');
+  const blocks: HTMLElement[] = [];
+  if (main) {
+    for (const el of Array.from(main.querySelectorAll<HTMLElement>(BLOCKS))) {
+      if (el.closest(SKIP)) continue;
+      if (el.parentElement?.closest('[data-rv]')) continue; // moves with its block
+      el.dataset.rv = '';
+      blocks.push(el);
+    }
+  }
+
+  // Positions come from the observers, never from reading layout here, so
+  // nothing forces the browser to lay the page out while it loads. The
+  // header is 64 px tall, 80 px from 1024 px (BaseLayout, --header-h).
+  const headerH = window.matchMedia('(min-width: 1024px)').matches ? 80 : 64;
+  const kinds = new Map<HTMLElement, string>(blocks.map((el) => [el, variant(el)]));
+  const seen = new Set<Element>();
+
+  // Short, plain blocks fade and lift away once they have nearly reached the
+  // header, and come back when the page scrolls back to them.
+  const away = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const gone = !e.isIntersecting && e.rootBounds !== null && e.boundingClientRect.bottom <= e.rootBounds.top + 1;
+        e.target.classList.toggle('is-out', gone);
+      }
+    },
+    { rootMargin: `-${headerH + Math.round(window.innerHeight * 0.08)}px 0px 0px 0px`, threshold: 0 },
+  );
+  const fades = (el: HTMLElement, height: number) =>
+    !kinds.get(el) && !el.matches('form, details, [data-no-fade] *, [data-no-fade]') && !el.querySelector('input, textarea, select, video') && height < window.innerHeight * 0.4;
+
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      const arriving: { el: HTMLElement; top: number; left: number }[] = [];
+      for (const e of entries) {
+        const el = e.target as HTMLElement;
+        const r = e.boundingClientRect;
+        if (!seen.has(el)) {
+          // First report: decide once whether this block waits.
+          seen.add(el);
+          if (fades(el, r.height)) {
+            el.classList.add('fx');
+            away.observe(el);
+          }
+          // Hide only what the reader has not reached yet.
+          if (!e.isIntersecting && e.rootBounds !== null && r.top >= e.rootBounds.bottom) {
+            el.classList.add('rv');
+            const kind = kinds.get(el);
+            if (kind) el.classList.add(kind);
+            continue;
+          }
+          reveal.unobserve(el);
+          continue;
+        }
+        if (e.isIntersecting) arriving.push({ el, top: r.top, left: r.left });
+      }
+      // Arrivals cascade in reading order, a few at a time.
+      arriving.sort((a, b) => a.top - b.top || a.left - b.left);
+      arriving.forEach(({ el }, i) => {
+        reveal.unobserve(el);
+        const delay = Math.min(i, 5) * 90;
+        el.style.setProperty('--rv-delay', `${delay}ms`);
+        el.classList.add('is-in');
+        // Once it has arrived, its fade away should not wait for the cascade.
+        window.setTimeout(() => el.style.removeProperty('--rv-delay'), delay + 1200);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0 },
+  );
+  blocks.forEach((el) => reveal.observe(el));
+}
+
+if (!reduce && canObserve) {
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  if (idle) idle(setUpReveal, { timeout: 600 });
+  else window.setTimeout(setUpReveal, 200);
+}
