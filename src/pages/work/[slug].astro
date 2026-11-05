@@ -1,0 +1,185 @@
+---
+// A project page. Real facts only, a spec plate (sector, inputs, built with,
+// does, result), a true system diagram, the clips from the log, and what was
+// tested and how once known (brief section 6).
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecPlate from '../../components/SpecPlate.astro';
+import InputTag from '../../components/InputTag.astro';
+import Photo from '../../components/Photo.astro';
+import Board from '../../components/Board.astro';
+import Clip from '../../components/Clip.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import { ACTIONS } from '../../lib/site';
+import { allWork, allLog, specRows, workFacts, KIND_LABEL, type Work } from '../../lib/content';
+import { caseStudyLd } from '../../lib/seo';
+import { photo } from '../../lib/media';
+
+export async function getStaticPaths() {
+  const work = await allWork();
+  return work.map((w, i) => ({ params: { slug: w.id }, props: { work: w, next: work[(i + 1) % work.length] } }));
+}
+interface Props {
+  work: Work;
+  next: Work;
+}
+const { work, next } = Astro.props;
+const d = work.data;
+const f = workFacts(work);
+const { Content } = await render(work);
+const log = await allLog();
+const clips = d.clips.map((id) => log.find((c) => c.id === id)).filter((c) => c !== undefined);
+const [lead, ...more] = d.photos;
+const path = `/work/${work.id}/`;
+const site = Astro.site!;
+const leadImage = lead ? photo(lead.id).src : undefined;
+---
+<BaseLayout
+  title={d.seo.title}
+  description={d.seo.description}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: d.name, path }]}
+  jsonLd={[caseStudyLd(site, { name: d.title, description: d.summary, path, keywords: d.builtWith, image: leadImage })]}
+>
+  <PageHero
+    title={d.title}
+    lead={d.summary}
+    crumbs={[{ name: 'Work', path: '/work/' }, { name: d.name, path }]}
+  >
+    <p class="itagline"><InputTag inputs={d.inputs} /></p>
+    <SpecPlate slot="aside" rows={specRows(work)} title={KIND_LABEL[d.kind]} class="hero-plate" />
+  </PageHero>
+
+  <section class="band" data-theme="white" aria-labelledby="how-title">
+    <div class="wrap">
+      {lead && (
+        <div class="leadphoto">
+          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 720px, 100vw" priority />
+        </div>
+      )}
+      <div class="how">
+        <div class="how__text">
+          <h2 id="how-title" class="h1">How it works</h2>
+          <ol class="how__steps" role="list">
+            {d.how.map((h, i) => (
+              <li>
+                <span class="legend soft">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="h3">{h.title}</h3>
+                <p>{h.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        {d.diagram && (
+          <div class="how__board">
+            <Board id={d.diagram} />
+          </div>
+        )}
+      </div>
+      <div class="prose story">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="band band--tight" data-theme="white" aria-label="More photographs">
+      <div class="wrap gallery">
+        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" sizes="(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw" />)}
+      </div>
+    </section>
+  )}
+
+  {clips.length > 0 && (
+    <section class="band" data-theme="black" aria-labelledby="film-title">
+      <div class="wrap">
+        <div class="filmhead">
+          <h2 id="film-title" class="h1">On film</h2>
+          <p class="lead">Clips from the log. They have no sound; each one says what happens.</p>
+        </div>
+        <div class="film">
+          {clips.map((c) => <Clip id={c.id} title={c.data.title} shows={c.data.shows} duration={c.data.duration} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band" data-theme="white" aria-labelledby="tested-title">
+    <div class="wrap facts">
+      <div>
+        <h2 id="tested-title" class="h2">What was tested</h2>
+        {f.tested ? <p class="measure">{f.tested}</p> : <p class="measure soft">The test record for this project is not published yet. When it is, it will say what was tested, how, where and against which pass criteria.</p>}
+        {f.result && (<><h3 class="h3 facts__sub">Result</h3><p class="measure">{f.result}</p></>)}
+      </div>
+      <div>
+        <h2 class="h2">What we do not claim</h2>
+        <ul class="facts__list">
+          {d.notClaimed.map((n) => <li>{n}</li>)}
+        </ul>
+        {f.papers.length > 0 && (
+          <>
+            <h3 class="h3 facts__sub">Papers</h3>
+            <ul class="facts__list">
+              {f.papers.map((p) => <li>{p.url ? <a href={p.url}>{p.title}</a> : p.title}{p.authors ? `. ${p.authors}` : ''}</li>)}
+            </ul>
+          </>
+        )}
+        <h3 class="h3 facts__sub">Sources</h3>
+        <ul class="facts__list legend">
+          {d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="band band--tight next" data-theme="white" aria-label="Next project">
+    <div class="wrap next__inner">
+      <a class="next__link" href={`/work/${next.id}/`}>
+        <span class="legend soft">Next</span>
+        <span class="h3">{next.data.title}</span>
+      </a>
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+    </div>
+  </nav>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .itagline { margin-top: var(--space-2); }
+  .hero-plate { max-width: 520px; }
+
+  .leadphoto { max-width: 720px; margin-bottom: var(--space-9); }
+  .how { display: grid; gap: var(--space-8); align-items: start; }
+  @media (min-width: 1024px) { .how { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-6); } }
+  .how__steps { display: grid; gap: var(--space-5); margin: var(--space-6) 0 0; padding: 0; }
+  .how__steps li { display: grid; gap: var(--space-1); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .how__steps .h3 { margin: 0; }
+  .how__steps p { max-width: 34em; }
+  .story { margin-top: var(--space-9); }
+
+  .gallery { display: grid; gap: var(--space-6); }
+  @media (min-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .filmhead { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+  .film { display: grid; gap: var(--space-6); }
+  @media (min-width: 600px) { .film { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .film { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .facts { display: grid; gap: var(--space-8); }
+  @media (min-width: 1024px) { .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); } }
+  .facts .h2 { margin-bottom: var(--space-4); }
+  .facts__sub { margin: var(--space-6) 0 var(--space-3); }
+  .facts__list { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; max-width: 36em; }
+  .facts__list a { display: inline-block; padding-block: 12px; }
+
+  .next__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); border-top: 1px solid var(--line); padding-top: var(--space-6); }
+  .next__link { display: grid; gap: var(--space-1); text-decoration: none; }
+  .next__link .h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .next__link:hover .h3 { text-decoration-thickness: 2px; }
+
+  @media print {
+    .film, .next, .gallery { display: none; }
+  }
+</style>

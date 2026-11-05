@@ -1,0 +1,131 @@
+---
+// The style guide: every component on black, white and lime grounds.
+// Unlinked and noindexed (brief section 7).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpecPlate from '../components/SpecPlate.astro';
+import InputTag from '../components/InputTag.astro';
+import Icon from '../components/Icon.astro';
+import Steps from '../components/Steps.astro';
+import Board from '../components/Board.astro';
+import TruthTable from '../components/TruthTable.astro';
+import OfficePlate from '../components/OfficePlate.astro';
+import BigHat from '../components/BigHat.astro';
+import { office } from '../lib/facts';
+import type { IconName } from '../lib/icons';
+
+const colours = [
+  ['brand-black', '#000000'], ['brand-white', '#FFFFFF'], ['grey-900', '#1A1A1A'], ['grey-800', '#333333'],
+  ['grey-600', '#595959'], ['grey-400', '#8C8C8C'], ['grey-200', '#D4D4D4'], ['grey-100', '#EDEDED'],
+  ['lime', '#C6F432'], ['lime-hover', '#A9D61F'], ['on-lime', '#000000'],
+];
+const icons: IconName[] = ['chip', 'board', 'robot-arm', 'motor', 'sensor', 'production-line', 'code', 'phone-app', 'dashboard', 'cloud', 'workflow', 'vision', 'model', 'agent', 'edge', 'search', 'megaphone', 'content', 'analytics', 'design', 'test-log', 'handover', 'person', 'lock', 'check', 'close', 'fault', 'arrow-right', 'arrow-up-right', 'download', 'mail', 'phone', 'location', 'menu', 'plus', 'minus'];
+const grounds = ['black', 'white', 'lime'] as const;
+const sampleRows = [
+  { label: 'Sector', value: 'Assistive robotics' },
+  { label: 'Inputs', value: 'A hardware, C AI' },
+  { label: 'Built with', value: 'Raspberry Pi 5, SLAM' },
+  { label: 'Result', value: null },
+];
+---
+<BaseLayout title="Style guide" description="Components of the WhiteHat Design Studio website on black, white and lime grounds." noindex>
+  <section class="band" data-theme="black">
+    <div class="wrap sg">
+      <h1 class="display-l">Style guide</h1>
+      <p class="lead">Every component on its grounds. Lime only marks what is switched on or what to press. Unlinked and not indexed.</p>
+      <h2 class="h2">Colour tokens</h2>
+      <ul class="sg__swatches" role="list">
+        {colours.map(([name, hex]) => (
+          <li><span class:list={['sg__swatch', `sg__swatch--${name}`]}></span><span class="legend">{name}<br />{hex}</span></li>
+        ))}
+      </ul>
+      <h2 class="h2">Type</h2>
+      <p class="display-xl">For when it all has to work.</p>
+      <p class="display-l">Built to leave the lab.</p>
+      <p class="h1">Every input has to be true.</p>
+      <p class="h2">One team from circuit board to customer.</p>
+      <p class="h3">Quality inspection and production monitoring</p>
+      <p class="lead">We design hardware, software, AI and growth as one system.</p>
+      <p>A great app on an unreliable board is still a failed product.</p>
+      <p class="small">Registered office and company number appear in every footer when known.</p>
+      <p class="legend">A hardware, B software, C AI, D growth</p>
+      <p class="legend-small">Rev 1.0, November 2026</p>
+      <p class="log">12:04:51  self test  pass</p>
+      <h2 class="h2">The big hat</h2>
+      <div class="sg__hats">
+        <div><BigHat /><p class="legend">Lit, white</p></div>
+        <div><BigHat lit={false} /><p class="legend">Switched off, grey-600</p></div>
+      </div>
+    </div>
+  </section>
+
+  {grounds.map((g) => (
+    <section class="band" data-theme={g}>
+      <div class="wrap sg">
+        <h2 class="h1">On {g}</h2>
+        <div class="cluster">
+          <a class="btn btn--action" href="#top">Talk to an engineer</a>
+          <a class="btn btn--outline" href="#top">See the work</a>
+          <a class="btn btn--quiet" href="#top">Talk to an engineer</a>
+        </div>
+        <p>Body text with <a href="#top">a link that is never coloured</a>, and <span class="soft">soft text</span>.</p>
+        <div class="sg__row">
+          <SpecPlate rows={sampleRows} title="Spec plate" />
+          <InputTag inputs={['A', 'C']} />
+        </div>
+        <div class="sg__row">
+          <span class="status status--pass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L9 17L20 6" /></svg>pass</span>
+          <span class="status status--fault"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z" /><path d="M12 10V15M12 17V19" /></svg>fault</span>
+        </div>
+        <div class="field sg__field">
+          <label class="field__label" for={`sg-in-${g}`}>Work email</label>
+          <input class="input" id={`sg-in-${g}`} type="email" />
+        </div>
+        <div class="field sg__field" data-invalid>
+          <label class="field__label" for={`sg-bad-${g}`}>Work email</label>
+          <input class="input" id={`sg-bad-${g}`} type="email" value="name@" aria-invalid="true" aria-describedby={`sg-bad-${g}-e`} />
+          <p class="field__error" id={`sg-bad-${g}-e`}><svg class="icon icon--s" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z"/><path d="M12 10V15M12 17V19"/></svg>Enter an email address in the form name@company.com.</p>
+        </div>
+        <ul class="sg__icons" role="list">
+          {icons.map((name) => <li><Icon name={name} /><span class="legend-small">{name}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="band" data-theme="white">
+    <div class="wrap sg">
+      <h2 class="h1">Devices</h2>
+      <TruthTable />
+      <Steps steps={[{ title: 'Define what working means', text: 'Agree what it has to do.' }, { title: 'Prototype the riskiest part first', text: 'Fail early and cheaply.' }, { title: 'Test it where it will live', text: 'Share the log.' }, { title: 'Deploy and hand over', text: 'The files go to you.' }, { title: 'Launch, measure, improve', text: 'Act on the numbers.' }]} />
+      <div class="sg__row">
+        <Board id="harp" />
+        <OfficePlate office={office('uk')} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sg { display: grid; gap: var(--space-6); }
+  .sg__swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-4); margin: 0; padding: 0; }
+  .sg__swatches li { display: grid; gap: var(--space-2); }
+  .sg__swatch { display: block; height: 64px; border: 1px solid var(--line-strong); }
+  .sg__swatch--brand-black { background: var(--brand-black); }
+  .sg__swatch--brand-white { background: var(--brand-white); }
+  .sg__swatch--grey-900 { background: var(--grey-900); }
+  .sg__swatch--grey-800 { background: var(--grey-800); }
+  .sg__swatch--grey-600 { background: var(--grey-600); }
+  .sg__swatch--grey-400 { background: var(--grey-400); }
+  .sg__swatch--grey-200 { background: var(--grey-200); }
+  .sg__swatch--grey-100 { background: var(--grey-100); }
+  .sg__swatch--lime { background: var(--lime); }
+  .sg__swatch--lime-hover { background: var(--lime-hover); }
+  .sg__swatch--on-lime { background: var(--on-lime); }
+  .sg__hats { display: grid; gap: var(--space-6); }
+  @media (min-width: 768px) { .sg__hats { grid-template-columns: 1fr 1fr; } }
+  .sg__row { display: grid; gap: var(--space-6); align-items: start; }
+  @media (min-width: 768px) { .sg__row { grid-template-columns: 1fr 1fr; } }
+  .sg__field { max-width: 420px; }
+  .sg__icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-4); margin: 0; padding: 0; }
+  .sg__icons li { display: grid; gap: var(--space-2); justify-items: start; }
+</style>

@@ -1,0 +1,104 @@
+---
+// Privacy notice. A draft for specialist review (content/facts.yaml,
+// reviews.privacy). It describes what this site actually does: two forms,
+// host logs, and optional cookieless analytics. No cookies are set.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Claim from '../components/Claim.astro';
+import { facts, known, legalLine, office, reviewMode } from '../lib/facts';
+import { formatDate, BUILD_DATE } from '../lib/site';
+
+const uk = office('uk');
+const pk = office('pk');
+const line = legalLine();
+const l = facts.legal;
+const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
+const reviewed = facts.reviews.privacy.reviewed;
+---
+<BaseLayout
+  title="Privacy notice"
+  description="What WhiteHat Design Studio collects through this website, why, who processes it, how long it is kept and your rights. No cookies are set."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy/' }]}
+>
+  <PageHero title="Privacy notice" lead="What we collect through this website, why, and what you can ask us to do about it. In short: what you send us in a form, and nothing else about you. No cookies." size="short" />
+
+  <section class="band" data-theme="white">
+    <div class="wrap">
+      {reviewMode && !reviewed && <p class="to-confirm-tag">Draft for specialist review</p>}
+      <div class="prose">
+        <h2>Who we are</h2>
+        <p>This website is run by WhiteHat Design Studio, an engineering design studio with offices in the United Kingdom and Pakistan.{line && <> {line}</>}</p>
+        <p>To ask about your data, email <a href={`mailto:${uk.email}`}>{uk.email}</a> or <a href={`mailto:${pk.email}`}>{pk.email}</a>.</p>
+
+        <h2>What we collect, and why</h2>
+        <h3>When you send a brief or request the capability statement</h3>
+        <p>We receive what you type: your brief or request, your email address, and anything optional you add, such as your name, company, role, country, phone number and the inputs you ticked. We use it to reply to you and, if you want to work with us, to prepare a proposal. The lawful basis is our legitimate interest in answering enquiries about our work, and taking steps at your request before a contract.</p>
+        <p>The form also sends a timestamp and an empty field that people never see. They help us drop automated spam without a captcha, and are not stored.</p>
+
+        <h3>When you visit any page</h3>
+        <p>Like every website, ours is served by a hosting provider whose servers record each request: the address of the device asking, the browser, the page and the time. These logs are kept by the host for security and to keep the site running. The lawful basis is our legitimate interest in a secure website.</p>
+
+        {analytics ? (
+          <>
+            <h3>Counting visits</h3>
+            <p>We count visits with Plausible Analytics, which sets no cookies, stores nothing on your device and does not track you across sites. It records which pages were viewed, where visitors came from and a few events, such as a brief being sent. Your address is used only to tell visits apart for a day and is not stored. The lawful basis is our legitimate interest in knowing which pages are useful.</p>
+            <p>You can turn this off for this browser at any time. If your browser sends Global Privacy Control, visits are not counted at all.</p>
+            <p><button type="button" class="btn btn--outline" data-analytics-off hidden>Stop counting my visits</button></p>
+            <p class="small soft" data-analytics-state aria-live="polite"></p>
+          </>
+        ) : (
+          <>
+            <h3>Counting visits</h3>
+            <p>This website does not count or track visits.</p>
+          </>
+        )}
+
+        <h2>Cookies</h2>
+        <p>This website sets no cookies. If you turn analytics off, one setting saying so is stored in your browser so that your choice is remembered; nothing else is stored.</p>
+
+        <h2>Who else receives it</h2>
+        <p>Only the engineers who reply, and the service providers that carry your message to them and host this website.{known(l.processors) && <> {l.processors}</>} We do not sell personal data, and we do not use it for advertising.</p>
+
+        <h2>Where it goes</h2>
+        <p>We have offices in the United Kingdom and Pakistan, so what you send may be read by our engineers in either country.{known(l.transfers) && <> When personal data goes to Pakistan, it is protected by {l.transfers}.</>}</p>
+
+        <h2>How long we keep it</h2>
+        <Claim id="retention" />
+        <p>Host logs are kept for the period the hosting provider sets for security.</p>
+
+        <h2>Your rights</h2>
+        <p>You can ask us for a copy of your personal data, to correct it, to delete it, to restrict how we use it, or to stop using it, and you can object to any use based on our legitimate interests. Email either office and we will answer. If you are unhappy with how we handled your data, please tell us first, so we can put it right.</p>
+        <p>You can also complain to the UK's data protection regulator at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+
+        <h2>Changes</h2>
+        <p>We will update this notice when what we collect changes. This version is dated {formatDate(BUILD_DATE)}.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-analytics-off]');
+  const state = document.querySelector<HTMLElement>('[data-analytics-state]');
+  const read = () => {
+    try { return localStorage.getItem('plausible_ignore') === 'true'; } catch { return false; }
+  };
+  const render = () => {
+    if (!button || !state) return;
+    const off = read();
+    button.hidden = false;
+    button.textContent = off ? 'Count my visits again' : 'Stop counting my visits';
+    state.textContent = off ? 'Visits from this browser are not counted.' : 'Visits from this browser are counted, without cookies.';
+  };
+  button?.addEventListener('click', () => {
+    try {
+      if (read()) localStorage.removeItem('plausible_ignore');
+      else localStorage.setItem('plausible_ignore', 'true');
+    } catch {
+      if (state) state.textContent = 'Your browser blocks site storage, so this choice cannot be saved. Global Privacy Control in your browser settings stops counting everywhere.';
+      return;
+    }
+    render();
+  });
+  render();
+</script>

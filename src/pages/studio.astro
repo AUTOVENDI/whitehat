@@ -1,0 +1,148 @@
+---
+// Studio: what the name means, the three commitments, both offices, named
+// people when supplied, and what we do not do.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import OfficePlate from '../components/OfficePlate.astro';
+import Claim from '../components/Claim.astro';
+import { ACTIONS } from '../lib/site';
+import { commitments, facts, office } from '../lib/facts';
+
+const promised = commitments();
+const people = facts.people.filter((p) => p.permission);
+---
+<BaseLayout
+  title="About the studio"
+  description="WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the UK. What the name means and how we work."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }]}
+>
+  <PageHero
+    title="WhiteHat Design Studio"
+    lead="An engineering design studio with offices in Pakistan and the United Kingdom. We design and build hardware, software and AI systems, then help take them to market, with one team accountable for the whole result."
+  >
+    <div class="cluster">
+      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+    </div>
+  </PageHero>
+
+  <section class="band" data-theme="white" aria-labelledby="name-title">
+    <div class="wrap name">
+      <h2 id="name-title" class="h1">What the name means</h2>
+      <div class="name__parts">
+        <div class="name__part">
+          <h3 class="h3">The white hard hat</h3>
+          <p>On a building site, the white hard hat traditionally marks the engineer or supervisor responsible for the job.</p>
+        </div>
+        <div class="name__part">
+          <h3 class="h3">The white hat</h3>
+          <p>In computing, a white hat is someone who uses their skill in good faith.</p>
+        </div>
+        <div class="name__part name__part--sum">
+          <h3 class="h3">Together</h3>
+          <p class="lead">The person accountable, acting straight. That is the promise, and it is why the brand is black and white: a white hat on a black ground is the name, drawn.</p>
+        </div>
+      </div>
+      <div class="name__design">
+        <h3 class="h3">Design Studio</h3>
+        <p class="measure">Design in the engineering sense: circuit design, system design, product design. How a thing is made to work. Because the word can suggest graphic design, we say what it covers next to the name: hardware, software, AI and growth.</p>
+      </div>
+    </div>
+  </section>
+
+  {promised.length > 0 && (
+    <section class="band" data-theme="black" aria-labelledby="commit-title">
+      <div class="wrap">
+        <h2 id="commit-title" class="h1">What you get in writing</h2>
+        <ul class="commit" role="list">
+          {promised.map((c) => (
+            <li class:list={['commit__item', { 'to-confirm': c.unconfirmed }]}>
+              {c.unconfirmed && <span class="to-confirm-tag">To confirm</span>}
+              <h3 class="h3">{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="band" data-theme="white" aria-labelledby="offices-title">
+    <div class="wrap">
+      <h2 id="offices-title" class="h1">Two offices</h2>
+      <p class="lead offices__lead">Offices in Pakistan and the United Kingdom. Write to either.</p>
+      <div class="offices">
+        <OfficePlate office={office('uk')} headingLevel="h3" />
+        <OfficePlate office={office('pk')} headingLevel="h3" />
+      </div>
+    </div>
+  </section>
+
+  {people.length > 0 && (
+    <section class="band" data-theme="white" aria-labelledby="people-title">
+      <div class="wrap">
+        <h2 id="people-title" class="h1">The engineers</h2>
+        <ul class="people" role="list">
+          {people.map((p) => (
+            <li class="plate"><div class="plate__in">
+              <h3 class="h3">{p.name}</h3>
+              <p class="legend soft">{p.role}</p>
+              <p>{p.bio}</p>
+            </div></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="band" data-theme="white" aria-labelledby="not-title">
+    <div class="wrap notdo">
+      <div>
+        <h2 id="not-title" class="h1">What we do not do</h2>
+        <ul class="notdo__list">
+          <li>We do not publish institutional work on this site. Institutional clients can <a href="/capability-statement/">request the capability statement</a>.</li>
+          <Claim id="no-pen-testing" as="li" />
+          <Claim id="no-emotion-recognition" as="li" />
+          <Claim id="growth-no-links" as="li" />
+        </ul>
+      </div>
+      <div class="notdo__q">
+        <h2 class="h3">Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr or Whitehat, the London marketing agency?</h2>
+        <p>No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. The name comes from the engineer's hard hat.</p>
+        <p><a class="notdo__link" href="/procurement/">Company facts for procurement teams</a></p>
+      </div>
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .name { display: grid; gap: var(--space-7); }
+  .name__parts { display: grid; gap: var(--space-6); }
+  @media (min-width: 900px) { .name__parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .name__part { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .name__part--sum { border-top: 2px solid var(--ink); }
+  .name__part .h3, .name__design .h3 { margin: 0; }
+  .name__design { display: grid; gap: var(--space-3); }
+
+  .commit { display: grid; gap: var(--space-6); margin: var(--space-7) 0 0; padding: 0; }
+  @media (min-width: 900px) { .commit { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .commit__item { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--ink); }
+  .commit__item .h3 { margin: 0; }
+
+  .offices__lead { margin: var(--space-4) 0 var(--space-7); }
+  .offices { display: grid; gap: var(--space-5); }
+  @media (min-width: 768px) { .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .people { display: grid; gap: var(--space-5); margin: var(--space-7) 0 0; padding: 0; }
+  @media (min-width: 768px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .notdo { display: grid; gap: var(--space-8); }
+  @media (min-width: 1024px) { .notdo { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-6); } }
+  .notdo__list { display: grid; gap: var(--space-3); margin: var(--space-6) 0 0; padding-left: 1.2em; max-width: 36em; }
+  .notdo__q { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-5); border: 1px solid var(--line-strong); }
+  .notdo__q .h3 { margin: 0; }
+  .notdo__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+</style>

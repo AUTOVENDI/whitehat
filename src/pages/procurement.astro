@@ -1,0 +1,97 @@
+---
+// For procurement teams: checkable company facts, with where to check them.
+// Every row renders only once the fact is in content/facts.yaml, so the page
+// never shows a blank or a placeholder.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import SpecPlate from '../components/SpecPlate.astro';
+import OfficePlate from '../components/OfficePlate.astro';
+import Faq from '../components/Faq.astro';
+import { ACTIONS } from '../lib/site';
+import { facts, known, office, claim, commitments } from '../lib/facts';
+
+const c = facts.company;
+const p = facts.procurement;
+const rows = [
+  { label: 'Trading name', value: c.tradingName },
+  { label: 'Registered name', value: c.legalName },
+  { label: 'Registered in', value: c.registeredIn },
+  { label: 'Company number', value: c.companyNumber },
+  { label: 'Registered office', value: c.registeredOffice },
+  { label: 'VAT number', value: c.vatNumber },
+  { label: 'Pakistan entity', value: c.pakistanLegalName },
+  { label: 'Pakistan registration', value: c.pakistanRegistration },
+  { label: 'NTN', value: p.pakistanNTN },
+  { label: 'e-PADS', value: p.ePADS },
+  { label: 'PEC', value: p.pec },
+  { label: 'Insurance', value: p.insurance },
+  { label: 'Working hours', value: p.workingHours },
+  { label: 'Web', value: facts.domains.owned.join(', ') },
+];
+const certs = p.certifications;
+const certText = claim('certifications');
+const faqs = [
+  { q: 'Do you sign our NDA?', s: claim('nda') },
+  { q: 'Who owns the work?', s: claim('ip') },
+  { q: 'Which certifications do you hold?', s: certs.length ? { text: certs.map((x) => `${x.name}, issued by ${x.issuer}, certificate ${x.number}.`).join(' '), unconfirmed: false } : certText },
+  { q: 'Where is the work done?', s: { text: 'From our offices in Pakistan and the United Kingdom. Ask us who would work on your project and where they are based.', unconfirmed: false } },
+  { q: 'What do we receive at handover?', s: commitments().find((x) => x.title === 'Your files') ?? null },
+  { q: 'Can we see work that is not on this site?', s: { text: 'Institutional clients can request the capability statement, which covers institutional work we do not publish here.', unconfirmed: false } },
+  { q: 'How is personal data handled?', s: { text: 'The privacy notice says what we collect through this site, why, who processes it and how long we keep it.', unconfirmed: false } },
+  {
+    q: 'Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr or Whitehat, the London marketing agency?',
+    s: { text: 'No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom.', unconfirmed: false },
+  },
+]
+  .filter((f) => f.s !== null)
+  .map((f) => ({ q: f.q, a: f.s!.text, unconfirmed: f.s!.unconfirmed }));
+const companiesHouse = known(c.companyNumber) && c.registeredIn ? `https://find-and-update.company-information.service.gov.uk/company/${c.companyNumber}` : null;
+---
+<BaseLayout
+  title="Company facts for procurement teams"
+  description="Checkable facts about WhiteHat Design Studio for procurement teams: registration, offices, contacts, certifications, NDAs, ownership of work and how to verify each one."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Procurement', path: '/procurement/' }]}
+>
+  <PageHero title="For procurement teams." lead="Checkable facts about WhiteHat Design Studio, and where to check them. A fact we cannot back up is not on this page." />
+
+  <section class="band" data-theme="white" aria-labelledby="record-title">
+    <div class="wrap record">
+      <div>
+        <h2 id="record-title" class="h1">The company record</h2>
+        <SpecPlate rows={rows} class="record__plate" />
+        {companiesHouse && <p class="record__check"><a href={companiesHouse}>Check the company number on Companies House</a></p>}
+      </div>
+      <div class="record__offices">
+        <h2 class="h3">Offices and contacts</h2>
+        <OfficePlate office={office('uk')} />
+        <OfficePlate office={office('pk')} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" aria-labelledby="faq-title">
+    <div class="wrap pfaq">
+      <div class="stack">
+        <h2 id="faq-title" class="h1">Questions procurement teams ask</h2>
+        <p><a class="btn btn--outline" href="/capability-statement/">{ACTIONS.capability}</a></p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .record { display: grid; gap: var(--space-8); }
+  @media (min-width: 1024px) { .record { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-6); } }
+  .record .h1 { margin-bottom: var(--space-6); }
+  .record__plate { max-width: 640px; }
+  .record__check a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; margin-top: var(--space-4); }
+  .record__offices { display: grid; gap: var(--space-4); align-content: start; }
+  .record__offices .h3 { margin: 0; }
+  .pfaq { display: grid; gap: var(--space-6); }
+  @media (min-width: 1024px) { .pfaq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  .pfaq .stack { --stack: var(--space-5); align-content: start; }
+</style>

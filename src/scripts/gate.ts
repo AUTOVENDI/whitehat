@@ -149,10 +149,12 @@ function setup(root: HTMLElement) {
     hat.dataset.lit = String(msg.y);
     root.dataset.yState = String(msg.y);
     if (!announce) readout.removeAttribute('aria-live');
-    yEl.textContent = String(msg.y);
-    missingEl.textContent = msg.missing;
-    consequenceEl.textContent = msg.consequence;
-    if (announce) readout.setAttribute('aria-live', 'polite');
+    if (!root.hasAttribute('data-static')) {
+      yEl.textContent = String(msg.y);
+      missingEl.textContent = msg.missing;
+      consequenceEl.textContent = msg.consequence;
+    }
+    if (announce) if (!root.hasAttribute('data-static')) readout.setAttribute('aria-live', 'polite');
     window.dispatchEvent(new CustomEvent<GateState>('gate:change', { detail: { ...state } }));
   }
 
@@ -181,7 +183,7 @@ function setup(root: HTMLElement) {
     animations = [];
     delete root.dataset.intro;
     inputs.forEach((el) => delete el.dataset.shown);
-    readout.setAttribute('aria-live', 'polite');
+    if (!root.hasAttribute('data-static')) readout.setAttribute('aria-live', 'polite');
   }
 
   function draw(p: SVGPathElement, ms: number) {

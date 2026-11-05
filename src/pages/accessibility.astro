@@ -1,0 +1,47 @@
+---
+// Accessibility statement: what we aim for, how the site is tested, and
+// what is not yet right.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { office } from '../lib/facts';
+import { formatDate, BUILD_DATE } from '../lib/site';
+
+const uk = office('uk');
+const pk = office('pk');
+---
+<BaseLayout
+  title="Accessibility statement"
+  description="How the WhiteHat Design Studio website is built and tested to WCAG 2.2 AA, what is not yet right, and how to tell us about a problem."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Accessibility', path: '/accessibility/' }]}
+>
+  <PageHero title="Accessibility statement" lead="We build this site to the Web Content Accessibility Guidelines 2.2 at level AA, and we test it before every release." size="short" />
+
+  <section class="band" data-theme="white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What you should be able to do</h2>
+        <ul>
+          <li>Use every page and control, including the AND gate switches and the forms, with a keyboard alone.</li>
+          <li>Hear the gate's state and message with a screen reader. The switches are buttons that announce whether they are on or off, and the output is read out when it changes.</li>
+          <li>Read every state as words and numbers, not colour alone.</li>
+          <li>Zoom to 400% and use the site at 320 pixels wide without scrolling sideways.</li>
+          <li>Turn off motion. With reduced motion set in your system, the one animation on each page does not play.</li>
+          <li>Use the site without JavaScript. The forms still send, and every page still reads.</li>
+        </ul>
+
+        <h2>How we test it</h2>
+        <p>Every page is checked with the axe accessibility engine and a keyboard test of the gate and the forms, at six screen widths from 320 to 1920 pixels, with reduced motion and with JavaScript off. Automated tests catch part of the problem, so we also review pages by hand.</p>
+
+        <h2>What is not yet right</h2>
+        <ul>
+          <li>The test clips have no sound. We removed it until each clip has captions. Every clip has a written description beside it instead.</li>
+          <li>The system diagrams are images with a full text description, and the steps they show are also written out on the page.</li>
+        </ul>
+
+        <h2>Tell us about a problem</h2>
+        <p>If something on this site does not work for you, email <a href={`mailto:${uk.email}`}>{uk.email}</a> or <a href={`mailto:${pk.email}`}>{pk.email}</a>, say which page, and we will fix it or send you the information another way.</p>
+        <p class="small soft">This statement was prepared on {formatDate(BUILD_DATE)}.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+// The log: short clips of real tests and demonstrations, each with what it
+// shows. Dates, conditions and pass or fault appear only when content/facts.yaml
+// has them; a result is never shown without its word and icon, and never in lime.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Clip from '../components/Clip.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import { allLog, allWork, logFacts, inputsText } from '../lib/content';
+
+const log = await allLog();
+const work = await allWork();
+const byId = Object.fromEntries(work.map((w) => [w.id, w]));
+const entries = log.map((c) => ({ clip: c, f: logFacts(c.id), project: byId[c.data.project] }));
+---
+<BaseLayout
+  title="The log: test clips from the bench and the field"
+  description="Short clips of real robot, wearable and competition tests by WhiteHat Design Studio, each with what it shows. Dated entries and results are added as they are confirmed."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'The log', path: '/log/' }]}
+>
+  <PageHero
+    title="The log."
+    lead="Short clips of the work running, with what each one shows. Including, as they come, the tests that failed the first time. Each entry gains its date, its conditions and its result as they are confirmed."
+    size="short"
+  />
+
+  <section class="band" data-theme="white" aria-label="Log entries">
+    <div class="wrap">
+      <ol class="loglist" role="list">
+        {entries.map(({ clip, f, project }, i) => (
+          <li class="log__entry" id={clip.id}>
+            <div class="log__meta">
+              <p class="log log__line">
+                <span>#{String(entries.length - i).padStart(3, '0')}</span>
+                {f.date && <span>{f.date}</span>}
+                <span>{clip.data.kind}</span>
+                <span>{inputsText(clip.data.inputs)}</span>
+                <span>{clip.data.duration} s</span>
+              </p>
+              <h2 class="h3 log__title">{clip.data.title}</h2>
+              <dl class="pairs">
+                <dt>Tested</dt>
+                <dd>{clip.data.tested}</dd>
+                {f.conditions && (<><dt>Conditions</dt><dd>{f.conditions}</dd></>)}
+                {f.result && (
+                  <>
+                    <dt>Result</dt>
+                    <dd>
+                      <span class:list={['status', f.result === 'pass' ? 'status--pass' : 'status--fault']}>
+                        {f.result === 'pass' ? (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L9 17L20 6" /></svg>
+                        ) : (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z" /><path d="M12 10V15M12 17V19" /></svg>
+                        )}
+                        {f.result}
+                      </span>
+                    </dd>
+                  </>
+                )}
+                <dt>Project</dt>
+                <dd>{project ? <a href={`/work/${project.id}/`}>{project.data.name}</a> : clip.data.project}</dd>
+              </dl>
+            </div>
+            <Clip id={clip.id} title={clip.data.title} shows={clip.data.shows} duration={clip.data.duration} class="log__clip" />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .loglist { display: grid; gap: var(--space-8); margin: 0; padding: 0; }
+  .log__entry {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 2px solid var(--ink);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  @media (min-width: 900px) { .log__entry { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: var(--space-6); } }
+  .log__meta { display: grid; gap: var(--space-4); align-content: start; }
+  .log__line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); color: var(--ink-soft); }
+  .log__title { margin: 0; }
+  .log__meta .pairs a { display: inline-flex; align-items: center; min-height: 48px; margin-block: -14px; }
+  .log__clip { max-width: 360px; }
+</style>

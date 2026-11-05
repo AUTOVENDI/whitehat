@@ -1,0 +1,38 @@
+---
+// The one lime ground on the site (brief section 4): the final call to
+// action, black type, a black button with a white label. One per page at
+// most, never on contact or legal pages.
+import { ACTIONS } from '../lib/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = 'Tell us what has to work.', text = 'One sentence is enough. An engineer will reply.' } = Astro.props;
+---
+<section class="band-cta" data-theme="lime" data-lime aria-labelledby="band-title">
+  <div class="wrap band-cta__inner">
+    <h2 id="band-title" class="h1">{title}</h2>
+    <p class="lead">{text}</p>
+    <a class="btn btn--action band-cta__action" href="/contact/" data-track="talk" data-track-place="band">{ACTIONS.talk}</a>
+  </div>
+</section>
+
+<style>
+  .band-cta { padding-block: clamp(48px, 3vw + 36px, 80px); }
+  .band-cta__inner {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .band-cta__action { margin-top: var(--space-3); }
+  @media (min-width: 1024px) {
+    .band-cta__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--space-4) var(--space-6);
+    }
+    .band-cta__inner .lead { grid-column: 1; }
+    .band-cta__action { grid-column: 2; grid-row: 1 / span 2; justify-self: start; align-self: end; margin: 0; }
+  }
+</style>

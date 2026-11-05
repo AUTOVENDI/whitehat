@@ -1,0 +1,241 @@
+---
+// A service page: who it is for, what we build, real evidence, how it
+// connects to the other three inputs, what we do not do, and the questions
+// buyers ask (brief section 6). The hero gate has one switch: this input.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroGate from '../../components/HeroGate.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import Claim from '../../components/Claim.astro';
+import SpecPlate from '../../components/SpecPlate.astro';
+import { ACTIONS, INPUTS } from '../../lib/site';
+import { allServices, allWork, specRows, type Service } from '../../lib/content';
+import { claim, commitment } from '../../lib/facts';
+import { serviceLd, faqLd } from '../../lib/seo';
+import type { IconName } from '../../lib/icons';
+
+export async function getStaticPaths() {
+  const services = await allServices();
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const s = service.data;
+const input = INPUTS.find((i) => i.key === s.letter)!;
+const work = await allWork();
+const evidence = s.evidence.map((id) => work.find((w) => w.id === id)).filter((w) => w !== undefined);
+
+const icons: Record<string, IconName[]> = {
+  A: ['robot-arm', 'chip', 'motor', 'sensor', 'board', 'design'],
+  B: ['code', 'dashboard', 'phone-app', 'workflow', 'cloud'],
+  C: ['vision', 'search', 'model', 'edge'],
+  D: ['design', 'code', 'search', 'megaphone', 'content', 'analytics'],
+};
+
+const faqs = s.faqs
+  .map((f) => {
+    if ('text' in f.a) return { q: f.q, a: f.a.text, unconfirmed: false };
+    const id = f.a.claim;
+    const shown = id === 'files-handover' ? commitment(id) : claim(id);
+    return shown ? { q: f.q, a: shown.text, unconfirmed: shown.unconfirmed } : null;
+  })
+  .filter((f) => f !== null);
+const limits = s.limits.map((id) => claim(id)).filter((c) => c !== null);
+const others = INPUTS.filter((i) => i.key !== s.letter);
+const site = Astro.site!;
+const path = `/services/${service.id}/`;
+---
+<BaseLayout
+  title={s.seo.title}
+  description={s.seo.description}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.name, path }]}
+  jsonLd={[
+    serviceLd(site, { name: `${s.name}: ${s.line.replace(/\.$/, '')}`, description: s.includes, path, serviceType: s.name }),
+    ...(faqs.length ? [faqLd(faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.a })))] : []),
+  ]}
+>
+  <HeroGate
+    labelledby="svc-title"
+    switchable={[s.letter]}
+    links
+    help={`Switch ${input.lower} off and see what happens to the product. The other inputs link to their own pages.`}
+  >
+    <p class="legend soft">Input {s.letter}</p>
+    <h1 id="svc-title" class="display-l">{s.name}. {s.line}</h1>
+    <p class="lead">{s.intro}</p>
+    <div class="cluster">
+      <a class="btn btn--action" href={`/contact/?inputs=${s.letter}`} data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+    </div>
+  </HeroGate>
+
+  <section class="band" data-theme="white" aria-labelledby="for-title">
+    <div class="wrap">
+      <h2 id="for-title" class="h1">Who it is for</h2>
+      <ul class="who" role="list">
+        {s.audiences.map((a) => (
+          <li class="who__row">
+            <h3 class="who__who">{a.who}</h3>
+            <p class="who__fear"><span class="legend soft">The worry</span> {a.fear}</p>
+            <p class="who__answer"><span class="legend soft">What we do</span> {a.answer}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" aria-labelledby="build-title">
+    <div class="wrap">
+      <div class="head2">
+        <h2 id="build-title" class="h1">What we build</h2>
+        <p class="lead">{s.includes}</p>
+      </div>
+      <ul class="build" role="list">
+        {s.build.map((b, i) => (
+          <li class="build__item">
+            <Icon name={icons[s.letter][i % icons[s.letter].length]} />
+            <div>
+              <h3 class="h3">{b.title}</h3>
+              <p class="measure">{b.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" data-theme="black" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <div class="head2">
+        <h2 id="evidence-title" class="h1">Evidence</h2>
+        {evidence.length > 0 ? (
+          <p class="lead">Projects that used input {s.letter}, with what each one does.</p>
+        ) : (
+          <p class="lead">{s.evidenceNote}</p>
+        )}
+      </div>
+      {evidence.length > 0 && (
+        <ul class="ev" role="list">
+          {evidence.map((w) => (
+            <li class="ev__item">
+              <h3 class="h3"><a href={`/work/${w.id}/`}>{w.data.name}</a></h3>
+              <p class="small">{w.data.summary}</p>
+              <SpecPlate rows={specRows(w).filter((r) => ['Type', 'Inputs', 'Built with'].includes(r.label))} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {s.measured && (
+        <div class="measured">
+          <h3 class="h3">How it is measured</h3>
+          <p class="measure">{s.measured}</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" aria-labelledby="connect-title">
+    <div class="wrap">
+      <div class="head2">
+        <h2 id="connect-title" class="h1">How it connects to the other three</h2>
+        <p class="lead">An input on its own is not a product. These are the places {s.name.toLowerCase() === 'ai' ? 'AI' : s.name.toLowerCase()} meets the rest.</p>
+      </div>
+      <ul class="conn" role="list">
+        {s.connections.map((c) => {
+          const other = others.find((o) => o.key === c.to)!;
+          return (
+            <li class="conn__row">
+              <p class="conn__pins" aria-hidden="true">
+                <span class="conn__pin">{s.letter}</span>
+                <span class="conn__trace"></span>
+                <span class="conn__pin">{c.to}</span>
+              </p>
+              <div>
+                <h3 class="h3">{c.title}</h3>
+                <p class="measure">{c.text}</p>
+                <p><a class="conn__link" href={other.href}>{other.name}</a></p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  {limits.length > 0 && (
+    <section class="band band--tight" data-theme="white" aria-labelledby="limits-title">
+      <div class="wrap">
+        <h2 id="limits-title" class="h2">What we do not do</h2>
+        <ul class="limits" role="list">
+          {s.limits.map((id) => <Claim id={id} as="li" class="limits__item" />)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="band" data-theme="white" aria-labelledby="faq-title">
+    <div class="wrap faqwrap">
+      <h2 id="faq-title" class="h1">Questions buyers ask</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .head2 { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+  .who { margin: var(--space-7) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .who__row {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--line);
+  }
+  .who__who { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.3; }
+  .who__fear, .who__answer { display: grid; gap: var(--space-1); }
+  .who__fear { font-size: 19px; line-height: 1.4; }
+  @media (min-width: 900px) {
+    .who__row { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); }
+  }
+
+  .build { display: grid; gap: var(--space-6) var(--space-6); margin: 0; padding: 0; }
+  @media (min-width: 900px) { .build { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .build__item { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .build__item .h3 { margin: 0 0 var(--space-2); }
+
+  .ev { display: grid; gap: var(--space-6); margin: 0; padding: 0; }
+  @media (min-width: 900px) { .ev { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .ev { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ev__item { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--line-strong); }
+  .ev__item .h3 { margin: 0; }
+  .ev__item .h3 a { display: inline-flex; align-items: center; min-height: 48px; }
+  .measured { margin-top: var(--space-7); display: grid; gap: var(--space-3); }
+
+  .conn { display: grid; gap: var(--space-6); margin: 0; padding: 0; }
+  .conn__row { display: grid; gap: var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .conn__row { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); } }
+  .conn__pins { display: flex; align-items: center; margin-top: 4px; }
+  .conn__pin {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pad);
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--font-legend);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .conn__trace { flex: 0 1 96px; height: var(--stroke-trace); background: var(--trace); }
+  .conn__row .h3 { margin: 0 0 var(--space-2); }
+  .conn__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+  .limits { display: grid; gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0 0 0 1.2em; max-width: 44em; }
+  .faqwrap { display: grid; gap: var(--space-6); }
+  @media (min-width: 1024px) { .faqwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+</style>

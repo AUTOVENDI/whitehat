@@ -1,0 +1,189 @@
+---
+// A printable checklist of what to demand when any supplier finishes.
+// General guidance, grouped by input like a bill of materials. It makes no
+// claim about WhiteHat; the commitments live in content/facts.yaml.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+
+const groups = [
+  {
+    key: 'A',
+    name: 'Hardware',
+    items: [
+      'Schematics and board layouts in the native design files, not only PDFs',
+      'Gerber and drill files, and the assembly drawings your manufacturer needs',
+      'The bill of materials with manufacturer part numbers and an approved alternative for each critical part',
+      'Mechanical CAD in the native format and as STEP, with drawings and tolerances',
+      'Firmware source code with its full history, not only the compiled image',
+      'Build instructions: toolchain and versions, so someone else can rebuild the same image',
+      'How to flash a new unit, and how to recover one that will not boot',
+      'Test procedures, test jigs and the logs from the last test run',
+    ],
+  },
+  {
+    key: 'B',
+    name: 'Software',
+    items: [
+      'Source code repositories in your organisation, with their history',
+      'How to build, test and deploy, written down, with every environment variable named',
+      'Hosting, domains and cloud accounts in your name, with the supplier removed',
+      'Database schema, a recent backup and how to restore it',
+      'Admin accounts handed over and every shared password changed',
+      'API documentation, and the keys for third-party services moved to your accounts',
+      'Licences for every library and tool, and any that restrict commercial use',
+    ],
+  },
+  {
+    key: 'C',
+    name: 'AI',
+    items: [
+      'The trained model files, and the exact version running in the product',
+      'The training code and the settings used to train it',
+      'Where the training data came from, and whether you may use it commercially',
+      'The evaluation data and the results, with the conditions they were measured in',
+      'How the model is deployed on the device: runtime, hardware and settings',
+      'What it gets wrong: the known failure cases, written down',
+    ],
+  },
+  {
+    key: 'D',
+    name: 'Growth',
+    items: [
+      'Website, analytics, search console and ad accounts owned by you, with the supplier as a user',
+      'The domain registered to your company',
+      'Brand files: logos, fonts and the rules for using them',
+      'Content and images, with the right to use each one',
+      'Every report, and how each number in it was measured',
+    ],
+  },
+  {
+    key: 'Y',
+    name: 'The result',
+    items: [
+      'The pass criteria agreed at the start, and the results against them',
+      'A list of known issues and open faults',
+      'Who to call, what support covers and for how many calendar days',
+      'A written statement that you own what was delivered',
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Handover checklist for hardware and software projects"
+  description="What to demand when any supplier finishes a product: native design files, firmware source, bills of materials, accounts, model files and test results. A printable checklist."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Handover checklist', path: '/handover-checklist/' }]}
+>
+  <PageHero
+    title="What to ask for at handover."
+    lead="A checklist for the day any supplier finishes any product. Print it, tick it off, and do not sign the last invoice until every line that applies is done."
+    size="short"
+  >
+    <p><button type="button" class="btn btn--outline" data-print hidden>Print the checklist</button></p>
+  </PageHero>
+
+  <section class="band" data-theme="white" aria-label="The checklist">
+    <div class="wrap checklist">
+      <p class="small soft checklist__note" data-progress aria-live="polite">Tick each line as you receive it. Nothing you tick is stored or sent anywhere.</p>
+      {groups.map((g) => (
+        <fieldset class="bom">
+          <legend class="bom__head">
+            <span class="bom__pin" aria-hidden="true">{g.key}</span>
+            <span class="h2">{g.name}</span>
+          </legend>
+          <ul class="bom__list" role="list">
+            {g.items.map((item, i) => (
+              <li>
+                <label class="bom__item">
+                  <input type="checkbox" class="bom__box" />
+                  <span class="legend bom__ref" aria-hidden="true">{g.key}{String(i + 1).padStart(2, '0')}</span>
+                  <span class="bom__text">{item}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      ))}
+      <p class="checklist__end small soft">whitehatdesignstudio.com/handover-checklist, rev 1.0. Free to copy into your own contracts.</p>
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<script>
+  const print = document.querySelector<HTMLButtonElement>('[data-print]');
+  if (print) {
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+  }
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.bom__box'));
+  const progress = document.querySelector<HTMLElement>('[data-progress]');
+  boxes.forEach((b) =>
+    b.addEventListener('change', () => {
+      const done = boxes.filter((x) => x.checked).length;
+      if (progress) progress.textContent = `${done} of ${boxes.length} lines ticked. Nothing you tick is stored or sent anywhere.`;
+    }),
+  );
+</script>
+
+<style>
+  .checklist { display: grid; gap: var(--space-8); max-width: 980px; }
+  .bom { margin: 0; padding: 0; border: 0; border-top: 2px solid var(--ink); }
+  .bom__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
+  .bom__pin {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pad);
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--font-legend);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bom__list { margin: 0; padding: 0; }
+  .bom__item {
+    display: grid;
+    grid-template-columns: 24px 48px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+    min-height: 48px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .bom__box {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .bom__box:checked { background: var(--ink); }
+  .bom__box:checked::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--surface);
+    border-bottom: 2px solid var(--surface);
+    transform: translateY(-2px) rotate(-45deg);
+  }
+  .bom__box:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .bom__ref { color: var(--ink-soft); padding-top: 3px; }
+  .bom__text { max-width: 40em; }
+
+  @media print {
+    .bom { break-inside: avoid-page; }
+    .bom__item { min-height: 0; padding: 6px 0; }
+    .bom__box:checked { background: var(--surface); }
+    .bom__box:checked::after { display: none; }
+    .checklist__note { display: none; }
+  }
+</style>

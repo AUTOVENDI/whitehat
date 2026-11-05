@@ -1,0 +1,92 @@
+---
+// A true system diagram, drawn the way the brand draws everything: plates
+// joined by 2 px traces at 0, 45 and 90 degrees, ending on pads, labelled in
+// B612. Built only from facts on the page. Specs live in src/diagrams.
+import { diagrams, type Diagram } from '../diagrams';
+
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+const d: Diagram | undefined = diagrams[id];
+if (!d) throw new Error(`No diagram "${id}" in src/diagrams`);
+
+const CUT = 8;
+const nodePath = (x: number, y: number, w: number, h: number) =>
+  `M${x + CUT} ${y}H${x + w}V${y + h}H${x}V${y + CUT}Z`;
+
+function wirePath(points: [number, number][], cut = 8) {
+  const out: [number, number][] = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const [px, py] = points[i - 1];
+    const [x, y] = points[i];
+    const [nx, ny] = points[i + 1];
+    const right = (px === x || py === y) && (nx === x || ny === y) && !((px === x && nx === x) || (py === y && ny === y));
+    if (!right) { out.push([x, y]); continue; }
+    const a = Math.hypot(x - px, y - py);
+    const b = Math.hypot(nx - x, ny - y);
+    const c = Math.min(cut, a / 2, b / 2);
+    out.push([x - ((x - px) / a) * c, y - ((y - py) / a) * c]);
+    out.push([x + ((nx - x) / b) * c, y + ((ny - y) / b) * c]);
+  }
+  out.push(points[points.length - 1]);
+  return out.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('');
+}
+const titleId = `board-${id}-title`;
+const descId = `board-${id}-desc`;
+---
+<figure class:list={['board', className]}>
+  <svg
+    class="board__svg"
+    viewBox={`0 0 ${d.width} ${d.height}`}
+    role="img"
+    aria-labelledby={`${titleId} ${descId}`}
+    focusable="false"
+  >
+    <title id={titleId}>{d.title}</title>
+    <desc id={descId}>{d.desc}</desc>
+    <g class="board__wires">
+      {d.wires.map((w) => (
+        <g>
+          <path d={wirePath(w.points)} class="board__wire" />
+          <circle cx={w.points[0][0]} cy={w.points[0][1]} r="4" class="board__pad" />
+          <circle cx={w.points[w.points.length - 1][0]} cy={w.points[w.points.length - 1][1]} r="4" class="board__pad" />
+          {w.label && (
+            <text x={w.label.x} y={w.label.y} class="board__wlabel" text-anchor={w.label.anchor ?? 'start'}>{w.label.text}</text>
+          )}
+        </g>
+      ))}
+    </g>
+    {d.nodes.map((n) => (
+      <g class:list={['board__node', { 'board__node--core': n.core, 'board__node--concept': n.concept }]}>
+        <path d={nodePath(n.x, n.y, n.w, n.h)} class="board__plate" />
+        <text x={n.x + 12} y={n.y + 22} class="board__label">{n.label}</text>
+        {(n.sub ?? []).map((line, i) => (
+          <text x={n.x + 12} y={n.y + 40 + i * 16} class="board__sub">{line}</text>
+        ))}
+      </g>
+    ))}
+    {(d.legends ?? []).map((l) => (
+      <text x={l.x} y={l.y} class="board__legend" text-anchor={l.anchor ?? 'start'}>{l.text}</text>
+    ))}
+  </svg>
+  {d.caption && <figcaption class="legend-small soft">{d.caption}</figcaption>}
+</figure>
+
+<style>
+  .board { display: grid; gap: var(--space-3); }
+  .board__svg { width: 100%; height: auto; max-width: 560px; overflow: visible; }
+  .board__wire { fill: none; stroke: var(--trace); stroke-width: 2; stroke-linejoin: miter; }
+  .board__pad { fill: var(--trace); }
+  .board__plate { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; }
+  .board__node--core .board__plate { fill: var(--ink); stroke: var(--ink); }
+  .board__label { font-family: var(--font-legend); font-size: 14px; font-weight: 700; fill: var(--ink); }
+  .board__sub { font-family: var(--font-legend); font-size: 12.5px; fill: var(--ink-soft); }
+  .board__node--core .board__label,
+  .board__node--core .board__sub { fill: var(--surface); }
+  .board__wlabel, .board__legend { font-family: var(--font-legend); font-size: 12px; fill: var(--ink-soft); }
+  @media print {
+    .board__svg { max-width: 100%; }
+  }
+</style>

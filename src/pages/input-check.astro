@@ -1,0 +1,168 @@
+---
+// The weak input check: four plain questions set the four inputs. The page
+// names the input that puts the product at risk and carries the answer into
+// the brief. Works without JavaScript as a plain list of questions that
+// submits to the contact page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { ACTIONS, INPUTS } from '../lib/site';
+import { HAT_PATH } from '../lib/hat';
+
+const questions = [
+  {
+    key: 'A',
+    q: 'Has the hardware run where it will be used, for longer than a demonstration?',
+    yes: 'Yes, in the field',
+    no: 'Not yet, only on the bench',
+  },
+  {
+    key: 'B',
+    q: 'Does the software read from and write to the real machine, not a test file?',
+    yes: 'Yes, with the real machine',
+    no: 'Not yet, or only in a demo',
+  },
+  {
+    key: 'C',
+    q: 'Has the model been tested on data from where it will run, not only its training set?',
+    yes: 'Yes, on real-site data',
+    no: 'Not yet, only on training data',
+  },
+  {
+    key: 'D',
+    q: 'Do the people who would buy it know it exists, and can you measure how many ask?',
+    yes: 'Yes, and we measure it',
+    no: 'Not yet, or we cannot tell',
+  },
+];
+---
+<BaseLayout
+  title="Weak input check"
+  description="Four plain questions that show which input puts your product at risk: hardware, software, AI or growth. Then send the answer to an engineer as your brief."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Weak input check', path: '/input-check/' }]}
+>
+  <PageHero
+    title="Which input puts your product at risk?"
+    lead="Four plain questions, one per input. Answer honestly; the output is only 1 if every answer holds. If an input does not apply to your product, answer yes."
+    size="short"
+  />
+
+  <section class="band" data-theme="white" aria-label="The four questions">
+    <div class="wrap check">
+      <form class="check__form" action="/contact/" method="get" data-check>
+        {questions.map((item) => {
+          const input = INPUTS.find((i) => i.key === item.key)!;
+          return (
+            <fieldset class="check__q">
+              <legend>
+                <span class="legend soft">Input {item.key}, {input.lower}</span>
+                <span class="check__text">{item.q}</span>
+              </legend>
+              <div class="check__answers">
+                <label class="check__answer"><input type="radio" name={`q${item.key}`} value="1" required /><span>{item.yes}</span></label>
+                <label class="check__answer"><input type="radio" name={`q${item.key}`} value="0" /><span>{item.no}</span></label>
+              </div>
+            </fieldset>
+          );
+        })}
+        <input type="hidden" name="inputs" value="" data-check-inputs />
+        <input type="hidden" name="brief" value="" data-check-brief />
+        <p class="check__nojs small soft" data-check-nojs>Answer all four, then send them to an engineer as your brief.</p>
+        <button type="submit" class="btn btn--outline check__submit" data-check-submit>{ACTIONS.brief}</button>
+      </form>
+
+      <aside class="check__out" data-check-out hidden aria-labelledby="result-title">
+        <h2 id="result-title" class="h3">Your output</h2>
+        <div class="check__panel" data-theme="black">
+          <p class="check__bits legend" data-bits>A ? B ? C ? D ? Y ?</p>
+          <svg class="check__hat" viewBox="0 0 308.47 192.13" aria-hidden="true" data-check-hat><use href="#hat-symbol" /></svg>
+          <p class="check__y legend" aria-live="polite" data-result>Answer the four questions.</p>
+        </div>
+        <p class="check__weak" data-weak></p>
+        <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="input-check" data-check-send>{ACTIONS.brief}</a>
+      </aside>
+    </div>
+  </section>
+  <svg width="0" height="0" class="vh" aria-hidden="true"><symbol id="hat-symbol" viewBox="0 0 308.47 192.13"><path d={HAT_PATH} /></symbol></svg>
+</BaseLayout>
+
+<script>
+  import { gateMessage } from '../lib/site';
+  const form = document.querySelector<HTMLFormElement>('[data-check]');
+  const out = document.querySelector<HTMLElement>('[data-check-out]');
+  if (form && out) {
+    out.hidden = false;
+    form.querySelector<HTMLElement>('[data-check-nojs]')!.hidden = true;
+    form.querySelector<HTMLElement>('[data-check-submit]')!.hidden = true;
+    const bits = out.querySelector<HTMLElement>('[data-bits]')!;
+    const result = out.querySelector<HTMLElement>('[data-result]')!;
+    const weak = out.querySelector<HTMLElement>('[data-weak]')!;
+    const hat = out.querySelector<SVGElement>('[data-check-hat]')!;
+    const send = out.querySelector<HTMLAnchorElement>('[data-check-send]')!;
+    const keys = ['A', 'B', 'C', 'D'] as const;
+    const names = { A: 'hardware', B: 'software', C: 'AI', D: 'growth' };
+    const update = () => {
+      const data = new FormData(form);
+      const answers = keys.map((k) => data.get(`q${k}`) as string | null);
+      bits.textContent = keys.map((k, i) => `${k} ${answers[i] ?? '?'}`).join('  ') + `  Y ${answers.every((a) => a === '1') ? 1 : answers.some((a) => a === '0') ? 0 : '?'}`;
+      const done = answers.every((a) => a !== null);
+      const state = { A: answers[0] !== '0', B: answers[1] !== '0', C: answers[2] !== '0', D: answers[3] !== '0' };
+      const msg = gateMessage(state);
+      const off = keys.filter((k) => !state[k]);
+      hat.dataset.lit = msg.y === 1 && done ? '1' : '0';
+      if (!done && off.length === 0) {
+        result.textContent = 'Answer the four questions.';
+        weak.textContent = '';
+      } else if (msg.y === 1) {
+        result.textContent = 'Y = 1. Every input holds.';
+        weak.textContent = 'Every answer holds. The next risk is the gap between inputs: who owns the result when two suppliers disagree?';
+      } else {
+        result.textContent = `Y = 0. ${msg.missing}`;
+        weak.textContent = msg.consequence;
+      }
+      const brief = off.length
+        ? `Our weak input is ${off.map((k) => `${k} ${names[k]}`).join(' and ')}. ${msg.consequence}`
+        : '';
+      const params = new URLSearchParams();
+      if (off.length) params.set('inputs', off.join(''));
+      if (brief) params.set('brief', brief);
+      send.href = `/contact/${params.toString() ? `?${params}` : ''}`;
+    };
+    form.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  .check { display: grid; gap: var(--space-8); align-items: start; }
+  @media (min-width: 1024px) { .check { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-8); } }
+  .check__form { display: grid; gap: var(--space-6); }
+  .check__q { margin: 0; padding: var(--space-5) 0 0; border: 0; border-top: 1px solid var(--line); display: grid; gap: var(--space-4); }
+  .check__q legend { display: grid; gap: var(--space-2); padding: 0; margin-bottom: var(--space-4); }
+  .check__text { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 0.38vw + 17.5px, 23px); line-height: 1.3; }
+  .check__answers { display: grid; gap: var(--space-2); }
+  @media (min-width: 600px) { .check__answers { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .check__answer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 52px;
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+  }
+  .check__answer:hover { border-color: var(--ink); }
+  .check__answer input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }
+  .check__answer:has(input:checked) { border: 2px solid var(--ink); padding: 7px 11px; }
+  .check__answer:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .check__submit { justify-self: start; }
+
+  .check__out { display: grid; gap: var(--space-4); position: sticky; top: calc(var(--header-h) + 24px); }
+  .check__out .h3 { margin: 0; }
+  .check__panel { display: grid; gap: var(--space-4); padding: var(--space-5); overflow: hidden; clip-path: polygon(var(--chamfer-m) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-m)); }
+  .check__bits { white-space: pre; font-size: 15px; }
+  .check__hat { width: 62%; margin-left: auto; }
+  .check__hat use { fill: var(--hat-off); transition: fill var(--state-time) var(--state-ease); }
+  .check__hat[data-lit='1'] use { fill: var(--hat-on); }
+  .check__y { font-size: 15px; }
+  .check__weak { font-size: 19px; line-height: 1.4; }
+</style>

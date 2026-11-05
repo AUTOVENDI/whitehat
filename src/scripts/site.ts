@@ -8,6 +8,28 @@ window.plausible =
     (window.plausible!.q = window.plausible!.q || []).push(args);
   }, {});
 
+// ---- Analytics -----------------------------------------------------------
+// Privacy-friendly, cookieless, and off until the owner sets
+// PUBLIC_PLAUSIBLE_DOMAIN. Never loaded when the browser sends Global Privacy
+// Control or the visitor has turned it off on the privacy page.
+const root = document.documentElement;
+const domain = root.dataset.analyticsDomain;
+const optedOut = (() => {
+  try {
+    return localStorage.getItem('plausible_ignore') === 'true';
+  } catch {
+    return false;
+  }
+})();
+const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+if (domain && root.dataset.analyticsSrc && !optedOut && !gpc) {
+  const s = document.createElement('script');
+  s.defer = true;
+  s.dataset.domain = domain;
+  s.src = root.dataset.analyticsSrc;
+  document.head.append(s);
+}
+
 // ---- Header action -------------------------------------------------------
 // At most one lime button per viewport (brief section 4): the header action
 // stays outlined while any other lime button or the lime band is on screen,

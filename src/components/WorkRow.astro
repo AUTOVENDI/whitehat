@@ -1,0 +1,57 @@
+---
+// One project as a row: its real photograph (or, where none can be shown,
+// its system diagram), what it does, and its spec plate.
+import Photo from './Photo.astro';
+import Board from './Board.astro';
+import SpecPlate from './SpecPlate.astro';
+import { specRows, type Work } from '../lib/content';
+import { ACTIONS } from '../lib/site';
+
+interface Props {
+  work: Work;
+  headingLevel?: 'h2' | 'h3';
+  flip?: boolean;
+}
+const { work, headingLevel = 'h3', flip = false } = Astro.props;
+const H = headingLevel;
+const d = work.data;
+const lead = d.photos[0];
+const href = `/work/${work.id}/`;
+---
+<article class:list={['wrow', { 'wrow--flip': flip }]} id={d.anchors[0]} aria-labelledby={`wrow-${work.id}`}>
+  <div class="wrow__media">
+    {lead ? (
+      <Photo id={lead.id} alt={lead.alt} sizes="(min-width: 1024px) 560px, 100vw" />
+    ) : d.diagram ? (
+      <Board id={d.diagram} />
+    ) : null}
+  </div>
+  <div class="wrow__body">
+    <H id={`wrow-${work.id}`} class="h3">{d.title}</H>
+    <p class="measure">{d.summary}</p>
+    <SpecPlate rows={specRows(work)} />
+    <p><a class="wrow__link" href={href}>{d.kind === 'case-study' ? ACTIONS.caseStudy : `Read about ${d.name}`}</a></p>
+  </div>
+</article>
+
+<style>
+  .wrow {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .wrow__body { display: grid; gap: var(--space-4); }
+  .wrow__body .h3 { margin: 0; }
+  .wrow__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 600;
+  }
+  .wrow__media { max-width: 560px; }
+  @media (min-width: 1024px) {
+    .wrow { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-6); }
+    .wrow--flip .wrow__media { order: 2; }
+  }
+</style>

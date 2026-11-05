@@ -56,6 +56,21 @@ offices:
     phone: "+92 311 6391007"
     hours: null
 
+# What procurement teams check (docs/research/03-buyers-search-conversion.md).
+procurement:
+  # Pakistan: National Tax Number (FBR)
+  pakistanNTN: null
+  # Pakistan: registered on e-PADS, the e-procurement system? Registration number.
+  ePADS: null
+  # Pakistan Engineering Council registration, if held
+  pec: null
+  # Certifications actually held, with issuer and certificate number
+  certifications: []
+  # Insurance held, for example "Professional indemnity, 1,000,000 GBP, insurer name"
+  insurance: null
+  # Working hours in both time zones, for example "09:00 to 18:00 PKT, 09:00 to 17:30 UK time"
+  workingHours: null
+
 profiles:
   linkedin: null
   clutch: null
@@ -130,6 +145,19 @@ claims:
   growth-no-links:
     text: We do not buy links, reviews or followers.
     confirmed: false
+  retention:
+    text: We keep briefs and requests for 24 months after our last contact with you, then delete them, unless they become part of a contract.
+    confirmed: false
+
+# For the privacy notice and terms (drafts for specialist review).
+legal:
+  # How personal data reaches engineers in Pakistan lawfully, for example
+  # "The International Data Transfer Agreement (IDTA) issued by the ICO".
+  transfers: null
+  # The email provider and host that process what people send, once chosen.
+  processors: null
+  # The law that governs the website terms, for example "England and Wales".
+  governingLaw: null
 
 # Engineers, named only with their agreement.
 #   - name: Full name

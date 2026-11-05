@@ -1,14 +1,30 @@
 ---
+// Home: the approved section order and copy (brand book, Messaging):
+// hero, the idea, services, work, how we work, commitments, contact.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroGate from '../components/HeroGate.astro';
 import TruthTable from '../components/TruthTable.astro';
-import { ACTIONS } from '../lib/site';
+import WorkRow from '../components/WorkRow.astro';
+import Steps from '../components/Steps.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import { ACTIONS, INPUTS } from '../lib/site';
+import { allWork, allServices, KIND_LABEL } from '../lib/content';
+import { commitments } from '../lib/facts';
+import { STEPS } from '../lib/steps';
+
+const work = await allWork();
+const services = await allServices();
+const cases = work.filter((w) => w.data.kind === 'case-study');
+const bench = work.filter((w) => w.data.kind !== 'case-study');
+const promised = commitments();
+const byId = Object.fromEntries(work.map((w) => [w.id, w]));
 ---
 <BaseLayout
   title="Hardware, software, AI and growth"
-  fullTitle="WhiteHat Design Studio: hardware, software, AI and growth, designed as one system"
-  description="WhiteHat Design Studio designs hardware, software, AI and growth as one system, so nothing falls between suppliers. Engineering studio with offices in Pakistan and the UK."
+  fullTitle="WhiteHat Design Studio | Hardware, software, AI and growth"
+  description="Engineering design studio in Pakistan and the UK. Robots, embedded systems, software, AI and growth designed as one system, so nothing falls between suppliers."
   og="home"
+  ogAlt="For when it all has to work. The WhiteHat Design Studio logo and the white hat on black."
 >
   <HeroGate labelledby="hero-title">
     <h1 id="hero-title" class="display-xl">For when it all has to work.</h1>
@@ -24,18 +40,174 @@ import { ACTIONS } from '../lib/site';
       <div class="stack">
         <h2 id="idea-title" class="h1">Every input has to be true.</h2>
         <p class="lead">An AND gate switches on only when all its inputs are on. Products are the same. Switch them and see.</p>
+        <p class="measure soft">WhiteHat Design Studio is one engineering studio for hardware, software, AI and digital marketing, with offices in Pakistan and the UK. Most products fail in the gaps between suppliers. We close those gaps.</p>
       </div>
       <TruthTable />
     </div>
   </section>
+
+  <section class="band" data-theme="black" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title" class="h1">One studio, four inputs.</h2>
+      <ul class="inputs" role="list">
+        {services.map((s) => {
+          const input = INPUTS.find((i) => i.key === s.data.letter)!;
+          const evidence = s.data.evidence.map((id) => byId[id]).filter(Boolean);
+          return (
+            <li class="inputs__row">
+              <p class="inputs__pin" aria-hidden="true">
+                <span class="inputs__pad"></span>
+                <span class="legend">{s.data.letter}</span>
+              </p>
+              <div class="inputs__name">
+                <h3 class="h2"><a href={input.href}><span class="vh">{s.data.letter} </span>{s.data.name}</a></h3>
+                <p class="lead">{s.data.line}</p>
+              </div>
+              <div class="inputs__more">
+                <p class="small soft">{s.data.includes}</p>
+                <p class="legend inputs__evidence">
+                  {evidence.length ? (
+                    <>Evidence: {evidence.map((w, i) => <>{i > 0 && ', '}<a href={`/work/${w.id}/`}>{w.data.name}</a></>)}</>
+                  ) : (
+                    <>Evidence: none published yet.</>
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" id="portfolio" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title" class="h1">Running, not rendered.</h2>
+        <p class="lead">Real systems, with what they do and how they were tested.</p>
+      </div>
+      <div class="cases">
+        {cases.map((w, i) => <WorkRow work={w} flip={i % 2 === 1} />)}
+      </div>
+      <div class="bench">
+        <h3 class="h3">More from the bench</h3>
+        <ul class="bench__list" role="list">
+          {bench.map((w) => (
+            <li class="bench__item">
+              <a href={`/work/${w.id}/`} class="bench__link">{w.data.name}</a>
+              <span class="legend soft">{KIND_LABEL[w.data.kind]}</span>
+              <span class="small">{w.data.summary}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="cluster">
+          <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+          <a class="bench__log" href="/log/">Watch the test clips in the log</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-theme="black" id="how" aria-labelledby="how-title">
+    <div class="wrap stack">
+      <h2 id="how-title" class="display-l">Built to leave the lab.</h2>
+      <p class="lead">Prototypes are easy. Deployments are the job.</p>
+      <div class="how__steps">
+        <Steps steps={STEPS.map((s) => ({ title: s.title, text: s.short }))} />
+      </div>
+      <p><a class="how__link" href="/how-we-work/">How we work, step by step</a></p>
+    </div>
+  </section>
+
+  {promised.length > 0 && (
+    <section class="band" data-theme="white" id="commitments" aria-labelledby="commit-title">
+      <div class="wrap">
+        <h2 id="commit-title" class="h1">What you get in writing.</h2>
+        <ul class="commit" role="list">
+          {promised.map((c) => (
+            <li class:list={['commit__item', { 'to-confirm': c.unconfirmed }]}>
+              {c.unconfirmed && <span class="to-confirm-tag">To confirm</span>}
+              <h3 class="h3">{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="commit__more"><a href="/handover-checklist/">What to ask any supplier for at handover</a></p>
+      </div>
+    </section>
+  )}
+
+  <div id="contact">
+    <ClosingBand />
+  </div>
 </BaseLayout>
 
 <style>
-  .idea {
-    display: grid;
-    gap: var(--space-7);
-  }
+  .idea { display: grid; gap: var(--space-7); }
+  .idea .stack { --stack: var(--space-5); }
   @media (min-width: 1024px) {
-    .idea { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
+    .idea { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); align-items: start; }
   }
+
+  /* Four equal inputs */
+  .inputs { margin: var(--space-7) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .inputs__row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--space-3) var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--line);
+  }
+  .inputs__pin { display: flex; align-items: center; gap: var(--space-2); margin-top: 10px; }
+  .inputs__pad { width: 12px; height: 12px; border-radius: var(--radius-pad); background: var(--pad); }
+  .inputs__name { display: grid; gap: var(--space-2); }
+  .inputs__name h3 { margin: 0; }
+  .inputs__name a { text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .inputs__more { grid-column: 2; display: grid; gap: var(--space-3); align-content: start; }
+  .inputs__evidence a { display: inline-block; padding-block: 12px; }
+  @media (min-width: 1024px) {
+    .inputs__row { grid-template-columns: 40px minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-6); }
+    .inputs__more { grid-column: 3; padding-top: 6px; }
+  }
+
+  .section-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-8); }
+  .cases { display: grid; gap: var(--space-9); }
+
+  .bench { display: grid; gap: var(--space-5); margin-top: var(--space-9); padding-top: var(--space-7); border-top: 1px solid var(--line); }
+  .bench__list { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .bench__item {
+    display: grid;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .bench__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 20px;
+  }
+  @media (min-width: 900px) {
+    .bench__item { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 7fr); align-items: center; }
+  }
+  .bench__log { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+  .how__steps { margin-top: var(--space-8); }
+  .how__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; margin-top: var(--space-5); }
+
+  .commit {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-7) 0 0;
+    padding: 0;
+  }
+  .commit__item { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--ink); }
+  .commit__item .h3 { margin: 0; }
+  @media (min-width: 900px) {
+    .commit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .commit__more { margin-top: var(--space-6); }
+  .commit__more a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 </style>

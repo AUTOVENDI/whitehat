@@ -1,0 +1,47 @@
+---
+// Contact: Talk to an engineer. One sentence is enough. No closing band.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BriefForm from '../../components/BriefForm.astro';
+import OfficePlate from '../../components/OfficePlate.astro';
+import Claim from '../../components/Claim.astro';
+import { office } from '../../lib/facts';
+---
+<BaseLayout
+  title="Talk to an engineer"
+  description="Tell us what has to work. One sentence is enough, and an engineer will reply. WhiteHat Design Studio, offices in Pakistan and the UK."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}
+  quietHeader
+>
+  <PageHero title="Talk to an engineer." lead="One sentence is enough. An engineer will reply." size="short" />
+
+  <section class="band" data-theme="white" aria-label="Send your brief">
+    <div class="wrap contact">
+      <div class="contact__form">
+        <BriefForm />
+      </div>
+      <aside class="contact__aside" aria-labelledby="direct-title">
+        <h2 id="direct-title" class="h3">Or write to an engineer directly</h2>
+        <p class="small soft">Email is fine. So is a phone call.</p>
+        <OfficePlate office={office('uk')} />
+        <OfficePlate office={office('pk')} />
+        <div class="contact__next">
+          <h2 class="h3">What happens next</h2>
+          <p>An engineer reads your brief and replies.</p>
+          <Claim id="reply-time" />
+          <Claim id="nda" />
+          <p class="small"><a href="/procurement/">Company facts for procurement teams</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: var(--space-8); align-items: start; }
+  @media (min-width: 1024px) { .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-8); } }
+  .contact__aside { display: grid; gap: var(--space-4); }
+  .contact__aside .h3 { margin: 0; }
+  .contact__next { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+  .contact__next a { display: inline-flex; align-items: center; min-height: 48px; }
+</style>

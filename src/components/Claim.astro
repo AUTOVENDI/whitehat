@@ -1,0 +1,21 @@
+---
+// A sentence about how WhiteHat works. It renders only once confirmed in
+// content/facts.yaml, or in a review build with a "To confirm" mark.
+import { claim } from '../lib/facts';
+
+interface Props {
+  id: string;
+  as?: 'p' | 'li' | 'span';
+  class?: string;
+}
+const { id, as = 'p', class: className } = Astro.props;
+const shown = claim(id);
+const Tag = as;
+---
+{shown && (
+  <Tag class:list={[className, { 'to-confirm': shown.unconfirmed }]} data-claim={id}>
+    {shown.unconfirmed && <span class="to-confirm-tag">To confirm</span>}
+    {shown.unconfirmed && ' '}
+    {shown.text}
+  </Tag>
+)}

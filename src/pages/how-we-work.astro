@@ -1,0 +1,104 @@
+---
+// How we work: the five steps as a real sequence with traces.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import Claim from '../components/Claim.astro';
+import { STEPS } from '../lib/steps';
+import { ACTIONS } from '../lib/site';
+import { commitments } from '../lib/facts';
+
+const promised = commitments();
+---
+<BaseLayout
+  title="How we work, from prototype to deployment"
+  description="Five steps from the first conversation to a product working in the market: define what working means, prototype the riskiest part first, test where it will live, hand over, then launch and measure."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'How we work', path: '/how-we-work/' }]}
+>
+  <PageHero title="Built to leave the lab." lead="Prototypes are easy. Deployments are the job. Five steps, in this order, with one team across every input the product needs.">
+    <div class="cluster">
+      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+      <a class="btn btn--outline" href="/input-check/">Check your inputs</a>
+    </div>
+  </PageHero>
+
+  <section class="band" data-theme="white" aria-labelledby="seq-title">
+    <div class="wrap">
+      <h2 id="seq-title" class="vh">The five steps</h2>
+      <ol class="seq" role="list">
+        {STEPS.map((s, i) => (
+          <li class="seq__step">
+            <span class="seq__pad" aria-hidden="true"></span>
+            <p class="legend seq__no">Step {i + 1} of 5</p>
+            <h3 class="h2 seq__title">{s.title}</h3>
+            <div class="seq__body">
+              <p class="lead">{s.happens}</p>
+              <dl class="pairs seq__pairs">
+                <dt>We need</dt>
+                <dd>{s.need}</dd>
+              </dl>
+              {i === 3 && <p><a class="seq__link" href="/handover-checklist/">The handover checklist</a></p>}
+              {i === 2 && <p><a class="seq__link" href="/log/">Clips from our own log</a></p>}
+            </div>
+          </li>
+        ))}
+        <li class="seq__step seq__step--out">
+          <span class="seq__pad seq__pad--out" aria-hidden="true"></span>
+          <p class="legend seq__no">Output</p>
+          <h3 class="h2 seq__title">Y = 1. It works, and customers are using it.</h3>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" data-theme="black" aria-labelledby="one-title">
+    <div class="wrap one">
+      <div class="stack">
+        <h2 id="one-title" class="h1">One plan across every input.</h2>
+        <p class="lead">The firmware, the app, the model and the launch are planned together, because that is where products fail: in the gaps between suppliers.</p>
+        <Claim id="one-lead" class="lead" />
+        <Claim id="pass-criteria" />
+      </div>
+      {promised.length > 0 && (
+        <div class="one__commit">
+          <h3 class="h3">What you get in writing</h3>
+          <ul class="ticks">
+            {promised.map((c) => (
+              <li class:list={{ 'to-confirm': c.unconfirmed }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L9 17L20 6" /></svg>
+                <span><strong>{c.title}.</strong> {c.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .seq { position: relative; display: grid; gap: var(--space-8); margin: 0; padding: 0 0 0 48px; max-width: 920px; }
+  .seq::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 10px; width: var(--stroke-trace); background: var(--trace); }
+  .seq__step { position: relative; display: grid; gap: var(--space-3); }
+  .seq__pad { position: absolute; left: -48px; top: 2px; width: 20px; height: 20px; border-radius: var(--radius-pad); background: var(--pad); }
+  .seq__pad--out { background: var(--surface); border: 2px solid var(--trace); }
+  .seq__no { color: var(--ink-soft); }
+  .seq__title { margin: 0; }
+  .seq__body { display: grid; gap: var(--space-4); }
+  .seq__pairs { max-width: 36em; }
+  .seq__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  @media (min-width: 1024px) {
+    .seq { padding-left: 64px; }
+    .seq__pad { left: -64px; }
+    .seq__step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3) var(--space-6); }
+    .seq__no { grid-column: 1 / -1; }
+    .seq__body { grid-column: 2; grid-row: 2; }
+  }
+  .one { display: grid; gap: var(--space-7); }
+  @media (min-width: 1024px) { .one { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+  .one .stack { --stack: var(--space-5); }
+  .one__commit { display: grid; gap: var(--space-4); align-content: start; }
+  .one__commit .h3 { margin: 0; }
+</style>

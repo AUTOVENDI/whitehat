@@ -1,0 +1,160 @@
+---
+// Work index: every project, with the four inputs as an AND filter. Switch
+// inputs on and the list keeps only the work that used every one of them.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkRow from '../../components/WorkRow.astro';
+import Clip from '../../components/Clip.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import { INPUTS } from '../../lib/site';
+import { allWork, allLog } from '../../lib/content';
+
+const work = await allWork();
+const clips = (await allLog()).slice(0, 2);
+const cases = work.filter((w) => w.data.kind === 'case-study');
+const bench = work.filter((w) => w.data.kind !== 'case-study');
+---
+<BaseLayout
+  title="Engineering case studies"
+  description="Robots, factory software and AI systems we designed and built: what each one does, which inputs it joined, and what was tested."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]}
+>
+  <PageHero
+    title="Running, not rendered."
+    lead="Real systems, with what they do and how they were tested. Seven projects across robotics, wearables, factory software and agriculture."
+  >
+    <div class="filter" data-filter hidden>
+      <p class="legend soft" id="filter-help">Switch inputs on to see the work that used every one of them.</p>
+      <div class="filter__switches" role="group" aria-labelledby="filter-help">
+        {INPUTS.map((i) => (
+          <button type="button" class="fswitch" data-filter-input={i.key} aria-pressed="false">
+            <span class="fswitch__pad" aria-hidden="true"></span>
+            <span class="legend fswitch__pin" aria-hidden="true">{i.key}</span>
+            <span class="fswitch__name"><span class="vh">{i.key} </span>{i.name}</span>
+            <span class="legend fswitch__val" aria-hidden="true" data-val>0</span>
+          </button>
+        ))}
+      </div>
+      <p class="filter__out" aria-live="polite" data-filter-out>All {work.length} projects.</p>
+    </div>
+  </PageHero>
+
+  <section class="band" data-theme="white" aria-labelledby="cases-title">
+    <div class="wrap">
+      <h2 id="cases-title" class="h1 block-title">Case studies</h2>
+      <div class="rows">
+        {cases.map((w, i) => (
+          <div class="rows__item" data-inputs={w.data.inputs.join('')}><WorkRow work={w} headingLevel="h3" flip={i % 2 === 1} /></div>
+        ))}
+      </div>
+      <h2 class="h1 block-title block-title--gap">Prototypes, research and competition</h2>
+      <p class="lead block-lead">Work from the bench and the lab, labelled as what it is.</p>
+      <div class="rows">
+        {bench.map((w, i) => (
+          <div class="rows__item" data-inputs={w.data.inputs.join('')}><WorkRow work={w} headingLevel="h3" flip={i % 2 === 1} /></div>
+        ))}
+      </div>
+      <p class="none" data-filter-none hidden>No published project uses every input you switched on yet. Growth results appear here once a client agrees to publish them.</p>
+    </div>
+  </section>
+
+  <section class="band" data-theme="black" aria-labelledby="log-title">
+    <div class="wrap">
+      <div class="loghead">
+        <h2 id="log-title" class="h1">From the log</h2>
+        <p class="lead">Short clips of the work running, with what each one shows.</p>
+      </div>
+      <div class="logclips">
+        {clips.map((c) => <Clip id={c.id} title={c.data.title} shows={c.data.shows} duration={c.data.duration} />)}
+      </div>
+      <p><a class="loglink" href="/log/">All clips in the log</a></p>
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<script>
+  import { track } from '../../scripts/track';
+  const root = document.querySelector<HTMLElement>('[data-filter]');
+  if (root) {
+    root.hidden = false;
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-input]'));
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.rows__item'));
+    const out = root.querySelector<HTMLElement>('[data-filter-out]')!;
+    const none = document.querySelector<HTMLElement>('[data-filter-none]')!;
+    const names: Record<string, string> = { A: 'A hardware', B: 'B software', C: 'C AI', D: 'D growth' };
+    let used = false;
+    const update = () => {
+      const on = buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.filterInput!);
+      let shown = 0;
+      rows.forEach((r) => {
+        const has = on.every((k) => (r.dataset.inputs || '').includes(k));
+        r.hidden = !has;
+        if (has) shown++;
+      });
+      none.hidden = shown > 0;
+      const list = on.map((k) => names[k]);
+      const joined = list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : list[0];
+      out.textContent = on.length === 0
+        ? `All ${rows.length} projects.`
+        : shown === 0
+          ? `No published project uses ${joined} yet.`
+          : `${shown} ${shown === 1 ? 'project uses' : 'projects use'} ${joined}.`;
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        b.querySelector('[data-val]')!.textContent = on ? '1' : '0';
+        update();
+        if (!used) { used = true; track('Gate used', { input: b.dataset.filterInput!, page: location.pathname }); }
+      }),
+    );
+  }
+</script>
+
+<style>
+  .filter { display: grid; gap: var(--space-3); margin-top: var(--space-5); max-width: 620px; }
+  .filter[hidden] { display: none; }
+  .filter__switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  @media (min-width: 600px) { .filter__switches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .fswitch {
+    --cut: var(--chamfer-s);
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'pin name val';
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 52px;
+    padding: 8px 12px;
+    border: 0;
+    background: var(--line-strong);
+    color: var(--ink);
+    text-align: left;
+    isolation: isolate;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  }
+  .fswitch::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--surface); clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px)); }
+  .fswitch:hover::before { background: var(--surface-raised); }
+  .fswitch:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
+  .fswitch__pad { position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: var(--radius-pad); background: var(--off); transition: background-color var(--state-time) var(--state-ease); }
+  .fswitch[aria-pressed='true'] .fswitch__pad { background: var(--live); }
+  .fswitch__pin { grid-area: pin; color: var(--ink-soft); }
+  .fswitch__name { grid-area: name; font-weight: 600; font-size: 15px; }
+  .fswitch__val { grid-area: val; font-weight: 700; padding-right: 10px; }
+  .filter__out { font-family: var(--font-legend); font-size: 15px; }
+
+  .block-title { margin-bottom: var(--space-7); }
+  .block-title--gap { margin-top: var(--space-10); margin-bottom: var(--space-3); }
+  .block-lead { margin-bottom: var(--space-7); }
+  .rows { display: grid; gap: var(--space-9); }
+  .rows__item[hidden] { display: none; }
+  .none { font-size: 19px; max-width: 32em; padding-block: var(--space-6); }
+
+  .loghead { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+  .logclips { display: grid; gap: var(--space-6); }
+  @media (min-width: 768px) { .logclips { grid-template-columns: repeat(2, minmax(0, 340px)); } }
+  .loglink { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; margin-top: var(--space-5); }
+</style>

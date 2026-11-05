@@ -1,0 +1,27 @@
+---
+// Output Y = 0: the input you followed points nowhere, so the hat is off.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { ACTIONS } from '../lib/site';
+---
+<BaseLayout title="Page not found" description="This page is missing. The rest of the WhiteHat Design Studio site is working." noindex>
+  <PageHero title="Output Y = 0." lead="One input is missing: the page you asked for. Everything else on this site is working." dark>
+    <p class="legend soft nf__bits" aria-hidden="true">Page 0, link 1, site 1, Y 0</p>
+    <div class="cluster">
+      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="404">{ACTIONS.talk}</a>
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+    </div>
+    <ul class="nf__links" role="list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/how-we-work/">How we work</a></li>
+      <li><a href="/studio/">Studio</a></li>
+    </ul>
+  </PageHero>
+</BaseLayout>
+
+<style>
+  .nf__bits { font-size: 15px; }
+  .nf__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: var(--space-3) 0 0; padding: 0; }
+  .nf__links a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+</style>

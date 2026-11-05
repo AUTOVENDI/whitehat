@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Claim from '../../../components/Claim.astro';
+import { ACTIONS } from '../../../lib/site';
+---
+<BaseLayout title="Brief sent" description="Your brief is with an engineer at WhiteHat Design Studio." noindex quietHeader>
+  <PageHero title="Your brief is with an engineer." lead="Thank you. An engineer will read it and reply to the email address you gave." size="short">
+    <Claim id="reply-time" class="lead" />
+    <div class="cluster">
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+      <a class="sent__link" href="/log/">Watch clips from the log</a>
+    </div>
+  </PageHero>
+</BaseLayout>
+
+<style>
+  .sent__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+</style>

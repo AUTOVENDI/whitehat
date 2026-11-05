@@ -1,0 +1,55 @@
+---
+// Website terms of use. A draft for specialist review (content/facts.yaml,
+// reviews.terms). Project work is governed by its own contract.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { facts, known, legalLine, office, reviewMode } from '../lib/facts';
+import { formatDate, BUILD_DATE } from '../lib/site';
+
+const line = legalLine();
+const law = facts.legal.governingLaw;
+const uk = office('uk');
+const reviewed = facts.reviews.terms.reviewed;
+---
+<BaseLayout
+  title="Website terms"
+  description="The terms for using the WhiteHat Design Studio website: what you may do with its content, what it does not promise, and how to reach us."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms/' }]}
+>
+  <PageHero title="Website terms" lead="The terms for using this website. Work we do for you is covered by its own contract, not by these terms." size="short" />
+
+  <section class="band" data-theme="white">
+    <div class="wrap">
+      {reviewMode && !reviewed && <p class="to-confirm-tag">Draft for specialist review</p>}
+      <div class="prose">
+        <h2>Who runs this site</h2>
+        <p>WhiteHat Design Studio, an engineering design studio with offices in the United Kingdom and Pakistan.{line && <> {line}</>}</p>
+
+        <h2>Using the content</h2>
+        <p>The words, photographs, diagrams, clips, logo and design of this site belong to WhiteHat Design Studio or are used with permission. You may read, print and share pages for your own use, and link to any page. Please do not copy the logo, photographs or clips, or present our work as yours.</p>
+        <p>The handover checklist is the exception: you may copy it into your own contracts and documents.</p>
+
+        <h2>What the site does not promise</h2>
+        <p>We write every page to be accurate, and we date and condition the numbers we publish. Even so, the site describes our work in general terms. It is not an offer, a specification or advice for your project. What we will deliver, by when and at what cost is set out in a written proposal and contract.</p>
+        <p>We work to keep the site available and safe, but we cannot promise it will always be available or free of errors.</p>
+
+        <h2>Links to other sites</h2>
+        <p>Where we link to another site, such as a source for a fact, we are not responsible for its content.</p>
+
+        <h2>Liability</h2>
+        <p>Nothing in these terms limits liability that the law does not allow to be limited. Otherwise, we are not liable for loss arising from use of this website, including reliance on its content.</p>
+
+        {known(law) && (
+          <>
+            <h2>Law</h2>
+            <p>These terms are governed by the law of {law}.</p>
+          </>
+        )}
+
+        <h2>Contact</h2>
+        <p>Questions about these terms: <a href={`mailto:${uk.email}`}>{uk.email}</a>.</p>
+        <p class="small soft">This version is dated {formatDate(BUILD_DATE)}.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

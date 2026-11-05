@@ -1,0 +1,35 @@
+---
+// A nameplate for facts: thin outlined box, one cut corner, label and value
+// pairs in B612. A row with no fact does not render (brand book, Spec plate).
+interface Row {
+  label: string;
+  value?: string | null;
+  /** Shown only because this is a review build. */
+  unconfirmed?: boolean;
+}
+interface Props {
+  rows: Row[];
+  title?: string;
+  class?: string;
+}
+const { rows, title, class: className } = Astro.props;
+const shown = rows.filter((r) => r.value !== null && r.value !== undefined && r.value !== '');
+---
+<div class:list={['plate', 'spec', className]}>
+  <div class="plate__in">
+    {title && <p class="spec__title legend">{title}</p>}
+    <dl class="pairs">
+      {shown.map((r) => (
+        <>
+          <dt>{r.label}</dt>
+          <dd class:list={{ 'to-confirm': r.unconfirmed }}>{r.value}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+</div>
+
+<style>
+  .spec__title { margin-bottom: var(--space-3); color: var(--ink-soft); }
+  .spec .pairs { gap: var(--space-3) var(--space-5); }
+</style>

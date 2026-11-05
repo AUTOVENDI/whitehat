@@ -1,0 +1,124 @@
+---
+// Services index: the pinout. Four inputs join the hat, one output leaves it
+// (brand book, Graphic language, Pinout).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroGate from '../../components/HeroGate.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import { ACTIONS, INPUTS } from '../../lib/site';
+import { allServices, allWork } from '../../lib/content';
+import { serviceLd } from '../../lib/seo';
+
+const services = await allServices();
+const work = await allWork();
+const byId = Object.fromEntries(work.map((w) => [w.id, w]));
+
+// What fails between two inputs, with the place our own work joined them.
+const gaps = [
+  { pair: 'A and B', fails: 'The app does not talk to the machine.', joined: "Auto Vendi: the phone app unlocks the robot's compartment.", work: 'auto-vendi' },
+  { pair: 'A and C', fails: 'The model does not fit the board it has to run on.', joined: "HARP: the language model runs on the robot's own Raspberry Pi 5.", work: 'harp' },
+  { pair: 'B and C', fails: "The model's answer never reaches the person who needs it.", joined: 'SceneScribe: a spoken question and an image become a spoken answer.', work: 'scenescribe' },
+  { pair: 'A, B and C', fails: 'Each part passes its own test and the product still fails.', joined: 'Auto Vendi: app, robot and detection in one prototype.', work: 'auto-vendi' },
+  { pair: 'D and the rest', fails: 'It works, and nobody knows it exists.', joined: 'No published example yet. Growth results appear here once a client agrees.', work: null },
+];
+const site = Astro.site!;
+---
+<BaseLayout
+  title="Engineering design services"
+  description="Hardware, software, AI and growth from one studio: what each practice covers, how the four connect, and where products fail between them."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }]}
+  jsonLd={services.map((s) => serviceLd(site, { name: `${s.data.name}: ${s.data.line.replace(/\.$/, '')}`, description: s.data.includes, path: `/services/${s.id}/`, serviceType: s.data.name }))}
+>
+  <HeroGate
+    labelledby="services-title"
+    switchable={[]}
+    links
+    output="Y, the result: a product working in the market."
+    help="The pinout. Four inputs join the hat and one output leaves it. Choose an input to see what it covers."
+  >
+    <h1 id="services-title" class="display-l">One studio, four inputs.</h1>
+    <p class="lead">Hardware, software, AI and growth, designed as one system. Each is a practice of its own, and each is wired to the other three.</p>
+    <div class="cluster">
+      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+    </div>
+  </HeroGate>
+
+  <section class="band" data-theme="white" aria-labelledby="inputs-title">
+    <div class="wrap">
+      <h2 id="inputs-title" class="vh">The four inputs</h2>
+      <ul class="svc" role="list">
+        {services.map((s) => {
+          const input = INPUTS.find((i) => i.key === s.data.letter)!;
+          const evidence = s.data.evidence.map((id) => byId[id]).filter(Boolean);
+          return (
+            <li class="svc__item">
+              <p class="svc__pin legend"><span class="svc__pad" aria-hidden="true"></span>Input {s.data.letter}</p>
+              <h3 class="h2 svc__name"><a href={input.href}>{s.data.name}</a></h3>
+              <p class="lead">{s.data.line}</p>
+              <p class="small soft">{s.data.includes}</p>
+              <dl class="pairs svc__pairs">
+                <dt>For</dt>
+                <dd>{s.data.audiences.map((a) => a.who).join('; ')}</dd>
+                <dt>Without it</dt>
+                <dd>{s.data.without}</dd>
+                <dt>Evidence</dt>
+                <dd>{evidence.length ? evidence.map((w) => w.data.name).join(', ') : 'None published yet'}</dd>
+              </dl>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" data-theme="black" aria-labelledby="gaps-title">
+    <div class="wrap">
+      <div class="gaps__head">
+        <h2 id="gaps-title" class="h1">Where products fail.</h2>
+        <p class="lead">Between the inputs. Each supplier can do good work and the product can still fail in the gap, while each points at the next. These are the gaps, and where our own work joined each pair.</p>
+      </div>
+      <div class="gaps__table-wrap">
+        <table class="gaps">
+          <thead>
+            <tr><th scope="col">Inputs</th><th scope="col">What fails in the gap</th><th scope="col">Where we joined them</th></tr>
+          </thead>
+          <tbody>
+            {gaps.map((g) => (
+              <tr>
+                <th scope="row">{g.pair}</th>
+                <td>{g.fails}</td>
+                <td>{g.work ? <a href={`/work/${g.work}/`}>{g.joined}</a> : g.joined}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .svc { display: grid; gap: var(--space-8) var(--space-6); margin: 0; padding: 0; }
+  @media (min-width: 900px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .svc__item { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--ink); }
+  .svc__pin { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-soft); }
+  .svc__pad { width: 12px; height: 12px; border-radius: var(--radius-pad); background: var(--pad); }
+  .svc__name { margin: 0; }
+  .svc__name a { text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .svc__pairs { margin-top: var(--space-3); }
+
+  .gaps__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+  .gaps__table-wrap { overflow-x: auto; }
+  .gaps { width: 100%; font-size: 15px; line-height: 1.5; }
+  .gaps th, .gaps td { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .gaps thead th { font-family: var(--font-legend); font-size: 13px; font-weight: 400; color: var(--ink-soft); border-bottom-color: var(--line-strong); }
+  .gaps tbody th { font-family: var(--font-legend); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .gaps a { display: inline-block; padding-block: 2px; }
+  @media (max-width: 699.98px) {
+    .gaps thead { display: none; }
+    .gaps tr { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+    .gaps th, .gaps td { padding: 0; border: 0; }
+  }
+</style>

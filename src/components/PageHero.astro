@@ -1,0 +1,88 @@
+---
+// A black page hero with the big hat low on the panel, brim off the right
+// edge. Once per page. Title, lead and actions sit flush left; an optional
+// aside (a spec plate) sits beside the copy on wide screens.
+import BigHat from './BigHat.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Crumb } from '../lib/seo';
+
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+  /** Short heroes for long-reading pages. */
+  size?: 'full' | 'short';
+  /** Output Y = 0: the hat switched off (404). */
+  dark?: boolean;
+  id?: string;
+}
+const { title, lead, crumbs, size = 'full', dark = false, id = 'page-title' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<section class:list={['phero', `phero--${size}`, { 'phero--aside': hasAside }]} data-theme="black" aria-labelledby={id}>
+  <div class="wrap phero__grid">
+    <div class="phero__copy">
+      {crumbs && <Breadcrumbs crumbs={crumbs} />}
+      <slot name="above" />
+      <h1 id={id} class={size === 'full' ? 'display-l' : 'h1'}>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {hasAside && <div class="phero__aside"><slot name="aside" /></div>}
+  </div>
+  <BigHat class="phero__hat" lit={!dark} />
+</section>
+
+<style>
+  .phero {
+    --hat-w: min(96vw, 76vw + 40px, 620px);
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(40px, 4vw + 20px, 96px);
+  }
+  .phero__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .phero__copy {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 920px;
+  }
+  .phero :global(.phero__hat) {
+    width: var(--hat-w);
+    margin: var(--space-7) calc(var(--hat-w) * -0.085) var(--space-6) auto;
+  }
+  .phero--short :global(.phero__hat) { --hat-w: min(80vw, 60vw + 40px, 420px); }
+
+  @media (min-width: 1024px) {
+    .phero {
+      --hat-w: clamp(440px, 40vw, 680px);
+      min-height: calc(var(--hat-w) * 0.6228 + 260px);
+      padding-bottom: calc(var(--hat-w) * 0.6228 * 0.35 + 64px);
+    }
+    .phero--aside .phero__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-6);
+    }
+    .phero__copy { padding-bottom: var(--space-7); }
+    .phero :global(.phero__hat) {
+      position: absolute;
+      z-index: 1;
+      right: calc(var(--hat-w) * -0.085);
+      bottom: 48px;
+      margin: 0;
+    }
+    .phero--short {
+      --hat-w: clamp(360px, 30vw, 500px);
+      min-height: calc(var(--hat-w) * 0.6228 + 120px);
+      padding-bottom: 64px;
+    }
+    .phero--short .phero__copy { max-width: calc(100% - var(--hat-w) * 0.8); padding-bottom: 0; }
+    /* The aside never sits over the hat. */
+    .phero--aside .phero__aside { position: relative; z-index: 2; }
+  }
+</style>

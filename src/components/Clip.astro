@@ -1,0 +1,51 @@
+---
+// A short test clip from the log. Muted (the sound was removed until
+// captions exist), black and white, native controls, never autoplayed, and
+// nothing downloads until someone presses play. The text description beside
+// it says what happens, for anyone who cannot watch.
+import { getImage } from 'astro:assets';
+import { poster, clipSrc } from '../lib/media';
+
+interface Props {
+  id: string;
+  title: string;
+  shows: string;
+  duration: number;
+  class?: string;
+}
+const { id, title, shows, duration, class: className } = Astro.props;
+const p = poster(id);
+const posterImg = await getImage({ src: p, width: Math.min(p.width, 720), format: 'webp', quality: 70 });
+const descId = `clip-${id}-desc`;
+const mins = Math.floor(duration / 60);
+const secs = String(duration % 60).padStart(2, '0');
+---
+<figure class:list={['clip', className]}>
+  <div class="clip__frame cut-m">
+    <video
+      class="clip__video"
+      controls
+      muted
+      playsinline
+      preload="none"
+      poster={posterImg.src}
+      width={p.width}
+      height={p.height}
+      aria-label={`${title}. Video without sound, ${duration} seconds.`}
+      aria-describedby={descId}
+    >
+      <source src={clipSrc(id)} type="video/mp4" />
+    </video>
+  </div>
+  <figcaption class="clip__cap">
+    <span class="legend-small soft">{mins}:{secs}, no sound</span>
+    <span id={descId} class="small">{shows}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .clip { display: grid; gap: var(--space-3); }
+  .clip__frame { background: var(--grey-900); }
+  .clip__video { display: block; width: 100%; height: auto; aspect-ratio: auto; background: var(--grey-900); }
+  .clip__cap { display: grid; gap: var(--space-1); }
+</style>

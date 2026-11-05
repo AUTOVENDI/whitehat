@@ -1,0 +1,182 @@
+---
+// The brief form. One step, two required fields ("What has to work?" and a
+// work email), the rest optional (docs/research/03). It posts to /api/brief
+// and works without JavaScript: the endpoint answers with a 303 to the
+// thank-you page, or a page that keeps what was typed. With JavaScript, the
+// same checks run in the browser first and the brief is sent without leaving
+// the page.
+import { ACTIONS, INPUTS } from '../lib/site';
+
+interface Props {
+  kind?: 'brief' | 'capability';
+}
+const { kind = 'brief' } = Astro.props;
+const capability = kind === 'capability';
+---
+<form class="bform" method="post" action="/api/brief" data-brief-form data-kind={kind}>
+  <input type="hidden" name="form" value={kind} />
+  <input type="hidden" name="t" value="" data-time />
+  <div class="bform__errors" data-error-summary tabindex="-1" hidden>
+    <p class="bform__errors-title">Some details need fixing</p>
+    <ul data-error-list></ul>
+  </div>
+
+  {!capability && (
+    <div class="field" data-field="brief">
+      <label class="field__label" for="f-brief">What has to work?</label>
+      <p class="field__hint" id="f-brief-hint">One sentence is enough.</p>
+      <textarea class="textarea bform__brief" id="f-brief" name="brief" rows="5" required maxlength="5000" aria-describedby="f-brief-hint f-brief-error"></textarea>
+      <p class="field__error" id="f-brief-error" data-error hidden></p>
+    </div>
+  )}
+
+  {capability && (
+    <div class="field" data-field="company">
+      <label class="field__label" for="f-company">Organisation</label>
+      <input class="input" id="f-company" name="company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="f-company-error" />
+      <p class="field__error" id="f-company-error" data-error hidden></p>
+    </div>
+  )}
+
+  <div class="bform__pair">
+    <div class="field" data-field="email">
+      <label class="field__label" for="f-email">Work email</label>
+      <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" spellcheck="false" aria-describedby="f-email-error" />
+      <p class="field__error" id="f-email-error" data-error hidden></p>
+    </div>
+    <div class="field" data-field="name">
+      <label class="field__label" for="f-name">{capability ? 'Your name' : 'Your name (optional)'}</label>
+      <input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required={capability} aria-describedby="f-name-error" />
+      <p class="field__error" id="f-name-error" data-error hidden></p>
+    </div>
+  </div>
+
+  {!capability && (
+    <fieldset class="bform__inputs">
+      <legend class="field__label">Which inputs are involved? (optional)</legend>
+      <div class="bform__switches">
+        {INPUTS.map((i) => (
+          <label class="cswitch">
+            <input type="checkbox" name="inputs" value={i.key} data-input-box={i.key} />
+            <span class="cswitch__face">
+              <span class="cswitch__pad" aria-hidden="true"></span>
+              <span class="legend cswitch__pin" aria-hidden="true">{i.key}</span>
+              <span class="cswitch__name">{i.name}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+
+  <details class="bform__more" open={capability}>
+    <summary class="bform__more-q">{capability ? 'About the request' : 'More details (optional)'}</summary>
+    <div class="bform__more-body">
+      {!capability && (
+        <div class="field" data-field="company">
+          <label class="field__label" for="f-company">Company (optional)</label>
+          <input class="input" id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" />
+        </div>
+      )}
+      {capability && (
+        <div class="bform__pair">
+          <div class="field" data-field="role">
+            <label class="field__label" for="f-role">Role (optional)</label>
+            <input class="input" id="f-role" name="role" type="text" autocomplete="organization-title" maxlength="120" />
+          </div>
+          <div class="field" data-field="country">
+            <label class="field__label" for="f-country">Country (optional)</label>
+            <input class="input" id="f-country" name="country" type="text" autocomplete="country-name" maxlength="80" />
+          </div>
+        </div>
+      )}
+      {capability && (
+        <div class="field" data-field="purpose">
+          <label class="field__label" for="f-purpose">What is it for? (optional)</label>
+          <textarea class="textarea" id="f-purpose" name="purpose" rows="3" maxlength="2000" aria-describedby="f-purpose-error"></textarea>
+          <p class="field__error" id="f-purpose-error" data-error hidden></p>
+        </div>
+      )}
+      <div class="field" data-field="phone">
+        <label class="field__label" for="f-phone">Phone (optional)</label>
+        <p class="field__hint" id="f-phone-hint">Only if you would rather an engineer called you.</p>
+        <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-phone-hint f-phone-error" />
+        <p class="field__error" id="f-phone-error" data-error hidden></p>
+      </div>
+    </div>
+  </details>
+
+  <div class="bform__hp" aria-hidden="true">
+    <label for="f-hp">Leave this field empty</label>
+    <input id="f-hp" name="hp_field" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="bform__submit">
+    <button type="submit" class="btn btn--action" data-lime data-submit>{capability ? ACTIONS.capability : ACTIONS.brief}</button>
+    <p class="small soft">How we handle what you send: <a href="/privacy/">privacy notice</a>.</p>
+  </div>
+  <div class="bform__status" data-status role="status" aria-live="polite"></div>
+</form>
+
+<script>
+  import '../scripts/brief-form';
+</script>
+
+<style>
+  .bform { display: grid; gap: var(--space-5); max-width: 640px; }
+  .bform__pair { display: grid; gap: var(--space-5); }
+  @media (min-width: 600px) { .bform__pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .bform__brief { min-height: 160px; font-size: 19px; }
+  .bform__errors {
+    padding: var(--space-4) var(--space-5);
+    border: 2px solid var(--fault);
+    color: var(--ink);
+  }
+  .bform__errors[hidden] { display: none; }
+  .bform__errors-title { font-weight: 600; color: var(--fault); margin-bottom: var(--space-2); }
+  .bform__errors ul { margin: 0; padding-left: 1.2em; }
+  .bform__errors a { display: inline-block; padding-block: 4px; }
+
+  .bform__inputs { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2); }
+  .bform__inputs legend { padding: 0; margin-bottom: var(--space-2); }
+  .bform__switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  @media (min-width: 600px) { .bform__switches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cswitch { position: relative; display: block; cursor: pointer; }
+  .cswitch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cswitch__face {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 52px;
+    padding: 8px 28px 8px 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+  .cswitch:hover .cswitch__face { border-color: var(--ink); }
+  .cswitch__pad {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-pad);
+    border: 1px solid var(--line-strong);
+    background: transparent;
+  }
+  .cswitch input:checked + .cswitch__face { border: 2px solid var(--ink); padding: 7px 27px 7px 11px; }
+  .cswitch input:checked + .cswitch__face .cswitch__pad { background: var(--live); border-color: var(--live); }
+  .cswitch input:focus-visible + .cswitch__face { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .cswitch__pin { color: var(--ink-soft); }
+  .cswitch__name { font-weight: 600; }
+
+  .bform__more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .bform__more-q { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 600; }
+  .bform__more-body { display: grid; gap: var(--space-5); padding-bottom: var(--space-5); }
+
+  .bform__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .bform__submit { display: grid; gap: var(--space-3); justify-items: start; }
+  .bform__status:empty { display: none; }
+  .bform__status { font-size: 17px; }
+</style>

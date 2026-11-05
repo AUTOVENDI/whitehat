@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+---
+<BaseLayout title="Request sent" description="Your request for the WhiteHat Design Studio capability statement has been sent." noindex>
+  <PageHero title="Your request is in." lead="Thank you. We will reply to the email address you gave." size="short">
+    <p><a class="sent__link" href="/procurement/">Company facts for procurement teams</a></p>
+  </PageHero>
+</BaseLayout>
+
+<style>
+  .sent__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+</style>

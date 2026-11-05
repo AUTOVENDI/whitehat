@@ -1,0 +1,69 @@
+// Collections, sorted and joined with the facts file.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { facts, known, projectFacts, reviewMode } from './facts';
+
+export type Work = CollectionEntry<'work'>;
+export type Service = CollectionEntry<'services'>;
+export type LogClip = CollectionEntry<'log'>;
+
+export const KIND_LABEL: Record<Work['data']['kind'], string> = {
+  'case-study': 'Case study',
+  prototype: 'Prototype',
+  research: 'Research prototype',
+  competition: 'Competition robot',
+};
+
+export async function allWork() {
+  return (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+}
+export async function allServices() {
+  return (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+}
+export async function allLog() {
+  return (await getCollection('log')).sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Facts for a project that render only when known. */
+export function workFacts(w: Work) {
+  const f = projectFacts(w.data.facts);
+  const str = (k: string) => (known(f[k] as string | null) ? String(f[k]) : null);
+  return {
+    result: str('result'),
+    tested: str('tested'),
+    year: str('year'),
+    client: str('client') ?? str('clientName'),
+    acronym: str('acronym'),
+    award: str('award'),
+    papers: (Array.isArray(f.papers) ? f.papers : []) as { title: string; authors?: string; url?: string }[],
+  };
+}
+
+export function inputsText(inputs: string[]) {
+  const names: Record<string, string> = { A: 'A hardware', B: 'B software', C: 'C AI', D: 'D growth' };
+  return inputs.map((i) => names[i]).join(', ');
+}
+
+/** Spec plate rows for a project: sector, inputs, built with, does, result. */
+export function specRows(w: Work) {
+  const f = workFacts(w);
+  return [
+    { label: 'Type', value: KIND_LABEL[w.data.kind] },
+    { label: 'Sector', value: w.data.sector },
+    { label: 'Inputs', value: inputsText(w.data.inputs) },
+    { label: 'Built with', value: w.data.builtWith.join(', ') },
+    { label: 'Does', value: w.data.does },
+    { label: 'Year', value: f.year },
+    { label: 'Result', value: f.result },
+  ];
+}
+
+export function logFacts(id: string) {
+  const l = facts.log[id];
+  return {
+    date: l && known(l.date) ? (l.date instanceof Date ? l.date.toISOString().slice(0, 10) : String(l.date)) : null,
+    conditions: l && known(l.conditions) ? l.conditions : null,
+    result: l?.result ?? null,
+  };
+}
+
+export { reviewMode };

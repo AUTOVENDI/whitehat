@@ -12,6 +12,10 @@ import { INPUTS, gateMessage, type InputKey } from '../lib/site';
 
 interface Props {
   switchable?: InputKey[];
+  /** Inputs shown as links to their service page instead of fixed pins. */
+  links?: boolean;
+  /** A static output line instead of the live readout (the pinout). */
+  output?: string;
   /** Legend under the switches. */
   help?: string;
   /** id for the hero heading, used as the section's accessible name. */
@@ -21,6 +25,8 @@ interface Props {
 }
 const {
   switchable = ['A', 'B', 'C', 'D'],
+  links = false,
+  output,
   help = 'An AND gate switches on only when every input is on. Products are the same. Switch one off.',
   labelledby,
   class: className,
@@ -35,16 +41,17 @@ const single = switchable.length === 1;
   data-gate
   data-intro-pending
   data-single={single ? '1' : undefined}
+  data-static={output ? '1' : undefined}
   aria-labelledby={labelledby}
 >
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <slot />
     </div>
-    <div class="hero__readout" data-readout aria-atomic="true">
+    <div class="hero__readout" data-readout aria-atomic={output ? undefined : 'true'}>
       <span class="hero__ypad" data-out aria-hidden="true"></span>
       <p class="legend hero__y">Output <span class="hero__yval">Y = <b data-y>{allOn.y}</b></span></p>
-      <p class="hero__msg"><span data-missing></span> <span data-consequence>{allOn.consequence}</span></p>
+      <p class="hero__msg"><span data-missing></span> <span data-consequence>{output ?? allOn.consequence}</span></p>
     </div>
     <div class="hero__gate">
       <div class="gate__inputs" role="group" aria-label={single ? 'The input on this page' : 'The four inputs'}>
@@ -56,6 +63,13 @@ const single = switchable.length === 1;
               <span class="switch__value" aria-hidden="true"><b data-value>1</b> <span data-word>on</span></span>
               <span class="switch__pad" data-pad aria-hidden="true"></span>
             </button>
+          ) : links ? (
+            <a class="switch switch--link" href={input.href} data-gate-input={input.key} data-on="1">
+              <span class="switch__pin legend" aria-hidden="true">{input.key}</span>
+              <span class="switch__name"><span class="vh">{input.key} </span>{input.name}</span>
+              <span class="switch__value" aria-hidden="true"><b>1</b> on</span>
+              <span class="switch__pad" data-pad aria-hidden="true"></span>
+            </a>
           ) : (
             <span class="switch switch--fixed" data-gate-input={input.key} data-on="1">
               <span class="switch__pin legend" aria-hidden="true">{input.key}</span>
@@ -164,8 +178,13 @@ const single = switchable.length === 1;
     clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px));
     transition: background-color var(--state-time) var(--state-ease);
   }
-  button.switch:hover::before { background: var(--surface-raised); }
-  button.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
+  button.switch:hover::before,
+  a.switch:hover::before { background: var(--surface-raised); }
+  button.switch:focus-visible,
+  a.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
+  a.switch { text-decoration: none; }
+  a.switch .switch__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a.switch:hover .switch__name { text-decoration-thickness: 2px; }
   .switch--fixed { background: var(--line); }
   .switch__pin { color: var(--ink-soft); }
   .switch__name {
