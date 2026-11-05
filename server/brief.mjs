@@ -11,14 +11,19 @@
 //   SEND_EMAIL       or a Cloudflare send_email binding to a verified address
 //   BRIEF_OUTBOX     local folder to write briefs to instead (preview and tests)
 //
-// Spam protection without a captcha: a honeypot field, a time trap (forms
-// sent within 2.5 s of loading), a link count and a per-address rate limit.
-// Suspected spam gets the same success response and is dropped.
+// Spam protection without a captcha. A filled honeypot field is the one sure
+// sign of a bot: it gets the normal success response and is dropped. A send
+// within 2.5 s of the page opening, or more than three links, may still be a
+// real brief (a prefilled form, a brief full of datasheet links), so it is
+// delivered, marked "Possible spam". More than five forms from one address in
+// ten minutes get a 429 that says to wait or email. Addresses are held in
+// memory only, and forgotten after ten minutes.
 
 import { LIMITS, clean, oneLine, validate } from './validate.mjs';
 
 export { validate };
 const SENT = { brief: '/contact/sent/', capability: '/capability-statement/sent/' };
+const WINDOW = 10 * 60 * 1000;
 const recent = new Map();
 
 async function readFields(request) {
@@ -31,22 +36,35 @@ async function readFields(request) {
   return { get: (k) => form.get(k), all: (k) => form.getAll(k) };
 }
 
-function looksLikeSpam(f, values, ip, now) {
-  if (clean(f.get('hp_field'), 200)) return 'honeypot';
+function isBot(f) {
+  return Boolean(clean(f.get('hp_field'), 200));
+}
+
+/** Why a message might be automated, or null. It is delivered either way. */
+function suspicion(f, values, now) {
   const t = Number(f.get('t'));
-  if (Number.isFinite(t) && t > 0 && now - t < 2500) return 'too fast';
+  if (Number.isFinite(t) && t > 0 && now - t < 2500) return 'sent within 2.5 s of the page opening';
   const links = (values.brief.match(/https?:\/\//gi) || []).length + (values.purpose.match(/https?:\/\//gi) || []).length;
-  if (links > 3) return 'links';
-  if (ip) {
-    const times = (recent.get(ip) || []).filter((x) => now - x < 10 * 60 * 1000);
-    times.push(now);
-    recent.set(ip, times);
-    if (times.length > 5) return 'rate';
-  }
+  if (links > 3) return `${links} links`;
   return null;
 }
 
-function message(values) {
+/** True when this address has already sent five forms in ten minutes. */
+function overLimit(ip, now) {
+  for (const [key, times] of recent) {
+    const kept = times.filter((x) => now - x < WINDOW);
+    if (kept.length) recent.set(key, kept);
+    else recent.delete(key);
+  }
+  if (!ip) return false;
+  const times = recent.get(ip) || [];
+  if (times.length >= 5) return true;
+  times.push(now);
+  recent.set(ip, times);
+  return false;
+}
+
+function message(values, flag) {
   const lines =
     values.kind === 'brief'
       ? [
@@ -63,11 +81,15 @@ function message(values) {
     values.kind === 'brief'
       ? `Brief: ${oneLine(values.brief).slice(0, 70)}`
       : `Capability statement request: ${values.company}`.slice(0, 120);
+  if (flag) {
+    lines.unshift(`Marked as possible spam: ${flag}. It may still be a real brief, so read it before deleting it.`, '');
+    return { subject: `Possible spam: ${subject}`, text: lines.join('\n') };
+  }
   return { subject, text: lines.join('\n') };
 }
 
-async function deliver(values, env) {
-  const { subject, text } = message(values);
+async function deliver(values, env, flag) {
+  const { subject, text } = message(values, flag);
   const to = String(env.BRIEF_TO || '')
     .split(',')
     .map((s) => s.trim())
@@ -114,7 +136,7 @@ async function deliver(values, env) {
     const fs = await import('node:fs');
     const path = await import('node:path');
     fs.mkdirSync(env.BRIEF_OUTBOX, { recursive: true });
-    const file = path.join(env.BRIEF_OUTBOX, `${Date.now()}-${values.kind}.json`);
+    const file = path.join(env.BRIEF_OUTBOX, `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${values.kind}.json`);
     fs.writeFileSync(file, JSON.stringify({ subject, text, values }, null, 2));
     return 'outbox';
   }
@@ -209,11 +231,19 @@ export async function handleBrief(request, env = {}) {
     });
   }
 
-  const spam = looksLikeSpam(f, values, ip, now);
-  if (!spam) {
+  // A bot fills the field people never see: answer as if sent, and drop it.
+  if (!isBot(f)) {
+    if (overLimit(ip, now)) {
+      const msg = `Several forms came from your connection in the last few minutes, so this one was not sent. Please wait ten minutes and send it again, or email ${contact}.`;
+      if (json) return new Response(JSON.stringify({ ok: false, error: msg, email: contact }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': '600' } });
+      return new Response(errorPage(kind, 'Not sent yet', [msg], values, contact), {
+        status: 429,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Retry-After': '600' },
+      });
+    }
     let result;
     try {
-      result = await deliver(values, env);
+      result = await deliver(values, env, suspicion(f, values, now));
     } catch {
       result = 'failed';
     }

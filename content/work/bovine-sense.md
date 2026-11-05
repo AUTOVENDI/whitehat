@@ -20,7 +20,7 @@ how:
   - title: Identify
     text: Every tag carries its own ID and a QR code. The prototype in the photograph is A00027.
   - title: Monitor
-    text: The design adds temperature monitoring to each tag, so health information arrives in time to act on it.
+    text: The design is meant to add temperature monitoring to each tag, so that health information would arrive in time to act on it.
   - title: Connect
     text: Herd records and alerts are meant to reach the farmer's phone.
 notClaimed:
@@ -33,4 +33,4 @@ seo:
   description: A 3D-printed cattle ear tag with its own ID and QR code, designed around temperature monitoring and herd records on a phone. A prototype by WhiteHat Design Studio.
 ---
 
-A connected product starts with a part that survives where it is used. For a herd, that is an ear: weather, mud, and an animal that does not hold still. Bovine Sense starts there, with a tag that gives every animal a readable identity, and builds the temperature monitoring and the phone app around it.
+A connected product starts with a part that survives where it is used. For a herd, that is an ear: weather, mud, and an animal that does not hold still. Bovine Sense starts there, with a tag that gives every animal a readable identity. The temperature monitoring and the phone app are designed to build on it.

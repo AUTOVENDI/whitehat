@@ -295,8 +295,14 @@ html.menu-open { overflow: hidden; }
 /* Print: case studies and the handover checklist print as clean black on
    white documents. Grounds turn white, navigation and the band disappear,
    links to sources print their address. */
+/* Printed pages carry the logo on its own black panel (brand book: on white,
+   bring the black with it). On screen the header carries the logo. */
+.print-logo { display: none; }
+
 @media print {
   @page { margin: 16mm 14mm; }
+  .print-logo { display: block !important; margin: 0 0 6mm; }
+  .print-logo img { width: 52mm; height: auto; }
   html, body { background: #FFFFFF !important; }
   [data-theme] {
     --surface: #FFFFFF;
@@ -315,7 +321,7 @@ html.menu-open { overflow: hidden; }
     background: #FFFFFF !important;
     color: #000000 !important;
   }
-  .site-header, .site-menu, .skip, .review-banner, .band-cta, .site-footer__nav, .site-footer__offices,
+  .site-header, .site-menu, .skip, .review-banner, .band-cta, .site-footer__logo, .site-footer__nav, .site-footer__offices,
   .bighat, .clip, video, .cluster .btn, [data-print], .gate__traces, .hero__gate, .next { display: none !important; }
   .band { padding-block: 8mm; }
   .phero { min-height: 0 !important; padding: 0 !important; }

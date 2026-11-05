@@ -1,6 +1,8 @@
 ---
-// The five steps as a real sequence: one trace through five pads, horizontal
-// on wide screens and vertical on phones (brief section 6, How we work).
+// The five steps as a real sequence: one trace through five numbered pins,
+// horizontal on wide screens and vertical on phones (brief section 6, How we
+// work). Pins, not pads: the brand book allows at most three pads in a view,
+// and a trace may end on the thing it connects.
 interface Step {
   title: string;
   text: string;
@@ -15,8 +17,8 @@ const H = headingLevel;
 <ol class="steps" role="list">
   {steps.map((s, i) => (
     <li class="steps__item">
-      <span class="steps__pad" aria-hidden="true"></span>
-      <span class="steps__no legend">Step {i + 1}</span>
+      <span class="steps__pin" aria-hidden="true">{i + 1}</span>
+      <span class="vh">Step {i + 1}: </span>
       <H class="steps__title">{s.title}</H>
       <p class="steps__text small soft">{s.text}</p>
     </li>
@@ -29,27 +31,35 @@ const H = headingLevel;
     display: grid;
     gap: var(--space-6);
     margin: 0;
-    padding: 0 0 0 36px;
+    padding: 0 0 0 44px;
   }
-  /* The trace: one line through every pad. */
+  /* The trace: one line through every pin. */
   .steps::before {
     content: '';
     position: absolute;
-    left: 7px;
-    top: 8px;
-    bottom: 8px;
+    left: 13px;
+    top: 14px;
+    bottom: 0;
     width: var(--stroke-trace);
     background: var(--trace);
   }
   .steps__item { position: relative; display: grid; gap: var(--space-2); }
-  .steps__pad {
+  /* Below the last pin the trace is covered, so it always ends on the pin. */
+  .steps__item:last-child::before { content: ''; position: absolute; left: -44px; top: 12px; bottom: 0; width: 28px; background: var(--surface); }
+  .steps__pin {
     position: absolute;
-    left: -36px;
-    top: 0;
-    width: 16px;
-    height: 16px;
-    border-radius: var(--radius-pad);
-    background: var(--pad);
+    left: -44px;
+    top: -2px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--font-legend);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
   }
   .steps__title {
     margin: 0;
@@ -62,9 +72,10 @@ const H = headingLevel;
     .steps {
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: var(--space-5);
-      padding: 36px 0 0 0;
+      padding: 44px 0 0 0;
     }
-    .steps::before { left: 8px; right: 0; top: 7px; bottom: auto; width: auto; height: var(--stroke-trace); }
-    .steps__pad { left: 0; top: -36px; }
+    .steps::before { left: 14px; right: calc((100% - 4 * var(--space-5)) / 5 - 14px); top: 13px; bottom: auto; width: auto; height: var(--stroke-trace); }
+    .steps__item:last-child::before { display: none; }
+    .steps__pin { left: 0; top: -44px; }
   }
 </style>

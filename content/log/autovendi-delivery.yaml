@@ -3,7 +3,7 @@ project: auto-vendi
 inputs: [A, B, C]
 kind: demonstration
 tested: The whole sequence, from the order on the phone to the open compartment.
-shows: A phone shows the order being delivered. Auto Vendi crosses a tiled lobby and comes down a corridor to the person who ordered, and at the end its lid is opened to reach the compartment.
+shows: A phone shows the order being delivered. Auto Vendi crosses a tiled lobby and comes down a corridor to the person who ordered. At the end the phone releases the lock, and a hand lifts the lid to reach the compartment.
 duration: 93
 order: 2
 source: https://www.techxpert.io/portfolio

@@ -12,7 +12,7 @@ builtWith:
   - onboard language model
   - face tracking
   - gamepad remote control
-does: Navigates a mapped building, tracks faces and holds a conversation, all on a Raspberry Pi 5.
+does: Navigates a mapped building, tracks faces and holds a conversation with an onboard language model, built around a Raspberry Pi 5.
 facts: harp
 anchors: [harp]
 photos:
@@ -36,7 +36,7 @@ how:
   - title: Face the person
     text: A camera in the head finds faces, and the head turns to follow the person in front of it.
   - title: Hold a conversation
-    text: An onboard language model answers in real time, on the robot's own Raspberry Pi 5.
+    text: An onboard language model answers in real time, on the robot itself.
   - title: Show it
     text: Two screens, an expressive face and a display on the body, show people what the robot is doing.
 notClaimed:
@@ -48,9 +48,9 @@ sources:
     url: https://www.techxpert.io/portfolio
 seo:
   title: HARP assistive humanoid robot
-  description: HARP navigates a mapped building, tracks faces and holds a conversation on an onboard language model, all on a Raspberry Pi 5. Hardware and AI by WhiteHat Design Studio.
+  description: A humanoid robot built around a Raspberry Pi 5 that navigates a mapped building, tracks faces and holds a conversation with an onboard language model.
 ---
 
 HARP is a platform for reception, guidance and research into how people and robots work together. It is modular, built to be set up for different settings.
 
-It joins two inputs. A is the robot itself: the base, the head, the screens and the Raspberry Pi 5 that runs it. C is what lets it behave like a host rather than a kiosk: navigation on a predefined map, a camera that finds the person in front of it, and a language model that answers without leaving the robot.
+It joins two inputs. A is the robot itself: the base, the head, the screens and the computing on board, built around a Raspberry Pi 5. C is what lets it behave like a host rather than a kiosk: navigation on a predefined map, a camera that finds the person in front of it, and a language model that answers without leaving the robot.

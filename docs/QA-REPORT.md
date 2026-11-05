@@ -1,6 +1,6 @@
 # QA report
 
-The evidence for every gate in brief section 9, run against the production build on 5 November 2026. To reproduce: `npm run check` (all automated gates, about four minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
+The evidence for every gate in brief section 9, run against the production build on 5 November 2026. To reproduce: `npm run check` (all automated gates, about five minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
 
 ## Result
 
@@ -9,16 +9,16 @@ Every automated gate passes on all 29 pages. Launch is blocked only by facts, co
 | Gate | Pass means (brief section 9) | Result | Evidence |
 |---|---|---|---|
 | Build | Clean production build, no console errors | Pass. 29 pages, 29 Open Graph images, 0 type errors (`astro check`), 0 console errors on any page | `npm run build`, `tests/site.spec.ts` |
-| Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 29 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
+| Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 29 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
-| Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 29 pages. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All Playwright tests, listed below | `reports/e2e.json` |
+| Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 29 pages at 1440 and 390 px. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 169 Playwright tests, listed below | `reports/e2e.json` |
 | Lighthouse | Mobile and desktop, home and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0 everywhere | `reports/lighthouse.json` |
-| Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 29 pages at all six widths | `tests/site.spec.ts` |
+| Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 29 pages at all six widths. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
 | Links | No broken internal links or anchors | Pass. Every internal reference resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
 | Visual | Every page at 390 and 1440 px, looked at, weak things fixed | Done. Screenshots in `docs/qa/screens/`; what was fixed is listed below | This report |
 | Comparison | The home page beside the five best sites, honest weaknesses, then fixes | Done, below | `docs/qa/comparison-home.jpg` |
-| Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Real gaps fixed and every gate run again | This report |
+| Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Two reviews found 23 gaps between them; each was checked, fixed, and every gate run again | This report |
 
 ## Lime share per page
 
@@ -26,37 +26,37 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 3.58% | 3.10% |
-| `/404.html` | 0.35% | 0.93% |
-| `/accessibility/` | 0.22% | 0.00% |
-| `/capability-statement/` | 0.62% | 0.95% |
-| `/capability-statement/sent/` | 0.46% | 0.00% |
-| `/contact/` | 0.22% | 0.48% |
+| `/` | 3.58% | 3.09% |
+| `/404.html` | 0.35% | 0.84% |
+| `/accessibility/` | 0.20% | 0.00% |
+| `/capability-statement/` | 0.61% | 0.89% |
+| `/capability-statement/sent/` | 0.44% | 0.00% |
+| `/contact/` | 0.22% | 0.42% |
 | `/contact/sent/` | 0.00% | 0.00% |
-| `/handover-checklist/` | 6.33% | 4.74% |
-| `/how-we-work/` | 6.76% | 6.27% |
-| `/input-check/` | 0.84% | 1.08% |
-| `/log/` | 3.51% | 3.08% |
-| `/privacy/` | 0.16% | 0.00% |
-| `/procurement/` | 9.22% | 7.59% |
-| `/services/` | 7.49% | 5.62% |
-| `/services/ai/` | 4.83% | 3.87% |
-| `/services/growth/` | 5.19% | 4.50% |
-| `/services/hardware/` | 4.46% | 3.27% |
-| `/services/software/` | 4.99% | 3.99% |
-| `/studio/` | 7.55% | 6.29% |
-| `/style-guide/` (catalogue, not gated) | 13.30% | 14.64% |
+| `/handover-checklist/` | 6.01% | 4.77% |
+| `/how-we-work/` | 6.89% | 6.42% |
+| `/input-check/` | 0.84% | 1.10% |
+| `/log/` | 3.50% | 3.11% |
+| `/privacy/` | 0.15% | 0.00% |
+| `/procurement/` | 8.02% | 6.89% |
+| `/services/` | 7.35% | 5.54% |
+| `/services/ai/` | 4.85% | 3.85% |
+| `/services/growth/` | 5.19% | 4.52% |
+| `/services/hardware/` | 4.48% | 3.28% |
+| `/services/software/` | 4.96% | 3.96% |
+| `/studio/` | 7.53% | 6.30% |
+| `/style-guide/` | 7.43% | 5.99% |
 | `/terms/` | 0.20% | 0.00% |
-| `/work/` | 3.21% | 2.35% |
-| `/work/auto-vendi/` | 4.40% | 3.31% |
-| `/work/bovine-sense/` | 6.32% | 5.34% |
-| `/work/harp/` | 4.17% | 2.85% |
-| `/work/quality-inspection-platform/` | 6.35% | 5.24% |
-| `/work/reflex/` | 5.08% | 4.12% |
-| `/work/scenescribe/` | 4.75% | 3.75% |
-| `/work/tree-planting-robot/` | 4.88% | 3.98% |
+| `/work/` | 3.21% | 2.37% |
+| `/work/auto-vendi/` | 4.39% | 3.40% |
+| `/work/bovine-sense/` | 6.30% | 5.55% |
+| `/work/harp/` | 4.22% | 2.94% |
+| `/work/quality-inspection-platform/` | 6.33% | 5.44% |
+| `/work/reflex/` | 5.12% | 4.39% |
+| `/work/scenescribe/` | 4.71% | 3.87% |
+| `/work/tree-planting-robot/` | 4.86% | 4.16% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. Procurement is the highest because it is short while its facts are missing; it falls as they arrive.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 8.02% (1440 px), because it is short while its facts are missing; it falls as they arrive. Across every page and both widths, weighted by page length, 42.4% of the pixels are black, 44.9% white and 3.9% lime; the rest are greys and photographs. The brief asks for about 90% black and white, split roughly evenly, and treats 10% lime as a ceiling.
 
 ## Lime and the black and white build
 
@@ -71,7 +71,13 @@ The closing band is the one lime ground. Contact, the capability statement, the 
 | Phone, truth table | ![Lime build, phone table](qa/accent-lime-phone-table.png) | ![Black and white build, phone table](qa/accent-mono-phone-table.png) |
 | Phone, closing band | ![Lime build, phone band](qa/accent-lime-phone-band.png) | ![Black and white build, phone band](qa/accent-mono-phone-band.png) |
 
-What lime adds: the primary action is unmistakable, and only one shows per screen; "on" reads at a glance in the gate (a lime pad and trace against grey-600, 5.5:1); the lit truth table row is the live state. What black and white keeps: the brand book's pure discipline, and a closing band that is white rather than a second colour. Both builds pass every gate.
+What lime adds: the primary action is unmistakable, and only one shows per screen; "on" reads at a glance in the gate (a lime pad and trace against grey-600, 5.5:1); the lit truth table row is the live state. What black and white keeps: the brand book's pure discipline, and a closing band that is white rather than a second colour. Both builds pass every gate. The lime gate run against the black and white build (`OUT_DIR=dist-mono node tools/check-lime.mjs`) measures 0.00% lime on every page at both widths (`reports/lime-dist-mono.json`).
+
+## What waits for confirmation
+
+`npm run build:review` is a production build that also shows every unconfirmed commitment, claim and award in place, marked "To confirm", so the owner can read each one where it will sit before deciding. A normal build leaves them out, and nothing unconfirmed can reach a live page.
+
+![How we work in the review build: each step's promise sits in place, marked To confirm](qa/review-build-commitments.png)
 
 ## Lighthouse
 
@@ -79,7 +85,7 @@ What lime adds: the primary action is unmistakable, and only one shows per scree
 |---|---|---|---|---|---|---|---|---|
 | `/` | mobile | 99 | 100 | 100 | 100 | 1.7 s | 0 ms | 0 |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
-| `/work/harp/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 ms | 0 |
+| `/work/harp/` | mobile | 100 | 100 | 100 | 100 | 1.5 s | 0 ms | 0 |
 | `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0 |
 
 ## Behaviour tests
@@ -87,22 +93,23 @@ What lime adds: the primary action is unmistakable, and only one shows per scree
 Playwright runs against the production build, served the way a static host serves it (`tools/serve.mjs`):
 
 - **Gate:** all 16 switch combinations, checking each switch's `aria-pressed`, its number and word, the output Y, the missing-input message, the consequence, the hat's lit state and the matching truth table row (or the live sixth row). The output is a polite live region. Keyboard: focus, Space, Enter, Tab order and accessible names. Every input has a trace, routed into the speed lines at 1440 px.
-- **Motion:** with motion, the intro runs and ends with the hat lit; with reduced motion there is no intro and the final state shows at once.
+- **Motion:** with motion, the intro runs and ends with the hat lit; with reduced motion there is no intro and the final state shows at once. On How we work the trace through the steps draws once when it comes into view; under reduced motion it is simply there.
+- **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, exactly one big hat, low on a black panel, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
 - **Service pages:** one switch for the page's own input, the other three as links; switching it off shows that input's consequence.
-- **Without JavaScript:** the hero reads, the gate shows its on state and a note, the truth table's all-on row is lit; the contact form posts and the server redirects to the thank-you page; a server-side error page keeps what was typed.
-- **Forms:** an empty submit shows each error with how to fix it, and a focused summary whose links move focus; a bad email says what to type; a valid brief is sent and lands on the thank-you page with its inputs; the weak input check carries its answer into the brief; the honeypot and the time trap drop spam without a captcha; a post from another origin is refused.
+- **Without JavaScript:** the hero reads, the gate shows its on state and a note, the truth table's all-on row is lit; the contact form posts and the server redirects to the thank-you page; when the server cannot accept a form it answers with the form again, filled in, and fixing the one field sends the brief with everything else as typed.
+- **Forms:** an empty submit shows each error with how to fix it, and a focused summary whose links move focus; a bad email says what to type; a valid brief is sent and lands on the thank-you page with its inputs; the weak input check carries its answer into the brief; a filled honeypot is dropped, while a fast send or a brief with many links still arrives, marked as possible spam; a sixth form from one address within ten minutes is refused with a message that says to wait; a post from another origin is refused.
 - **Header action swap:** outlined at the top of the home page (the hero's lime button is on screen), lime once the hero has scrolled away, outlined again when the closing band is on screen; at no scroll position is more than one lime button visible.
-- **Site:** axe and console on every page, no horizontal scroll at six widths, the phone menu (opens, makes the page inert, closes with Escape and returns focus), 301s from the old URLs, a real 404 with "Output Y = 0.", the security headers and security.txt, and no inline script, inline style or style attribute anywhere, so the strict CSP holds.
+- **Site:** axe at 1440 and 390 px and the console on every page, no horizontal scroll at six widths, the phone menu (opens, makes the page inert, closes with Escape and returns focus), 301s from the old URLs, a real 404 with "Output Y = 0.", the security headers and security.txt, and no inline script, inline style or style attribute anywhere, so the strict CSP holds.
 
 ## Each audience's fear, within two clicks
 
 | Audience (brand book, Strategy) | Their fear | Path from the home page |
 |---|---|---|
 | Founders and CTOs at robotics and device companies | The prototype never becomes a product | Truth table row "The board fails in the field" to Hardware (1 click), or How we work, "Built to leave the lab" (1 click) |
-| Heads of operations and quality leads | Downtime, paper records, vendors who blame each other | The quality inspection case study in "Running, not rendered" (1 click); the truth table row to Software (1 click) |
+| Heads of operations and quality leads | Downtime, paper records, vendors who blame each other | The truth table row "The app does not talk to the machine" to Software (1 click), which names their fear and answers with the approved lead, "Connect the line, the data and the people running it", then what the quality platform does; the quality inspection case study in "Running, not rendered" (1 click) |
 | Product leads and CTOs at software companies meeting hardware | Firmware is unknown territory | Truth table row "The app does not talk to the machine" to Software (1 click), whose answer is "We build both ends of that conversation"; Hardware covers firmware (2 clicks) |
 | Owners and marketing leads | Agencies reporting numbers that do not matter | Truth table row "It works, and nobody knows it exists" to Growth, "How it is measured" (1 click) |
-| Technical and procurement officers in Pakistan | Reliability, confidentiality, local support | Footer, "For procurement teams" (1 click); "Request the capability statement" (1 click) |
+| Technical and procurement officers in Pakistan | Reliability, confidentiality, local support | Footer, "For procurement teams" (1 click), with the company record, both offices and a band that opens on the approved lead, "Local engineering for systems that cannot fail."; footer, "Capability statement" (1 click) |
 
 ## Visual review
 
@@ -120,6 +127,11 @@ Every page was screenshotted at 1440 and 390 px and looked at. What looked weak,
 | The home page showed no machine footage | Two clips from the log inside "Running, not rendered" |
 | Pass and fault tags and an error sat on lime in the style guide (axe flagged the contrast) | The lime ground shows only what can appear on lime |
 | The 404 page was missed by every gate (it builds as `404.html`) | Every gate now includes it |
+| The step sequence was five round pads on one trace, and every diagram wire had a pad at each end, so the pad had become decoration (brand book: a pad marks where a trace lands, at most three in a view) | Steps are numbered square pins on one trace that ends on a single pad at the output; diagram wires end on the plates they connect |
+| How we work's trace ran on past its output pad | It ends on the pad |
+| The home hat stopped growing at 880 px, so on a 2560 px screen it spanned under a third of the panel | It grows with the screen |
+| Breadcrumb links reached 48 px only by running under the separator, so part of each link was covered | The separator sits inside the link, and the target test now fails any target that something else covers |
+| Clip descriptions, case study photos and diagrams were checked against each other and the sources, page by page | Copy corrected where it said more than the sources (see the first review, item 4) |
 
 Screenshots: `docs/qa/screens/<page>-1440.jpg` and `<page>-390.jpg` for all 29 pages.
 
@@ -138,16 +150,58 @@ Where ours is stronger:
 Where ours is weaker, honestly:
 
 1. **No machine above the fold.** All five open on real hardware or footage; ours opens on the hat. The brand book makes the hat the hero gesture, and the approved section order puts the work fourth. Fixed as far as the order allows: two real clips sit inside "Running, not rendered", and every case study opens on a real photograph. The full fix is the brand book's shot list (`LAUNCH-BLOCKERS.md`, Media).
-2. **No numbers.** Formic shows live counters with time windows; Oxide writes like a datasheet. We have no measured result to publish yet, and inventing one is forbidden. Each case study's "What was tested" section is built and waits for the facts.
+2. **No numbers.** Formic shows live counters with time windows; Oxide writes like a datasheet. We have no measured result to publish yet, and inventing one is forbidden. Each case study shows "What was tested" and its result as soon as the record is filled in.
 3. **No names.** Oxide shows customer logos and Delve its Fortune 500 clients. We name no client, quote or engineer until they agree in writing.
 4. **A thinner procurement record** than firms with years of public filings. It fills as the facts arrive.
 
 ## Independent review
 
-REVIEW_SECTION
+Fresh subagents that built none of the site checked it against the brief and the brand book, with instructions to report real gaps only.
+
+### First review
+
+It covered the home page, How we work, the services pages, the work index, two case studies, Studio, Procurement, Contact, the capability statement, the input check, the log, the 404 and the style guide, mostly at 1440 px. I stopped it early so the fixes could start; what it did not reach went to the second review. It found nothing serious in the logo and hat, the voice, lime placement in general, the gate's keyboard use and live region, the contact form's errors and sending, the 404, or defence content, and no template look. Its findings, and what changed:
+
+| # | Found | Fixed |
+|---|---|---|
+| 1 | The unconfirmed commitments were published anyway, in other words: step lines on Home and How we work ("you see the log", "the files go to you"), the hardware intro and FAQ, an AI audience answer | Step lines say what the step is and promise nothing; a promise appears only through its commitment or claim, once confirmed. Service copy says what the sources show. Steps 3 and 4 keep their approved titles, and the launch check tells the owner to change them if those two commitments are not true |
+| 2 | ReFlex's ICRAI 2024 papers and COMPECC award, and the tree-planting robot's award, were stated in page copy while the facts file marked attribution unconfirmed | Moved into `content/facts.yaml` as `recognition`, shown only once that project's attribution is confirmed |
+| 3 | Home and Work promised "how they were tested" while every case study said its record was not published | "What was tested" appears only when a record exists. Until then the ledes say "clips of them running", and the launch check asks for the first record |
+| 4 | Copy beyond the sources: AI on "a camera on a line" and "production lines"; a Software answer saying the quality platform talks to machines; Bovine Sense marked as software; Auto Vendi's lid "lifts"; HARP "builds its own map" | AI names what HARP and ReFlex run; the answer uses Auto Vendi's app; Bovine Sense is input A only; the lid opens; HARP drives on a predefined map |
+| 5 | Meta descriptions promised what the pages do not show: registration and certifications on Procurement, processors and retention on Privacy | Descriptions say only what renders |
+| 6 | The manufacturers' fear, downtime, and their approved lead were missing | Both on Software, followed at once by what the quality platform does |
+| 7 | On the input check an outlined "Send your brief" submitted empty answers, because `.btn` overrode `[hidden]` | One path: the lime button that carries the answers. `[hidden]` now always wins, site-wide. Without JavaScript a note and a plain link |
+| 8 | The big hat spanned 27% of the short heroes at 1440 px, under the brand book's third | At least 34% at every width, measured by a test from 320 to 2560 px |
+| 9 | The services pinout cannot be switched, yet its pads, traces and Y = 1 were lime | White |
+| 10 | The handover checklist was centred | Flush left |
+| 11 | Targets under 48 px at 390 px: input names, the truth table's "AI", gap links, evidence links, the logo links | All at least 48 px, measured on every page |
+| 12 | Smaller: a pad on both ends of every diagram wire; plates capitalising mid-line; the log numbered #001 to #007 with no dates; clips of 93, 38, 37 and 33 s against the brand book's 10 to 30; the Studio question box without its cut corner; the no-JavaScript error page linking to a blank form; the style guide at 16% lime | Wires end on the plates they connect; plates in sentence case; the numbers removed; three clips trimmed to 30 s, the full delivery kept with a recorded reason; the box is a plate; the error page is the form again, filled in; the style guide at 7.4% and gated like every page |
+
+Every gate ran again after these fixes, with new tests for the hat, the one lime button and the 48 px targets on every page.
+
+### Second review
+
+It covered what the first did not reach: phone views past the first screen, the other service pages and case studies, the legal pages, a keyboard walk and a real send of both forms, every page without JavaScript, print, the Open Graph images, the clips, the icons, the headers, redirects and structured data, and the black and white build. It found 11 gaps. Each was checked against the code, the sources and the media before anything changed.
+
+| # | Found | Fixed |
+|---|---|---|
+| 1 | Real briefs were thrown away while the page said they were sent: one with four links, and one sent within 2.5 s of the page opening, which is easy from a prefilled form | Only the hidden honeypot field drops a message. A fast send or many links still arrives, marked "Possible spam" in the subject. A flood from one address gets a 429 that says to wait or email. A test covers each case |
+| 2 | Auto Vendi's copy said the lid opens when the delivery arrives, but the clip shows the app releasing the lock and a hand lifting the lid. The corridor clip claimed the robot drove "under its own control", which the clip cannot show: the person beside it holds a phone | The app releases the lock and the person lifts the lid, on every page and in the diagram. The corridor entry says "navigating", and the facts file asks how it was driven |
+| 3 | The four NERC photographs carry a round seal in the same corner of every frame, an overlay from whoever took them. The decisions log had called it lettering on the arena | Decision corrected; the photographer's written permission is a launch blocker |
+| 4 | HARP was "all on a Raspberry Pi 5" in its plate and diagram, while the page's own clips show a laptop on the base | "Built around a Raspberry Pi 5"; the diagram's core is the onboard computing; the facts file asks what runs where |
+| 5 | Smaller claims beyond the sources: ReFlex's Pi "in the hand", an audit log "of every change", Bovine Sense's monitoring stated as built | Each says what its source says: no location for the Pi, "audit logs", and Bovine Sense "is designed to" |
+| 6 | The accessibility statement claimed axe at six widths and with JavaScript off | axe now runs on every page at 1440 and 390 px, and the statement says exactly what is tested. axe cannot run in a page with JavaScript switched off |
+| 7 | Printed pages had no visible logo: the footer printed the white logo onto white paper | Print carries the logo on its black panel at the top, checked by rendering the printed PDF of a case study and the checklist |
+| 8 | The privacy notice did not mention the address the form endpoint keeps for its rate limit, which was never cleared, and described an analytics switch the build does not have | The notice says what is kept, for how long and where; old addresses are now cleared; the switch sentence appears only with analytics on |
+| 9 | Structured data said "not a search marketing agency" while Growth sells search | "Not connected to similarly named marketing agencies" |
+| 10 | The form's fold-out sections gave no visual cue | The FAQ's plus mark, turning as it opens |
+| 11 | A line could start with a comma in the home page's evidence lists | Each comma stays with its name |
+
+It could not check the live source sites (it had no external access, so it used `docs/research/01-current-site.md`), render printed pages as images (done since, as above), watch every clip end to end (it checked all seven poster frames and both Auto Vendi clips), or use a screen reader, and it tested hosting redirects and email only through the local server, the config files and the outbox. Every gate ran again after these fixes.
 
 ## Known limits
 
 - The clips are muted until captions exist; each has a full text description.
+- Real email sending is not exercised: there are no provider credentials yet. The forms are tested end to end against a local outbox, and the endpoint's Resend, Postmark and Cloudflare paths wait for their keys. Send one real brief with and without JavaScript after deploying.
 - The procurement record, the footer legal line and parts of the privacy notice wait on facts and specialist review.
 - Lighthouse and axe are automated. They catch a large share of problems, not all. The keyboard and visual checks above were done by test and by eye; a pass with a screen reader by a regular screen reader user is recommended before launch.

@@ -14,7 +14,7 @@ const ORG_DESCRIPTION =
 // The name collides with other companies (brand book, Research). Name
 // categories, not companies (docs/research/03, section 5.6).
 const DISAMBIGUATION =
-  'An engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. Not a cybersecurity firm, a training provider or a search marketing agency.';
+  'An engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. Not a cybersecurity firm or a training provider, and not connected to similarly named marketing agencies.';
 
 export function orgId(site: URL) {
   return new URL('/#organization', site).href;

@@ -202,6 +202,10 @@ projects:
     # The two sites expand HARP differently: "Humanoid Assistive Robotic
     # Platform" and "Humanoid Autonomous Response Platform". Which is right?
     acronym: null
+    # What runs where: the Raspberry Pi 5, and the laptop seen on the base in
+    # the clips. Until this is filled, the page says only "built around a
+    # Raspberry Pi 5". Once filled, it appears in the spec plate as Computing.
+    computing: null
     year: null
     result: null
     tested: null
@@ -245,6 +249,8 @@ projects:
 # The log: when each clip was recorded and what it showed.
 #   result: pass or fault, only against pass criteria agreed beforehand.
 log:
+  # Conditions for the corridor run should say whether it drove itself or was
+  # driven from the phone in the person's hand. Until then it says "navigating".
   autovendi-corridor: { date: null, conditions: null, result: null }
   autovendi-delivery: { date: null, conditions: null, result: null }
   harp-interaction: { date: null, conditions: null, result: null }
@@ -269,10 +275,14 @@ permissions:
   harp-mobility: { people: none, place: null }
   autovendi-delivery: { people: none, place: null }
   autovendi-corridor: { people: false, place: null }
-  nerc-arena: { people: none, place: null }
-  nerc-navigation: { people: none, place: null }
-  nerc-payload: { people: none, place: null }
-  nerc-robot: { people: none, place: null }
+  # The four NERC photographs carry a round seal in the same corner of every
+  # frame, added by whoever took them, probably the contest's organisers. Set
+  # photographer to own if your team took them, or true once you hold the
+  # photographer's written permission.
+  nerc-arena: { people: none, place: null, photographer: null }
+  nerc-navigation: { people: none, place: null, photographer: null }
+  nerc-payload: { people: none, place: null, photographer: null }
+  nerc-robot: { people: none, place: null, photographer: null }
   reflex-hand: { people: false, place: none }
   reflex-lab: { people: none, place: null }
   scenescribe-wearer: { people: false, place: null }

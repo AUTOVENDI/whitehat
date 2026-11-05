@@ -33,10 +33,10 @@ evidence: [harp, auto-vendi, reflex, scenescribe, bovine-sense, tree-planting-ro
 connections:
   - to: B
     title: Hardware and software
-    text: Auto Vendi's compartment locks, and opens from a phone app. The lock, the robot and the app are one prototype, so the button and the lock agree.
+    text: Auto Vendi's compartment lock is released from a phone app. The lock, the robot and the app are one prototype, so the button and the lock agree.
   - to: C
     title: Hardware and AI
-    text: HARP runs its language model on the robot's own Raspberry Pi 5, so the conversation happens on the robot, and the board, the power and the model all have to fit together.
+    text: HARP runs its language model on the robot itself, so the conversation happens on board, and the computing, the power and the model all have to fit together.
   - to: D
     title: Hardware and growth
     text: A device that works and nobody knows about has still failed. When the hardware is ready, growth is how buyers hear about it, in claims the engineers who built it would sign.
@@ -44,7 +44,7 @@ limits: [hardware-no-volume, hardware-no-certify]
 faqs:
   - q: Which microcontrollers and boards do you work with?
     a:
-      text: STM32 and ESP32 for embedded control and communications, and Raspberry Pi 5 where a system needs Linux and onboard AI. HARP and the ReFlex hand both run on a Raspberry Pi 5.
+      text: STM32 and ESP32 for embedded control and communications, and Raspberry Pi 5 where a system needs Linux and onboard AI. HARP is built around a Raspberry Pi 5, and ReFlex runs its grip model on one.
   - q: Can you take our prototype and make it reliable?
     a:
       text: You have a demo. We make it survive the real world. We define what working means, prototype the riskiest part first, and test it where it will live.

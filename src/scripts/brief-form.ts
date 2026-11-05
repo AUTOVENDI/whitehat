@@ -111,7 +111,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
         const email = body.email || FALLBACK_EMAIL;
         status.innerHTML = '';
         status.append(
-          document.createTextNode('The form could not send this just now. Your text is still in the form. Please try again, or email '),
+          document.createTextNode(
+            res.status === 429
+              ? 'This was not sent: several forms came from your connection in the last few minutes. Your text is still in the form. Try again in ten minutes, or email '
+              : 'The form could not send this just now. Your text is still in the form. Please try again, or email ',
+          ),
           Object.assign(document.createElement('a'), { href: `mailto:${email}`, textContent: email }),
           document.createTextNode('.'),
         );

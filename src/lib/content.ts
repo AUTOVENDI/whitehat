@@ -33,6 +33,7 @@ export function workFacts(w: Work) {
     year: str('year'),
     client: str('client') ?? str('clientName'),
     acronym: str('acronym'),
+    computing: str('computing'),
     papers: (Array.isArray(f.papers) ? f.papers : []) as { title: string; authors?: string; url?: string }[],
     // Awards and papers name who did the work, so they wait for attribution.
     recognition: (f.attributionConfirmed === true || reviewMode) && Array.isArray(f.recognition) ? (f.recognition as string[]) : [],
@@ -62,6 +63,7 @@ export function specRows(w: Work) {
     { label: 'Sector', value: w.data.sector },
     { label: 'Inputs', value: inputsText(w.data.inputs) },
     { label: 'Built with', value: sentence(w.data.builtWith.join(', ')) },
+    { label: 'Computing', value: f.computing },
     { label: 'Does', value: w.data.does },
     { label: 'Year', value: f.year },
     { label: 'Result', value: f.result },

@@ -76,13 +76,18 @@
   },
   {
     "area": "Commitments",
-    "what": "Confirm \"Test results you can read\": Pass criteria agreed before we build, then the log, including what failed.",
+    "what": "Confirm \"Test results you can read\": Pass criteria agreed before we build, then the log, including what failed. Approved step 3 (\"share the log\") says the same: change it if this is not true.",
     "where": "commitments.test-results.confirmed"
   },
   {
     "area": "Commitments",
-    "what": "Confirm \"Your files\": Your source code, firmware, drawings, bills of materials and credentials, handed over at the end.",
+    "what": "Confirm \"Your source files, firmware, drawings and credentials\": Source code, firmware, design files, bills of materials and credentials, handed over at the end. Approved step 4 (\"hand over the files\") says the same: change it if this is not true.",
     "where": "commitments.files-handover.confirmed"
+  },
+  {
+    "area": "Proof",
+    "what": "At least one published test record. Until then the home and work pages say \"clips of them running\" instead of the approved \"how they were tested\"",
+    "where": "projects.*.tested"
   },
   {
     "area": "Claims",
@@ -121,7 +126,7 @@
   },
   {
     "area": "Claims",
-    "what": "Confirm or reword: \"We do not build or sell emotion recognition. HARP tracks faces only so it can turn towards the person speaking.\"",
+    "what": "Confirm or reword: \"We do not offer emotion recognition or gender classification as a feature of anything we build.\"",
     "where": "claims.no-emotion-recognition.confirmed"
   },
   {
@@ -231,6 +236,11 @@
   },
   {
     "area": "Projects",
+    "what": "harp: what runs on the Raspberry Pi 5, and what on the laptop seen on the base in the clips",
+    "where": "projects.harp.computing"
+  },
+  {
+    "area": "Projects",
     "what": "auto-vendi: a measured result with unit and condition",
     "where": "projects.auto-vendi.result"
   },
@@ -288,11 +298,6 @@
     "area": "Projects",
     "what": "reflex: the two ICRAI 2024 papers (title, authors, link)",
     "where": "projects.reflex.papers"
-  },
-  {
-    "area": "Projects",
-    "what": "reflex: the COMPECC award's exact name and year",
-    "where": "projects.reflex.award"
   },
   {
     "area": "Projects",
@@ -406,8 +411,18 @@
   },
   {
     "area": "Permissions",
+    "what": "nerc-arena: the photograph carries another organisation's seal. Written permission from whoever took it, or \"own\" if your team did",
+    "where": "permissions.nerc-arena.photographer"
+  },
+  {
+    "area": "Permissions",
     "what": "nerc-navigation: is this a client or third-party site? If so, written permission",
     "where": "permissions.nerc-navigation.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "nerc-navigation: the photograph carries another organisation's seal. Written permission from whoever took it, or \"own\" if your team did",
+    "where": "permissions.nerc-navigation.photographer"
   },
   {
     "area": "Permissions",
@@ -416,8 +431,18 @@
   },
   {
     "area": "Permissions",
+    "what": "nerc-payload: the photograph carries another organisation's seal. Written permission from whoever took it, or \"own\" if your team did",
+    "where": "permissions.nerc-payload.photographer"
+  },
+  {
+    "area": "Permissions",
     "what": "nerc-robot: is this a client or third-party site? If so, written permission",
     "where": "permissions.nerc-robot.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "nerc-robot: the photograph carries another organisation's seal. Written permission from whoever took it, or \"own\" if your team did",
+    "where": "permissions.nerc-robot.photographer"
   },
   {
     "area": "Permissions",

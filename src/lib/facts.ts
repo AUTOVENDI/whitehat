@@ -87,6 +87,7 @@ const schema = z.object({
     z.object({
       people: z.union([z.boolean(), z.literal('none')]),
       place: z.union([z.boolean(), z.literal('none')]).nullable(),
+      photographer: z.union([z.boolean(), z.literal('own')]).nullable().optional(),
     }),
   ),
   growthResults: z.array(

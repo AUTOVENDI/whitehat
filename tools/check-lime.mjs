@@ -59,7 +59,10 @@ await withServer(dir, async (base) => {
 });
 
 fs.mkdirSync('reports', { recursive: true });
-fs.writeFileSync('reports/lime.json', JSON.stringify(results, null, 2));
+// Each build keeps its own results: reports/lime.json for dist, and for
+// example reports/lime-dist-mono.json for the black and white build.
+const out = dir === 'dist' ? 'reports/lime.json' : `reports/lime-${dir.replace(/[^a-z0-9-]/gi, '')}.json`;
+fs.writeFileSync(out, JSON.stringify(results, null, 2));
 const gated = results;
 const over = gated.filter((r) => r.share > LIMIT);
 console.log('Lime share (percent of page pixels)');

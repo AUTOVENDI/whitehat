@@ -5,7 +5,7 @@ order: 3
 line: Intelligence that runs where the work is.
 includes: Real-time computer vision, detection and tracking, onboard language models and edge deployment.
 without: The model works in the lab and not on the floor.
-intro: We put models on the device that needs them. HARP runs its language model on the robot itself, and ReFlex runs its grip model on a Raspberry Pi 5 in the hand. A model only counts when it works on data from where it will run.
+intro: We put models on the device that needs them. HARP runs its language model on the robot itself, and ReFlex runs its grip model on a Raspberry Pi 5. A model only counts when it works on data from where it will run.
 audiences:
   - who: Founders and CTOs at robotics and device companies
     fear: The prototype never becomes a product.
@@ -19,7 +19,7 @@ build:
   - title: Detection and tracking
     text: Finding objects in each frame and following each one between frames, so a system can count, follow or avoid them. Auto Vendi runs YOLOv8 detection alongside its mapping.
   - title: Onboard language models
-    text: Conversation that happens on the machine. HARP holds a conversation on its own Raspberry Pi 5.
+    text: Conversation that happens on the machine. HARP's language model runs on the robot itself.
   - title: Edge deployment
     text: Models sized for the hardware they run on. ReFlex runs a custom-trained MobileNetV2 through TensorFlow Lite on a Raspberry Pi 5 to choose a grip.
 evidence: [harp, auto-vendi, reflex, scenescribe]
@@ -37,7 +37,7 @@ limits: [ai-conditions, ai-real-data, no-emotion-recognition]
 faqs:
   - q: Does the model run on the device or in the cloud?
     a:
-      text: Where the work needs it. HARP runs its language model on the robot's own Raspberry Pi 5, and ReFlex runs its grip model through TensorFlow Lite on a Raspberry Pi 5 in the hand.
+      text: Where the work needs it. HARP runs its language model on the robot itself, and ReFlex runs its grip model through TensorFlow Lite on a Raspberry Pi 5.
   - q: What does detection and tracking mean in practice?
     a:
       text: Detection finds objects in each camera frame. Tracking follows each one from frame to frame, so a system can count them, follow them or keep clear of them.

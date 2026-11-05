@@ -72,7 +72,7 @@ const filmed = ['autovendi-delivery', 'harp-interaction'].map((id) => log.find((
                 <p class="legend">Without it: {s.data.without}</p>
                 <p class="legend inputs__evidence">
                   {evidence.length ? (
-                    <>Evidence: {evidence.map((w, i) => <><a href={`/work/${w.id}/`}>{w.data.name}</a>{i < evidence.length - 1 ? ', ' : ''}</>)}</>
+                    <>Evidence: {evidence.map((w, i) => (i < evidence.length - 1 ? <><span class="inputs__ev"><a href={`/work/${w.id}/`}>{w.data.name}</a>,</span>{' '}</> : <a href={`/work/${w.id}/`}>{w.data.name}</a>))}</>
                   ) : (
                     <>Evidence: none published yet.</>
                   )}
@@ -175,6 +175,7 @@ const filmed = ['autovendi-delivery', 'harp-interaction'].map((id) => log.find((
   .inputs__name a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
   .inputs__more { grid-column: 2; display: grid; gap: var(--space-3); align-content: start; }
   .inputs__evidence a { display: inline-block; padding-block: 15px; }
+  .inputs__ev { white-space: nowrap; }
   @media (min-width: 1024px) {
     .inputs__row { grid-template-columns: 40px minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-6); }
     .inputs__more { grid-column: 3; padding-top: 6px; }

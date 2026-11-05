@@ -10,7 +10,8 @@ const steps = [
   ['Copy lint', 'node', ['tools/check-copy.mjs']],
   ['Links', 'node', ['tools/check-links.mjs']],
   ['Lime share', 'node', ['tools/check-lime.mjs']],
-  ['Accessibility, behaviour and layout', 'npx', ['playwright', 'test', '--reporter=line']],
+  // Line output for the console, and the JSON record in reports/e2e.json.
+  ['Accessibility, behaviour and layout', 'npx', ['playwright', 'test', '--reporter=line,json']],
   ['Lighthouse', 'node', ['tools/check-lighthouse.mjs']],
 ];
 const skipBuild = process.argv.includes('--no-build');
@@ -20,7 +21,8 @@ for (const [name, cmd, args] of steps) {
   if (skipBuild && name === 'Build') continue;
   console.log(`\n=== ${name} ===`);
   const started = Date.now();
-  const r = spawnSync(cmd, args, { stdio: 'inherit', shell: process.platform === 'win32' });
+  const env = { ...process.env, PLAYWRIGHT_JSON_OUTPUT_NAME: 'reports/e2e.json' };
+  const r = spawnSync(cmd, args, { stdio: 'inherit', shell: process.platform === 'win32', env });
   results.push({ gate: name, pass: r.status === 0, seconds: Math.round((Date.now() - started) / 1000) });
   if (name === 'Build' && r.status !== 0) break;
 }

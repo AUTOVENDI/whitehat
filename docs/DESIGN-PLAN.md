@@ -70,9 +70,9 @@ Measures: body under 75 characters (34 em), lead under 60 (27 em). display-xl on
 | Truth table | B612 table, A, B, C, D, Y and what happens. The row that matches the gate is lit. Each row links to the page that fixes that input. |
 | Pinout | The hat with four labelled input pins and one output: the service map. Static, with white pads. |
 | Spec plate | Outlined plate with a 16 px cut: sector, inputs, built with, does, result. A row with no fact does not render. |
-| Board diagram | A true system diagram for each project, drawn in SVG with 0, 45 and 90 degree traces, pads, plates and B612 legends, from facts only. |
+| Board diagram | A true system diagram for each project, drawn in SVG with 0, 45 and 90 degree traces that end on the plates they connect, and B612 legends, from facts only. |
 | Log entry | Date (when known), project, inputs, what was tested, a muted black and white clip with a poster, what it shows, and a pass or fault tag only when a result is known. |
-| Step sequence | Numbered pads joined by one trace, horizontal on desktop and vertical on phones. |
+| Step sequence | Numbered square pins joined by one trace, horizontal on desktop and vertical on phones, ending on one pad at the output on How we work. |
 | Closing band | The one lime ground: "Tell us what has to work.", one line, and a black "Talk to an engineer" button. Not on contact, capability statement or legal pages. |
 | Form field | Square, 48 px tall, B612 label, hint, error with the fault icon and a sentence that says how to fix it. |
 | Footer | Logo, tagline, descriptor, both offices as plates, navigation, the legal line (renders when the registered facts exist), and a silkscreen legend with the site revision and build date. |
@@ -109,7 +109,7 @@ Desktop
 ▓ One studio, four inputs.  Four equal rows: letter, name, line, what it includes, evidence
 ░ Running, not rendered.  Three case rows: photo or diagram, title, one line, spec plate
 ░                         More from the bench: SceneScribe, ReFlex, Bovine Sense, NERC
-▓ Built to leave the lab.  Five pads on one trace, each step and what you get
+▓ Built to leave the lab.  Five pins on one trace, each step and what you get
 ░ What you get in writing.  (only when the commitments are confirmed)
 ▒ Tell us what has to work. One sentence is enough. An engineer will reply. [Talk to an engineer]
 ▓ footer
@@ -204,7 +204,7 @@ Print: white ground, no header navigation, no band, plates and diagrams in black
 
 ### How we work: the sequence
 
-Idea: the five steps are a single trace with five pads that ends in the hat. Each step says what happens, what you receive and what we need from you.
+Idea: the five steps are a single trace through five numbered pins that ends on one pad at the output, Y = 1. Each step says what happens and what we need from you; what you receive appears as each commitment is confirmed.
 
 ```
 ▓ Built to leave the lab.  (hat in the hero)

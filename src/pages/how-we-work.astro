@@ -27,10 +27,10 @@ const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.c
   <section class="band" data-theme="white" aria-labelledby="seq-title">
     <div class="wrap">
       <h2 id="seq-title" class="vh">The five steps</h2>
-      <ol class="seq" role="list">
+      <ol class="seq" role="list" data-seq>
         {STEPS.map((s, i) => (
           <li class="seq__step">
-            <span class="seq__pad" aria-hidden="true"></span>
+            <span class="seq__pin" aria-hidden="true">{i + 1}</span>
             <p class="legend seq__no">Step {i + 1} of 5</p>
             <h3 class="h2 seq__title">{s.title}</h3>
             <div class="seq__body">
@@ -50,7 +50,7 @@ const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.c
           </li>
         ))}
         <li class="seq__step seq__step--out">
-          <span class="seq__pad seq__pad--out" aria-hidden="true"></span>
+          <span class="seq__pad--out" aria-hidden="true"></span>
           <p class="legend seq__no">Output</p>
           <h3 class="h2 seq__title">Y = 1. It works, and customers are using it.</h3>
         </li>
@@ -84,12 +84,53 @@ const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.c
   <ClosingBand />
 </BaseLayout>
 
+<script>
+  // The page's one motion moment: the trace through the five steps draws once
+  // when it first comes into view. Without JavaScript, or with reduced motion,
+  // the trace is simply there.
+  const seq = document.querySelector<HTMLElement>('[data-seq]');
+  if (seq && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    seq.dataset.draw = 'ready';
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          seq.dataset.draw = 'run';
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px' },
+    );
+    io.observe(seq);
+  }
+</script>
+
 <style>
   .seq { position: relative; display: grid; gap: var(--space-8); margin: 0; padding: 0 0 0 48px; max-width: 920px; }
-  .seq::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 10px; width: var(--stroke-trace); background: var(--trace); }
+  .seq::before { content: ''; position: absolute; left: 13px; top: 12px; bottom: 0; width: var(--stroke-trace); background: var(--trace); }
+  .seq::before { transform-origin: top; }
+  .seq[data-draw='ready']::before { transform: scaleY(0); }
+  .seq[data-draw='run']::before { transform: scaleY(1); transition: transform 1600ms linear; }
+  @media print { .seq::before { transform: none !important; } }
   .seq__step { position: relative; display: grid; gap: var(--space-3); }
-  .seq__pad { position: absolute; left: -48px; top: 2px; width: 20px; height: 20px; border-radius: var(--radius-pad); background: var(--pad); }
-  .seq__pad--out { background: var(--surface); border: 2px solid var(--trace); }
+  .seq__pin {
+    position: absolute;
+    left: -48px;
+    top: -2px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--font-legend);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  /* The one pad: next to the one value that matters (brand book). */
+  .seq__pad--out { position: absolute; left: -44px; top: 2px; width: 20px; height: 20px; border-radius: var(--radius-pad); background: var(--pad); }
+  /* Below the output pad the trace is covered, so it always ends on the pad. */
+  .seq__step--out::before { content: ''; position: absolute; left: -48px; top: 12px; bottom: 0; width: 28px; background: var(--surface); }
   .seq__no { color: var(--ink-soft); }
   .seq__title { margin: 0; }
   .seq__body { display: grid; gap: var(--space-4); }
@@ -98,7 +139,9 @@ const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.c
   .seq__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
   @media (min-width: 1024px) {
     .seq { padding-left: 64px; }
-    .seq__pad { left: -64px; }
+    .seq__pin { left: -64px; }
+    .seq__pad--out { left: -60px; }
+    .seq__step--out::before { left: -64px; }
     .seq__step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3) var(--space-6); }
     .seq__no { grid-column: 1 / -1; }
     .seq__body { grid-column: 2; grid-row: 2; }

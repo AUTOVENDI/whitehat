@@ -20,7 +20,7 @@ const reviewed = facts.reviews.privacy.reviewed;
   description="What WhiteHat Design Studio collects through this website, why, and your rights. No cookies are set."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy/' }]}
 >
-  <PageHero title="Privacy notice" lead="What we collect through this website, why, and what you can ask us to do about it. In short: what you send us in a form, and nothing else about you. No cookies." size="short" />
+  <PageHero title="Privacy notice" lead="What we collect through this website, why, and what you can ask us to do about it. In short: what you type into a form, and the basic request details every web server records. No cookies." size="short" />
 
   <section class="band" data-theme="white">
     <div class="wrap">
@@ -33,7 +33,8 @@ const reviewed = facts.reviews.privacy.reviewed;
         <h2>What we collect, and why</h2>
         <h3>When you send a brief or request the capability statement</h3>
         <p>We receive what you type: your brief or request, your email address, and anything optional you add, such as your name, company, role, country, phone number and the inputs you ticked. We use it to reply to you and, if you want to work with us, to prepare a proposal. The lawful basis is our legitimate interest in answering enquiries about our work, and taking steps at your request before a contract.</p>
-        <p>The form also sends a timestamp and an empty field that people never see. They help us drop automated spam without a captcha, and are not stored.</p>
+        <p>The form also sends a timestamp and an empty field that people never see. They help us filter automated spam without a captcha. If they suggest a message was automated, it still reaches us, marked as possible spam.</p>
+        <p>To stop floods, the form remembers the network address each form came from, and when, for ten minutes, in memory only. Then it forgets it.</p>
 
         <h3>When you visit any page</h3>
         <p>Like every website, ours is served by a hosting provider whose servers record each request: the address of the device asking, the browser, the page and the time. These logs are kept by the host for security and to keep the site running. The lawful basis is our legitimate interest in a secure website.</p>
@@ -54,7 +55,7 @@ const reviewed = facts.reviews.privacy.reviewed;
         )}
 
         <h2>Cookies</h2>
-        <p>This website sets no cookies. If you turn analytics off, one setting saying so is stored in your browser so that your choice is remembered; nothing else is stored.</p>
+        <p>This website sets no cookies.{analytics ? <> If you turn analytics off, one setting saying so is stored in your browser so that your choice is remembered; nothing else is stored.</> : <> Nothing is stored in your browser.</>}</p>
 
         <h2>Who else receives it</h2>
         <p>Only the engineers who reply, and the service providers that carry your message to them and host this website.{known(l.processors) && <> {l.processors}</>} We do not sell personal data, and we do not use it for advertising.</p>

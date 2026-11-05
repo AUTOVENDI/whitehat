@@ -5,10 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const outbox = path.resolve('.outbox/test');
-const latest = () => {
+// Tests run in parallel, so each finds its own message by what it sent.
+const sentWith = (text: string) => {
   if (!fs.existsSync(outbox)) return null;
-  const files = fs.readdirSync(outbox).sort();
-  return files.length ? JSON.parse(fs.readFileSync(path.join(outbox, files[files.length - 1]), 'utf8')) : null;
+  for (const f of fs.readdirSync(outbox).sort().reverse()) {
+    const record = JSON.parse(fs.readFileSync(path.join(outbox, f), 'utf8'));
+    if (JSON.stringify(record.values).includes(text)) return record;
+  }
+  return null;
 };
 
 test.use({ reducedMotion: 'reduce' });
@@ -42,12 +46,13 @@ test('a valid brief is sent and lands on the thank-you page', async ({ page }) =
   await expect(page.locator('[data-input-box="C"]')).toBeChecked();
   await page.locator('#f-brief').fill('Our robot arm has to pick parts from a moving conveyor.');
   await page.locator('#f-email').fill('engineer@example.com');
-  await page.waitForTimeout(2600); // the time trap ignores forms sent within 2.5 s of loading
+  await page.waitForTimeout(2600); // a form sent within 2.5 s of loading arrives marked as possible spam
   await page.getByRole('button', { name: 'Send your brief' }).click();
   await expect(page).toHaveURL(/\/contact\/sent\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your brief is with an engineer.');
-  const sent = latest();
+  const sent = sentWith('robot arm');
   expect(sent?.values.brief).toContain('robot arm');
+  expect(sent?.subject).not.toMatch(/^Possible spam/);
   expect(sent?.values.inputs).toEqual(['A', 'C']);
 });
 
@@ -72,7 +77,7 @@ test.describe('without JavaScript', () => {
     await page.locator('#f-email').fill('nojs@example.com');
     await page.getByRole('button', { name: 'Send your brief' }).click();
     await expect(page).toHaveURL(/\/contact\/sent\/$/);
-    expect(latest()?.values.brief).toContain('Sent without JavaScript');
+    expect(sentWith('Sent without JavaScript')).not.toBeNull();
   });
 
   test('a server-side error keeps what was typed', async ({ request, baseURL }) => {
@@ -100,25 +105,45 @@ test.describe('without JavaScript', () => {
     await page.locator('#f-email').fill('fixed@example.com');
     await page.getByRole('button', { name: 'Send your brief' }).click();
     await expect(page).toHaveURL(/\/contact\/sent\/$/);
-    expect(latest()?.values.brief).toBe('Fix one field.');
-    expect(latest()?.values.inputs).toEqual(['C']);
+    const fixed = sentWith('Fix one field.');
+    expect(fixed?.values.brief).toBe('Fix one field.');
+    expect(fixed?.values.inputs).toEqual(['C']);
   });
 });
 
-test('spam is dropped without a captcha: honeypot and time trap', async ({ request }) => {
-  const before = fs.existsSync(outbox) ? fs.readdirSync(outbox).length : 0;
+test('spam without a captcha: a bot is dropped, a brief that only looks like spam still arrives, marked', async ({ request }) => {
   const hp = await request.post('/api/brief', {
-    form: { form: 'brief', brief: 'Buy links now', email: 'bot@example.com', hp_field: 'http://spam.example' },
+    form: { form: 'brief', brief: 'Honeypot bot message', email: 'bot@example.com', hp_field: 'http://spam.example' },
     headers: { Accept: 'application/json' },
   });
   expect(hp.status()).toBe(200);
+  expect(sentWith('Honeypot bot message')).toBeNull();
+
   const fast = await request.post('/api/brief', {
-    form: { form: 'brief', brief: 'Too fast', email: 'bot@example.com', t: String(Date.now()) },
+    form: { form: 'brief', brief: 'A real brief, sent fast from a prefilled form.', email: 'fast@example.com', t: String(Date.now()) },
     headers: { Accept: 'application/json' },
   });
   expect(fast.status()).toBe(200);
-  const after = fs.existsSync(outbox) ? fs.readdirSync(outbox).length : 0;
-  expect(after).toBe(before);
+  expect(sentWith('sent fast from a prefilled form')?.subject).toMatch(/^Possible spam: /);
+
+  const links = await request.post('/api/brief', {
+    form: { form: 'brief', brief: 'Datasheet https://a.example, schematic https://b.example, repo https://c.example, logs https://d.example', email: 'links@example.com' },
+    headers: { Accept: 'application/json' },
+  });
+  expect(links.status()).toBe(200);
+  expect(sentWith('logs https://d.example')?.subject).toMatch(/^Possible spam: /);
+});
+
+test('a flood from one address is refused after five forms in ten minutes, with a message that says so', async ({ request }) => {
+  const headers = { Accept: 'application/json', 'X-Forwarded-For': '203.0.113.9' };
+  for (let i = 1; i <= 5; i++) {
+    const r = await request.post('/api/brief', { form: { form: 'brief', brief: `Flood test ${i}`, email: 'flood@example.com' }, headers });
+    expect(r.status()).toBe(200);
+  }
+  const sixth = await request.post('/api/brief', { form: { form: 'brief', brief: 'Flood test 6', email: 'flood@example.com' }, headers });
+  expect(sixth.status()).toBe(429);
+  expect((await sixth.json()).error).toContain('wait ten minutes');
+  expect(sentWith('Flood test 6')).toBeNull();
 });
 
 test('a post from another site is refused', async ({ request }) => {

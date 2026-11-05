@@ -6,6 +6,7 @@
 // same checks run in the browser first and the brief is sent without leaving
 // the page.
 import { ACTIONS, INPUTS } from '../lib/site';
+import Icon from './Icon.astro';
 
 interface Props {
   kind?: 'brief' | 'capability';
@@ -70,7 +71,7 @@ const capability = kind === 'capability';
   )}
 
   <details class="bform__more" open={capability}>
-    <summary class="bform__more-q">{capability ? 'About the request' : 'More details (optional)'}</summary>
+    <summary class="bform__more-q"><span>{capability ? 'About the request' : 'More details (optional)'}</span><span class="bform__more-icon"><Icon name="plus" /></span></summary>
     <div class="bform__more-body">
       {!capability && (
         <div class="field" data-field="company">
@@ -172,7 +173,11 @@ const capability = kind === 'capability';
   .cswitch__name { font-weight: 600; }
 
   .bform__more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .bform__more-q { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 600; }
+  .bform__more-q { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 48px; cursor: pointer; font-weight: 600; list-style: none; }
+  .bform__more-q::-webkit-details-marker { display: none; }
+  .bform__more-q:hover span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .bform__more-icon { flex: none; transition: transform var(--state-time) var(--state-ease); }
+  .bform__more[open] .bform__more-icon { transform: rotate(45deg); }
   .bform__more-body { display: grid; gap: var(--space-5); padding-bottom: var(--space-5); }
 
   .bform__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

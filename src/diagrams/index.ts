@@ -34,13 +34,13 @@ const down = (x: number, y1: number, y2: number): [number, number][] => [[x, y1]
 export const diagrams: Record<string, Diagram> = {
   'quality-platform': {
     title: 'How the quality inspection platform fits together',
-    desc: 'Inspection on the floor feeds a web app built in React and TypeScript. The web app talks to an API in Node.js and Express, with secure sign-in and an audit log, which stores records in PostgreSQL with Supabase. From the API come the managers\' dashboards, the admin portal for teams, bag models, shifts and QR codes, and reports exported to Excel and PDF.',
+    desc: 'Inspection on the floor feeds a web app built in React and TypeScript. The web app talks to an API in Node.js and Express, with secure sign-in and audit logs, which stores records in PostgreSQL with Supabase. From the API come the managers\' dashboards, the admin portal for teams, bag models, shifts and QR codes, and reports exported to Excel and PDF.',
     width: 440,
     height: 416,
     nodes: [
       node(70, 0, 300, 66, 'Inspection on the floor', ['Logs the defect, marks the fault,', 'accepts, reworks or rejects']),
       node(70, 110, 300, 50, 'Web app', ['React, TypeScript, Tailwind CSS']),
-      node(0, 204, 250, 66, 'API', ['Node.js and Express,', 'secure sign-in, audit log'], { core: true }),
+      node(0, 204, 250, 66, 'API', ['Node.js and Express,', 'secure sign-in, audit logs'], { core: true }),
       node(290, 212, 150, 50, 'Database', ['PostgreSQL, Supabase']),
       node(0, 330, 136, 50, 'Dashboards', ['Recharts']),
       node(152, 330, 136, 82, 'Admin portal', ['Teams, bag', 'models, shifts,', 'QR codes']),
@@ -59,13 +59,13 @@ export const diagrams: Record<string, Diagram> = {
 
   harp: {
     title: 'How HARP fits together',
-    desc: 'Vision for face tracking and visual odometry, and a gamepad for remote control, feed a Raspberry Pi 5. The Pi runs the language model and navigation on a map built with SLAM. It turns the head towards the person, drives the mobile base, shows a face and a body screen, and answers in real time.',
+    desc: 'Vision for face tracking and visual odometry, and a gamepad for remote control, feed HARP\'s onboard computing, built around a Raspberry Pi 5. On board, it runs the language model and navigation on a predefined map, using SLAM. It turns the head towards the person, drives the mobile base, shows a face and a body screen, and answers in real time.',
     width: 440,
     height: 290,
     nodes: [
       node(0, 0, 200, 66, 'Vision', ['Face tracking,', 'visual odometry']),
       node(240, 0, 200, 50, 'Gamepad', ['Remote control']),
-      node(20, 116, 400, 66, 'Raspberry Pi 5', ['Language model, SLAM,', 'navigation on a map'], { core: true }),
+      node(20, 116, 400, 66, 'Onboard computing', ['Built around a Raspberry Pi 5:', 'language model, SLAM, navigation'], { core: true }),
       node(0, 236, 104, 50, 'Head', ['Turns to you']),
       node(112, 236, 104, 50, 'Base', ['Drives itself']),
       node(224, 236, 104, 50, 'Screens', ['Face, body']),
@@ -83,7 +83,7 @@ export const diagrams: Record<string, Diagram> = {
 
   'auto-vendi': {
     title: 'How Auto Vendi fits together',
-    desc: 'The phone app sends the order and destination, and a depth camera under the lid sees the way. Navigation and detection, with visual SLAM, YOLOv8 and obstacle avoidance, drive the four wheels on their linked suspension and open the compartment when the app asks.',
+    desc: 'The phone app sends the order and destination, and a depth camera under the lid sees the way. Navigation and detection, with visual SLAM, YOLOv8 and obstacle avoidance, drive the four wheels on their linked suspension. When the delivery arrives, the app releases the compartment lock and the person lifts the lid.',
     width: 440,
     height: 310,
     nodes: [
@@ -91,13 +91,13 @@ export const diagrams: Record<string, Diagram> = {
       node(240, 0, 200, 50, 'Depth camera', ['Under the lid']),
       node(40, 120, 360, 66, 'Navigation and detection', ['Visual SLAM, YOLOv8,', 'obstacle avoidance'], { core: true }),
       node(0, 240, 200, 66, 'Drive', ['Four wheels on a', 'linked suspension']),
-      node(240, 240, 200, 66, 'Compartment', ['Locks and opens', 'from the app']),
+      node(240, 240, 200, 66, 'Compartment', ['Locked on the way,', 'released by the app']),
     ],
     wires: [
       { points: down(100, 66, 120) },
       { points: down(340, 50, 120) },
       { points: down(100, 186, 240) },
-      { points: down(340, 186, 240), label: { x: 352, y: 218, text: 'opens from the app' } },
+      { points: down(340, 186, 240), label: { x: 352, y: 218, text: 'lock release' } },
     ],
     caption: 'The depth camera is the sensor visible under the lid in the photograph.',
   },

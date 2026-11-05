@@ -3,7 +3,7 @@ title: Auto Vendi, an autonomous delivery robot
 name: Auto Vendi
 kind: case-study
 order: 3
-summary: A delivery robot that takes an order from a phone app, drives itself through the building and opens its compartment for the person who ordered.
+summary: A delivery robot that takes an order from a phone app, drives itself through the building and brings a locked compartment to the person who ordered, who releases it from the app.
 sector: Last-mile logistics
 inputs: [A, B, C]
 builtWith:
@@ -11,7 +11,7 @@ builtWith:
   - YOLOv8 object detection
   - Gazebo simulation
   - phone app with compartment locks
-does: Maps its route, avoids obstacles and delivers to a locked compartment opened from a phone.
+does: Maps its route, avoids obstacles and delivers in a locked compartment that the phone app releases.
 facts: auto-vendi
 anchors: [auto-vendi]
 photos:
@@ -34,7 +34,7 @@ how:
   - title: See
     text: YOLOv8 object detection runs alongside the mapping.
   - title: Hand over
-    text: The compartment locks from the app, and the cargo lid opens when the delivery arrives.
+    text: The compartment stays locked on the way. When the robot arrives, the app releases the lock and the person lifts the lid.
 notClaimed:
   - The published tests are indoors, in corridors and a lobby. The chassis is built for smooth and rough ground, but no outdoor test is published yet.
   - No measured result is published yet.
@@ -48,6 +48,6 @@ seo:
   description: A delivery robot that takes an order from a phone app, maps its route with visual SLAM, avoids obstacles and brings a locked compartment to the person who ordered.
 ---
 
-A delivery robot fails in the gaps. The robot can drive perfectly and still be useless if the app cannot tell it where to go, or if the compartment will not open for the right person. Auto Vendi joins three inputs in one prototype: A, the robot and its locks; B, the app that takes the order and opens the lid; C, the mapping and detection that get it there.
+A delivery robot fails in the gaps. The robot can drive perfectly and still be useless if the app cannot tell it where to go, or if the compartment will not release for the right person. Auto Vendi joins three inputs in one prototype: A, the robot and its lock; B, the app that takes the order and releases the lock; C, the mapping and detection that get it there.
 
-The full sequence is on film: an order on the phone, the robot crossing a lobby and a corridor, and the compartment opening at the end.
+The full sequence is on film: an order on the phone, the robot crossing a lobby and a corridor, and at the end the lock released from the phone and the lid lifted by hand.

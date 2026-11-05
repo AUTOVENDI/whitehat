@@ -45,6 +45,7 @@ for (const [id, p] of Object.entries(f.projects)) {
   if ('clientPermission' in p && !p.clientPermission) need('Permissions', `${id}: written client permission to describe the client`, `projects.${id}.clientPermission`);
   if ('recordingPermission' in p && !p.recordingPermission) need('Permissions', `${id}: permission to publish the dashboard recording (it shows a named user)`, `projects.${id}.recordingPermission`);
   if ('acronym' in p && empty(p.acronym)) need('Projects', `${id}: which expansion of HARP is right`, `projects.${id}.acronym`);
+  if ('computing' in p && empty(p.computing)) need('Projects', `${id}: what runs on the Raspberry Pi 5, and what on the laptop seen on the base in the clips`, `projects.${id}.computing`);
   if ('client' in p && empty(p.client)) need('Projects', `${id}: is Auto Vendi a client, or the robot's name?`, `projects.${id}.client`);
   if ('papers' in p && empty(p.papers)) need('Projects', `${id}: the two ICRAI 2024 papers (title, authors, link)`, `projects.${id}.papers`);
   if ('team' in p && empty(p.team)) need('Projects', `${id}: who built it (WhiteHat team, university team or both)`, `projects.${id}.team`);
@@ -57,6 +58,7 @@ if (!f.media.clipCaptions) need('Media', 'Captions or transcripts for every clip
 for (const [id, p] of Object.entries(f.permissions)) {
   if (p.people === false) need('Permissions', `${id}: written permission from every person pictured`, `permissions.${id}.people`);
   if (p.place === null) need('Permissions', `${id}: is this a client or third-party site? If so, written permission`, `permissions.${id}.place`);
+  if (p.photographer === null || p.photographer === false) need('Permissions', `${id}: the photograph carries another organisation's seal. Written permission from whoever took it, or "own" if your team did`, `permissions.${id}.photographer`);
 }
 
 // Procurement

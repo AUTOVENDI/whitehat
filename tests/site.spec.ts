@@ -15,12 +15,15 @@ for (const path of pages) {
     const errors: string[] = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(path, { waitUntil: 'networkidle' });
-    const results = await new AxeBuilder({ page: page as never })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-      .analyze();
-    const violations = results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')})`);
-    expect(violations, violations.join('\n')).toEqual([]);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await page.goto(path, { waitUntil: 'networkidle' });
+      const results = await new AxeBuilder({ page: page as never })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+        .analyze();
+      const violations = results.violations.map((v) => `${width} px, ${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')})`);
+      expect(violations, violations.join('\n')).toEqual([]);
+    }
     expect(errors, errors.join('\n')).toEqual([]);
   });
 
@@ -55,8 +58,27 @@ for (const path of pages) {
         if (el.closest('.vh, .skip, [hidden], [aria-hidden="true"]')) continue;
         const beside = hasTextBeside(el);
         if (beside && getComputedStyle(el).display === 'inline') continue;
-        if (r.height < 47.5 || (!beside && r.width < 47.5)) out.push(`${el.tagName} "${(el.textContent || '').trim().slice(0, 40)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
+        const name = `${el.tagName} "${(el.textContent || '').trim().slice(0, 40)}"`;
+        if (r.height < 47.5 || (!beside && r.width < 47.5)) {
+          out.push(`${name} ${Math.round(r.width)}x${Math.round(r.height)}`);
+          continue;
+        }
+        // A target only counts if nothing else covers it. Sample its centre
+        // and points 6 px in from each corner (clear of the 8 px pin 1 cut).
+        el.scrollIntoView({ block: 'center' });
+        const b = el.getBoundingClientRect();
+        const points = [
+          [b.left + b.width / 2, b.top + b.height / 2],
+          [b.left + 6, b.top + 6], [b.right - 6, b.top + 6],
+          [b.left + 6, b.bottom - 6], [b.right - 6, b.bottom - 6],
+        ];
+        const covered = points.filter(([x, y]) => {
+          const hit = document.elementFromPoint(x, y);
+          return hit && !el.contains(hit);
+        });
+        if (covered.length) out.push(`${name} is partly covered by another element`);
       }
+      window.scrollTo(0, 0);
       return out;
     });
     expect(small, small.join('\n')).toEqual([]);
@@ -150,8 +172,11 @@ for (const path of pages) {
       const height = await page.evaluate(() => document.body.scrollHeight);
       for (let y = 0; y < height; y += 300) {
         await page.evaluate((top) => window.scrollTo(0, top), y);
-        await page.waitForTimeout(60);
-        const seen = await page.evaluate(() => {
+        // The swap follows an IntersectionObserver, whose callback arrives
+        // after the next frames. Wait two frames, then judge the settled
+        // state: a real violation persists, a busy machine only delays it.
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        const look = () => page.evaluate(() => {
           const lime = 'rgb(198, 244, 50)';
           const inView = (r: DOMRect) => r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
           const header = document.querySelector('header');
@@ -174,12 +199,42 @@ for (const path of pages) {
           });
           return { buttons, headerLime, band };
         });
-        expect(seen.buttons, `${path} at ${width}, scroll ${y}: lime buttons in view`).toBeLessThanOrEqual(1);
-        expect(seen.headerLime && seen.band, `${path} at ${width}, scroll ${y}: header action lime beside the lime band`).toBe(false);
+        await expect
+          .poll(
+            async () => {
+              const seen = await look();
+              if (seen.buttons > 1) return `${seen.buttons} lime buttons in view`;
+              if (seen.headerLime && seen.band) return 'header action lime beside the lime band';
+              return 'ok';
+            },
+            { message: `${path} at ${width}, scroll ${y}`, timeout: 1500 },
+          )
+          .toBe('ok');
       }
     }
   });
 }
+
+test.describe('how we work: the one motion moment', () => {
+  test.use({ reducedMotion: 'no-preference' });
+  test('the trace draws once when it comes into view', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 700 });
+    await page.goto('/how-we-work/', { waitUntil: 'load' });
+    const seq = page.locator('[data-seq]');
+    await expect(seq).toHaveAttribute('data-draw', 'ready');
+    await seq.scrollIntoViewIfNeeded();
+    await expect(seq).toHaveAttribute('data-draw', 'run');
+    await expect
+      .poll(() => seq.evaluate((el) => getComputedStyle(el, '::before').transform))
+      .toBe('matrix(1, 0, 0, 1, 0, 0)');
+  });
+});
+
+test('how we work: with reduced motion the trace is simply there', async ({ page }) => {
+  await page.goto('/how-we-work/', { waitUntil: 'load' });
+  const seq = page.locator('[data-seq]');
+  await expect(seq).not.toHaveAttribute('data-draw', /.*/);
+});
 
 test('phone menu opens, traps the page and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

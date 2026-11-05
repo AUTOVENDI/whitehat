@@ -26,7 +26,7 @@ how:
   - title: Run the system
     text: An admin portal manages teams, bag models, shifts and QR codes.
   - title: Keep the trail
-    text: Sign-in is secured, every change goes into an audit log, and reports export to Excel and PDF.
+    text: Sign-in is secured, the system keeps audit logs, and reports export to Excel and PDF.
 notClaimed:
   - The client's name, its screens and its numbers stay unpublished until the client agrees.
   - No measured result is published yet. When there is one, it will carry its unit and the conditions it was measured in.

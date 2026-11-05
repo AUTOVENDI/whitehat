@@ -57,7 +57,7 @@ Copy `content/work/harp.md` to a new file, change every field, and add its photo
 
 1. Put the original in `media-src/photos/` (or `media-src/video/`).
 2. Add a line for it in `tools/media.config.json`.
-3. Run `npm run media`. It makes the high-contrast black and white version the brand book asks for. Clips need ffmpeg: set `FFMPEG_PATH` or have `ffmpeg` on your PATH.
+3. Run `npm run media`. It makes the high-contrast black and white version the brand book asks for. Clips need ffmpeg: set `FFMPEG_PATH` or have `ffmpeg` on your PATH. The original clips are too large for git; on a new machine, `node tools/fetch-media.mjs` downloads them from the addresses in that file.
 4. Name the photo by its id in the content file, with alt text that says what is in it.
 
 Only real photographs of real work, with written permission from every person and client site in them. No stock photos and no generated images.
@@ -84,7 +84,7 @@ Runs every automated gate against the production build:
 | Copy lint: banned words, dashes, exclamation marks, name spelling, placeholders, sentence case | `npm run check:copy` |
 | Internal links and anchors | `npm run check:links` |
 | Lime share under 10% on every page, at 1440 and 390 px | `npm run check:lime` |
-| axe on every page, the gate (all 16 combinations), keyboard, reduced motion, no JavaScript, forms, header action swap, layout at six widths, redirects, CSP | `npm run check:e2e` |
+| axe on every page, the gate (all 16 combinations), keyboard, reduced motion, no JavaScript, forms, header action swap, one lime button per screen, the big hat's rules, 48 px targets, layout at six widths, redirects, CSP | `npm run check:e2e` |
 | Lighthouse, mobile and desktop | `npm run check:lighthouse` |
 
 Results are written to `reports/`. Launch readiness is separate:

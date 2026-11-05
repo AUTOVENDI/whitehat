@@ -1,4 +1,7 @@
 ---
+// Breadcrumbs. The separator sits inside each link, after its name, so every
+// link is a real 48 px target without pushing the trail apart or letting the
+// next item cover part of it. The separator is hidden from screen readers.
 import type { Crumb } from '../lib/seo';
 interface Props {
   crumbs: Crumb[];
@@ -9,15 +12,30 @@ const { crumbs } = Astro.props;
   <ol role="list">
     {crumbs.map((c, i) => (
       <li>
-        {i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+        {i < crumbs.length - 1 ? (
+          <a href={c.path}><span class="crumbs__name">{c.name}</span><span class="crumbs__sep" aria-hidden="true">/</span></a>
+        ) : (
+          <span class="crumbs__here" aria-current="page">{c.name}</span>
+        )}
       </li>
     ))}
   </ol>
 </nav>
 
 <style>
-  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0; color: var(--ink-soft); }
-  .crumbs li + li::before { content: '/'; margin-right: var(--space-2); }
-  .crumbs a { display: inline-flex; align-items: center; min-height: 48px; padding-right: 16px; margin-right: -16px; color: var(--ink); }
-  .crumbs span { display: inline-flex; align-items: center; min-height: 48px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; margin: 0; color: var(--ink-soft); }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 48px;
+    min-height: 48px;
+    padding-right: var(--space-2);
+    color: var(--ink);
+    text-decoration-line: none;
+  }
+  .crumbs__name { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .crumbs a:hover .crumbs__name { text-decoration-thickness: 2px; }
+  .crumbs__sep { color: var(--ink-soft); }
+  .crumbs__here { display: inline-flex; align-items: center; min-height: 48px; }
 </style>
