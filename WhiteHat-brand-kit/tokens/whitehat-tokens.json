@@ -1,0 +1,453 @@
+{
+  "name": "WhiteHat Design Studio",
+  "version": 2,
+  "color": {
+    "themes": [
+      {
+        "id": "black",
+        "name": "Black"
+      },
+      {
+        "id": "white",
+        "name": "White"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "brand-black",
+        "value": {
+          "black": "#000000",
+          "white": "#000000"
+        },
+        "usage": "Black. The brand ground: heroes, statements, footers, the tile. Identity colour."
+      },
+      {
+        "name": "brand-white",
+        "value": {
+          "black": "#FFFFFF",
+          "white": "#FFFFFF"
+        },
+        "usage": "White. The hat is always this white. Text on black, and the reading ground."
+      },
+      {
+        "name": "grey-900",
+        "value": {
+          "black": "#1A1A1A",
+          "white": "#1A1A1A"
+        },
+        "usage": "Raised panels on black."
+      },
+      {
+        "name": "grey-800",
+        "value": {
+          "black": "#333333",
+          "white": "#333333"
+        },
+        "usage": "Decorative lines on black."
+      },
+      {
+        "name": "grey-600",
+        "value": {
+          "black": "#595959",
+          "white": "#595959"
+        },
+        "usage": "The hat when it is switched off. Holds 3:1 on black."
+      },
+      {
+        "name": "grey-400",
+        "value": {
+          "black": "#8C8C8C",
+          "white": "#8C8C8C"
+        },
+        "usage": "Control borders on black."
+      },
+      {
+        "name": "grey-200",
+        "value": {
+          "black": "#D4D4D4",
+          "white": "#D4D4D4"
+        },
+        "usage": "Decorative lines on white."
+      },
+      {
+        "name": "grey-100",
+        "value": {
+          "black": "#EDEDED",
+          "white": "#EDEDED"
+        },
+        "usage": "Bands and photo slots on white."
+      },
+      {
+        "name": "surface",
+        "value": {
+          "black": "#000000",
+          "white": "#FFFFFF"
+        },
+        "usage": "Page ground."
+      },
+      {
+        "name": "surface-raised",
+        "value": {
+          "black": "#1A1A1A",
+          "white": "#F7F7F7"
+        },
+        "usage": "Plates, inputs and panels that sit on surface."
+      },
+      {
+        "name": "surface-sunken",
+        "value": {
+          "black": "#0D0D0D",
+          "white": "#EDEDED"
+        },
+        "usage": "Bands and wells."
+      },
+      {
+        "name": "ink",
+        "value": {
+          "black": "#FFFFFF",
+          "white": "#000000"
+        },
+        "usage": "Primary text on surface, surface-raised and surface-sunken."
+      },
+      {
+        "name": "ink-soft",
+        "value": {
+          "black": "#BFBFBF",
+          "white": "#525252"
+        },
+        "usage": "Secondary text and legend labels on surface, surface-raised and surface-sunken."
+      },
+      {
+        "name": "line",
+        "value": {
+          "black": "#333333",
+          "white": "#D4D4D4"
+        },
+        "usage": "Decorative separators only. Carries no meaning, so it is not held to 3:1."
+      },
+      {
+        "name": "line-strong",
+        "value": {
+          "black": "#8C8C8C",
+          "white": "#767676"
+        },
+        "usage": "Control borders and plate outlines. At least 3:1 on surface, surface-raised and surface-sunken."
+      },
+      {
+        "name": "accent",
+        "value": {
+          "black": "#FFFFFF",
+          "white": "#000000"
+        },
+        "usage": "Primary button fill."
+      },
+      {
+        "name": "accent-hover",
+        "value": {
+          "black": "#D9D9D9",
+          "white": "#333333"
+        },
+        "usage": "Primary button fill on hover."
+      },
+      {
+        "name": "on-accent",
+        "value": {
+          "black": "#000000",
+          "white": "#FFFFFF"
+        },
+        "usage": "Text and icons on accent and accent-hover."
+      },
+      {
+        "name": "trace",
+        "value": {
+          "black": "#8C8C8C",
+          "white": "#000000"
+        },
+        "usage": "Trace lines between two real things. At least 3:1 on surface."
+      },
+      {
+        "name": "focus",
+        "value": {
+          "black": "#FFFFFF",
+          "white": "#000000"
+        },
+        "usage": "Focus ring, 2px solid, offset 2px, on surface."
+      },
+      {
+        "name": "pass",
+        "value": {
+          "black": "#7EE2B0",
+          "white": "#0A6B40"
+        },
+        "usage": "Functional, not a brand colour. Pass status text and icon on surface, surface-raised and surface-sunken. Always with the word and the icon."
+      },
+      {
+        "name": "fault",
+        "value": {
+          "black": "#FFA899",
+          "white": "#B42318"
+        },
+        "usage": "Functional, not a brand colour. Fault status and form errors on surface, surface-raised and surface-sunken. Always with the word and the icon."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [
+      {
+        "family": "Archivo Expanded",
+        "file": "fonts/ArchivoExpanded-Variable.woff2",
+        "weight": "400 800"
+      },
+      {
+        "family": "Archivo",
+        "file": "fonts/Archivo-Variable.woff2",
+        "weight": "400 800"
+      },
+      {
+        "family": "B612",
+        "file": "fonts/B612-Regular.woff2",
+        "weight": "400"
+      },
+      {
+        "family": "B612",
+        "file": "fonts/B612-Bold.woff2",
+        "weight": "700"
+      },
+      {
+        "family": "B612 Mono",
+        "file": "fonts/B612Mono-Regular.woff2",
+        "weight": "400"
+      }
+    ],
+    "families": {
+      "display": "\"Archivo Expanded\", Archivo, Arial, sans-serif",
+      "text": "Archivo, Arial, sans-serif",
+      "legend": "B612, Archivo, Arial, sans-serif",
+      "mono": "\"B612 Mono\", Consolas, monospace"
+    },
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          {
+            "name": "display-xl",
+            "fontSize": "96px",
+            "lineHeight": 0.98,
+            "fontWeight": 650,
+            "letterSpacing": "-0.022em",
+            "sample": "For when it all has to work.",
+            "usage": "One per page: the hero line."
+          },
+          {
+            "name": "display-l",
+            "fontSize": "72px",
+            "lineHeight": 1.0,
+            "fontWeight": 650,
+            "letterSpacing": "-0.022em",
+            "sample": "Built to leave the lab.",
+            "usage": "Section openers on black."
+          },
+          {
+            "name": "heading-1",
+            "fontSize": "48px",
+            "lineHeight": 1.06,
+            "fontWeight": 650,
+            "letterSpacing": "-0.018em",
+            "sample": "Every input has to be true.",
+            "usage": "Page titles and section headings."
+          },
+          {
+            "name": "heading-2",
+            "fontSize": "36px",
+            "lineHeight": 1.12,
+            "fontWeight": 650,
+            "letterSpacing": "-0.015em",
+            "sample": "One team from circuit board to customer.",
+            "usage": "Subsection headings."
+          },
+          {
+            "name": "heading-3",
+            "fontSize": "24px",
+            "lineHeight": 1.25,
+            "fontWeight": 600,
+            "letterSpacing": "-0.008em",
+            "sample": "Quality inspection and production monitoring",
+            "usage": "Case titles, plate titles, service names."
+          }
+        ]
+      },
+      {
+        "name": "Text",
+        "family": "text",
+        "styles": [
+          {
+            "name": "lead",
+            "fontSize": "21px",
+            "lineHeight": 1.45,
+            "fontWeight": 400,
+            "sample": "We design hardware, software, AI and growth as one system.",
+            "usage": "First paragraph under a heading. Measure under 60 characters."
+          },
+          {
+            "name": "body",
+            "fontSize": "17px",
+            "lineHeight": 1.55,
+            "fontWeight": 400,
+            "sample": "A great app on an unreliable board is still a failed product.",
+            "usage": "Running text. Measure under 75 characters."
+          },
+          {
+            "name": "small",
+            "fontSize": "14px",
+            "lineHeight": 1.5,
+            "fontWeight": 400,
+            "sample": "Registered office and company number appear in every footer.",
+            "usage": "Footnotes, form hints."
+          },
+          {
+            "name": "button",
+            "fontSize": "16px",
+            "lineHeight": 1.2,
+            "fontWeight": 600,
+            "sample": "Talk to an engineer",
+            "usage": "Buttons and navigation."
+          }
+        ]
+      },
+      {
+        "name": "Legend",
+        "family": "legend",
+        "styles": [
+          {
+            "name": "legend",
+            "fontSize": "13px",
+            "lineHeight": 1.4,
+            "fontWeight": 400,
+            "sample": "A hardware, B software, C AI, D growth",
+            "usage": "Silkscreen legends, spec plate rows, diagram labels. Sentence case. Numerals are tabular."
+          },
+          {
+            "name": "legend-small",
+            "fontSize": "12px",
+            "lineHeight": 1.4,
+            "fontWeight": 400,
+            "sample": "Rev 1.0, November 2026",
+            "usage": "Revision marks and image captions. Smallest size on screen."
+          },
+          {
+            "name": "log",
+            "fontSize": "13px",
+            "lineHeight": 1.5,
+            "fontWeight": 400,
+            "family": "mono",
+            "sample": "12:04:51  self test  pass",
+            "usage": "Test logs and code only."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "4px",
+        "usage": "Icon to label."
+      },
+      {
+        "name": "space-2",
+        "value": "8px",
+        "usage": "Label to control."
+      },
+      {
+        "name": "space-3",
+        "value": "12px",
+        "usage": "Control padding."
+      },
+      {
+        "name": "space-4",
+        "value": "16px",
+        "usage": "Plate padding, gutters on phones."
+      },
+      {
+        "name": "space-5",
+        "value": "24px",
+        "usage": "Between related blocks."
+      },
+      {
+        "name": "space-6",
+        "value": "32px",
+        "usage": "Column gutters."
+      },
+      {
+        "name": "space-7",
+        "value": "48px",
+        "usage": "Heading to content."
+      },
+      {
+        "name": "space-8",
+        "value": "64px",
+        "usage": "Between groups."
+      },
+      {
+        "name": "space-9",
+        "value": "96px",
+        "usage": "Between sections."
+      },
+      {
+        "name": "space-10",
+        "value": "128px",
+        "usage": "Hero top padding on wide screens."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-none",
+        "value": "0",
+        "usage": "Everything with a corner. WhiteHat does not round corners; it cuts one instead."
+      },
+      {
+        "name": "radius-pad",
+        "value": "9999px",
+        "usage": "Pads, fiducials and vias only."
+      }
+    ]
+  },
+  "chamfer": {
+    "note": "The pin 1 cut: one 45 degree corner, top left, as on a chip package.",
+    "tokens": [
+      {
+        "name": "chamfer-s",
+        "value": "8px",
+        "usage": "Buttons, tags."
+      },
+      {
+        "name": "chamfer-m",
+        "value": "16px",
+        "usage": "Plates and small images."
+      },
+      {
+        "name": "chamfer-l",
+        "value": "32px",
+        "usage": "Large images and full panels."
+      }
+    ]
+  },
+  "stroke": {
+    "tokens": [
+      {
+        "name": "stroke-trace",
+        "value": "2px",
+        "usage": "Trace lines on screen. 0.5pt in print at business card size, 1pt at A4."
+      },
+      {
+        "name": "stroke-icon",
+        "value": "2px",
+        "usage": "Icons on the 24 unit grid."
+      }
+    ]
+  }
+}

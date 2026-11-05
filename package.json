@@ -1,0 +1,46 @@
+{
+  "name": "whitehat-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website for WhiteHat Design Studio: hardware, software, AI and growth, designed as one system.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node tools/postbuild.mjs",
+    "build:mono": "node tools/with-env.mjs PUBLIC_ACCENT=mono OUT_DIR=dist-mono -- npm run build",
+    "build:review": "node tools/with-env.mjs PUBLIC_REVIEW=1 OUT_DIR=dist-review -- npm run build",
+    "preview": "node tools/serve.mjs",
+    "astro": "astro",
+    "typecheck": "astro check",
+    "media": "node tools/media.mjs",
+    "check": "node tools/check.mjs",
+    "check:copy": "node tools/check-copy.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "check:lime": "node tools/check-lime.mjs",
+    "check:e2e": "playwright test",
+    "check:lighthouse": "node tools/check-lighthouse.mjs",
+    "check:launch": "node tools/check-launch.mjs",
+    "shots": "node tools/shots.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.4",
+    "astro": "7.4.5",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.63.0",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "24.19.2",
+    "chrome-launcher": "1.2.2",
+    "lighthouse": "13.6.0",
+    "playwright": "1.63.0",
+    "satori": "0.63.2",
+    "typescript": "6.0.3",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-*/
+.astro/
+.env
+.env.*
+!.env.example
+.outbox/
+test-results/
+playwright-report/
+reports/tmp/
+media-src/video/
+*.log
+.DS_Store
+Thumbs.db

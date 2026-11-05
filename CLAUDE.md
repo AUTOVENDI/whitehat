@@ -1,0 +1,39 @@
+# WhiteHat Design Studio website
+
+The full brief is `WEBSITE-BRIEF.md`. Re-read it at the start of each phase. The brand kit in `WhiteHat-brand-kit/` is read-only: copy from it, never edit it, never ship it.
+
+## Hard limits (never break)
+
+- Logo: use the supplied SVGs as they are. Never recolour, retype or redraw. Header logo at least 180 px wide.
+- Hat: always white when on, `grey-600` (#595959) when off. One big hat per page, low on a black panel, brim off the right edge.
+- Truth: invent nothing. No results, clients, quotes, people, part numbers, certifications, logos, statistics or headcount. No stock or generated images. Photos are real, in high-contrast black and white. Where no photo exists, draw a true system diagram with traces.
+- Every fact only WhiteHat can supply lives in `content/facts.yaml`. An empty fact means the row or section does not render. Square-bracket placeholders never reach a build.
+- Voice: chief engineer explaining the job to the person paying. We and you. Sentence case. No exclamation marks, emoji, em dashes or en dashes.
+- Banned words: cutting-edge, innovative, next-gen, revolutionary, seamless, world-class, leading, synergy, unlock, empower, transform, zero downtime, flawless, "solutions" as a noun on its own. No weapons language (target, kill, lethal, tactical, battle-tested).
+- Name: WhiteHat Design Studio on first mention and in every page title, then WhiteHat. Never White Hat or Whitehat. Keep "Hardware, software, AI and growth" near the name.
+- Actions, word for word: Talk to an engineer. See the work. Send your brief. Read the case study. Request the capability statement.
+- Defence work stays off the public site. SKYLOCK appears only in the capability statement on request. The automated gun appears nowhere. No emotion recognition or gender classification claims.
+
+## Lime means live
+
+Lime `#C6F432`, hover `#A9D61F`, text on lime `#000000`. Tokens live only in `src/styles/tokens.css`. Every lime pixel answers "what is switched on?" or "what should I press?".
+
+- Yes: the primary "Talk to an engineer" button (one lime button per viewport, so the header action is outlined while another lime button or band is visible), AND gate pads, traces and Y = 1, one closing band per page (not on contact or legal pages), the lit truth table row, text selection.
+- No: logo, hat, favicons, social images, headlines, body text, links, legends, decorative icons, test results (pass and fault keep their own colours), gradients, glows, tints or transparency. Never lime text, lines or icons on white: on white, lime is only a fill holding black text, with a 2 px black outline on controls.
+- Share: 10% of a page is a ceiling, not a target. `npm run check:lime` measures it.
+- `PUBLIC_ACCENT=mono` builds the kit's black and white primary states for comparison.
+
+## Commands
+
+- `npm run dev`: local dev server.
+- `npm run build`: production build into `dist/`.
+- `npm run preview`: serve `dist/` with the form function at http://localhost:4321.
+- `npm run check`: every automated gate against the production build (copy lint, links, lime share, axe, Playwright, layout, Lighthouse).
+- `npm run check:launch`: lists every missing fact, permission and review, and fails until none remain.
+- `npm run media`: rebuild the black and white photos and clips from `media-src/`.
+
+## Working rules
+
+- Record every non-obvious decision in `docs/DECISIONS.md`.
+- Commit at each milestone.
+- Design rules: Archivo Expanded, Archivo, B612, B612 Mono only. One cut corner (top left, 45 degrees), no rounded corners, no shadows. Traces at 0, 45 and 90 degrees only, ending on a pad. Flush left. Alternate black and white bands. One motion moment per page, 180 ms state changes, reduced motion respected.

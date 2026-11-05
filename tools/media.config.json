@@ -1,0 +1,29 @@
+{
+  "$comment": "Source media for `npm run media`. Photos are real, from whitehatdesignstudio.com (current site) and techxpert.io/portfolio, as the owner asked on 5 Nov 2026. Each becomes a high-contrast black and white master in src/assets/photos. Clips lose their sound (no captions exist yet) and become black and white in public/media/clips, with a poster in src/assets/posters.",
+  "photos": [
+    { "id": "harp-front", "src": "photos/harp-front.jpg", "origin": "https://www.whitehatdesignstudio.com/assets/harp-D8lP0Whn.jpeg" },
+    { "id": "auto-vendi", "src": "photos/auto-vendi.jpg", "origin": "https://www.whitehatdesignstudio.com/assets/bot-a1h5qTLL.jpg" },
+    { "id": "harp-demo", "src": "photos/harp-demo.webp", "origin": "https://www.techxpert.io/assets/portfolio/harp-demo.webp" },
+    { "id": "harp-face-tracking", "src": "photos/harp-face-tracking.webp", "origin": "https://www.techxpert.io/assets/portfolio/harp-face-tracking.webp" },
+    { "id": "harp-mobility", "src": "photos/harp-mobility.webp", "origin": "https://www.techxpert.io/assets/portfolio/harp-mobility.webp" },
+    { "id": "autovendi-delivery", "src": "photos/autovendi-delivery-poster.webp", "origin": "https://www.techxpert.io/assets/portfolio/autovendi-delivery-poster.webp" },
+    { "id": "autovendi-corridor", "src": "photos/autovendi-navigation-poster.webp", "origin": "https://www.techxpert.io/assets/portfolio/autovendi-navigation-poster.webp" },
+    { "id": "nerc-arena", "src": "photos/nerc-arena.webp", "origin": "https://www.techxpert.io/assets/portfolio/nerc-arena.webp" },
+    { "id": "nerc-navigation", "src": "photos/nerc-navigation.webp", "origin": "https://www.techxpert.io/assets/portfolio/nerc-navigation.webp" },
+    { "id": "nerc-payload", "src": "photos/nerc-payload.webp", "origin": "https://www.techxpert.io/assets/portfolio/nerc-payload.webp" },
+    { "id": "nerc-robot", "src": "photos/nerc-robot.webp", "origin": "https://www.techxpert.io/assets/portfolio/nerc-robot.webp" },
+    { "id": "reflex-hand", "src": "photos/prosthetic-hand.webp", "origin": "https://www.techxpert.io/assets/portfolio/prosthetic-hand.webp" },
+    { "id": "reflex-lab", "src": "photos/reflex-lab-prototype.webp", "origin": "https://www.techxpert.io/assets/portfolio/reflex-lab-prototype.webp" },
+    { "id": "scenescribe-wearer", "src": "photos/scenescribe-poster.webp", "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-poster.webp" },
+    { "id": "bovine-tag", "src": "photos/bovine-prototype.webp", "origin": "https://www.techxpert.io/assets/portfolio/bovine-prototype.webp" }
+  ],
+  "clips": [
+    { "id": "autovendi-corridor", "src": "video/autovendi-navigation-demo.mp4", "posterAt": 6, "origin": "https://www.techxpert.io/assets/portfolio/autovendi-navigation-demo.mp4" },
+    { "id": "autovendi-delivery", "src": "video/autovendi-delivery-demo.mp4", "posterAt": 30, "origin": "https://www.techxpert.io/assets/portfolio/autovendi-delivery-demo.mp4" },
+    { "id": "harp-interaction", "src": "video/harp-demo.mp4", "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/harp-demo.mp4" },
+    { "id": "harp-face-tracking", "src": "video/harp-face-tracking.mp4", "posterAt": 4, "origin": "https://www.techxpert.io/assets/portfolio/harp-face-tracking.mp4" },
+    { "id": "harp-mobility", "src": "video/harp-mobility.mp4", "posterAt": 20, "origin": "https://www.techxpert.io/assets/portfolio/harp-mobility.mp4" },
+    { "id": "nerc-arena", "src": "video/nerc-demo.mp4", "posterAt": 9, "origin": "https://www.techxpert.io/assets/portfolio/nerc-demo.mp4" },
+    { "id": "scenescribe-outdoors", "src": "video/scenescribe-demo.mp4", "start": 58, "duration": 28, "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-demo.mp4" }
+  ]
+}

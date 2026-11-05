@@ -1,0 +1,12 @@
+GIMP Palette
+Name: WhiteHat
+Columns: 8
+#
+  0   0   0 WhiteHat Black
+255 255 255 WhiteHat White
+ 26  26  26 Grey 900
+ 51  51  51 Grey 800
+ 89  89  89 Grey 600
+140 140 140 Grey 400
+212 212 212 Grey 200
+237 237 237 Grey 100

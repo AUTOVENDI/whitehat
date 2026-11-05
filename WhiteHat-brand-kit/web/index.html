@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhiteHat Design Studio: hardware, software, AI and growth</title>
+<meta name="description" content="We design hardware, software, AI and growth as one system, so nothing falls between suppliers.">
+<meta property="og:title" content="WhiteHat Design Studio">
+<meta property="og:description" content="For when it all has to work. Hardware, software, AI and growth, designed as one system.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.whitehatdesignstudio.com/">
+<meta property="og:image" content="https://www.whitehatdesignstudio.com/assets/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "WhiteHat Design Studio",
+ "legalName": "[Registered company name]",
+ "url": "https://www.whitehatdesignstudio.com/",
+ "logo": "https://www.whitehatdesignstudio.com/assets/whitehat-mark-tile.svg",
+ "email": "services@whitehatdesignstudio.com",
+ "sameAs": [
+  "[LinkedIn company page]"
+ ]
+}
+</script>
+<style>
+@font-face{font-family:"Archivo Expanded";src:url(assets/fonts/ArchivoExpanded-Variable.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Archivo";src:url(assets/fonts/Archivo-Variable.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"B612";src:url(assets/fonts/B612-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"B612";src:url(assets/fonts/B612-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+*{box-sizing:border-box}
+body{margin:0;background:#000;font-family:Archivo,Arial,sans-serif;color:#000;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.d{font-family:"Archivo Expanded",Archivo,Arial,sans-serif}
+.l{font-family:B612,Archivo,Arial,sans-serif}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;font:600 16px/1.2 Archivo,Arial,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.btn-w{background:#fff;color:#000}.btn-w:hover{background:#D9D9D9}
+.btn-l{background:#8C8C8C;color:#fff;isolation:isolate}.btn-l::after{content:"";position:absolute;inset:2px;z-index:-1;background:#000;clip-path:polygon(7px 0,100% 0,100% 100%,0 100%,0 7px)}.btn-l:hover::after{background:#1A1A1A}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #000;outline-offset:2px}
+.ob a:focus-visible,.ob button:focus-visible,.ob input:focus-visible,.ob textarea:focus-visible{outline-color:#fff}
+.ob .btn:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.nl a{text-decoration:none}.nl a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.wrap{max-width:1312px;margin-inline:auto;padding-inline:64px;box-sizing:border-box}
+.hero{position:relative;min-height:690px;padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;z-index:1}
+.hat{position:absolute;width:min(50vw,720px);height:auto;right:calc(min(50vw,720px) * -.085);bottom:44px;display:block;transition:fill 180ms}
+.h1{margin:0;max-width:880px;font-size:clamp(48px,6.4vw,92px);line-height:1;font-weight:650;letter-spacing:-.022em;color:#fff;text-wrap:balance}
+.nav{display:flex;align-items:center;gap:24px}
+.navlinks{display:contents}
+.navmenu{display:none}
+.yn{position:absolute;right:64px;top:56px;text-align:right}
+.switches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.tbl{width:100%;border-collapse:collapse;font-family:B612,Archivo,Arial,sans-serif;font-size:13px;line-height:1.4}
+.tbl th,.tbl td{padding:12px 8px;text-align:left;border-bottom:1px solid #D4D4D4;font-weight:400;vertical-align:top}
+.tbl td.n,.tbl th.n{width:28px;text-align:center}
+@media (max-width:1140px){
+.hero{min-height:0;padding-bottom:32px}.h1{max-width:none}.yn{position:static;text-align:left;padding-top:16px}
+.hat{position:relative;right:auto;bottom:auto;width:min(104vw,760px);margin:0 -8vw 44px auto}
+.switches{max-width:none}
+}
+@media (max-width:760px){
+.wrap{padding-inline:16px}.hero{padding-top:32px}
+.navlinks,.navcta{display:none}.navmenu{display:inline-flex}.switches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two,.case,.three,.foot{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.trace-h{display:none}
+}
+
+.switches button:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+.hat path{transition:fill 180ms}
+@media (prefers-reduced-motion:reduce){.hat path{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="ob" style="position:relative;overflow:hidden;background:#000;color:#fff">
+  <header class="wrap" style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;padding-bottom:24px">
+    <a href="#top" aria-label="WhiteHat Design Studio home" style="display:block"><img src="assets/whitehat-logo-on-black.svg" alt="WhiteHat Design Studio" style="display:block;height:56px;width:auto"></a>
+    <nav class="nav nl" aria-label="Main" style="font-size:16px;font-weight:600">
+      <span class="navlinks"><a href="#services">Services</a><a href="#work">Work</a><a href="#how">How we work</a><a href="#commitments">Studio</a></span>
+      <a class="btn btn-w navcta" href="#contact" style="text-decoration:none">Talk to an engineer</a>
+      <a class="btn btn-l navmenu" href="#services" style="text-decoration:none">Menu</a>
+    </nav>
+  </header>
+  <section id="top" class="wrap hero">
+    <div style="display:flex;flex:1;flex-direction:column;gap:24px">
+      <h1 class="h1 d">For when it all has to work.</h1>
+      <p style="margin:0;max-width:30em;font-size:21px;line-height:1.45;color:#fff">We design hardware, software, AI and growth as one system, so nothing falls between suppliers.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-w" href="#contact">Talk to an engineer</a>
+        <a class="btn btn-l" href="#work">See the work</a>
+      </div>
+      <div style="margin-top:auto;padding-top:40px;display:flex;flex-direction:column;gap:12px">
+        <p class="l" style="margin:0;max-width:640px;font-size:13px;line-height:1.4;color:#BFBFBF">An AND gate only switches on when every input is on. Products are the same. Switch one off.</p>
+        <div class="switches" role="group" aria-label="The four inputs">
+          <button type="button" class="sw" data-k="a" aria-pressed="true" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 12px;border:1px solid #FFFFFF;background:#FFFFFF;color:#000000;font:600 16px/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer"><span>A Hardware</span><span class="l" style="font-size:15px;font-weight:400">1</span></button><button type="button" class="sw" data-k="b" aria-pressed="true" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 12px;border:1px solid #FFFFFF;background:#FFFFFF;color:#000000;font:600 16px/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer"><span>B Software</span><span class="l" style="font-size:15px;font-weight:400">1</span></button><button type="button" class="sw" data-k="c" aria-pressed="true" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 12px;border:1px solid #FFFFFF;background:#FFFFFF;color:#000000;font:600 16px/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer"><span>C AI</span><span class="l" style="font-size:15px;font-weight:400">1</span></button><button type="button" class="sw" data-k="d" aria-pressed="true" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 12px;border:1px solid #FFFFFF;background:#FFFFFF;color:#000000;font:600 16px/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer"><span>D Growth</span><span class="l" style="font-size:15px;font-weight:400">1</span></button>
+        </div>
+      </div>
+      <div class="yn l" aria-live="polite" style="font-size:13px;line-height:1.5;color:#fff">Output Y = <span id="y">1</span><br><span id="msg">It works.</span></div>
+    </div>
+  </section>
+  <svg class="hat" viewBox="0 0 308.47 192.13" role="img" aria-label="The WhiteHat mark, lit when every input is on"><path id="hatpath" fill="#FFFFFF" d="M96.67 105.07C97.27 93.98 96.43 81.36 99.59 70.4C102 62.06 106.72 54.69 111.27 47.12C116.7 38.1 121.88 28.8 128.93 21.03C136 13.23 144.95 6.96 154.17 2.07C169.41 -1.39 185.47 -0.4 200.44 4.23C215.31 8.82 229.09 17.01 239.98 28.02C250.83 39 258.82 52.79 263.27 67.66C267.64 82.23 268.61 97.85 264.37 112.47C253.5 107.69 241.85 104.41 230.06 102.05C214.9 99.02 199.49 97.5 184.05 96.92C169.23 96.35 154.38 96.65 139.6 97.95C125.12 99.22 110.72 101.46 96.67 105.07Z M61.97 113.67C60.44 101.51 61.27 89.26 64.31 77.47C67.28 66 72.34 54.96 79.28 45.42C86.37 35.68 95.41 27.5 105.3 20.41C114.23 14 123.85 8.48 134.57 6.67C124.09 13.64 113.72 21.56 105.94 31.51C98.03 41.62 92.79 53.82 88.9 66.19C84.65 79.66 82.01 93.32 82.37 107.67C75.51 109.51 68.83 111.8 61.97 113.67Z M183.97 104.87C187.1 103.25 190.56 103.72 194 104.01C199.74 104.49 205.43 104.47 211.12 104.9C215.8 105.25 220.47 105.9 225.11 106.68C230.59 107.61 236.02 108.74 241.46 109.8C245.55 110.6 249.65 111.36 253.74 112.29C255.93 112.79 258.12 113.34 259.92 114.87C261.05 115.83 262.03 117.18 261.97 118.36C261.91 119.57 260.76 120.61 259.51 121.35C257.22 122.71 254.61 123.11 251.97 123.46C246.96 124.13 241.86 124.64 237.12 125.97C233.95 126.86 230.93 128.12 227.71 128.47C224.2 128.86 220.45 128.17 216.76 127.58C210.81 126.64 205.04 125.98 199.13 125.4C194.51 124.94 189.8 124.53 185.37 123.27C188.76 121.46 192.64 121.6 196.48 121.56C202.13 121.49 207.7 121.01 213.29 121.25C218.84 121.5 224.42 122.46 229.97 122.07C223.76 118.91 216.76 117.71 209.77 116.89C202.02 115.98 194.27 115.52 186.67 114.17C189.72 112.16 193.43 112.53 197.1 112.61C203.07 112.74 208.93 112.11 214.8 112.45C220.39 112.77 225.98 113.96 231.57 113.77C224.15 111.36 216.55 109.55 208.81 108.45C200.49 107.26 192 106.91 183.97 104.87Z M192.97 131.57C202.43 128.38 213.01 129.39 222.87 130.17C220.37 131.6 217.87 133.04 215.37 134.47C207.96 132.98 200.16 133.31 192.97 131.57Z M63.67 150.57C72.94 149.06 82.15 147.48 91.39 145.89C101.61 144.14 111.87 142.39 122.21 141.4C132.18 140.45 142.23 140.19 152.23 139.83C163.14 139.43 174 138.9 185 139.78C192.44 140.37 199.94 141.6 207.02 140.47C212.4 139.61 217.53 137.37 222.77 135.36C229.77 132.67 236.95 130.39 244.29 128.76C251.64 127.14 259.13 126.18 266.65 125.95C273.36 125.75 280.08 126.12 286.69 127.22C294.09 128.45 301.37 130.59 308.47 132.87C308.44 136.24 308.4 139.6 308.37 142.97C298.14 138.83 286.82 137.59 275.82 138.39C262.46 139.36 249.56 143.33 236.81 147.65C220.15 153.31 203.75 159.57 186.95 164.47C173.43 168.42 159.65 171.49 145.67 173.55C130.52 175.78 115.13 176.83 99.85 176.48C84.83 176.14 69.93 174.46 54.92 172.67C44.05 171.37 33.13 170 23.78 163.31C19.04 159.91 14.7 155.15 15.99 151.13C17.85 145.36 31.32 141.15 36.97 142.07C30.65 142.69 21.42 141.31 15.68 145.65C12.04 148.41 9.8 153.48 10.43 157.6C11.25 162.92 16.85 166.66 22.47 169.47C32.36 174.43 42.32 176.53 52.55 178.17C63.94 180 75.68 181.27 87.36 181.74C100.54 182.28 113.66 181.82 126.75 180.68C140.69 179.46 154.61 177.46 168.33 174.68C181.54 171.99 194.57 168.58 207.66 165.32C218.81 162.54 229.99 159.88 241.16 157.38C252.28 154.9 263.39 152.59 274.82 151.03C282.61 149.96 290.56 149.24 297.67 152.57C285.53 153.46 273.35 156.09 261.3 159.07C246.67 162.7 232.24 166.87 217.73 170.89C201.84 175.3 185.86 179.54 169.73 182.93C154.45 186.15 139.03 188.6 123.48 190.23C108.24 191.83 92.88 192.62 77.59 191.82C64.11 191.1 50.69 189.15 37.64 185.71C27.34 182.99 17.27 179.36 9.13 171.9C3.75 166.98 -0.78 160.4 0.11 154C0.97 147.81 6.9 141.78 13.22 138.99C21.76 135.22 31 137.36 40.22 139.38C49.22 141.35 58.19 143.2 63.67 150.57Z"></path></svg>
+</div>
+
+<section style="background:#fff;color:#000;padding-top:96px;padding-bottom:96px">
+  <div class="wrap two">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 class="d" style="margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.06;font-weight:650;letter-spacing:-.018em;text-wrap:balance">Every input has to be true.</h2>
+      <p style="margin:0;font-size:21px;line-height:1.45;max-width:26em">A great app on an unreliable board is still a failed product. Most projects fail in the gaps between suppliers, where nobody owns the result. We close the gaps by being one team.</p>
+    </div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">D</th><th class="n">Y</th><th>What happens</th></tr></thead>
+      <tbody><tr><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td>The board fails in the field.</td></tr><tr><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td>The app does not talk to the machine.</td></tr><tr><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td>The model works in the lab and not on the floor.</td></tr><tr><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td>It works, and nobody knows it exists.</td></tr><tr style="background:#000;color:#fff"><td class="n" style="border-color:#000">1</td><td class="n" style="border-color:#000">1</td><td class="n" style="border-color:#000">1</td><td class="n" style="border-color:#000">1</td><td class="n" style="border-color:#000">1</td><td style="border-color:#000">It works, and customers are using it.</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="services" class="ob" style="background:#000;color:#fff;padding-top:96px;padding-bottom:96px">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+    <h2 class="d" style="margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.06;font-weight:650;letter-spacing:-.018em;text-wrap:balance">One studio, four inputs.</h2>
+    <div style="display:grid;gap:0">
+      <article class="two" style="padding-top:24px;padding-bottom:24px;border-top:1px solid #333333;">
+        <div style="display:flex;align-items:baseline;gap:16px"><span class="l" style="font-size:13px;color:#BFBFBF">A</span><h3 class="d" style="margin:0;font-size:clamp(28px,2.6vw,36px);line-height:1.12;font-weight:650;letter-spacing:-.015em">Hardware</h3></div>
+        <div><p style="margin:0 0 8px;font-size:21px;line-height:1.45">Machines that survive the real world.</p><p style="margin:0;font-size:17px;line-height:1.55;color:#BFBFBF">Robotics and autonomous platforms, embedded systems on STM32 and ESP32, motor control, sensors, IoT devices, mechanical design and industrial automation.</p></div>
+      </article>
+      <article class="two" style="padding-top:24px;padding-bottom:24px;border-top:1px solid #333333;">
+        <div style="display:flex;align-items:baseline;gap:16px"><span class="l" style="font-size:13px;color:#BFBFBF">B</span><h3 class="d" style="margin:0;font-size:clamp(28px,2.6vw,36px);line-height:1.12;font-weight:650;letter-spacing:-.015em">Software</h3></div>
+        <div><p style="margin:0 0 8px;font-size:21px;line-height:1.45">Software that runs the operation.</p><p style="margin:0;font-size:17px;line-height:1.55;color:#BFBFBF">Web and Android apps, dashboards, admin portals, workflow automation, IT and cloud, connected to your machines and your data.</p></div>
+      </article>
+      <article class="two" style="padding-top:24px;padding-bottom:24px;border-top:1px solid #333333;">
+        <div style="display:flex;align-items:baseline;gap:16px"><span class="l" style="font-size:13px;color:#BFBFBF">C</span><h3 class="d" style="margin:0;font-size:clamp(28px,2.6vw,36px);line-height:1.12;font-weight:650;letter-spacing:-.015em">AI</h3></div>
+        <div><p style="margin:0 0 8px;font-size:21px;line-height:1.45">Intelligence that runs where the work is.</p><p style="margin:0;font-size:17px;line-height:1.55;color:#BFBFBF">Real-time computer vision, detection and tracking, onboard language models and deployment on edge hardware.</p></div>
+      </article>
+      <article class="two" style="padding-top:24px;padding-bottom:24px;border-top:1px solid #333333;border-bottom:1px solid #333333;">
+        <div style="display:flex;align-items:baseline;gap:16px"><span class="l" style="font-size:13px;color:#BFBFBF">D</span><h3 class="d" style="margin:0;font-size:clamp(28px,2.6vw,36px);line-height:1.12;font-weight:650;letter-spacing:-.015em">Growth</h3></div>
+        <div><p style="margin:0 0 8px;font-size:21px;line-height:1.45">Customers who know it exists.</p><p style="margin:0;font-size:17px;line-height:1.55;color:#BFBFBF">Brand, websites, search, paid media and content, reported against the results that matter to your business.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background:#fff;color:#000;padding-top:96px;padding-bottom:96px">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:64px">
+    <h2 class="d" style="margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.06;font-weight:650;letter-spacing:-.018em;text-wrap:balance">Running, not rendered.</h2>
+    <article class="case">
+      <div style="aspect-ratio:4/3;background:#EDEDED;clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px);display:grid;place-items:center;padding:32px;box-sizing:border-box"><p class="l" style="margin:0;font-size:13px;line-height:1.4;color:#525252;text-align:center">Photo slot: the platform on a tablet at the real production line, with the operator in frame</p></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 class="d" style="margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.008em">Quality inspection and production monitoring</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55">Inspectors log defects, mark fault locations and classify items as accepted, rework or rejected. Managers get dashboards. Admins manage teams, models, shifts and QR codes.</p>
+        <div style="padding:1px;background:#767676;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px)"><dl class="l" style="margin:0;padding:16px;background:#fff;clip-path:polygon(15.6px 0,100% 0,100% 100%,0 100%,0 15.6px);display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 16px;font-size:13px;line-height:1.4"><dt style="color:#525252">Sector</dt><dd style="margin:0">Manufacturing</dd><dt style="color:#525252">Inputs</dt><dd style="margin:0">B software</dd><dt style="color:#525252">Built with</dt><dd style="margin:0">React, TypeScript, Express, PostgreSQL</dd><dt style="color:#525252">Result</dt><dd style="margin:0">[Measured result, with conditions]</dd></dl></div>
+      </div>
+    </article>
+    <article class="case">
+      <div style="aspect-ratio:4/3;background:#EDEDED;clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px);display:grid;place-items:center;padding:32px;box-sizing:border-box"><p class="l" style="margin:0;font-size:13px;line-height:1.4;color:#525252;text-align:center">Photo slot: HARP standing in the studio, full body, at eye level</p></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 class="d" style="margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.008em">HARP, an assistive humanoid platform</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55">Finds its own way using visual odometry and real-time perception, and holds a natural conversation on an onboard language model, all running on a Raspberry Pi 5.</p>
+        <div style="padding:1px;background:#767676;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px)"><dl class="l" style="margin:0;padding:16px;background:#fff;clip-path:polygon(15.6px 0,100% 0,100% 100%,0 100%,0 15.6px);display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 16px;font-size:13px;line-height:1.4"><dt style="color:#525252">Sector</dt><dd style="margin:0">Assistive robotics</dd><dt style="color:#525252">Inputs</dt><dd style="margin:0">A hardware, C AI</dd><dt style="color:#525252">Built with</dt><dd style="margin:0">Raspberry Pi 5, SLAM, onboard LLM</dd><dt style="color:#525252">Result</dt><dd style="margin:0">[Measured result, with conditions]</dd></dl></div>
+      </div>
+    </article>
+    <article class="case">
+      <div style="aspect-ratio:4/3;background:#EDEDED;clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px);display:grid;place-items:center;padding:32px;box-sizing:border-box"><p class="l" style="margin:0;font-size:13px;line-height:1.4;color:#525252;text-align:center">Photo slot: Auto Vendi moving outdoors on rough ground</p></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 class="d" style="margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.008em">Auto Vendi, an autonomous delivery robot</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55">Maps its route with visual SLAM, avoids obstacles in real time and handles smooth and rough ground. Compartments lock and unlock from an app.</p>
+        <div style="padding:1px;background:#767676;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px)"><dl class="l" style="margin:0;padding:16px;background:#fff;clip-path:polygon(15.6px 0,100% 0,100% 100%,0 100%,0 15.6px);display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 16px;font-size:13px;line-height:1.4"><dt style="color:#525252">Sector</dt><dd style="margin:0">Last-mile logistics</dd><dt style="color:#525252">Inputs</dt><dd style="margin:0">A hardware, B software, C AI</dd><dt style="color:#525252">Built with</dt><dd style="margin:0">YOLOv8, SLAM, Gazebo</dd><dt style="color:#525252">Result</dt><dd style="margin:0">[Measured result, with conditions]</dd></dl></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="how" class="ob" style="background:#000;color:#fff;padding-top:96px;padding-bottom:96px">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+    <h2 class="d" style="margin:0;font-size:clamp(40px,5vw,72px);line-height:1;font-weight:650;letter-spacing:-.022em;max-width:13em;text-wrap:balance">Prototypes are easy. Deployments are the job.</h2>
+    <div style="position:relative">
+      <svg class="trace-h" aria-hidden="true" width="100%" height="16" style="display:block;position:absolute;left:0;right:0;top:0"><line x1="8" y1="8" x2="100%" y2="8" stroke="#8C8C8C" stroke-width="2"></line></svg>
+      <ol class="steps" style="list-style:none;margin:0;padding:0;position:relative">
+        <li style="display:flex;flex-direction:column;gap:12px"><span aria-hidden="true" style="display:block;width:16px;height:16px;border-radius:9999px;background:#fff"></span><span class="l" style="font-size:13px;color:#BFBFBF">Step 1</span><span style="font-size:17px;line-height:1.4;font-weight:600">Define what working means</span><span style="font-size:14px;line-height:1.5;color:#BFBFBF">Pass criteria, in writing, before anything is built.</span></li>
+        <li style="display:flex;flex-direction:column;gap:12px"><span aria-hidden="true" style="display:block;width:16px;height:16px;border-radius:9999px;background:#fff"></span><span class="l" style="font-size:13px;color:#BFBFBF">Step 2</span><span style="font-size:17px;line-height:1.4;font-weight:600">Prototype the riskiest part first</span><span style="font-size:14px;line-height:1.5;color:#BFBFBF">If it is going to fail, it should fail early and cheaply.</span></li>
+        <li style="display:flex;flex-direction:column;gap:12px"><span aria-hidden="true" style="display:block;width:16px;height:16px;border-radius:9999px;background:#fff"></span><span class="l" style="font-size:13px;color:#BFBFBF">Step 3</span><span style="font-size:17px;line-height:1.4;font-weight:600">Test it where it will live</span><span style="font-size:14px;line-height:1.5;color:#BFBFBF">Real environment, real users. You get the log.</span></li>
+        <li style="display:flex;flex-direction:column;gap:12px"><span aria-hidden="true" style="display:block;width:16px;height:16px;border-radius:9999px;background:#fff"></span><span class="l" style="font-size:13px;color:#BFBFBF">Step 4</span><span style="font-size:17px;line-height:1.4;font-weight:600">Deploy and hand over</span><span style="font-size:14px;line-height:1.5;color:#BFBFBF">Source, firmware, drawings, credentials. All yours.</span></li>
+        <li style="display:flex;flex-direction:column;gap:12px"><span aria-hidden="true" style="display:block;width:16px;height:16px;border-radius:9999px;background:#fff"></span><span class="l" style="font-size:13px;color:#BFBFBF">Step 5</span><span style="font-size:17px;line-height:1.4;font-weight:600">Launch, measure and improve</span><span style="font-size:14px;line-height:1.5;color:#BFBFBF">Customers arrive, numbers come in, and we act on them.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="commitments" style="background:#fff;color:#000;padding-top:96px;padding-bottom:96px">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+    <h2 class="d" style="margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.06;font-weight:650;letter-spacing:-.018em;text-wrap:balance">What you get in writing.</h2>
+    <div class="three">
+      <div style="display:flex;flex-direction:column;gap:8px"><h3 class="d" style="margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.008em">Named engineers</h3><p style="margin:0;font-size:17px;line-height:1.55">You talk to the people doing the work, from the first call to handover.</p></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><h3 class="d" style="margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.008em">Test results you can read</h3><p style="margin:0;font-size:17px;line-height:1.55">Pass criteria agreed up front, then the log, including what failed.</p></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><h3 class="d" style="margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.008em">Your files, your product</h3><p style="margin:0;font-size:17px;line-height:1.55">Source code, firmware, design files, bills of materials and credentials at handover.</p></div>
+    </div>
+    <figure style="margin:0;padding-top:32px;border-top:1px solid #D4D4D4;display:flex;flex-direction:column;gap:16px;max-width:44em"><blockquote style="margin:0;font-size:21px;line-height:1.45">[A customer's own words, with their permission. One or two sentences about what worked.]</blockquote><figcaption class="l" style="font-size:13px;line-height:1.4;color:#525252">[Full name], [Role], [Company], [Country]</figcaption></figure>
+  </div>
+</section>
+
+<section id="contact" class="ob" style="background:#000;color:#fff;padding-top:96px;padding-bottom:96px">
+  <div class="wrap two">
+    <div style="display:flex;flex-direction:column;gap:16px"><h2 class="d" style="margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.06;font-weight:650;letter-spacing:-.018em;text-wrap:balance">Tell us what has to work.</h2><p style="margin:0;font-size:21px;line-height:1.45">One sentence is enough. An engineer will reply.</p></div>
+    <form style="display:grid;gap:16px;max-width:560px">
+      <div style="display:grid;gap:8px"><label class="l" for="n" style="font-size:13px">Your name</label><input id="n" autocomplete="name" style="min-height:48px;padding:12px;border:1px solid #8C8C8C;border-radius:0;background:#000;color:#fff;font:16px Archivo,Arial,sans-serif"></div>
+      <div style="display:grid;gap:8px"><label class="l" for="e" style="font-size:13px">Work email</label><input id="e" type="email" autocomplete="email" style="min-height:48px;padding:12px;border:1px solid #8C8C8C;border-radius:0;background:#000;color:#fff;font:16px Archivo,Arial,sans-serif"></div>
+      <div style="display:grid;gap:8px"><label class="l" for="m" style="font-size:13px">What has to work</label><textarea id="m" rows="4" style="padding:12px;border:1px solid #8C8C8C;border-radius:0;background:#000;color:#fff;font:16px/1.4 Archivo,Arial,sans-serif;resize:vertical"></textarea></div>
+      <button type="button" class="btn btn-w" style="justify-self:start">Send your brief</button>
+    </form>
+  </div>
+</section>
+
+<footer class="ob" style="background:#000;color:#fff;padding-bottom:32px">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+    <div class="foot" style="padding-top:48px;border-top:1px solid #333333">
+      <div style="display:flex;flex-direction:column;gap:16px"><img src="assets/whitehat-logo-on-black.svg" alt="WhiteHat Design Studio" style="display:block;height:56px;width:auto;align-self:flex-start"><p style="margin:0;font-size:14px;line-height:1.5">For when it all has to work.</p></div>
+      <div class="l" style="font-size:13px;line-height:1.6"><p style="margin:0 0 8px">United Kingdom</p><p style="margin:0">[Registered office]<br><a href="mailto:contact@whitehatdesign.co.uk">contact@whitehatdesign.co.uk</a><br><a href="tel:+447922236102">+44 7922 236102</a></p></div>
+      <div class="l" style="font-size:13px;line-height:1.6"><p style="margin:0 0 8px">Pakistan</p><p style="margin:0">[Office address]<br><a href="mailto:services@whitehatdesignstudio.com">services@whitehatdesignstudio.com</a><br><a href="tel:+923116391007">+92 311 6391007</a></p></div>
+    </div>
+    <p class="l" style="margin:0;padding-top:24px;border-top:1px solid #333333;font-size:12px;line-height:1.5">WhiteHat Design Studio. [Registered company name], registered in [country] with company number [number]. <a href="#">Privacy</a> and <a href="#">terms</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var names={a:'Hardware',b:'Software',c:'AI',d:'Growth'},on={a:true,b:true,c:true,d:true};
+  var hat=document.getElementById('hatpath'),y=document.getElementById('y'),msg=document.getElementById('msg');
+  document.querySelectorAll('button.sw').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.k;on[k]=!on[k];
+      b.setAttribute('aria-pressed',on[k]?'true':'false');
+      b.style.background=on[k]?'#FFFFFF':'transparent';b.style.color=on[k]?'#000000':'#FFFFFF';b.style.borderColor=on[k]?'#FFFFFF':'#8C8C8C';
+      b.lastElementChild.textContent=on[k]?'1':'0';
+      var missing=Object.keys(on).filter(function(x){return !on[x]}).map(function(x){return names[x]});
+      hat.setAttribute('fill',missing.length?'#595959':'#FFFFFF');
+      y.textContent=missing.length?'0':'1';
+      msg.textContent=missing.length?'Missing: '+missing.join(', '):'It works.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

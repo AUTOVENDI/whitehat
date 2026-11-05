@@ -1,0 +1,90 @@
+/* WhiteHat Design Studio design tokens. Generated from tokens.json. */
+:root,
+[data-theme="black"] {
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --grey-900: #1A1A1A;
+  --grey-800: #333333;
+  --grey-600: #595959;
+  --grey-400: #8C8C8C;
+  --grey-200: #D4D4D4;
+  --grey-100: #EDEDED;
+  --surface: #000000;
+  --surface-raised: #1A1A1A;
+  --surface-sunken: #0D0D0D;
+  --ink: #FFFFFF;
+  --ink-soft: #BFBFBF;
+  --line: #333333;
+  --line-strong: #8C8C8C;
+  --accent: #FFFFFF;
+  --accent-hover: #D9D9D9;
+  --on-accent: #000000;
+  --trace: #8C8C8C;
+  --focus: #FFFFFF;
+  --pass: #7EE2B0;
+  --fault: #FFA899;
+}
+[data-theme="white"] {
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --grey-900: #1A1A1A;
+  --grey-800: #333333;
+  --grey-600: #595959;
+  --grey-400: #8C8C8C;
+  --grey-200: #D4D4D4;
+  --grey-100: #EDEDED;
+  --surface: #FFFFFF;
+  --surface-raised: #F7F7F7;
+  --surface-sunken: #EDEDED;
+  --ink: #000000;
+  --ink-soft: #525252;
+  --line: #D4D4D4;
+  --line-strong: #767676;
+  --accent: #000000;
+  --accent-hover: #333333;
+  --on-accent: #FFFFFF;
+  --trace: #000000;
+  --focus: #000000;
+  --pass: #0A6B40;
+  --fault: #B42318;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --radius-none: 0;
+  --radius-pad: 9999px;
+  --chamfer-s: 8px;
+  --chamfer-m: 16px;
+  --chamfer-l: 32px;
+  --stroke-trace: 2px;
+  --stroke-icon: 2px;
+  --font-display: "Archivo Expanded", Archivo, Arial, sans-serif;
+  --font-text: Archivo, Arial, sans-serif;
+  --font-legend: B612, Archivo, Arial, sans-serif;
+  --font-mono: "B612 Mono", Consolas, monospace;
+}
+@font-face { font-family: "Archivo Expanded"; src: url("../fonts/web/ArchivoExpanded-Variable.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../fonts/web/Archivo-Variable.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "B612"; src: url("../fonts/web/B612-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "B612"; src: url("../fonts/web/B612-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "B612 Mono"; src: url("../fonts/web/B612Mono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.display-xl { font-family: var(--font-display); font-size: 96px; line-height: 0.98; font-weight: 650; letter-spacing: -0.022em; }
+.display-l { font-family: var(--font-display); font-size: 72px; line-height: 1.0; font-weight: 650; letter-spacing: -0.022em; }
+.heading-1 { font-family: var(--font-display); font-size: 48px; line-height: 1.06; font-weight: 650; letter-spacing: -0.018em; }
+.heading-2 { font-family: var(--font-display); font-size: 36px; line-height: 1.12; font-weight: 650; letter-spacing: -0.015em; }
+.heading-3 { font-family: var(--font-display); font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.008em; }
+.lead { font-family: var(--font-text); font-size: 21px; line-height: 1.45; font-weight: 400; }
+.body { font-family: var(--font-text); font-size: 17px; line-height: 1.55; font-weight: 400; }
+.small { font-family: var(--font-text); font-size: 14px; line-height: 1.5; font-weight: 400; }
+.button { font-family: var(--font-text); font-size: 16px; line-height: 1.2; font-weight: 600; }
+.legend { font-family: var(--font-legend); font-size: 13px; line-height: 1.4; font-weight: 400; }
+.legend-small { font-family: var(--font-legend); font-size: 12px; line-height: 1.4; font-weight: 400; }
+.log { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; font-weight: 400; }
