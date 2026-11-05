@@ -64,6 +64,14 @@ Only real photographs of real work, with written permission from every person an
 
 ## Check it
 
+The first time on a new machine, install the browser the checks use:
+
+```sh
+npx playwright install chromium
+```
+
+Then:
+
 ```sh
 npm run check
 ```

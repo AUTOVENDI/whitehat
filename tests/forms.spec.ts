@@ -75,10 +75,10 @@ test.describe('without JavaScript', () => {
     expect(latest()?.values.brief).toContain('Sent without JavaScript');
   });
 
-  test('a server-side error keeps what was typed', async ({ request }) => {
+  test('a server-side error keeps what was typed', async ({ request, baseURL }) => {
     const res = await request.post('/api/brief', {
       form: { form: 'brief', brief: 'Keep this text safe.', email: 'not-an-email' },
-      headers: { Origin: 'http://localhost:4455' },
+      headers: { Origin: new URL(baseURL!).origin },
       maxRedirects: 0,
     });
     expect(res.status()).toBe(422);

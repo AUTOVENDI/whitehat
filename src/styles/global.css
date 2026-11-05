@@ -267,6 +267,9 @@ a[aria-current="page"] { text-decoration-thickness: 2px; }
 }
 .to-confirm-tag {
   display: inline-block;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
   margin-bottom: var(--space-2);
   padding: 2px 6px;
   border: 1px solid var(--ink);
@@ -318,4 +321,10 @@ html.menu-open { overflow: hidden; }
   .photo img { max-width: 70%; }
   h1, h2, h3 { break-after: avoid; }
   figure, .plate, .board { break-inside: avoid; }
+}
+
+/* Narrow phones: two actions fit on one line. */
+@media (max-width: 420px) {
+  .btn { padding-inline: 16px; }
+  .cluster { gap: var(--space-2); }
 }
