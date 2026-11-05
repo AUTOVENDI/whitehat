@@ -297,3 +297,33 @@ One moment per page, 180 ms state changes, nothing under reduced motion.
 - Every image has alt text that says what is in it; every clip has a text description, because the clips are muted.
 - Targets are at least 48 px. Focus is a 2 px ring, inside the fill on cut-corner buttons.
 - Without JavaScript: the gate shows its on state and a note, the menu link jumps to the footer, forms post to the server and redirect.
+
+## 9. Review: what a black and lime template would also have
+
+Read against `docs/research/02-category.md` (the Torq and Neoner Framer templates, Anduril, Saronic, Dexory, Modal and the defence sites) before building. Each line marks something in the first draft of this plan that a template would also have, and what replaced it.
+
+| In the first draft | Why it reads as a template | Replaced with |
+|---|---|---|
+| A lime "status" pill in the header ("Accepting projects") | Fake live status is the most copied template trope; a chip that is always green is a lie | Nothing. The only live states are ones the visitor can change: the gate and the work filter |
+| Lime outline on secondary buttons | Lime spread across several controls per screen (Saronic, Dexory) | Secondary buttons are white-outlined; one lime button per viewport, enforced by the header swap and a test |
+| Mono capitals for labels and buttons ("TALK TO AN ENGINEER") | Defence and robotics templates use mono capitals; the brand book demands sentence case | Sentence-case Archivo on every button; B612 only for legends, plates and the log |
+| Counters in the hero ("7 robots built, 4 inputs") | Corner statistics, and numbers without conditions | No counters. Numbers appear only as measurements with their conditions, from the facts file |
+| A dot-matrix or circuit background behind the hero | Decorative circuit patterns are exactly what every "tech" brand does | Empty black. The only lines are the five traces, and each one connects two real things |
+| Floating dashboard cards over the hero | A template staple | The gate's switches sit on the panel like parts on a board; no card floats over the hat |
+| Lime underline on the active nav item | Lime as decoration | A 2 px white underline |
+| A lime-tinted photograph in the work section | Tinted photographs are banned | High-contrast black and white, untinted |
+| Fade-in on every section | Banned by the brief | One motion moment per page: the signals run into the hat |
+| "Mission" in the studio copy | Defence voice | "What the name means": the white hard hat and the person accountable |
+| A bento grid of the four services | Identical card grids are banned | Four equal rows with the input letter, a pad and the truth table consequence |
+| Lime on the truth table's Y column | Lime on white as text | The one lit row is a lime fill holding black text, as the brief allows |
+
+The cover-the-logo test: with the logo hidden, the hero still shows the white hat wired as a gate, the A B C D inputs, spec plates in B612 and a truth table. No other site in the sample has any of these.
+
+## 10. Changes made while building
+
+| Plan | Built | Why |
+|---|---|---|
+| Spec plate beside the title in the case study hero | Spec plate beside the lead photograph | In the hero it crowded the hat's crown |
+| Traces into the hat at every width | Into the speed lines at 1100 px and up; into the brim from below on narrower screens | Under 1100 px there is no room left of the hat |
+| Photos at column width | Capped by source size, tall photos cropped to 4:5 | Several sources are 478 px wide video frames |
+| A home page without clips | Two clips from the log inside "Running, not rendered" | The comparison with Oxide, Formic and Delve showed real machines too far down the page |

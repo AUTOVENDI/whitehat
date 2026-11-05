@@ -81,6 +81,7 @@ const schema = z.object({
       result: z.enum(['pass', 'fault']).nullable(),
     }),
   ),
+  media: z.object({ shotListDone: z.boolean(), clipCaptions: z.boolean() }),
   permissions: z.record(
     z.string(),
     z.object({
@@ -128,7 +129,7 @@ if (placeholders.length) {
 export const facts: Facts = schema.parse(data);
 
 /** Review builds show unconfirmed claims, marked "To confirm". */
-export const reviewMode = import.meta.env.PUBLIC_REVIEW === '1';
+export const reviewMode = import.meta.env.PUBLIC_REVIEW === '1' || import.meta.env.DEV === true;
 
 /** True when a value is known. */
 export function known<T>(value: T | null | undefined | ''): value is T {

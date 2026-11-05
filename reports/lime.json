@@ -2,8 +2,14 @@
   {
     "page": "/",
     "width": 1440,
-    "height": 6745,
-    "share": 4.1
+    "height": 7725,
+    "share": 3.58
+  },
+  {
+    "page": "/404.html",
+    "width": 1440,
+    "height": 1376,
+    "share": 0.35
   },
   {
     "page": "/accessibility/",
@@ -56,8 +62,8 @@
   {
     "page": "/log/",
     "width": 1440,
-    "height": 9051,
-    "share": 2.73
+    "height": 7062,
+    "share": 3.51
   },
   {
     "page": "/privacy/",
@@ -110,8 +116,8 @@
   {
     "page": "/style-guide/",
     "width": 1440,
-    "height": 7301,
-    "share": 16.14
+    "height": 7059,
+    "share": 13.3
   },
   {
     "page": "/terms/",
@@ -122,56 +128,62 @@
   {
     "page": "/work/",
     "width": 1440,
-    "height": 8251,
-    "share": 2.99
+    "height": 7718,
+    "share": 3.21
   },
   {
     "page": "/work/auto-vendi/",
     "width": 1440,
-    "height": 6372,
-    "share": 3.89
+    "height": 5630,
+    "share": 4.4
   },
   {
     "page": "/work/bovine-sense/",
     "width": 1440,
-    "height": 4224,
-    "share": 5.87
+    "height": 3926,
+    "share": 6.32
   },
   {
     "page": "/work/harp/",
     "width": 1440,
-    "height": 6673,
-    "share": 3.72
+    "height": 5919,
+    "share": 4.17
   },
   {
     "page": "/work/quality-inspection-platform/",
     "width": 1440,
-    "height": 3592,
-    "share": 6.9
+    "height": 3904,
+    "share": 6.35
   },
   {
     "page": "/work/reflex/",
     "width": 1440,
-    "height": 5367,
-    "share": 4.6
+    "height": 4861,
+    "share": 5.08
   },
   {
     "page": "/work/scenescribe/",
     "width": 1440,
-    "height": 6334,
-    "share": 3.92
+    "height": 5226,
+    "share": 4.75
   },
   {
     "page": "/work/tree-planting-robot/",
     "width": 1440,
-    "height": 5563,
-    "share": 4.46
+    "height": 5086,
+    "share": 4.88
   },
   {
     "page": "/",
     "width": 390,
-    "height": 10325,
-    "share": 3.62
+    "height": 12109,
+    "share": 3.1
+  },
+  {
+    "page": "/404.html",
+    "width": 390,
+    "height": 1975,
+    "share": 0.93
   },
   {
     "page": "/accessibility/",
@@ -224,8 +236,8 @@
   {
     "page": "/log/",
     "width": 390,
-    "height": 9270,
-    "share": 3
+    "height": 9047,
+    "share": 3.08
   },
   {
     "page": "/privacy/",
@@ -278,8 +290,8 @@
   {
     "page": "/style-guide/",
     "width": 390,
-    "height": 11077,
-    "share": 16.83
+    "height": 10784,
+    "share": 14.64
   },
   {
     "page": "/terms/",
@@ -290,49 +302,49 @@
   {
     "page": "/work/",
     "width": 390,
-    "height": 12106,
-    "share": 2.3
+    "height": 11847,
+    "share": 2.35
   },
   {
     "page": "/work/auto-vendi/",
     "width": 390,
-    "height": 8954,
-    "share": 3.11
+    "height": 8422,
+    "share": 3.31
   },
   {
     "page": "/work/bovine-sense/",
     "width": 390,
-    "height": 5329,
-    "share": 5.22
+    "height": 5235,
+    "share": 5.34
   },
   {
     "page": "/work/harp/",
     "width": 390,
-    "height": 10509,
-    "share": 2.65
+    "height": 9753,
+    "share": 2.85
   },
   {
     "page": "/work/quality-inspection-platform/",
     "width": 390,
-    "height": 5392,
-    "share": 5.16
+    "height": 5330,
+    "share": 5.24
   },
   {
     "page": "/work/reflex/",
     "width": 390,
-    "height": 6889,
-    "share": 4.04
+    "height": 6765,
+    "share": 4.12
   },
   {
     "page": "/work/scenescribe/",
     "width": 390,
-    "height": 7545,
-    "share": 3.69
+    "height": 7419,
+    "share": 3.75
   },
   {
     "page": "/work/tree-planting-robot/",
     "width": 390,
-    "height": 7116,
-    "share": 3.91
+    "height": 6990,
+    "share": 3.98
   }
 ]

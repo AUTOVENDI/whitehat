@@ -241,6 +241,12 @@ log:
   nerc-arena: { date: null, conditions: null, result: null }
   scenescribe-outdoors: { date: null, conditions: null, result: null }
 
+# New photography (brand book, Imagery: the 12-shot list) and captions for
+# the clips, so their sound can be restored. Set true when done.
+media:
+  shotListDone: false
+  clipCaptions: false
+
 # Written permission for people and places in photographs and clips.
 # Set true once you hold it in writing.
 permissions:

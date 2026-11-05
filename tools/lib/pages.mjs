@@ -20,6 +20,7 @@ export function listPages(dir = 'dist', { includeUnlisted = true } = {}) {
     }
   };
   walk(dir);
+  if (fs.existsSync(path.join(dir, '404.html'))) out.push('/404.html');
   const unlisted = ['/style-guide/', '/contact/sent/', '/capability-statement/sent/'];
   return out
     .filter((p) => includeUnlisted || !unlisted.includes(p))
@@ -54,5 +55,5 @@ export async function withServer(dir, fn, env = {}) {
 }
 
 export function pageName(p) {
-  return p === '/' ? 'home' : p.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+  return p === '/' ? 'home' : p.replace(/^\/|\/$/g, '').replace(/\.html$/, '').replace(/\//g, '-');
 }

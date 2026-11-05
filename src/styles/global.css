@@ -285,3 +285,37 @@ a[aria-current="page"] { text-decoration-thickness: 2px; }
 }
 
 html.menu-open { overflow: hidden; }
+
+/* Print: case studies and the handover checklist print as clean black on
+   white documents. Grounds turn white, navigation and the band disappear,
+   links to sources print their address. */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #FFFFFF !important; }
+  [data-theme] {
+    --surface: #FFFFFF;
+    --surface-raised: #FFFFFF;
+    --surface-sunken: #FFFFFF;
+    --ink: #000000;
+    --ink-soft: #444444;
+    --line: #BBBBBB;
+    --line-strong: #767676;
+    --trace: #000000;
+    --pad: #000000;
+    --live: #000000;
+    --off: #8C8C8C;
+    --lit-row: #000000;
+    --on-lit-row: #FFFFFF;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .site-header, .site-menu, .skip, .review-banner, .band-cta, .site-footer__nav, .site-footer__offices,
+  .bighat, .clip, video, .cluster .btn, [data-print], .gate__traces, .hero__gate, .next { display: none !important; }
+  .band { padding-block: 8mm; }
+  .phero { min-height: 0 !important; padding: 0 !important; }
+  a { text-decoration: underline; }
+  .prose a[href^="http"]::after, .facts__list a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+  .photo img { max-width: 70%; }
+  h1, h2, h3 { break-after: avoid; }
+  figure, .plate, .board { break-inside: avoid; }
+}

@@ -350,6 +350,16 @@
     "where": "log.scenescribe-outdoors.date"
   },
   {
+    "area": "Media",
+    "what": "Photographs from the brand book shot list (12 shots: HARP, Auto Vendi outdoors, boards, the quality platform on the line, engineers at the bench, a failing test, the team in hard hats)",
+    "where": "media.shotListDone"
+  },
+  {
+    "area": "Media",
+    "what": "Captions or transcripts for every clip, so the sound can be restored",
+    "where": "media.clipCaptions"
+  },
+  {
     "area": "Permissions",
     "what": "harp-front: is this a client or third-party site? If so, written permission",
     "where": "permissions.harp-front.place"

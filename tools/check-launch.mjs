@@ -49,6 +49,8 @@ for (const [id, p] of Object.entries(f.projects)) {
 for (const [id, l] of Object.entries(f.log)) {
   if (empty(l.date)) need('Log', `${id}: the date the clip was recorded`, `log.${id}.date`);
 }
+if (!f.media.shotListDone) need('Media', 'Photographs from the brand book shot list (12 shots: HARP, Auto Vendi outdoors, boards, the quality platform on the line, engineers at the bench, a failing test, the team in hard hats)', 'media.shotListDone');
+if (!f.media.clipCaptions) need('Media', 'Captions or transcripts for every clip, so the sound can be restored', 'media.clipCaptions');
 for (const [id, p] of Object.entries(f.permissions)) {
   if (p.people === false) need('Permissions', `${id}: written permission from every person pictured`, `permissions.${id}.people`);
   if (p.place === null) need('Permissions', `${id}: is this a client or third-party site? If so, written permission`, `permissions.${id}.place`);

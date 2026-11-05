@@ -71,6 +71,7 @@ const filmed = ['autovendi-delivery', 'harp-interaction'].map((id) => log.find((
               </div>
               <div class="inputs__more">
                 <p class="small soft">{s.data.includes}</p>
+                <p class="legend">Without it: {s.data.without}</p>
                 <p class="legend inputs__evidence">
                   {evidence.length ? (
                     <>Evidence: {evidence.map((w, i) => <><a href={`/work/${w.id}/`}>{w.data.name}</a>{i < evidence.length - 1 ? ', ' : ''}</>)}</>

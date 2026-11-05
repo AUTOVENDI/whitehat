@@ -1,0 +1,32 @@
+[
+  {
+    "gate": "Types",
+    "pass": true,
+    "seconds": 10
+  },
+  {
+    "gate": "Copy lint",
+    "pass": true,
+    "seconds": 3
+  },
+  {
+    "gate": "Links",
+    "pass": true,
+    "seconds": 0
+  },
+  {
+    "gate": "Lime share",
+    "pass": true,
+    "seconds": 95
+  },
+  {
+    "gate": "Accessibility, behaviour and layout",
+    "pass": true,
+    "seconds": 68
+  },
+  {
+    "gate": "Lighthouse",
+    "pass": true,
+    "seconds": 49
+  }
+]
