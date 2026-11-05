@@ -12,7 +12,7 @@ import Board from '../../components/Board.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { ACTIONS } from '../../lib/site';
-import { allWork, allLog, specRows, workFacts, KIND_LABEL, type Work } from '../../lib/content';
+import { allWork, allLog, specRows, workFacts, type Work } from '../../lib/content';
 import { caseStudyLd } from '../../lib/seo';
 import { photo } from '../../lib/media';
 
@@ -47,16 +47,25 @@ const leadImage = lead ? photo(lead.id).src : undefined;
     crumbs={[{ name: 'Work', path: '/work/' }, { name: d.name, path }]}
   >
     <p class="itagline"><InputTag inputs={d.inputs} /></p>
-    <SpecPlate slot="aside" rows={specRows(work)} title={KIND_LABEL[d.kind]} class="hero-plate" />
   </PageHero>
 
   <section class="band" data-theme="white" aria-labelledby="how-title">
     <div class="wrap">
-      {lead && (
-        <div class="leadphoto">
-          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 720px, 100vw" priority />
+      <div class="intro">
+        <div class="intro__media">
+          {lead ? (
+            <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 560px, 100vw" priority />
+          ) : d.diagram ? (
+            <Board id={d.diagram} />
+          ) : null}
         </div>
-      )}
+        <div class="intro__facts">
+          <SpecPlate rows={specRows(work)} />
+          <div class="prose story">
+            <Content />
+          </div>
+        </div>
+      </div>
       <div class="how">
         <div class="how__text">
           <h2 id="how-title" class="h1">How it works</h2>
@@ -70,14 +79,11 @@ const leadImage = lead ? photo(lead.id).src : undefined;
             ))}
           </ol>
         </div>
-        {d.diagram && (
+        {d.diagram && lead && (
           <div class="how__board">
             <Board id={d.diagram} />
           </div>
         )}
-      </div>
-      <div class="prose story">
-        <Content />
       </div>
     </div>
   </section>
@@ -85,7 +91,7 @@ const leadImage = lead ? photo(lead.id).src : undefined;
   {more.length > 0 && (
     <section class="band band--tight" data-theme="white" aria-label="More photographs">
       <div class="wrap gallery">
-        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" sizes="(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw" />)}
+        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" crop={photo(p.id).height > photo(p.id).width ? '45' : undefined} sizes="(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw" />)}
       </div>
     </section>
   )}
@@ -147,16 +153,16 @@ const leadImage = lead ? photo(lead.id).src : undefined;
 
 <style>
   .itagline { margin-top: var(--space-2); }
-  .hero-plate { max-width: 520px; }
 
-  .leadphoto { max-width: 720px; margin-bottom: var(--space-9); }
+  .intro { display: grid; gap: var(--space-7); align-items: start; margin-bottom: var(--space-9); }
+  @media (min-width: 1024px) { .intro { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-6); } }
+  .intro__facts { display: grid; gap: var(--space-6); align-content: start; }
   .how { display: grid; gap: var(--space-8); align-items: start; }
   @media (min-width: 1024px) { .how { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-6); } }
   .how__steps { display: grid; gap: var(--space-5); margin: var(--space-6) 0 0; padding: 0; }
   .how__steps li { display: grid; gap: var(--space-1); padding-top: var(--space-4); border-top: 1px solid var(--line); }
   .how__steps .h3 { margin: 0; }
   .how__steps p { max-width: 34em; }
-  .story { margin-top: var(--space-9); }
 
   .gallery { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

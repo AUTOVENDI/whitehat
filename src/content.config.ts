@@ -48,7 +48,7 @@ const work = defineCollection({
     /** Things a reader might assume that we do not claim. */
     notClaimed: z.array(z.string()).default([]),
     /** Where each fact on the page comes from. */
-    sources: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1),
+    sources: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
     seo: z.object({ title: z.string(), description: z.string() }),
   }),
 });
@@ -98,7 +98,7 @@ const log = defineCollection({
     /** Seconds, as published. */
     duration: z.number(),
     order: z.number(),
-    source: z.string().url(),
+    source: z.url(),
   }),
 });
 

@@ -6,6 +6,7 @@ import Board from './Board.astro';
 import SpecPlate from './SpecPlate.astro';
 import { specRows, type Work } from '../lib/content';
 import { ACTIONS } from '../lib/site';
+import { photo } from '../lib/media';
 
 interface Props {
   work: Work;
@@ -21,7 +22,7 @@ const href = `/work/${work.id}/`;
 <article class:list={['wrow', { 'wrow--flip': flip }]} id={d.anchors[0]} aria-labelledby={`wrow-${work.id}`}>
   <div class="wrow__media">
     {lead ? (
-      <Photo id={lead.id} alt={lead.alt} sizes="(min-width: 1024px) 560px, 100vw" />
+      <Photo id={lead.id} alt={lead.alt} sizes="(min-width: 1024px) 560px, 100vw" crop={photo(lead.id).height > photo(lead.id).width ? '45' : undefined} />
     ) : d.diagram ? (
       <Board id={d.diagram} />
     ) : null}

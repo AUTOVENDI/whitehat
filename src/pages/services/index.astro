@@ -14,7 +14,7 @@ const byId = Object.fromEntries(work.map((w) => [w.id, w]));
 
 // What fails between two inputs, with the place our own work joined them.
 const gaps = [
-  { pair: 'A and B', fails: 'The app does not talk to the machine.', joined: "Auto Vendi: the phone app unlocks the robot's compartment.", work: 'auto-vendi' },
+  { pair: 'A and B', fails: 'The app does not talk to the machine.', joined: "Auto Vendi: the phone app opens the robot's compartment.", work: 'auto-vendi' },
   { pair: 'A and C', fails: 'The model does not fit the board it has to run on.', joined: "HARP: the language model runs on the robot's own Raspberry Pi 5.", work: 'harp' },
   { pair: 'B and C', fails: "The model's answer never reaches the person who needs it.", joined: 'SceneScribe: a spoken question and an image become a spoken answer.', work: 'scenescribe' },
   { pair: 'A, B and C', fails: 'Each part passes its own test and the product still fails.', joined: 'Auto Vendi: app, robot and detection in one prototype.', work: 'auto-vendi' },

@@ -1,0 +1,338 @@
+[
+  {
+    "page": "/",
+    "width": 1440,
+    "height": 6745,
+    "share": 4.1
+  },
+  {
+    "page": "/accessibility/",
+    "width": 1440,
+    "height": 2316,
+    "share": 0.22
+  },
+  {
+    "page": "/capability-statement/",
+    "width": 1440,
+    "height": 2038,
+    "share": 0.62
+  },
+  {
+    "page": "/capability-statement/sent/",
+    "width": 1440,
+    "height": 1092,
+    "share": 0.46
+  },
+  {
+    "page": "/contact/",
+    "width": 1440,
+    "height": 1939,
+    "share": 0.22
+  },
+  {
+    "page": "/contact/sent/",
+    "width": 1440,
+    "height": 1092,
+    "share": 0
+  },
+  {
+    "page": "/handover-checklist/",
+    "width": 1440,
+    "height": 3920,
+    "share": 6.33
+  },
+  {
+    "page": "/how-we-work/",
+    "width": 1440,
+    "height": 3653,
+    "share": 6.76
+  },
+  {
+    "page": "/input-check/",
+    "width": 1440,
+    "height": 2171,
+    "share": 0.84
+  },
+  {
+    "page": "/log/",
+    "width": 1440,
+    "height": 9051,
+    "share": 2.73
+  },
+  {
+    "page": "/privacy/",
+    "width": 1440,
+    "height": 3142,
+    "share": 0.16
+  },
+  {
+    "page": "/procurement/",
+    "width": 1440,
+    "height": 2689,
+    "share": 9.22
+  },
+  {
+    "page": "/services/",
+    "width": 1440,
+    "height": 3369,
+    "share": 7.49
+  },
+  {
+    "page": "/services/ai/",
+    "width": 1440,
+    "height": 5245,
+    "share": 4.83
+  },
+  {
+    "page": "/services/growth/",
+    "width": 1440,
+    "height": 4878,
+    "share": 5.19
+  },
+  {
+    "page": "/services/hardware/",
+    "width": 1440,
+    "height": 5673,
+    "share": 4.46
+  },
+  {
+    "page": "/services/software/",
+    "width": 1440,
+    "height": 5058,
+    "share": 4.99
+  },
+  {
+    "page": "/studio/",
+    "width": 1440,
+    "height": 3285,
+    "share": 7.55
+  },
+  {
+    "page": "/style-guide/",
+    "width": 1440,
+    "height": 7301,
+    "share": 16.14
+  },
+  {
+    "page": "/terms/",
+    "width": 1440,
+    "height": 2471,
+    "share": 0.2
+  },
+  {
+    "page": "/work/",
+    "width": 1440,
+    "height": 8251,
+    "share": 2.99
+  },
+  {
+    "page": "/work/auto-vendi/",
+    "width": 1440,
+    "height": 6372,
+    "share": 3.89
+  },
+  {
+    "page": "/work/bovine-sense/",
+    "width": 1440,
+    "height": 4224,
+    "share": 5.87
+  },
+  {
+    "page": "/work/harp/",
+    "width": 1440,
+    "height": 6673,
+    "share": 3.72
+  },
+  {
+    "page": "/work/quality-inspection-platform/",
+    "width": 1440,
+    "height": 3592,
+    "share": 6.9
+  },
+  {
+    "page": "/work/reflex/",
+    "width": 1440,
+    "height": 5367,
+    "share": 4.6
+  },
+  {
+    "page": "/work/scenescribe/",
+    "width": 1440,
+    "height": 6334,
+    "share": 3.92
+  },
+  {
+    "page": "/work/tree-planting-robot/",
+    "width": 1440,
+    "height": 5563,
+    "share": 4.46
+  },
+  {
+    "page": "/",
+    "width": 390,
+    "height": 10325,
+    "share": 3.62
+  },
+  {
+    "page": "/accessibility/",
+    "width": 390,
+    "height": 3271,
+    "share": 0
+  },
+  {
+    "page": "/capability-statement/",
+    "width": 390,
+    "height": 2913,
+    "share": 0.95
+  },
+  {
+    "page": "/capability-statement/sent/",
+    "width": 390,
+    "height": 1803,
+    "share": 0
+  },
+  {
+    "page": "/contact/",
+    "width": 390,
+    "height": 3327,
+    "share": 0.48
+  },
+  {
+    "page": "/contact/sent/",
+    "width": 390,
+    "height": 1839,
+    "share": 0
+  },
+  {
+    "page": "/handover-checklist/",
+    "width": 390,
+    "height": 5877,
+    "share": 4.74
+  },
+  {
+    "page": "/how-we-work/",
+    "width": 390,
+    "height": 4734,
+    "share": 6.27
+  },
+  {
+    "page": "/input-check/",
+    "width": 390,
+    "height": 3563,
+    "share": 1.08
+  },
+  {
+    "page": "/log/",
+    "width": 390,
+    "height": 9270,
+    "share": 3
+  },
+  {
+    "page": "/privacy/",
+    "width": 390,
+    "height": 4297,
+    "share": 0
+  },
+  {
+    "page": "/procurement/",
+    "width": 390,
+    "height": 3667,
+    "share": 7.59
+  },
+  {
+    "page": "/services/",
+    "width": 390,
+    "height": 5332,
+    "share": 5.62
+  },
+  {
+    "page": "/services/ai/",
+    "width": 390,
+    "height": 7743,
+    "share": 3.87
+  },
+  {
+    "page": "/services/growth/",
+    "width": 390,
+    "height": 6663,
+    "share": 4.5
+  },
+  {
+    "page": "/services/hardware/",
+    "width": 390,
+    "height": 9154,
+    "share": 3.27
+  },
+  {
+    "page": "/services/software/",
+    "width": 390,
+    "height": 7512,
+    "share": 3.99
+  },
+  {
+    "page": "/studio/",
+    "width": 390,
+    "height": 4731,
+    "share": 6.29
+  },
+  {
+    "page": "/style-guide/",
+    "width": 390,
+    "height": 11077,
+    "share": 16.83
+  },
+  {
+    "page": "/terms/",
+    "width": 390,
+    "height": 3350,
+    "share": 0
+  },
+  {
+    "page": "/work/",
+    "width": 390,
+    "height": 12106,
+    "share": 2.3
+  },
+  {
+    "page": "/work/auto-vendi/",
+    "width": 390,
+    "height": 8954,
+    "share": 3.11
+  },
+  {
+    "page": "/work/bovine-sense/",
+    "width": 390,
+    "height": 5329,
+    "share": 5.22
+  },
+  {
+    "page": "/work/harp/",
+    "width": 390,
+    "height": 10509,
+    "share": 2.65
+  },
+  {
+    "page": "/work/quality-inspection-platform/",
+    "width": 390,
+    "height": 5392,
+    "share": 5.16
+  },
+  {
+    "page": "/work/reflex/",
+    "width": 390,
+    "height": 6889,
+    "share": 4.04
+  },
+  {
+    "page": "/work/scenescribe/",
+    "width": 390,
+    "height": 7545,
+    "share": 3.69
+  },
+  {
+    "page": "/work/tree-planting-robot/",
+    "width": 390,
+    "height": 7116,
+    "share": 3.91
+  }
+]

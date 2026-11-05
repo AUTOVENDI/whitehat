@@ -1,6 +1,6 @@
 // The brief and capability statement forms, enhanced. Without this script
 // the forms still post and the endpoint answers with a page.
-// @ts-expect-error plain JavaScript module shared with the endpoint
+// Plain JavaScript module shared with the endpoint.
 import { validate } from '../../server/validate.mjs';
 import { track } from './track';
 
@@ -81,7 +81,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
     const data = new FormData(form);
     const { errors } = validate(kind, { get: (k: string) => data.get(k), all: (k: string) => data.getAll(k) });
     if (Object.keys(errors).length) {
-      showErrors(errors);
+      showErrors(errors as unknown as Record<string, string>);
       return;
     }
     clearErrors();

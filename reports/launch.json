@@ -1,0 +1,507 @@
+[
+  {
+    "area": "Company",
+    "what": "Registered company name (Companies House lists WHITEHAT DESIGN LIMITED, 17358494: confirm or correct)",
+    "where": "company.legalName"
+  },
+  {
+    "area": "Company",
+    "what": "Place of registration: England and Wales, Scotland or Northern Ireland",
+    "where": "company.registeredIn"
+  },
+  {
+    "area": "Company",
+    "what": "Company number",
+    "where": "company.companyNumber"
+  },
+  {
+    "area": "Company",
+    "what": "Registered office address",
+    "where": "company.registeredOffice"
+  },
+  {
+    "area": "Company",
+    "what": "The Pakistan entity, if there is one (or write \"none\")",
+    "where": "company.pakistanLegalName"
+  },
+  {
+    "area": "Company",
+    "what": "Main email domain (brand book: choose one, redirect the other)",
+    "where": "domains.mainEmailDomain"
+  },
+  {
+    "area": "Offices",
+    "what": "United Kingdom office address",
+    "where": "offices[uk].address"
+  },
+  {
+    "area": "Offices",
+    "what": "United Kingdom office city",
+    "where": "offices[uk].city"
+  },
+  {
+    "area": "Offices",
+    "what": "United Kingdom office hours, with time zone",
+    "where": "offices[uk].hours"
+  },
+  {
+    "area": "Offices",
+    "what": "Pakistan office address",
+    "where": "offices[pk].address"
+  },
+  {
+    "area": "Offices",
+    "what": "Pakistan office city",
+    "where": "offices[pk].city"
+  },
+  {
+    "area": "Offices",
+    "what": "Pakistan office hours, with time zone",
+    "where": "offices[pk].hours"
+  },
+  {
+    "area": "Profiles",
+    "what": "LinkedIn company page (for sameAs and the footer)",
+    "where": "profiles.linkedin"
+  },
+  {
+    "area": "Security",
+    "what": "Address for security reports (security.txt), or confirm the Pakistan services address",
+    "where": "securityContact"
+  },
+  {
+    "area": "Commitments",
+    "what": "Confirm \"Named engineers\": You talk to the people doing the work, from the first call to handover.",
+    "where": "commitments.named-engineers.confirmed"
+  },
+  {
+    "area": "Commitments",
+    "what": "Confirm \"Test results you can read\": Pass criteria agreed before we build, then the log, including what failed.",
+    "where": "commitments.test-results.confirmed"
+  },
+  {
+    "area": "Commitments",
+    "what": "Confirm \"Your files\": Your source code, firmware, drawings, bills of materials and credentials, handed over at the end.",
+    "where": "commitments.files-handover.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"An engineer replies within 2 calendar days.\"",
+    "where": "claims.reply-time.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We sign your NDA before you send drawings, code or data. If you do not have one, we send ours.\"",
+    "where": "claims.nda.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"Once the work is paid for, you own what we build for you, including the code, firmware, designs and data.\"",
+    "where": "claims.ip.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not hold ISO 9001 or ISO 27001 certification today. Ask what your project needs, and we will show you how we work instead.\"",
+    "where": "claims.certifications.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We agree the pass criteria with you in writing before we build, and test where the product will be used.\"",
+    "where": "claims.pass-criteria.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"Each project has one named lead, one plan and one schedule across every input it uses.\"",
+    "where": "claims.one-lead.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not offer penetration testing or security audits. The white hat in our name is the engineer's hard hat.\"",
+    "where": "claims.no-pen-testing.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not build or sell emotion recognition. HARP tracks faces only so it can turn towards the person speaking.\"",
+    "where": "claims.no-emotion-recognition.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not run volume manufacturing. We hand over files your manufacturer can build from, and we can work with them.\"",
+    "where": "claims.hardware-no-volume.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not certify products. We design for the standard you need and work with your test house.\"",
+    "where": "claims.hardware-no-certify.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not call software finished until it reads from and writes to the real machine, not a test file.\"",
+    "where": "claims.software-real-machine.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not lock you into our hosting. The code, the database and the accounts are in your name.\"",
+    "where": "claims.software-no-lock-in.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not quote a model's accuracy without the data and conditions it was measured in.\"",
+    "where": "claims.ai-conditions.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not ship a model that has only seen its training set. It is tested on data from where it will run.\"",
+    "where": "claims.ai-real-data.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not report reach, impressions or followers on their own. Every report ties to enquiries or sales.\"",
+    "where": "claims.growth-real-numbers.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We do not buy links, reviews or followers.\"",
+    "where": "claims.growth-no-links.confirmed"
+  },
+  {
+    "area": "Claims",
+    "what": "Confirm or reword: \"We keep briefs and requests for 730 calendar days after our last contact with you, then delete them, unless they become part of a contract.\"",
+    "where": "claims.retention.confirmed"
+  },
+  {
+    "area": "Proof",
+    "what": "Engineers' names, roles and written permission to publish them",
+    "where": "people"
+  },
+  {
+    "area": "Proof",
+    "what": "Named customer quotes, with written permission",
+    "where": "quotes"
+  },
+  {
+    "area": "Proof",
+    "what": "Two growth results, with client permission and measurement conditions (brand book, Rollout)",
+    "where": "growthResults"
+  },
+  {
+    "area": "Projects",
+    "what": "quality-inspection-platform: a measured result with unit and condition",
+    "where": "projects.quality-inspection-platform.result"
+  },
+  {
+    "area": "Projects",
+    "what": "quality-inspection-platform: what was tested, how and where",
+    "where": "projects.quality-inspection-platform.tested"
+  },
+  {
+    "area": "Projects",
+    "what": "quality-inspection-platform: the year the work was done",
+    "where": "projects.quality-inspection-platform.year"
+  },
+  {
+    "area": "Permissions",
+    "what": "quality-inspection-platform: written client permission to describe the client",
+    "where": "projects.quality-inspection-platform.clientPermission"
+  },
+  {
+    "area": "Permissions",
+    "what": "quality-inspection-platform: permission to publish the dashboard recording (it shows a named user)",
+    "where": "projects.quality-inspection-platform.recordingPermission"
+  },
+  {
+    "area": "Projects",
+    "what": "harp: a measured result with unit and condition",
+    "where": "projects.harp.result"
+  },
+  {
+    "area": "Projects",
+    "what": "harp: what was tested, how and where",
+    "where": "projects.harp.tested"
+  },
+  {
+    "area": "Projects",
+    "what": "harp: the year the work was done",
+    "where": "projects.harp.year"
+  },
+  {
+    "area": "Projects",
+    "what": "harp: which expansion of HARP is right",
+    "where": "projects.harp.acronym"
+  },
+  {
+    "area": "Projects",
+    "what": "auto-vendi: a measured result with unit and condition",
+    "where": "projects.auto-vendi.result"
+  },
+  {
+    "area": "Projects",
+    "what": "auto-vendi: what was tested, how and where",
+    "where": "projects.auto-vendi.tested"
+  },
+  {
+    "area": "Projects",
+    "what": "auto-vendi: the year the work was done",
+    "where": "projects.auto-vendi.year"
+  },
+  {
+    "area": "Projects",
+    "what": "auto-vendi: is Auto Vendi a client, or the robot's name?",
+    "where": "projects.auto-vendi.client"
+  },
+  {
+    "area": "Projects",
+    "what": "scenescribe: a measured result with unit and condition",
+    "where": "projects.scenescribe.result"
+  },
+  {
+    "area": "Projects",
+    "what": "scenescribe: what was tested, how and where",
+    "where": "projects.scenescribe.tested"
+  },
+  {
+    "area": "Projects",
+    "what": "scenescribe: the year the work was done",
+    "where": "projects.scenescribe.year"
+  },
+  {
+    "area": "Projects",
+    "what": "scenescribe: confirm WhiteHat may present this TechXpert portfolio project as its own work",
+    "where": "projects.scenescribe.attributionConfirmed"
+  },
+  {
+    "area": "Projects",
+    "what": "reflex: a measured result with unit and condition",
+    "where": "projects.reflex.result"
+  },
+  {
+    "area": "Projects",
+    "what": "reflex: the year the work was done",
+    "where": "projects.reflex.year"
+  },
+  {
+    "area": "Projects",
+    "what": "reflex: confirm WhiteHat may present this TechXpert portfolio project as its own work",
+    "where": "projects.reflex.attributionConfirmed"
+  },
+  {
+    "area": "Projects",
+    "what": "reflex: the two ICRAI 2024 papers (title, authors, link)",
+    "where": "projects.reflex.papers"
+  },
+  {
+    "area": "Projects",
+    "what": "reflex: the COMPECC award's exact name and year",
+    "where": "projects.reflex.award"
+  },
+  {
+    "area": "Projects",
+    "what": "bovine-sense: the year the work was done",
+    "where": "projects.bovine-sense.year"
+  },
+  {
+    "area": "Projects",
+    "what": "bovine-sense: confirm WhiteHat may present this TechXpert portfolio project as its own work",
+    "where": "projects.bovine-sense.attributionConfirmed"
+  },
+  {
+    "area": "Projects",
+    "what": "tree-planting-robot: confirm WhiteHat may present this TechXpert portfolio project as its own work",
+    "where": "projects.tree-planting-robot.attributionConfirmed"
+  },
+  {
+    "area": "Projects",
+    "what": "tree-planting-robot: who built it (WhiteHat team, university team or both)",
+    "where": "projects.tree-planting-robot.team"
+  },
+  {
+    "area": "Log",
+    "what": "autovendi-corridor: the date the clip was recorded",
+    "where": "log.autovendi-corridor.date"
+  },
+  {
+    "area": "Log",
+    "what": "autovendi-delivery: the date the clip was recorded",
+    "where": "log.autovendi-delivery.date"
+  },
+  {
+    "area": "Log",
+    "what": "harp-interaction: the date the clip was recorded",
+    "where": "log.harp-interaction.date"
+  },
+  {
+    "area": "Log",
+    "what": "harp-face-tracking: the date the clip was recorded",
+    "where": "log.harp-face-tracking.date"
+  },
+  {
+    "area": "Log",
+    "what": "harp-mobility: the date the clip was recorded",
+    "where": "log.harp-mobility.date"
+  },
+  {
+    "area": "Log",
+    "what": "nerc-arena: the date the clip was recorded",
+    "where": "log.nerc-arena.date"
+  },
+  {
+    "area": "Log",
+    "what": "scenescribe-outdoors: the date the clip was recorded",
+    "where": "log.scenescribe-outdoors.date"
+  },
+  {
+    "area": "Permissions",
+    "what": "harp-front: is this a client or third-party site? If so, written permission",
+    "where": "permissions.harp-front.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "harp-demo: written permission from every person pictured",
+    "where": "permissions.harp-demo.people"
+  },
+  {
+    "area": "Permissions",
+    "what": "harp-demo: is this a client or third-party site? If so, written permission",
+    "where": "permissions.harp-demo.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "harp-face-tracking: is this a client or third-party site? If so, written permission",
+    "where": "permissions.harp-face-tracking.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "harp-mobility: is this a client or third-party site? If so, written permission",
+    "where": "permissions.harp-mobility.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "autovendi-delivery: is this a client or third-party site? If so, written permission",
+    "where": "permissions.autovendi-delivery.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "autovendi-corridor: written permission from every person pictured",
+    "where": "permissions.autovendi-corridor.people"
+  },
+  {
+    "area": "Permissions",
+    "what": "autovendi-corridor: is this a client or third-party site? If so, written permission",
+    "where": "permissions.autovendi-corridor.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "nerc-arena: is this a client or third-party site? If so, written permission",
+    "where": "permissions.nerc-arena.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "nerc-navigation: is this a client or third-party site? If so, written permission",
+    "where": "permissions.nerc-navigation.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "nerc-payload: is this a client or third-party site? If so, written permission",
+    "where": "permissions.nerc-payload.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "nerc-robot: is this a client or third-party site? If so, written permission",
+    "where": "permissions.nerc-robot.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "reflex-hand: written permission from every person pictured",
+    "where": "permissions.reflex-hand.people"
+  },
+  {
+    "area": "Permissions",
+    "what": "reflex-lab: is this a client or third-party site? If so, written permission",
+    "where": "permissions.reflex-lab.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "scenescribe-wearer: written permission from every person pictured",
+    "where": "permissions.scenescribe-wearer.people"
+  },
+  {
+    "area": "Permissions",
+    "what": "scenescribe-wearer: is this a client or third-party site? If so, written permission",
+    "where": "permissions.scenescribe-wearer.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "clip-harp-interaction: written permission from every person pictured",
+    "where": "permissions.clip-harp-interaction.people"
+  },
+  {
+    "area": "Permissions",
+    "what": "clip-harp-interaction: is this a client or third-party site? If so, written permission",
+    "where": "permissions.clip-harp-interaction.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "clip-autovendi-corridor: written permission from every person pictured",
+    "where": "permissions.clip-autovendi-corridor.people"
+  },
+  {
+    "area": "Permissions",
+    "what": "clip-autovendi-corridor: is this a client or third-party site? If so, written permission",
+    "where": "permissions.clip-autovendi-corridor.place"
+  },
+  {
+    "area": "Permissions",
+    "what": "clip-scenescribe-outdoors: written permission from every person pictured",
+    "where": "permissions.clip-scenescribe-outdoors.people"
+  },
+  {
+    "area": "Permissions",
+    "what": "clip-scenescribe-outdoors: is this a client or third-party site? If so, written permission",
+    "where": "permissions.clip-scenescribe-outdoors.place"
+  },
+  {
+    "area": "Procurement",
+    "what": "NTN (Pakistan tax registration), or write \"none\"",
+    "where": "procurement.pakistanNTN"
+  },
+  {
+    "area": "Procurement",
+    "what": "Working hours in both time zones",
+    "where": "procurement.workingHours"
+  },
+  {
+    "area": "Procurement",
+    "what": "Insurance held, or write \"none\"",
+    "where": "procurement.insurance"
+  },
+  {
+    "area": "Legal review",
+    "what": "How personal data reaches Pakistan lawfully (for example the IDTA)",
+    "where": "legal.transfers"
+  },
+  {
+    "area": "Legal review",
+    "what": "The email provider and host named in the privacy notice",
+    "where": "legal.processors"
+  },
+  {
+    "area": "Legal review",
+    "what": "Governing law for the website terms",
+    "where": "legal.governingLaw"
+  },
+  {
+    "area": "Legal review",
+    "what": "Specialist review of the privacy page",
+    "where": "reviews.privacy"
+  },
+  {
+    "area": "Legal review",
+    "what": "Specialist review of the terms page",
+    "where": "reviews.terms"
+  },
+  {
+    "area": "Legal review",
+    "what": "Specialist review of the cookies position (PECR statistical exception and the opt-out)",
+    "where": "reviews.cookies"
+  }
+]

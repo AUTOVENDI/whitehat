@@ -1,48 +1,16 @@
 // Runs after `astro build`. Writes the files every static host needs into the
 // output folder: security headers and redirects (Netlify and Cloudflare
 // Pages read _headers and _redirects; Vercel reads vercel.json, kept in step
-// by tools/check-config.mjs), robots.txt and /.well-known/security.txt.
+// by tools/write-vercel.mjs), robots.txt and /.well-known/security.txt.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import { redirects } from './redirects.mjs';
+import { securityHeaders } from './postbuild-headers.mjs';
 
 const out = path.resolve(process.env.OUT_DIR || 'dist');
 const site = (process.env.SITE_URL || 'https://www.whitehatdesignstudio.com').replace(/\/$/, '');
 const facts = parse(fs.readFileSync('content/facts.yaml', 'utf8'));
-const analytics = process.env.PUBLIC_PLAUSIBLE_DOMAIN ? new URL(process.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.tagged-events.js').origin : null;
-
-export function csp() {
-  const extra = analytics ? ` ${analytics}` : '';
-  return [
-    "default-src 'self'",
-    `script-src 'self'${extra}`,
-    "style-src 'self'",
-    "img-src 'self'",
-    "font-src 'self'",
-    `connect-src 'self'${extra}`,
-    "media-src 'self'",
-    "manifest-src 'self'",
-    "frame-src 'none'",
-    "worker-src 'none'",
-    "object-src 'none'",
-    "base-uri 'none'",
-    "form-action 'self'",
-    "frame-ancestors 'none'",
-    'upgrade-insecure-requests',
-  ].join('; ');
-}
-
-export const securityHeaders = {
-  'Content-Security-Policy': csp(),
-  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains',
-  'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'DENY',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
-  'Cross-Origin-Opener-Policy': 'same-origin',
-};
-
 const headers = [
   '/*',
   ...Object.entries(securityHeaders).map(([k, v]) => `  ${k}: ${v}`),

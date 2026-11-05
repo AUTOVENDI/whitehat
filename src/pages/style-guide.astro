@@ -63,15 +63,16 @@ const sampleRows = [
       <div class="wrap sg">
         <h2 class="h1">On {g}</h2>
         <div class="cluster">
-          <a class="btn btn--action" href="#top">Talk to an engineer</a>
-          <a class="btn btn--outline" href="#top">See the work</a>
-          <a class="btn btn--quiet" href="#top">Talk to an engineer</a>
+          <a class="btn btn--action" href="#main">Talk to an engineer</a>
+          <a class="btn btn--outline" href="#main">See the work</a>
+          <a class="btn btn--quiet" href="#main">Talk to an engineer</a>
         </div>
-        <p>Body text with <a href="#top">a link that is never coloured</a>, and <span class="soft">soft text</span>.</p>
+        <p>Body text with <a href="#main">a link that is never coloured</a>, and <span class="soft">soft text</span>.</p>
         <div class="sg__row">
           <SpecPlate rows={sampleRows} title="Spec plate" />
           <InputTag inputs={['A', 'C']} />
         </div>
+        {g !== 'lime' && (<>
         <div class="sg__row">
           <span class="status status--pass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L9 17L20 6" /></svg>pass</span>
           <span class="status status--fault"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z" /><path d="M12 10V15M12 17V19" /></svg>fault</span>
@@ -85,6 +86,8 @@ const sampleRows = [
           <input class="input" id={`sg-bad-${g}`} type="email" value="name@" aria-invalid="true" aria-describedby={`sg-bad-${g}-e`} />
           <p class="field__error" id={`sg-bad-${g}-e`}><svg class="icon icon--s" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2Z"/><path d="M12 10V15M12 17V19"/></svg>Enter an email address in the form name@company.com.</p>
         </div>
+        </>)}
+        {g === 'lime' && <p class="small">Test results, form errors and fields never sit on lime: pass and fault keep their own colours, with their word and icon.</p>}
         <ul class="sg__icons" role="list">
           {icons.map((name) => <li><Icon name={name} /><span class="legend-small">{name}</span></li>)}
         </ul>

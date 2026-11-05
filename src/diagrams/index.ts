@@ -83,7 +83,7 @@ export const diagrams: Record<string, Diagram> = {
 
   'auto-vendi': {
     title: 'How Auto Vendi fits together',
-    desc: 'The phone app sends the order and destination, and a depth camera under the lid sees the way. Navigation and detection, with visual SLAM, YOLOv8 and obstacle avoidance, drive the four wheels on their linked suspension and unlock the compartment when the app asks.',
+    desc: 'The phone app sends the order and destination, and a depth camera under the lid sees the way. Navigation and detection, with visual SLAM, YOLOv8 and obstacle avoidance, drive the four wheels on their linked suspension and open the compartment when the app asks.',
     width: 440,
     height: 310,
     nodes: [
@@ -97,7 +97,7 @@ export const diagrams: Record<string, Diagram> = {
       { points: down(100, 66, 120) },
       { points: down(340, 50, 120) },
       { points: down(100, 186, 240) },
-      { points: down(340, 186, 240), label: { x: 352, y: 218, text: 'unlock from the app' } },
+      { points: down(340, 186, 240), label: { x: 352, y: 218, text: 'opens from the app' } },
     ],
     caption: 'The depth camera is the sensor visible under the lid in the photograph.',
   },

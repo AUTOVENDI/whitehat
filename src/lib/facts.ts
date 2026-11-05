@@ -22,7 +22,7 @@ const schema = z.object({
     pakistanRegistration: text,
   }),
   domains: z.object({
-    web: z.string().url(),
+    web: z.url(),
     owned: z.array(z.string()),
     mainEmailDomain: text,
   }),
@@ -32,7 +32,7 @@ const schema = z.object({
       country: z.string(),
       city: text,
       address: text,
-      email: z.string().email(),
+      email: z.email(),
       phone: z.string(),
       hours: text,
     }),

@@ -33,7 +33,7 @@ evidence: [harp, auto-vendi, reflex, scenescribe, bovine-sense, tree-planting-ro
 connections:
   - to: B
     title: Hardware and software
-    text: Auto Vendi's compartment locks and unlocks from a phone app. The lock, the robot and the app are one prototype, so the button and the lock agree.
+    text: Auto Vendi's compartment locks, and opens from a phone app. The lock, the robot and the app are one prototype, so the button and the lock agree.
   - to: C
     title: Hardware and AI
     text: HARP runs its language model on the robot's own Raspberry Pi 5, so the conversation happens on the robot, and the board, the power and the model all have to fit together.

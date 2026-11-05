@@ -34,7 +34,7 @@ how:
   - title: See
     text: YOLOv8 object detection runs alongside the mapping.
   - title: Hand over
-    text: When the robot arrives, the compartment unlocks from the app and the lid opens.
+    text: When the robot arrives, the person opens the compartment from the app and the lid lifts.
 notClaimed:
   - The published tests are indoors, in corridors and a lobby. The chassis is built for smooth and rough ground, but no outdoor test is published yet.
   - No measured result is published yet.

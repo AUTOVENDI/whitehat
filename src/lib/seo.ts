@@ -11,9 +11,10 @@ export interface Crumb {
 const ORG_DESCRIPTION =
   'WhiteHat Design Studio is an engineering design studio with offices in Pakistan and the United Kingdom. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.';
 
-// The name collides with other companies (brand book, Research). Say plainly which one this is.
+// The name collides with other companies (brand book, Research). Name
+// categories, not companies (docs/research/03, section 5.6).
 const DISAMBIGUATION =
-  'An engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. Not WhiteHat Security, WhiteHat Engineering, White Hat Works, White-Hat or the UK apprenticeship provider formerly called WhiteHat, now Multiverse.';
+  'An engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. Not a cybersecurity firm, a training provider or a search marketing agency.';
 
 export function orgId(site: URL) {
   return new URL('/#organization', site).href;

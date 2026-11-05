@@ -5,7 +5,7 @@ export const DESCRIPTOR = 'Hardware, software, AI and growth';
 export const TAGLINE = 'For when it all has to work.';
 
 /** Build flags. PUBLIC_ACCENT=mono builds the kit's black and white primary states. */
-export const accent: 'lime' | 'mono' = import.meta.env.PUBLIC_ACCENT === 'mono' ? 'mono' : 'lime';
+export const accent: 'lime' | 'mono' = import.meta.env?.PUBLIC_ACCENT === 'mono' ? 'mono' : 'lime';
 
 /** Actions, word for word (brief section 3). */
 export const ACTIONS = {

@@ -146,7 +146,7 @@ claims:
     text: We do not buy links, reviews or followers.
     confirmed: false
   retention:
-    text: We keep briefs and requests for 24 months after our last contact with you, then delete them, unless they become part of a contract.
+    text: We keep briefs and requests for 730 calendar days after our last contact with you, then delete them, unless they become part of a contract.
     confirmed: false
 
 # For the privacy notice and terms (drafts for specialist review).

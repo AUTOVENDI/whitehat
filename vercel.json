@@ -1,0 +1,118 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/project_details.html",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/hobdashboard.mp4",
+      "destination": "/work/quality-inspection-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/hobdashboard-BtpB0iDP.mp4",
+      "destination": "/work/quality-inspection-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/harp-D8lP0Whn.jpeg",
+      "destination": "/work/harp/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/bot-a1h5qTLL.jpg",
+      "destination": "/work/auto-vendi/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/SKYLOCK-CN0ACqkM.mp4",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/gun1-Db4wIm2k.jpeg",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/gun2-32yr6sBp.jpeg",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

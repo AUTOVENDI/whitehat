@@ -8,7 +8,8 @@ import WorkRow from '../components/WorkRow.astro';
 import Steps from '../components/Steps.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import { ACTIONS, INPUTS } from '../lib/site';
-import { allWork, allServices, KIND_LABEL } from '../lib/content';
+import Clip from '../components/Clip.astro';
+import { allWork, allServices, allLog, KIND_LABEL } from '../lib/content';
 import { commitments } from '../lib/facts';
 import { STEPS } from '../lib/steps';
 
@@ -18,6 +19,8 @@ const cases = work.filter((w) => w.data.kind === 'case-study');
 const bench = work.filter((w) => w.data.kind !== 'case-study');
 const promised = commitments();
 const byId = Object.fromEntries(work.map((w) => [w.id, w]));
+const log = await allLog();
+const filmed = ['autovendi-delivery', 'harp-interaction'].map((id) => log.find((c) => c.id === id)!).filter(Boolean);
 ---
 <BaseLayout
   title="Hardware, software, AI and growth"
@@ -42,7 +45,10 @@ const byId = Object.fromEntries(work.map((w) => [w.id, w]));
         <p class="lead">An AND gate switches on only when all its inputs are on. Products are the same. Switch them and see.</p>
         <p class="measure soft">WhiteHat Design Studio is one engineering studio for hardware, software, AI and digital marketing, with offices in Pakistan and the UK. Most products fail in the gaps between suppliers. We close those gaps.</p>
       </div>
-      <TruthTable />
+      <div class="idea__table">
+        <TruthTable />
+        <p class="idea__check"><a href="/input-check/">Check which input puts your product at risk</a></p>
+      </div>
     </div>
   </section>
 
@@ -67,7 +73,7 @@ const byId = Object.fromEntries(work.map((w) => [w.id, w]));
                 <p class="small soft">{s.data.includes}</p>
                 <p class="legend inputs__evidence">
                   {evidence.length ? (
-                    <>Evidence: {evidence.map((w, i) => <>{i > 0 && ', '}<a href={`/work/${w.id}/`}>{w.data.name}</a></>)}</>
+                    <>Evidence: {evidence.map((w, i) => <><a href={`/work/${w.id}/`}>{w.data.name}</a>{i < evidence.length - 1 ? ', ' : ''}</>)}</>
                   ) : (
                     <>Evidence: none published yet.</>
                   )}
@@ -88,6 +94,12 @@ const byId = Object.fromEntries(work.map((w) => [w.id, w]));
       </div>
       <div class="cases">
         {cases.map((w, i) => <WorkRow work={w} flip={i % 2 === 1} />)}
+      </div>
+      <div class="filmed">
+        <h3 class="h3">On film, from the log</h3>
+        <div class="filmed__clips">
+          {filmed.map((c) => <Clip id={c.id} title={c.data.title} shows={c.data.shows} duration={c.data.duration} />)}
+        </div>
       </div>
       <div class="bench">
         <h3 class="h3">More from the bench</h3>
@@ -173,6 +185,11 @@ const byId = Object.fromEntries(work.map((w) => [w.id, w]));
   .section-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-8); }
   .cases { display: grid; gap: var(--space-9); }
 
+  .idea__check a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; margin-top: var(--space-3); }
+  .filmed { display: grid; gap: var(--space-5); margin-top: var(--space-9); }
+  .filmed .h3 { margin: 0; }
+  .filmed__clips { display: grid; gap: var(--space-6); }
+  @media (min-width: 768px) { .filmed__clips { grid-template-columns: repeat(2, minmax(0, 340px)); gap: var(--space-6); } }
   .bench { display: grid; gap: var(--space-5); margin-top: var(--space-9); padding-top: var(--space-7); border-top: 1px solid var(--line); }
   .bench__list { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .bench__item {

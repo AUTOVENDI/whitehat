@@ -13,14 +13,18 @@ interface Props {
   sizes?: string;
   cut?: 'l' | 'm' | 'none';
   priority?: boolean;
+  /** Crop tall photographs to 4:5 (brand book: crop tight). */
+  crop?: '45';
   class?: string;
 }
-const { id, alt, caption, sizes = '(min-width: 1024px) 50vw, 100vw', cut = 'l', priority = false, class: className } = Astro.props;
+const { id, alt, caption, sizes = '(min-width: 1024px) 50vw, 100vw', cut = 'l', priority = false, crop, class: className } = Astro.props;
 const img = photo(id);
 const candidates = [360, 480, 640, 800, 960, 1200, 1600].filter((w) => w < img.width);
 const widths = [...candidates, img.width];
+// Never show a photograph much wider than its source: small sources stay small.
+const sizeClass = img.width <= 600 ? 'photo--s' : img.width <= 1100 ? 'photo--m' : 'photo--l';
 ---
-<figure class:list={['photo', className]}>
+<figure class:list={['photo', sizeClass, crop && 'photo--crop45', className]}>
   <Picture
     src={img}
     alt={alt}
@@ -41,4 +45,7 @@ const widths = [...candidates, img.width];
   .photo { display: grid; gap: var(--space-2); }
   .photo :global(img) { width: 100%; height: auto; background: var(--grey-100); }
   .photo__cap { color: var(--ink-soft); }
+  .photo--s { max-width: 380px; }
+  .photo--m { max-width: 640px; }
+  .photo--crop45 :global(img) { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
 </style>
