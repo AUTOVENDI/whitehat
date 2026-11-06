@@ -1,0 +1,64 @@
+---
+// Software: the operation on one screen. A machine reports a fault, the portal
+// opens a record and tells the right person, the fix is logged, and the report
+// exports. Software that talks to the machine.
+import Scene from './Scene.astro';
+
+const steps = [
+  'A sensor on line 3 reports a fault.',
+  'The portal opens a record and tells the shift lead.',
+  'The fix is logged with who did it and when.',
+  'The week’s report exports to Excel and PDF.',
+];
+const lines = ['Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5', 'Line 6'];
+---
+<Scene title="How the operation runs on one screen" steps={steps} times={[2400, 2600, 2600, 3200]} class="scene--sw">
+  <div class="sc sc-sw" data-theme="paper">
+    <div class="sw-rail">
+      <b>Operations</b>
+      <span class="is-on">Floor</span>
+      <span>Records</span>
+      <span>Shifts</span>
+      <span>Reports</span>
+      <span>Audit log</span>
+    </div>
+    <div class="sw-main">
+      <div class="sw-top">
+        <p class="sw-h">The floor, now</p>
+        <span class="sw-pill"><i></i>Connected to 6 machines</span>
+      </div>
+      <div class="sw-grid">
+        {lines.map((l, i) => (
+          <div class:list={['sw-tile', { 'sw-t3': i === 2 }]}>
+            <span>{l}</span>
+            <b>{i === 2 ? <><em class="n0">Running</em><em class="n1">Fault</em><em class="n3">Running</em></> : 'Running'}</b>
+            <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={`M0 ${16 - (i % 3) * 2}H14L22 ${10 + (i % 2) * 6}H38L46 ${14 - (i % 3) * 3}H62L70 ${8 + (i % 2) * 8}H86L100 ${12}`} /></svg>
+          </div>
+        ))}
+      </div>
+      <div class="sw-low">
+        <div class="sw-rec">
+          <p class="sw-rechead"><b>Record 2207</b><span class="sw-st"><em class="n1">Open</em><em class="n3">Closed</em></span></p>
+          <dl>
+            <div><dt>Machine</dt><dd>Line 3, feed motor</dd></div>
+            <div class="r2"><dt>Assigned</dt><dd>Shift lead</dd></div>
+            <div class="r3"><dt>Fixed</dt><dd>Belt tension reset, 14:22</dd></div>
+          </dl>
+        </div>
+        <div class="sw-log">
+          <p class="sw-loghead">Audit log</p>
+          <p class="l1"><span>14:06</span>Line 3 reported a fault</p>
+          <p class="l2"><span>14:06</span>Shift lead told on the phone</p>
+          <p class="l3"><span>14:22</span>Fix logged by the shift lead</p>
+          <p class="l4"><span>18:00</span>Report sent to the plant manager</p>
+        </div>
+      </div>
+      <div class="sw-export">
+        <span>This week’s report</span>
+        <i class="x1">Excel</i>
+        <i class="x2">PDF</i>
+      </div>
+    </div>
+    <div class="sw-alert"><b>Line 3 needs you</b><span>Feed motor stopped at 14:06</span></div>
+  </div>
+</Scene>

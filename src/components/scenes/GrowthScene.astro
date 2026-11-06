@@ -1,0 +1,55 @@
+---
+// Growth: from a search to a number that matters. A buyer searches, lands on a
+// page that answers the search, sends an enquiry that reaches a person, and the
+// report starts with the number the business counts.
+import Scene from './Scene.astro';
+
+const steps = [
+  'A buyer searches for what you sell.',
+  'They land on a page that answers the search.',
+  'The enquiry reaches someone who can answer it.',
+  'The report starts with the number your business counts.',
+];
+const funnel = [
+  ['Visits', 'Measured on the site', 100, '1,240'],
+  ['Enquiries', 'Forms and WhatsApp', 46, '86'],
+  ['Qualified', 'Agreed with you', 28, '38'],
+  ['Sales', 'From your records', 14, '9'],
+];
+---
+<Scene title="How a buyer becomes a number on the report" steps={steps} times={[2400, 2400, 2400, 3400]} class="scene--gr">
+  <div class="sc sc-gr">
+    <div class="sg-search" data-theme="paper">
+      <p class="sg-box"><span>industrial inspection software</span></p>
+      <div class="sg-result r1"><i>sponsored</i><b>Another supplier</b><span>Software for every industry.</span></div>
+      <div class="sg-result sg-you"><i>yoursite.example</i><b>Inspection software for production lines</b><span>Log defects on the floor and export to Excel and PDF.</span></div>
+      <div class="sg-result r3"><i>directory.example</i><b>Top ten lists</b><span>Compare suppliers.</span></div>
+    </div>
+
+    <div class="sg-page" data-theme="paper">
+      <div class="sg-pagebar"><i></i><span>yoursite.example/inspection</span></div>
+      <p class="sg-pageh">Inspection software for production lines</p>
+      <p class="sg-pagep">What it does, what it costs to run and how we would test it on your line.</p>
+      <div class="sg-form">
+        <span>Your name</span>
+        <span>Your email</span>
+        <b>Send your brief</b>
+      </div>
+      <div class="sg-toast"><b>New enquiry</b><span>Sent to sales, with the page it came from</span></div>
+    </div>
+
+    <div class="sg-report">
+      <p class="sg-rephead">This month</p>
+      <div class="sg-one"><span>Qualified enquiries</span><b>38</b></div>
+      <div class="sg-funnel">
+        {funnel.map(([name, sub, w, n], i) => (
+          <div class={`sg-row sg-f${i + 1}`} data-w={w}>
+            <span><b>{name}</b><small>{sub}</small></span>
+            <i class={`w${w}`}></i>
+            <em>{n}</em>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Scene>

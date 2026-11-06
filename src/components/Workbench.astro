@@ -1,0 +1,221 @@
+---
+// The workbench: a code editor window with one repository across the four
+// inputs. Open a file and its code appears beside a preview that really runs;
+// the terminal prints what happened, the status bar keeps the four inputs, and
+// when all four pass, Y goes to 1.
+//
+// The whole window is in the page, so it reads without JavaScript, with the
+// first code file open. The script loads when the window nears the screen.
+import '../styles/workbench.css';
+import Icon from './Icon.astro';
+import { FILES, FOLDERS, highlightedLines } from '../lib/workbench';
+import { INPUTS } from '../lib/site';
+
+interface Props {
+  /** The file that opens first. */
+  start?: (typeof FILES)[number]['id'];
+}
+const { start = 'readme' } = Astro.props;
+const first = FILES.find((f) => f.id === start)!;
+const previews = [...new Map(FILES.map((f) => [f.preview, f])).values()];
+---
+<div class="wb" data-theme="black" data-wb data-wb-start={start} role="group" aria-label="A code editor with one repository across hardware, software, AI and growth">
+  <div class="wb__title">
+    <span class="wb__pads" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p class="wb__path">whitehat-studio <span>one system</span></p>
+    <div class="wb__actions">
+      <button type="button" class="wb__btn" data-wb-tour hidden>Pause the tour</button>
+      <button type="button" class="wb__btn wb__btn--run" data-wb-run hidden>Run this file</button>
+      <button type="button" class="wb__btn wb__btn--max" data-wb-max hidden aria-pressed="false" aria-label="Fill the screen">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="wb__body">
+    <div class="wb__rail" aria-hidden="true">
+      <span class="is-on"><Icon name="content" size={20} /></span>
+      <span><Icon name="search" size={20} /></span>
+      <span><Icon name="workflow" size={20} /></span>
+      <span><Icon name="test-log" size={20} /></span>
+    </div>
+
+    <nav class="wb__tree" aria-label="Files">
+      <p class="wb__treehead">Explorer</p>
+      {FOLDERS.map((folder) => {
+        const files = FILES.filter((f) => f.folder === folder.name);
+        return (
+          <div class="wb__folder">
+            <p class="wb__foldername">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              {folder.label}
+              {folder.input && <span class="wb__pin" data-wb-pin={folder.input}>0</span>}
+            </p>
+            <ul role="list">
+              {files.map((f) => (
+                <li>
+                  <button type="button" class:list={['wb__file', { 'is-on': f.id === first.id }]} data-wb-open={f.id} aria-current={f.id === first.id ? 'true' : undefined}>
+                    {f.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </nav>
+
+    <div class="wb__editor">
+      <div class="wb__tabs" role="presentation">
+        {FILES.map((f) => (
+          <span class:list={['wb__tab', { 'is-on': f.id === first.id }]} data-wb-tab={f.id} hidden={f.id !== first.id}>
+            <button type="button" class="wb__tabname" data-wb-open={f.id}>{f.name}</button>
+            <button type="button" class="wb__tabx" data-wb-close={f.id} aria-label={`Close ${f.name}`} hidden={FILES.length < 2}>
+              <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            </button>
+          </span>
+        ))}
+      </div>
+      <div class="wb__panes">
+        {FILES.map((f) => (
+          <pre class="wb__code" data-code data-wb-pane={f.id} hidden={f.id !== first.id} tabindex="0" aria-label={`Code: ${f.name}`}><code>{highlightedLines(f).map((line) => <span class="wb__ln"><span class="wb__lc" set:html={line === '' ? ' ' : line} /></span>)}</code></pre>
+        ))}
+      </div>
+    </div>
+
+    <div class="wb__preview">
+      <p class="wb__prehead"><span class="wb__prepad"></span><span data-wb-pretitle>{first.previewTitle}</span></p>
+      <div class="wb__stage">
+        {previews.map((f) => (
+          <div class="wbp" data-wb-preview={f.preview} hidden={f.preview !== first.preview}>
+            {f.preview === 'gate' && (
+              <div class="wbp-gate">
+                <ul role="list" class="wbp-pins">
+                  {INPUTS.map((i) => (
+                    <li data-wb-gate={i.key}><b>{i.key}</b><span>{i.lower}</span><em>0</em></li>
+                  ))}
+                </ul>
+                <p class="wbp-y"><span>Output</span> <b>Y = <em data-wb-y>0</em></b></p>
+                <p class="wbp-note" data-wb-yline>Run all four inputs.</p>
+              </div>
+            )}
+            {f.preview === 'motor' && (
+              <div class="wbp-motor">
+                <svg class="wbp-chart" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path class="wbp-band" d="M0 44H400M0 56H400" />
+                  <path class="wbp-goal" d="M0 50H400" />
+                  <path class="wbp-line" data-wb-line d="M0 190 L400 50" />
+                </svg>
+                <p class="wbp-read"><span>Rise <b data-wb-rise>0.30 s</b></span><span>Overshoot <b data-wb-os>2.5%</b></span><span>Settles <b data-wb-settle>0.58 s</b></span></p>
+                <div class="wbp-sliders">
+                  <label><span>KP</span><input type="range" min="1" max="12" step="0.1" value="8" data-wb-gain="KP" aria-label="Proportional gain" disabled /></label>
+                  <label><span>KI</span><input type="range" min="0" max="3" step="0.05" value="0.5" data-wb-gain="KI" aria-label="Integral gain" disabled /></label>
+                  <label><span>KD</span><input type="range" min="0.05" max="1.2" step="0.05" value="0.8" data-wb-gain="KD" aria-label="Derivative gain" disabled /></label>
+                </div>
+                <p class="wbp-verdict" data-wb-verdict>Pass: under 10% overshoot, settled inside 1 s.</p>
+              </div>
+            )}
+            {f.preview === 'apps' && (
+              <div class="wbp-apps" data-theme="paper">
+                <div class="wbp-phone">
+                  <p class="wbp-h">Batch 1042</p>
+                  <div class="wbp-choice" role="group" aria-label="Result">
+                    <button type="button" data-wb-result="pass" aria-pressed="true">Pass</button>
+                    <button type="button" data-wb-result="fault" aria-pressed="false">Fault</button>
+                  </div>
+                  <button type="button" class="wbp-send" data-wb-send>Send</button>
+                </div>
+                <div class="wbp-dash">
+                  <div class="wbp-kpi"><span>Inspected</span><b data-wb-total>128</b></div>
+                  <div class="wbp-kpi"><span>Faults</span><b data-wb-faults>6</b></div>
+                  <ul role="list" class="wbp-rows" data-wb-rows>
+                    <li><span>1041</span><i>Pass</i></li>
+                    <li><span>1040</span><i>Pass</i></li>
+                    <li><span>1039</span><i>Fault</i></li>
+                  </ul>
+                </div>
+              </div>
+            )}
+            {f.preview === 'track' && (
+              <div class="wbp-track">
+                <canvas data-wb-canvas width="480" height="300" role="img" aria-label="Dots mark noisy detections of the pointer, and a line shows the filtered path."></canvas>
+                <p class="wbp-read"><span>Detections off by <b data-wb-raw>0 px</b></span><span>Filter off by <b data-wb-est>0 px</b></span></p>
+                <p class="wbp-note">Move your pointer over the box. Without one, it follows a test path.</p>
+              </div>
+            )}
+            {f.preview === 'flow' && (
+              <div class="wbp-flow">
+                <ol role="list" class="wbp-nodes">
+                  {['Read', 'Match', 'Check', 'Draft', 'Ask a person', 'Send'].map((n, i) => (
+                    <li data-wb-node={i}><i></i><span>{n}</span></li>
+                  ))}
+                </ol>
+                <p class="wbp-msg">Hello, we need 40 units of the blue case by Friday. Can you send a quote?</p>
+                <div class="wbp-ask">
+                  <button type="button" class="wbp-yes" data-wb-approve disabled>Approve</button>
+                  <button type="button" class="wbp-no" data-wb-reject disabled>Send back</button>
+                </div>
+              </div>
+            )}
+            {f.preview === 'report' && (
+              <div class="wbp-report">
+                <div class="wbp-range" role="group" aria-label="Period">
+                  <button type="button" data-wb-range="30" aria-pressed="true">30 days</button>
+                  <button type="button" data-wb-range="90" aria-pressed="false">90 days</button>
+                </div>
+                <table class="wbp-table">
+                  <thead><tr><th scope="col">Channel</th><th scope="col">Enquiries</th><th scope="col">Qualified</th><th scope="col">Sales</th></tr></thead>
+                  <tbody data-wb-table>
+                    <tr><td>Search</td><td>41</td><td>21</td><td>5</td></tr>
+                    <tr><td>Referral</td><td>12</td><td>9</td><td>3</td></tr>
+                    <tr><td>Paid</td><td>26</td><td>6</td><td>1</td></tr>
+                    <tr><td>Social</td><td>7</td><td>2</td><td>0</td></tr>
+                  </tbody>
+                </table>
+                <p class="wbp-one"><b data-wb-qual>38</b> qualified of <span data-wb-enq>86</span> enquiries</p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="wb__term">
+      <div class="wb__termhead"><span class="is-on">Terminal</span><span>Problems <b data-wb-problems>0</b></span></div>
+      <ol role="list" class="wb__lines" data-wb-term>
+        <li><span class="wb__prompt">$</span> ready</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wb__status">
+    <span class="wb__branch">main</span>
+    <span class="wb__pins">
+      {INPUTS.map((i) => <span data-wb-spin={i.key}>{i.key} <b>0</b></span>)}
+    </span>
+    <span class="wb__ystat" data-wb-ystat>Y = 0</span>
+    <span class="wb__pos"><span data-wb-pos>Ln 1, Col 1</span><span data-wb-lang>{first.langName}</span><span>UTF-8</span></span>
+  </div>
+</div>
+<noscript><p class="legend soft wb__ns">The file list, the previews and the run button need JavaScript. The code above is the repository’s first file.</p></noscript>
+
+<script>
+  // The workbench's script is the heaviest on the page, so it waits until the
+  // window is nearly on screen.
+  const root = document.querySelector<HTMLElement>('[data-wb]');
+  if (root) {
+    const load = () => import('../scripts/workbench').then((m) => m.start(root));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '400px 0px' },
+      );
+      io.observe(root);
+    } else load();
+  }
+</script>

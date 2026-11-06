@@ -1,0 +1,76 @@
+---
+// Hardware: a board comes to life. Traces route, parts go on, power comes up,
+// firmware goes in, the motor turns and the bench log fills in. No part numbers:
+// the labels say what each block does.
+import Scene from './Scene.astro';
+
+const steps = [
+  'The schematic becomes a board, with every trace routed.',
+  'Parts go on and the supply comes up.',
+  'Firmware goes in and the motor starts to turn.',
+  'Each test is logged, including what failed.',
+];
+---
+<Scene title="How a board comes to life" steps={steps} times={[2600, 2200, 2800, 3600]} class="scene--hw">
+  <div class="sc sc-hw">
+    <div class="sh-board">
+      <svg viewBox="0 0 620 500" aria-hidden="true" focusable="false">
+        <path class="sh-edge" d="M36 8H612V492H8V36Z" />
+        <circle class="sh-fid" cx="36" cy="464" r="9" />
+        <circle class="sh-fid" cx="584" cy="36" r="9" />
+        <g class="sh-traces">
+          <path pathLength="1" d="M250 200H150L110 160H70" />
+          <path pathLength="1" d="M250 230H170L130 270H70" />
+          <path pathLength="1" d="M250 260H200L160 300V400H120" />
+          <path pathLength="1" d="M390 200H470L510 160H550" />
+          <path pathLength="1" d="M390 230H450L490 270H550" />
+          <path pathLength="1" d="M390 260H420L460 300V400H500" />
+          <path pathLength="1" d="M290 140V90H180" />
+          <path pathLength="1" d="M350 140V90H440" />
+          <path pathLength="1" d="M320 320V410" />
+          <path pathLength="1" d="M290 320V360H240" />
+          <path pathLength="1" d="M350 320V360H400" />
+        </g>
+        <g class="sh-pads">
+          <circle cx="70" cy="160" r="7" /><circle cx="70" cy="270" r="7" /><circle cx="120" cy="400" r="7" />
+          <circle cx="550" cy="160" r="7" /><circle cx="550" cy="270" r="7" /><circle cx="500" cy="400" r="7" />
+          <circle cx="240" cy="360" r="7" /><circle cx="400" cy="360" r="7" />
+        </g>
+        <g class="sh-parts">
+          <g class="p p1"><path d="M270 140H390V320H250V160Z" /><text x="320" y="228" text-anchor="middle">Control</text><text class="sm" x="320" y="248" text-anchor="middle">STM32</text></g>
+          <g class="p p2"><path d="M100 60H180V120H84V76Z" /><text x="132" y="96" text-anchor="middle">Supply</text></g>
+          <g class="p p3"><path d="M456 60H540V120H440V76Z" /><text x="490" y="96" text-anchor="middle">Radio</text></g>
+          <g class="p p4"><path d="M64 386H124V444H48V402Z" /><text x="86" y="420" text-anchor="middle">Motor</text></g>
+          <g class="p p5"><path d="M516 386H572V444H500V402Z" /><text x="536" y="420" text-anchor="middle">Sensor</text></g>
+          <g class="p p6"><path d="M276 410H364V462H260V426Z" /><text x="312" y="442" text-anchor="middle">USB</text></g>
+        </g>
+        <circle class="sh-power" cx="210" cy="88" r="9" />
+        <text class="sh-silk" x="60" y="40">Motor controller, rev A</text>
+      </svg>
+    </div>
+
+    <div class="sh-bench">
+      <div class="sh-panel">
+        <p class="sh-title">Scope</p>
+        <svg class="sh-scope" viewBox="0 0 280 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="sh-grid" d="M0 30H280M0 60H280M0 90H280M70 0V120M140 0V120M210 0V120" />
+          <path class="sh-wave" pathLength="1" d="M0 96H16L34 96L38 34H52L56 96H74L78 34H92L96 96H114L118 34H132L136 96H154L158 34H172L176 96H194L198 34H212L216 96H234L238 34H252L256 96H280" />
+        </svg>
+      </div>
+      <div class="sh-panel sh-flash">
+        <p class="sh-title">Firmware</p>
+        <div class="sh-meter"><i></i></div>
+      </div>
+      <div class="sh-panel sh-motor">
+        <p class="sh-title">Motor</p>
+        <svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle class="sh-stator" cx="30" cy="30" r="26" /><g class="sh-rotor"><path d="M30 30V10" /><circle cx="30" cy="30" r="8" /></g></svg>
+      </div>
+      <div class="sh-log">
+        <p class="l1"><span>Supply rail</span><b>pass</b></p>
+        <p class="l2"><span>Sensor bus</span><b class="bad">fault</b></p>
+        <p class="l3"><span>Sensor bus, retest</span><b>pass</b></p>
+        <p class="l4"><span>Motor at load</span><b>pass</b></p>
+      </div>
+    </div>
+  </div>
+</Scene>

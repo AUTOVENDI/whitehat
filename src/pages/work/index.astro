@@ -3,7 +3,7 @@
 // inputs on and the list keeps only the work that used every one of them.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import WorkRow from '../../components/WorkRow.astro';
+import WorkCard from '../../components/WorkCard.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { INPUTS } from '../../lib/site';
@@ -12,8 +12,9 @@ import { allWork, allLog, anyTested } from '../../lib/content';
 const work = await allWork();
 const tested = await anyTested();
 const clips = (await allLog()).slice(0, 2);
-const cases = work.filter((w) => w.data.kind === 'case-study');
-const bench = work.filter((w) => w.data.kind !== 'case-study');
+const order = ['skylock', 'harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot', 'bovine-sense'];
+const ordered = order.map((id) => work.find((w) => w.id === id)!);
+const wide = ['harp', 'auto-vendi', 'tree-planting-robot', 'bovine-sense'];
 ---
 <BaseLayout
   title="Engineering case studies"
@@ -42,17 +43,12 @@ const bench = work.filter((w) => w.data.kind !== 'case-study');
 
   <section class="band" data-theme="white" aria-labelledby="cases-title">
     <div class="wrap">
-      <h2 id="cases-title" class="h1 block-title">Case studies</h2>
-      <div class="rows">
-        {cases.map((w, i) => (
-          <div class="rows__item" data-inputs={w.data.inputs.join('')}><WorkRow work={w} headingLevel="h3" flip={i % 2 === 1} /></div>
-        ))}
-      </div>
-      <h2 class="h1 block-title block-title--gap">Prototypes, research and competition</h2>
-      <p class="lead block-lead">Work from the bench and the lab, labelled as what it is.</p>
-      <div class="rows">
-        {bench.map((w, i) => (
-          <div class="rows__item" data-inputs={w.data.inputs.join('')}><WorkRow work={w} headingLevel="h3" flip={i % 2 === 1} /></div>
+      <h2 id="cases-title" class="vh">The projects</h2>
+      <div class="wgrid">
+        {ordered.map((w) => (
+          <div class:list={['rows__item', { 'rows__item--full': w.id === 'skylock', 'rows__item--wide': wide.includes(w.id) }]} data-inputs={w.data.inputs.join('')}>
+            <WorkCard work={w} size={wide.includes(w.id) || w.id === 'skylock' ? 'wide' : 'third'} sizes={w.id === 'skylock' ? '(min-width: 1400px) 1312px, 100vw' : wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
+          </div>
         ))}
       </div>
       <p class="none" data-filter-none hidden>No published project uses every input you switched on yet. Growth results appear here once a client agrees to publish them.</p>
@@ -116,7 +112,7 @@ const bench = work.filter((w) => w.data.kind !== 'case-study');
 </script>
 
 <style>
-  .filter { display: grid; gap: var(--space-3); margin-top: var(--space-5); max-width: 620px; }
+  .filter { display: grid; gap: var(--space-3); margin-top: var(--space-3); width: 100%; max-width: 620px; }
   /* The filter keeps its place from the first paint and shows once the script
      makes it work, so nothing below it jumps. */
   .filter[data-pending] { visibility: hidden; }
@@ -141,19 +137,32 @@ const bench = work.filter((w) => w.data.kind !== 'case-study');
   }
   .fswitch::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--surface); clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px)); }
   .fswitch:hover::before { background: var(--surface-raised); }
+  /* Switched on: a lime fill holding black text, with its 2 px edge. */
+  .fswitch[aria-pressed='true'] { background: var(--action-edge); color: var(--on-lime); }
+  .fswitch[aria-pressed='true']::before { inset: 2px; background: var(--lime); }
+  .fswitch[aria-pressed='true'] .fswitch__pin { color: inherit; }
   .fswitch:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
   .fswitch__pad { position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: var(--radius-pad); background: var(--off); transition: background-color var(--state-time) var(--state-ease); }
-  .fswitch[aria-pressed='true'] .fswitch__pad { background: var(--live); }
+  .fswitch[aria-pressed='true'] .fswitch__pad { background: var(--on-lime); }
   .fswitch__pin { grid-area: pin; color: var(--ink-soft); }
   .fswitch__name { grid-area: name; font-weight: 600; font-size: 15px; }
   .fswitch__val { grid-area: val; font-weight: 700; padding-right: 10px; }
   .filter__out { font-family: var(--font-legend); font-size: 15px; }
 
-  .block-title { margin-bottom: var(--space-7); }
-  .block-title--gap { margin-top: var(--space-10); margin-bottom: var(--space-3); }
-  .block-lead { margin-bottom: var(--space-7); }
-  .rows { display: grid; gap: var(--space-9); }
+  .wgrid { display: grid; gap: var(--space-5); }
+  .rows__item { display: grid; min-width: 0; }
   .rows__item[hidden] { display: none; }
+  @media (min-width: 700px) {
+    .wgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rows__item { grid-column: span 3; }
+    .rows__item--full { grid-column: 1 / -1; }
+    .rows__item--full :global(.wcard__media) { aspect-ratio: 21 / 9; }
+  }
+  @media (min-width: 1100px) {
+    .rows__item { grid-column: span 2; }
+    .rows__item--wide { grid-column: span 3; }
+    .rows__item--full { grid-column: 1 / -1; }
+  }
   .none { font-size: 19px; max-width: 32em; padding-block: var(--space-6); }
 
   .loghead { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }

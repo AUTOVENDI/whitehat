@@ -1,32 +1,56 @@
 ---
-// Home: the approved section order and copy (brand book, Messaging):
-// hero, the idea, services, work, how we work, commitments, contact.
+// Home. The approved order (brand book, Messaging) with the owner's additions of
+// 6 November 2026: hero, proof, the idea, services running, the workbench, the
+// work, one system, how we work, commitments, tools, questions, contact.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroGate from '../components/HeroGate.astro';
 import TruthTable from '../components/TruthTable.astro';
-import WorkRow from '../components/WorkRow.astro';
-import Steps from '../components/Steps.astro';
+import ServiceShowcase from '../components/ServiceShowcase.astro';
+import Workbench from '../components/Workbench.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Photo from '../components/Photo.astro';
+import SpecPlate from '../components/SpecPlate.astro';
+import StackStory from '../components/StackStory.astro';
+import Process from '../components/Process.astro';
+import ToolsBoard from '../components/ToolsBoard.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 import ClosingBand from '../components/ClosingBand.astro';
-import { ACTIONS, INPUTS } from '../lib/site';
-import Clip from '../components/Clip.astro';
-import { allWork, allServices, allLog, anyTested, KIND_LABEL } from '../lib/content';
-import { commitments } from '../lib/facts';
-import { STEPS } from '../lib/steps';
+import { ACTIONS } from '../lib/site';
+import { allWork, specRows, anyTested } from '../lib/content';
+import { commitments, claim } from '../lib/facts';
+import { clipSrc } from '../lib/media';
 
 const work = await allWork();
-const services = await allServices();
-const cases = work.filter((w) => w.data.kind === 'case-study');
-const bench = work.filter((w) => w.data.kind !== 'case-study');
+const lead = work.find((w) => w.id === 'skylock')!;
+const order = ['harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot', 'bovine-sense'];
+const rest = order.map((id) => work.find((w) => w.id === id)!);
+const wide = ['harp', 'auto-vendi', 'tree-planting-robot', 'bovine-sense'];
 const promised = commitments();
-const byId = Object.fromEntries(work.map((w) => [w.id, w]));
 const tested = await anyTested();
-const log = await allLog();
-const filmed = ['skylock-tracking', 'autovendi-delivery'].map((id) => log.find((c) => c.id === id)!).filter(Boolean);
+
+// Questions answered from the confirmed claims, so they cannot drift.
+const questions = [
+  { q: 'Do you sign an NDA?', id: 'nda' },
+  { q: 'Who owns the work?', id: 'ip' },
+  { q: 'How soon will an engineer reply?', id: 'reply-time' },
+  { q: 'Who runs our project?', id: 'one-lead' },
+  { q: 'Do you hold ISO certification?', id: 'certifications' },
+  { q: 'Do you do security audits?', id: 'no-pen-testing' },
+  { q: 'Do you run volume manufacturing?', id: 'hardware-no-volume' },
+]
+  .map((q) => {
+    const c = claim(q.id);
+    return c ? { q: q.q, a: c.text, unconfirmed: c.unconfirmed } : null;
+  })
+  .filter((q) => q !== null);
+
+const icons = ['person', 'test-log', 'handover'] as const;
 ---
 <BaseLayout
   title="Hardware, software, AI and growth"
   fullTitle="WhiteHat Design Studio | Hardware, software, AI and growth"
-  description="Engineering design studio in Pakistan. Robots, embedded systems, software, AI and growth designed as one system, so nothing falls between suppliers."
+  description="Engineering design studio in Pakistan. Robots, embedded systems, apps, AI automations and growth designed as one system, so nothing falls between suppliers."
   og="home"
   ogAlt="For when it all has to work. The WhiteHat Design Studio logo and the white hat on black."
 >
@@ -51,11 +75,22 @@ const filmed = ['skylock-tracking', 'autovendi-delivery'].map((id) => log.find((
     import '../scripts/hero-lens';
   </script>
 
+  <section class="proof" data-theme="white" aria-label="The record">
+    <div class="wrap">
+    <ul class="proof__row" role="list">
+      <li><b>{work.length}</b><span>real systems on this site, with what each one does</span></li>
+      <li><b>22</b><span>teams at the National Engineering Robotics Contest, where we took the Best Engineering Design Award</span></li>
+      <li><b>2</b><span>conference papers at ICRAI 2024, on soft robotics and grasp classification</span></li>
+      <li><b>2</b><span>calendar days for an engineer to reply to your brief</span></li>
+    </ul>
+    </div>
+  </section>
+
   <section class="band" data-theme="white" id="about" aria-labelledby="idea-title">
     <div class="wrap idea">
       <div class="stack">
-        <h2 id="idea-title" class="h1">Every input has to be true.</h2>
-        <p class="lead">An AND gate switches on only when all its inputs are on. Products are the same. Switch them and see.</p>
+        <h2 id="idea-title" class="display-l">Every input has to be true.</h2>
+        <p class="lead">An AND gate switches on only when all its inputs are on. Products are the same. Switch them in the hero and see.</p>
         <p class="measure soft">WhiteHat Design Studio is one engineering studio for hardware, software, AI and digital marketing, based in Pakistan. Most products fail in the gaps between suppliers. We close those gaps.</p>
       </div>
       <div class="idea__table">
@@ -65,97 +100,122 @@ const filmed = ['skylock-tracking', 'autovendi-delivery'].map((id) => log.find((
     </div>
   </section>
 
-  <section class="band" data-theme="black" id="services" aria-labelledby="services-title">
+  <section class="band band--sunk" data-theme="white" id="services" aria-labelledby="services-title">
     <div class="wrap">
-      <h2 id="services-title" class="h1">One studio, four inputs.</h2>
-      <ul class="inputs" role="list">
-        {services.map((s) => {
-          const input = INPUTS.find((i) => i.key === s.data.letter)!;
-          const evidence = s.data.evidence.map((id) => byId[id]).filter(Boolean);
-          return (
-            <li class="inputs__row">
-              <p class="inputs__pin" aria-hidden="true">{s.data.letter}</p>
-              <div class="inputs__name">
-                <h3 class="h2"><a href={input.href}><span class="vh">{s.data.letter} </span>{s.data.name}</a></h3>
-                <p class="lead">{s.data.line}</p>
-              </div>
-              <div class="inputs__more">
-                <p class="small soft">{s.data.includes}</p>
-                <p class="legend">Without it: {s.data.without}</p>
-                <p class="legend inputs__evidence">
-                  {evidence.length ? (
-                    <>Evidence: {evidence.map((w, i) => (i < evidence.length - 1 ? <><span class="inputs__ev"><a href={`/work/${w.id}/`}>{w.data.name}</a>,</span>{' '}</> : <a href={`/work/${w.id}/`}>{w.data.name}</a>))}</>
-                  ) : (
-                    <>Evidence: none published yet.</>
-                  )}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      <div class="section-head section-head--split">
+        <h2 id="services-title" class="display-l">One studio, four inputs.</h2>
+        <p class="lead">Six practices across hardware, software, AI and growth. Pick one and watch what it will look like.</p>
+      </div>
+      <ServiceShowcase />
+    </div>
+  </section>
+
+  <section class="band" data-theme="black" id="workbench" aria-labelledby="wb-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="wb-title" class="display-l">One repository, from circuit board to customer.</h2>
+        <p class="lead">Open a file and run it. The motor and the tracker are real simulations in your browser, and they fail when the numbers are wrong.</p>
+      </div>
+      <Workbench />
+      <p class="legend soft wb-note">The code is written for this page. The app, the automation and the report use sample data.</p>
     </div>
   </section>
 
   <section class="band" data-theme="white" id="portfolio" aria-labelledby="work-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="work-title" class="h1">Running, not rendered.</h2>
-        <p class="lead">{tested ? 'Real systems, with what they do and how they were tested.' : 'Real systems, with what they do, and clips of them running.'}</p>
+      <div class="section-head section-head--split">
+        <h2 id="work-title" class="display-l">Running, not rendered.</h2>
+        <p class="lead">{tested ? 'Real systems, with what they do and how they were tested.' : 'Real systems, with what they do. Point at one to see it in colour, and running where we have the clip.'}</p>
       </div>
-      <div class="cases">
-        {cases.map((w, i) => <WorkRow work={w} flip={i % 2 === 1} />)}
-      </div>
-      <div class="filmed">
-        <h3 class="h3">On film, from the log</h3>
-        <div class="filmed__clips">
-          {filmed.map((c) => <Clip id={c.id} title={c.data.title} shows={c.data.shows} duration={c.data.duration} />)}
+
+      <article class="lead-work" data-theme="black" data-tone-group data-clip-host={clipSrc('skylock-tracking')} aria-labelledby="lead-title">
+        <div class="lead-work__media">
+          <Photo id={lead.data.photos[0].id} alt={lead.data.photos[0].alt} sizes="(min-width: 1100px) 800px, 100vw" cut="none" />
         </div>
-      </div>
-      <div class="bench">
-        <h3 class="h3">More from the bench</h3>
-        <ul class="bench__list" role="list">
-          {bench.map((w) => (
-            <li class="bench__item">
-              <a href={`/work/${w.id}/`} class="bench__link">{w.data.name}</a>
-              <span class="legend soft">{KIND_LABEL[w.data.kind]}</span>
-              <span class="small">{w.data.summary}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="cluster">
-          <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
-          <a class="bench__log" href="/log/">Watch the test clips in the log</a>
+        <div class="lead-work__body">
+          <p class="legend soft">Our main project</p>
+          <h3 id="lead-title" class="h1">{lead.data.title}</h3>
+          <p>{lead.data.summary}</p>
+          <SpecPlate rows={specRows(lead).filter((r) => ['Sector', 'Inputs', 'Built with'].includes(r.label))} />
+          <p><a class="lead-work__link" href={`/work/${lead.id}/`}>{ACTIONS.caseStudy}<span class="vh">: {lead.data.name}</span></a></p>
         </div>
+      </article>
+
+      <div class="wgrid">
+        {rest.map((w) => (
+          <WorkCard work={w} size={wide.includes(w.id) ? 'wide' : 'third'} sizes={wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
+        ))}
+      </div>
+      <div class="cluster wgrid__more">
+        <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+        <a class="more" href="/log/">Watch the test clips in the log</a>
       </div>
     </div>
   </section>
 
-  <section class="band" data-theme="black" id="how" aria-labelledby="how-title">
-    <div class="wrap stack">
-      <h2 id="how-title" class="display-l">Built to leave the lab.</h2>
-      <p class="lead">Prototypes are easy. Deployments are the job.</p>
-      <div class="how__steps">
-        <Steps steps={STEPS.map((s) => ({ title: s.title, text: s.short }))} />
+  <section class="band band--sunk" data-theme="white" id="system" aria-labelledby="system-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="system-title" class="display-l">From circuit board to customer.</h2>
+        <p class="lead">Seven layers, one team. Each one has been the reason a product failed. Here, each one answers to the same lead.</p>
       </div>
-      <p><a class="how__link" href="/how-we-work/">How we work, step by step</a></p>
+      <StackStory />
+    </div>
+  </section>
+
+  <section class="band" data-theme="black" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="how-title" class="display-l">Built to leave the lab.</h2>
+        <p class="lead">Prototypes are easy. Deployments are the job.</p>
+      </div>
+      <Process />
+      <p class="how__more"><a class="more" href="/how-we-work/">How we work, step by step</a></p>
     </div>
   </section>
 
   {promised.length > 0 && (
     <section class="band" data-theme="white" id="commitments" aria-labelledby="commit-title">
       <div class="wrap">
-        <h2 id="commit-title" class="h1">What you get in writing.</h2>
+        <div class="section-head section-head--split">
+          <h2 id="commit-title" class="display-l">What you get in writing.</h2>
+          <p class="lead">Three commitments, because the name has to mean something.</p>
+        </div>
         <ul class="commit" role="list">
-          {promised.map((c) => (
+          {promised.map((c, i) => (
             <li class:list={['commit__item', { 'to-confirm': c.unconfirmed }]}>
-              {c.unconfirmed && <span class="to-confirm-tag">To confirm</span>}
-              <h3 class="h3">{c.title}</h3>
-              <p>{c.text}</p>
+              <div class="inv commit__in">
+                {c.unconfirmed && <span class="to-confirm-tag">To confirm</span>}
+                <Icon name={icons[i % icons.length]} size={32} />
+                <h3 class="h3">{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
             </li>
           ))}
         </ul>
-        <p class="commit__more"><a href="/handover-checklist/">What to ask any supplier for at handover</a></p>
+        <p class="commit__more"><a class="more" href="/handover-checklist/">What to ask any supplier for at handover</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="band band--sunk" data-theme="white" id="tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="tools-title" class="display-l">What we build with.</h2>
+        <p class="lead">Every tool here was used on a project on this site. Each one links to where.</p>
+      </div>
+      <ToolsBoard />
+    </div>
+  </section>
+
+  {questions.length > 0 && (
+    <section class="band" data-theme="white" id="questions" aria-labelledby="faq-title">
+      <div class="wrap faqwrap">
+        <div class="stack">
+          <h2 id="faq-title" class="display-l">Questions buyers ask.</h2>
+          <p class="lead">Straight answers, in the words we would sign.</p>
+        </div>
+        <Faq items={questions} />
       </div>
     </section>
   )}
@@ -166,76 +226,64 @@ const filmed = ['skylock-tracking', 'autovendi-delivery'].map((id) => log.find((
 </BaseLayout>
 
 <style>
+  .proof { border-bottom: 1px solid var(--line); }
+  .proof__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding-block: var(--space-6); }
+  .proof__row li { display: grid; gap: var(--space-1); align-content: start; }
+  .proof__row b { font-family: var(--font-display); font-weight: 650; font-size: clamp(38px, 2vw + 30px, 60px); line-height: 1; letter-spacing: -0.03em; }
+  .proof__row span { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+  @media (min-width: 900px) { .proof__row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); } }
+
   .idea { display: grid; gap: var(--space-7); }
   .idea .stack { --stack: var(--space-5); }
-  @media (min-width: 1024px) {
-    .idea { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); align-items: start; }
-  }
-
-  /* Four equal inputs */
-  .inputs { margin: var(--space-7) 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .inputs__row {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: var(--space-3) var(--space-4);
-    padding-block: var(--space-6);
-    border-bottom: 1px solid var(--line);
-  }
-  .inputs__pin { margin-top: 2px; font-family: var(--font-legend); font-weight: 700; font-size: 24px; line-height: 1.3; }
-  .inputs__name { display: grid; gap: var(--space-2); }
-  .inputs__name h3 { margin: 0; }
-  .inputs__name a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-  .inputs__more { grid-column: 2; display: grid; gap: var(--space-3); align-content: start; }
-  .inputs__evidence a { display: inline-block; padding-block: 15px; }
-  .inputs__ev { white-space: nowrap; }
-  @media (min-width: 1024px) {
-    .inputs__row { grid-template-columns: 40px minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-6); }
-    .inputs__more { grid-column: 3; padding-top: 6px; }
-  }
-
-  .section-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-8); }
-  .cases { display: grid; gap: var(--space-9); }
-
   .idea__check a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; margin-top: var(--space-3); }
-  .filmed { display: grid; gap: var(--space-5); margin-top: var(--space-9); }
-  .filmed .h3 { margin: 0; }
-  .filmed__clips { display: grid; gap: var(--space-6); }
-  @media (min-width: 768px) { .filmed__clips { grid-template-columns: repeat(2, minmax(0, 340px)); gap: var(--space-6); } }
-  .bench { display: grid; gap: var(--space-5); margin-top: var(--space-9); padding-top: var(--space-7); border-top: 1px solid var(--line); }
-  .bench__list { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .bench__item {
-    display: grid;
-    gap: var(--space-1) var(--space-5);
-    padding-block: var(--space-4);
-    border-bottom: 1px solid var(--line);
+  @media (min-width: 1100px) {
+    .idea { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-8); align-items: start; }
   }
-  .bench__link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 20px;
-  }
-  @media (min-width: 900px) {
-    .bench__item { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 7fr); align-items: center; }
-  }
-  .bench__log { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 
-  .how__steps { margin-top: var(--space-8); }
-  .how__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; margin-top: var(--space-5); }
+  .wb-note { margin-top: var(--space-3); }
 
-  .commit {
+  .lead-work {
+    --cut: var(--chamfer-l);
     display: grid;
-    gap: var(--space-6);
-    margin: var(--space-7) 0 0;
-    padding: 0;
+    margin-bottom: var(--space-5);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
   }
-  .commit__item { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--ink); }
-  .commit__item .h3 { margin: 0; }
-  @media (min-width: 900px) {
-    .commit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lead-work__media { position: relative; min-width: 0; overflow: hidden; background: var(--grey-900); }
+  .lead-work__media { min-height: clamp(240px, 54vw, 620px); }
+  .lead-work__media :global(.photo) { position: absolute; inset: 0; display: block; max-width: none; }
+  .lead-work__media :global(.photo__frame), .lead-work__media :global(picture) { display: block; height: 100%; }
+  .lead-work__media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
+  .lead-work__media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms var(--state-ease); }
+  .lead-work__media :global(video.is-on) { opacity: 1; }
+  .lead-work__body { display: grid; gap: var(--space-4); align-content: center; padding: var(--space-6) var(--space-5); }
+  .lead-work__body .h1 { margin: 0; }
+  .lead-work__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  @media (min-width: 1100px) {
+    .lead-work { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .lead-work__media { min-height: 0; }
+    .lead-work__body { padding: var(--space-7) var(--space-6); }
   }
-  .commit__more { margin-top: var(--space-6); }
-  .commit__more a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+  .wgrid { display: grid; gap: var(--space-5); }
+  @media (min-width: 700px) {
+    .wgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .wgrid > :global(.wcard--wide) { grid-column: span 3; }
+    .wgrid > :global(.wcard--third) { grid-column: span 3; }
+  }
+  @media (min-width: 1100px) {
+    .wgrid > :global(.wcard--third) { grid-column: span 2; }
+  }
+  .wgrid__more { margin-top: var(--space-6); gap: var(--space-5); }
+  .more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .how__more { margin-top: var(--space-5); }
+
+  .commit { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .commit__item { --cut: var(--chamfer-m); display: grid; padding: 1px; background: var(--line-strong); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
+  .commit__in { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); background: var(--surface); clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px)); }
+  .commit__in .h3 { margin: 0; }
+  @media (min-width: 900px) { .commit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
+  .commit__more { margin-top: var(--space-4); }
+
+  .faqwrap { display: grid; gap: var(--space-6); }
+  @media (min-width: 1100px) { .faqwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
 </style>

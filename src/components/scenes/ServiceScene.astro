@@ -1,0 +1,23 @@
+---
+// The right scene for a service.
+import AppsScene from './AppsScene.astro';
+import AutomationsScene from './AutomationsScene.astro';
+import HardwareScene from './HardwareScene.astro';
+import SoftwareScene from './SoftwareScene.astro';
+import AiScene from './AiScene.astro';
+import GrowthScene from './GrowthScene.astro';
+
+interface Props {
+  kind: 'hardware' | 'software' | 'apps' | 'ai' | 'automations' | 'growth';
+}
+const scenes = {
+  hardware: HardwareScene,
+  software: SoftwareScene,
+  apps: AppsScene,
+  ai: AiScene,
+  automations: AutomationsScene,
+  growth: GrowthScene,
+};
+const Chosen = scenes[Astro.props.kind];
+---
+<Chosen />

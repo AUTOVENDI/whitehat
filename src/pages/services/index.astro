@@ -1,10 +1,12 @@
 ---
 // Services index: the pinout. Four inputs join the hat, one output leaves it
-// (brand book, Graphic language, Pinout).
+// (brand book, Graphic language, Pinout), and six practices sit behind them.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroGate from '../../components/HeroGate.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
-import { ACTIONS, INPUTS } from '../../lib/site';
+import MiniDemo from '../../components/MiniDemo.astro';
+import ServiceShowcase from '../../components/ServiceShowcase.astro';
+import { ACTIONS } from '../../lib/site';
 import { allServices, allWork } from '../../lib/content';
 import { serviceLd } from '../../lib/seo';
 
@@ -17,14 +19,14 @@ const gaps = [
   { pair: 'A and B', fails: 'The app does not talk to the machine.', joined: "Auto Vendi: the phone app opens the robot's compartment.", work: 'auto-vendi' },
   { pair: 'A and C', fails: 'The model does not fit the board it has to run on.', joined: "HARP: the language model runs on the robot's own Raspberry Pi 5.", work: 'harp' },
   { pair: 'B and C', fails: "The model's answer never reaches the person who needs it.", joined: 'SceneScribe: a spoken question and an image become a spoken answer.', work: 'scenescribe' },
-  { pair: 'A, B and C', fails: 'Each part passes its own test and the product still fails.', joined: 'Auto Vendi: app, robot and detection in one prototype.', work: 'auto-vendi' },
+  { pair: 'A, B and C', fails: 'Each part passes its own test and the product still fails.', joined: 'SKYLOCK: the gimbal, the console and the detector work as one loop.', work: 'skylock' },
   { pair: 'D and the rest', fails: 'It works, and nobody knows it exists.', joined: 'No published example yet. Growth results appear here once a client agrees.', work: null },
 ];
 const site = Astro.site!;
 ---
 <BaseLayout
   title="Engineering design services"
-  description="Hardware, software, AI and growth from one studio: what each practice covers, how the four connect, and where products fail between them."
+  description="Hardware, software, mobile and web apps, AI and AI automations and growth from one studio: what each practice covers and where products fail between them."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }]}
   jsonLd={services.map((s) => serviceLd(site, { name: `${s.data.name}: ${s.data.line.replace(/\.$/, '')}`, description: s.data.includes, path: `/services/${s.id}/`, serviceType: s.data.name }))}
 >
@@ -32,11 +34,11 @@ const site = Astro.site!;
     labelledby="services-title"
     size="xl"
     title={['One studio,', 'four inputs.']}
-    lead="Hardware, software, AI and growth, designed as one system. Each is a practice of its own, and each is wired to the other three."
+    lead="Hardware, software, AI and growth, designed as one system. Six practices behind four inputs, each wired to the rest."
     switchable={[]}
     links
     output="Y, the result: a product working in the market."
-    help="The pinout. Four inputs join the hat and one output leaves it. Choose an input to see what it covers."
+    help="The pinout. Four inputs join the hat and one output leaves it."
   >
     <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
     <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
@@ -44,37 +46,41 @@ const site = Astro.site!;
 
   <section class="band" data-theme="white" aria-labelledby="inputs-title">
     <div class="wrap">
-      <h2 id="inputs-title" class="vh">The four inputs</h2>
+      <h2 id="inputs-title" class="display-l sec-title">Six practices.</h2>
       <ul class="svc" role="list">
-        {services.map((s) => {
-          const input = INPUTS.find((i) => i.key === s.data.letter)!;
-          const evidence = s.data.evidence.map((id) => byId[id]).filter(Boolean);
-          return (
-            <li class="svc__item">
-              <p class="svc__pin legend">Input {s.data.letter}</p>
-              <h3 class="h2 svc__name"><a href={input.href}>{s.data.name}</a></h3>
-              <p class="lead">{s.data.line}</p>
-              <p class="small soft">{s.data.includes}</p>
-              <dl class="pairs svc__pairs">
-                <dt>For</dt>
-                <dd>{s.data.audiences.map((a) => a.who).join('; ')}</dd>
-                <dt>Without it</dt>
-                <dd>{s.data.without}</dd>
-                <dt>Evidence</dt>
-                <dd>{evidence.length ? evidence.map((w) => w.data.name).join(', ') : 'None published yet'}</dd>
-              </dl>
-            </li>
-          );
-        })}
+        {services.map((s) => (
+          <li class="svc__item" data-live-hover>
+            <a class="svc__card" href={`/services/${s.id}/`}>
+              <div class="svc__demo" data-theme="black">
+                <MiniDemo kind={s.data.demo} />
+              </div>
+              <div class="svc__body">
+                <p class="legend soft">Input {s.data.letter}</p>
+                <h3 class="h3">{s.data.name}</h3>
+                <p class="small soft">{s.data.line}</p>
+              </div>
+            </a>
+          </li>
+        ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="band band--sunk" data-theme="white" aria-labelledby="see-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="see-title" class="display-l">See each one running.</h2>
+        <p class="lead">Pick a practice and watch one job from start to finish.</p>
+      </div>
+      <ServiceShowcase />
     </div>
   </section>
 
   <section class="band" data-theme="black" aria-labelledby="gaps-title">
     <div class="wrap">
-      <div class="gaps__head">
-        <h2 id="gaps-title" class="h1">Where products fail.</h2>
-        <p class="lead">Between the inputs. Each supplier can do good work and the product can still fail in the gap, while each points at the next. These are the gaps, and where our own work joined each pair.</p>
+      <div class="section-head section-head--split">
+        <h2 id="gaps-title" class="display-l">Where products fail.</h2>
+        <p class="lead">Between the inputs. Each supplier can do good work and the product can still fail in the gap, while each points at the next.</p>
       </div>
       <div class="gaps__table-wrap">
         <table class="gaps">
@@ -86,7 +92,7 @@ const site = Astro.site!;
               <tr>
                 <th scope="row">{g.pair}</th>
                 <td>{g.fails}</td>
-                <td>{g.work ? <a href={`/work/${g.work}/`}>{g.joined}</a> : g.joined}</td>
+                <td>{g.work && byId[g.work] ? <a href={`/work/${g.work}/`}>{g.joined}</a> : g.joined}</td>
               </tr>
             ))}
           </tbody>
@@ -98,18 +104,34 @@ const site = Astro.site!;
   <ClosingBand />
 </BaseLayout>
 
-<style>
-  .svc { display: grid; gap: var(--space-8) var(--space-6); margin: 0; padding: 0; }
-  @media (min-width: 900px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .svc__item { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--ink); }
-  .svc__pin { color: var(--ink-soft); }
-  .svc__name { margin: 0; }
-  .svc__name a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-  .svc__pairs { margin-top: var(--space-3); }
+<script>
+  // The drawing on a card runs while it is pointed at or focused.
+  for (const item of document.querySelectorAll<HTMLElement>('[data-live-hover]')) {
+    const on = () => item.classList.add('is-live');
+    const off = () => item.classList.remove('is-live');
+    item.addEventListener('pointerenter', on);
+    item.addEventListener('pointerleave', off);
+    item.addEventListener('focusin', on);
+    item.addEventListener('focusout', off);
+  }
+</script>
 
-  .gaps__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+<style>
+  .sec-title { margin-bottom: var(--space-7); }
+  .svc { display: grid; gap: var(--space-5); margin: 0; padding: 0; }
+  @media (min-width: 700px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .svc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .svc__item { --cut: var(--chamfer-m); display: grid; padding: 1px; background: var(--line); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); transition: background-color var(--state-time) var(--state-ease); }
+  .svc__item:hover, .svc__item:focus-within { background: var(--ink); }
+  .svc__card { display: grid; grid-template-rows: auto 1fr; color: inherit; text-decoration: none; }
+  .svc__card:focus-visible { outline-offset: -4px; }
+  .svc__demo { padding: var(--space-5); clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px)); }
+  .svc__body { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4) var(--space-5) var(--space-5); background: var(--surface); }
+  .svc__body .h3 { margin: 0; }
+  .svc__item:hover .h3, .svc__item:focus-within .h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+
   .gaps__table-wrap { overflow-x: auto; }
-  .gaps { width: 100%; font-size: 15px; line-height: 1.5; }
+  .gaps { width: 100%; font-size: 16px; line-height: 1.5; }
   .gaps th, .gaps td { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   .gaps thead th { font-family: var(--font-legend); font-size: 13px; font-weight: 400; color: var(--ink-soft); border-bottom-color: var(--line-strong); }
   .gaps tbody th { font-family: var(--font-legend); font-size: 13px; font-weight: 700; white-space: nowrap; }

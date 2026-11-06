@@ -1,0 +1,74 @@
+---
+// A project on the work grid. The photograph rests in black and white, takes its
+// colour on hover or focus, and where the project has a clip in the log the clip
+// plays over it, muted, while the pointer stays. A project with no photograph
+// shows its system diagram on a plate.
+import Photo from './Photo.astro';
+import Board from './Board.astro';
+import InputTag from './InputTag.astro';
+import { KIND_LABEL, type Work } from '../lib/content';
+import { clipSrc } from '../lib/media';
+
+interface Props {
+  work: Work;
+  /** The layout's slot on the grid. */
+  size?: 'wide' | 'third';
+  sizes?: string;
+}
+const { work, size = 'third', sizes = '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw' } = Astro.props;
+const d = work.data;
+const lead = d.photos[0];
+const clip = d.clips[0];
+const label = d.kind === 'competition' ? KIND_LABEL[d.kind] : `${KIND_LABEL[d.kind]}, ${d.sector.toLowerCase()}`;
+---
+<a class:list={['wcard', `wcard--${size}`, `wcard--${work.id}`]} href={`/work/${work.id}/`} id={d.anchors[0]} data-tone-group data-clip={clip ? clipSrc(clip) : undefined} data-inputs={d.inputs.join('')}>
+  <div class="wcard__media">
+    {lead ? (
+      <Photo id={lead.id} alt={lead.alt} sizes={sizes} cut="none" />
+    ) : (
+      d.diagram && <div class="wcard__board"><Board id={d.diagram} /></div>
+    )}
+  </div>
+  <div class="wcard__body">
+    <p class="legend soft">{label}</p>
+    <h3 class="wcard__name">{d.name}</h3>
+    <p class="small wcard__does">{d.does}</p>
+    <InputTag inputs={d.inputs} />
+  </div>
+</a>
+
+<style>
+  .wcard {
+    --cut: var(--chamfer-m);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--line);
+    padding: 1px;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+    transition: background-color var(--state-time) var(--state-ease);
+  }
+  .wcard:hover { background: var(--ink); }
+  .wcard:focus-visible { outline: none; background: var(--ink); }
+  .wcard__media { position: relative; overflow: hidden; background: var(--grey-900); aspect-ratio: 16 / 10; clip-path: polygon(calc(var(--cut) - 0.5px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.5px)); }
+  .wcard__media :global(.photo), .wcard__media :global(.photo__frame), .wcard__media :global(picture) { display: block; height: 100%; max-width: none; }
+  .wcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .wcard__media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms var(--state-ease); }
+  .wcard__media :global(video.is-on) { opacity: 1; }
+  .wcard__board { height: 100%; padding: var(--space-4); background: var(--surface-sunken); display: grid; place-items: center; }
+  .wcard__board :global(figcaption) { display: none; }
+  .wcard__board :global(.board__svg) { max-height: 100%; }
+  /* Each crop keeps the machine in frame. */
+  .wcard--reflex .wcard__media :global(img) { object-position: 50% 85%; }
+  .wcard--auto-vendi .wcard__media :global(img) { object-position: 50% 55%; }
+  .wcard--bovine-sense .wcard__media :global(img) { object-position: 50% 62%; }
+  .wcard__body { flex: 1; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); background: var(--surface); }
+  .wcard__name { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: 22px; line-height: 1.15; letter-spacing: -0.012em; }
+  .wcard--wide .wcard__name { font-size: clamp(24px, 1.4vw + 16px, 34px); }
+  .wcard__does { color: var(--ink-soft); }
+  .wcard:hover .wcard__name, .wcard:focus-visible .wcard__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+</style>

@@ -1,10 +1,11 @@
 ---
-// A project page. Real facts only, a spec plate (sector, inputs, built with,
-// does, result), a true system diagram, the clips from the log, and what was
+// A project page. Real facts only: the machine large at the top, a spec plate
+// (sector, inputs, built with, does, result), a true system diagram that stays
+// beside the steps as they scroll past, the clips from the log, and what was
 // tested and how once known (brief section 6).
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SpecPlate from '../../components/SpecPlate.astro';
 import InputTag from '../../components/InputTag.astro';
 import Photo from '../../components/Photo.astro';
@@ -12,7 +13,7 @@ import Board from '../../components/Board.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { ACTIONS } from '../../lib/site';
-import { allWork, allLog, specRows, workFacts, type Work } from '../../lib/content';
+import { allWork, allLog, specRows, workFacts, KIND_LABEL, type Work } from '../../lib/content';
 import { caseStudyLd } from '../../lib/seo';
 import { photo } from '../../lib/media';
 
@@ -34,6 +35,7 @@ const [lead, ...more] = d.photos;
 const path = `/work/${work.id}/`;
 const site = Astro.site!;
 const leadImage = lead ? photo(lead.id).src : undefined;
+const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
 ---
 <BaseLayout
   title={d.seo.title}
@@ -41,67 +43,79 @@ const leadImage = lead ? photo(lead.id).src : undefined;
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: d.name, path }]}
   jsonLd={[caseStudyLd(site, { name: d.title, description: d.summary, path, keywords: d.builtWith, image: leadImage })]}
 >
-  <PageHero
-    title={d.title}
-    lead={d.summary}
-    crumbs={[{ name: 'Work', path: '/work/' }, { name: d.name, path }]}
-  >
-    <p class="itagline"><InputTag inputs={d.inputs} /></p>
-  </PageHero>
-
-  <section class="band" data-theme="white" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="intro">
-        <div class="intro__media">
-          {lead ? (
-            <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 560px, 100vw" priority drift={!lead.screen} />
-          ) : d.diagram ? (
-            <Board id={d.diagram} />
-          ) : null}
-        </div>
-        <div class="intro__facts">
-          <SpecPlate rows={specRows(work)} />
-          <div class="prose story">
-            <Content />
-          </div>
-        </div>
+  <section class="chero" aria-labelledby="page-title">
+    <div class="wrap chero__grid">
+      <div class="chero__copy">
+        <Breadcrumbs crumbs={crumbs} />
+        <p class="legend soft">{KIND_LABEL[d.kind]}, {d.sector.toLowerCase()}</p>
+        <h1 id="page-title" class="display-xl">{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+        <p class="itagline"><InputTag inputs={d.inputs} /></p>
       </div>
-      <div class="how">
+    </div>
+    <div class="wrap">
+      <div class="chero__media">
+        {lead ? (
+          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1400px) 1312px, 100vw" priority drift={!lead.screen} class="photo--full" />
+        ) : d.diagram ? (
+          <Board id={d.diagram} class="board--lead" />
+        ) : null}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" aria-labelledby="story-title">
+    <div class="wrap story">
+      <div class="story__text">
+        <h2 id="story-title" class="h1">What it is</h2>
+        <div class="prose"><Content /></div>
+      </div>
+      <aside class="story__spec">
+        <SpecPlate rows={specRows(work)} />
+      </aside>
+    </div>
+  </section>
+
+  {d.how.length > 0 && (
+    <section class="band" data-theme="black" aria-labelledby="how-title">
+      <div class="wrap how">
         <div class="how__text">
-          <h2 id="how-title" class="h1">How it works</h2>
+          <h2 id="how-title" class="display-l">How it works.</h2>
           <ol class="how__steps" role="list">
             {d.how.map((h, i) => (
               <li>
-                <span class="legend soft">{String(i + 1).padStart(2, '0')}</span>
-                <h3 class="h3">{h.title}</h3>
-                <p>{h.text}</p>
+                <span class="how__no" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 class="h3">{h.title}</h3>
+                  <p>{h.text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
         {d.diagram && lead && (
-          <div class="how__board">
+          <div class="how__board" data-theme="white">
             <Board id={d.diagram} />
           </div>
         )}
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   {more.length > 0 && (
     <section class="band band--tight" data-theme="white" aria-label="More photographs">
       <div class:list={['wrap', 'gallery', { 'gallery--one': more.length === 1 }]}>
-        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" crop={photo(p.id).height > photo(p.id).width ? '45' : undefined} sizes={more.length === 1 ? (photo(p.id).height > photo(p.id).width ? '(min-width: 600px) 480px, 100vw' : '(min-width: 1024px) 760px, 100vw') : '(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw'} />)}
+        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" crop={photo(p.id).height > photo(p.id).width ? '45' : undefined} sizes={more.length === 1 ? (photo(p.id).height > photo(p.id).width ? '(min-width: 600px) 480px, 100vw' : '(min-width: 1100px) 760px, 100vw') : '(min-width: 1100px) 400px, (min-width: 600px) 50vw, 100vw'} />)}
       </div>
     </section>
   )}
 
   {clips.length > 0 && (
-    <section class="band" data-theme="black" aria-labelledby="film-title">
+    <section class="band band--sunk" data-theme="white" aria-labelledby="film-title">
       <div class="wrap">
-        <div class="filmhead">
-          <h2 id="film-title" class="h1">On film</h2>
-          <p class="lead">Clips from the log. They have no sound; each one says what happens.</p>
+        <div class="section-head section-head--split">
+          <h2 id="film-title" class="display-l">On film.</h2>
+          <p class="lead">Clips from the log. They have no sound, and each one says what happens.</p>
         </div>
         <div class="film">
           {clips.map((c) => <Clip id={c.id} title={c.data.title} shows={c.data.shows} duration={c.data.duration} />)}
@@ -140,7 +154,9 @@ const leadImage = lead ? photo(lead.id).src : undefined;
             </ul>
           </>
         )}
-        <h3 class="h3 facts__sub">Sources</h3>
+      </div>
+      <div>
+        <h2 class="h2">Sources</h2>
         <ul class="facts__list legend">
           {d.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}
         </ul>
@@ -152,7 +168,7 @@ const leadImage = lead ? photo(lead.id).src : undefined;
     <div class="wrap next__inner">
       <a class="next__link" href={`/work/${next.id}/`}>
         <span class="legend soft">Next</span>
-        <span class="h3">{next.data.title}</span>
+        <span class="display-l">{next.data.name}</span>
       </a>
       <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
     </div>
@@ -162,44 +178,63 @@ const leadImage = lead ? photo(lead.id).src : undefined;
 </BaseLayout>
 
 <style>
-  .itagline { margin-top: var(--space-2); }
+  .chero { padding-block: clamp(24px, 3vw + 12px, 56px) var(--space-7); }
+  .chero__copy { display: grid; gap: var(--space-4); justify-items: start; max-width: 1040px; }
+  .chero__copy h1 { margin: 0; }
+  .chero__copy .lead { max-width: 34em; }
+  .chero__media { margin-top: var(--space-6); }
+  .chero__media :global(.photo--full) { max-width: none; }
+  .chero__media :global(.board--lead) { padding: var(--space-6); background: var(--surface-raised); }
+  .chero__media :global(.board--lead .board__svg) { max-width: 760px; margin-inline: auto; }
+  .itagline { margin-top: var(--space-1); }
 
-  .intro { display: grid; gap: var(--space-7); align-items: start; margin-bottom: var(--space-9); }
-  @media (min-width: 1024px) { .intro { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-6); } }
-  .intro__facts { display: grid; gap: var(--space-6); align-content: start; }
+  .story { display: grid; gap: var(--space-7); align-items: start; }
+  .story__text { display: grid; gap: var(--space-5); min-width: 0; }
+  .story__text .h1 { margin: 0; }
+  @media (min-width: 1100px) {
+    .story { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); }
+    .story__spec { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+  }
+
   .how { display: grid; gap: var(--space-8); align-items: start; }
-  @media (min-width: 1024px) { .how { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-6); } }
-  .how__steps { display: grid; gap: var(--space-5); margin: var(--space-6) 0 0; padding: 0; }
-  .how__steps li { display: grid; gap: var(--space-1); padding-top: var(--space-4); border-top: 1px solid var(--line); }
-  .how__steps .h3 { margin: 0; }
+  .how__text .display-l { margin: 0; }
+  .how__steps { display: grid; gap: var(--space-5); margin: var(--space-7) 0 0; padding: 0; }
+  .how__steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .how__no { display: grid; place-items: center; width: 36px; height: 36px; background: var(--ink); color: var(--surface); font-family: var(--font-legend); font-weight: 700; }
+  .how__steps .h3 { margin: 0 0 var(--space-2); }
   .how__steps p { max-width: 34em; }
+  .how__board { padding: var(--space-5); clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l)); }
+  @media (min-width: 1100px) {
+    .how { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-8); }
+    .how__board { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+  }
 
   .gallery { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   /* One extra photograph gets room, not a third of the row. */
   @media (min-width: 600px) { .gallery--one { grid-template-columns: minmax(0, 760px); } }
   .gallery--one :global(.photo--crop45) { max-width: 480px; }
 
-  .filmhead { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
   .film { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .film { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .film { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .film { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  .facts { display: grid; gap: var(--space-8); }
-  @media (min-width: 1024px) { .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); } }
+  .facts { display: grid; gap: var(--space-7) var(--space-8); }
+  @media (min-width: 1100px) { .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .facts .h2 { margin-bottom: var(--space-4); }
   .facts__recognition { margin-bottom: var(--space-6); }
   .facts__sub { margin: var(--space-6) 0 var(--space-3); }
   .facts__list { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; max-width: 34em; }
   .facts__list a { display: inline-block; padding-block: 15px; }
 
-  .next__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); border-top: 1px solid var(--line); padding-top: var(--space-6); }
-  .next__link { display: grid; gap: var(--space-1); text-decoration: none; }
-  .next__link .h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  .next__link:hover .h3 { text-decoration-thickness: 2px; }
+  .next { border-top: 1px solid var(--line); }
+  .next__inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5); }
+  .next__link { display: grid; gap: var(--space-2); text-decoration: none; }
+  .next__link .display-l { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+  .next__link:hover .display-l { text-decoration-thickness: 5px; }
 
   @media print {
-    .film, .next, .gallery { display: none; }
+    .film, .next, .gallery, .chero__media { display: none; }
   }
 </style>

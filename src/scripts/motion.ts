@@ -31,6 +31,41 @@ if (touch && canObserve) {
   document.querySelectorAll('[data-tone]').forEach((el) => middle.observe(el));
 }
 
+// ---- Clips that play on hover -----------------------------------------------
+// A project's clip plays over its photograph, muted, while the pointer stays.
+// Nothing downloads until someone points at it, and it never plays on a touch
+// screen or with motion off.
+if (!touch) {
+  const hosts = document.querySelectorAll<HTMLElement>('[data-clip], [data-clip-host]');
+  for (const host of Array.from(hosts)) {
+    const src = host.dataset.clip || host.dataset.clipHost!;
+    let video: HTMLVideoElement | null = null;
+    const start = () => {
+      if (reduce || document.documentElement.dataset.motion === 'off') return;
+      if (!video) {
+        video = document.createElement('video');
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.setAttribute('aria-hidden', 'true');
+        video.src = src;
+        video.addEventListener('playing', () => video?.classList.add('is-on'));
+        host.querySelector('.wcard__media, .lead-work__media')?.append(video);
+      }
+      video.play().catch(() => {});
+    };
+    const stop = () => {
+      video?.pause();
+      video?.classList.remove('is-on');
+    };
+    host.addEventListener('pointerenter', start);
+    host.addEventListener('pointerleave', stop);
+    host.addEventListener('focusin', start);
+    host.addEventListener('focusout', stop);
+  }
+}
+
 // ---- Printing ----------------------------------------------------------------
 // Everything in place, now. A running transition outranks even the print
 // styles, so a block caught arriving would print half see-through.
@@ -45,14 +80,14 @@ window.addEventListener('beforeprint', () => {
 // plate, a photograph. A block inside another block moves with it.
 const BLOCKS = [
   'h2', 'h3', 'h4', 'p', 'li', 'dl', 'table', 'figure', 'form', 'details', 'blockquote', 'pre', 'hr',
-  '.plate', '.cluster', '.btn', '.board', '.photo', '.clip',
+  '.plate', '.cluster', '.btn', '.board', '.photo', '.clip', '.wb', '.show', '.wcard', '.lead-work', '.proc', '.story__stage',
 ].join(', ');
 // Heroes have their own entrance, the how-we-work sequence draws its own
 // trace, and anything marked data-no-reveal stays put.
-const SKIP = '.phero, [data-gate], [data-seq], [data-no-reveal], .vh, noscript, [hidden]';
+const SKIP = '.phero, .shero, [data-gate], [data-seq], [data-no-reveal], .vh, noscript, [hidden]';
 // Lime fills, switches that can turn lime, and the truth table with its lit
 // row: never faded, so lime is never seen through.
-const LIME = '[data-lime], .btn--action, table, [aria-pressed], .fswitch';
+const LIME = '[data-lime], .btn--action, table, [aria-pressed], .fswitch, .wb, .show, .proc, .scene, .story__stage';
 
 function variant(el: HTMLElement) {
   if (el.matches('.board')) return 'rv--draw';
@@ -136,6 +171,23 @@ function setUpReveal() {
     { rootMargin: '0px 0px -8% 0px', threshold: 0 },
   );
   blocks.forEach((el) => reveal.observe(el));
+
+  // A jump back up (the Home key, a link) can carry a faded block past the
+  // screen without it ever crossing the line the observer watches.
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      if (lastY - y > window.innerHeight) {
+        for (const el of Array.from(document.querySelectorAll<HTMLElement>('.fx.is-out'))) {
+          if (el.getBoundingClientRect().bottom > headerH) el.classList.remove('is-out');
+        }
+      }
+      lastY = y;
+    },
+    { passive: true },
+  );
 
   // Focus never lands on something see-through: a block that gets focus
   // arrives at once (motion.css also shows it while focus is inside).

@@ -1,0 +1,94 @@
+---
+// Mobile and web applications: a phone on the floor and a dashboard in the
+// office, reading the same record.
+import Scene from './Scene.astro';
+
+const steps = [
+  'An inspector opens today’s job on the phone.',
+  'They mark a fault on the label and attach a photo.',
+  'The record reaches the dashboard as they send it.',
+  'The shift lead signs it off, and the phone hears back.',
+];
+const rows = [
+  ['1041', 'Stitching', 'Pass', 'Signed off'],
+  ['1040', 'Zip', 'Pass', 'Signed off'],
+  ['1039', 'Handle', 'Fault', 'Signed off'],
+];
+---
+<Scene title="What the app and the dashboard do" steps={steps} times={[2600, 2800, 2600, 3400]} class="scene--apps">
+  <div class="sc sc-apps">
+    <div class="sa-phone" data-theme="paper">
+      <div class="sa-status"><span>Line 3</span><i class="sa-live">Live</i></div>
+
+      <div class="sa-view sa-v1">
+        <p class="sa-h">Today</p>
+        <div class="sa-job is-next"><b>Batch 1042</b><span>12 items to check</span></div>
+        <div class="sa-job"><b>Batch 1043</b><span>Starts at 14:00</span></div>
+        <div class="sa-job"><b>Batch 1044</b><span>Starts at 15:30</span></div>
+        <span class="sa-btn sa-press">Start inspection</span>
+      </div>
+
+      <div class="sa-view sa-v2">
+        <p class="sa-h">Batch 1042</p>
+        <div class="sa-check sa-c1"><span>Stitching</span><i class="sa-pass">Pass</i></div>
+        <div class="sa-check sa-c2"><span>Zip</span><i class="sa-pass">Pass</i></div>
+        <div class="sa-check sa-c3"><span>Label</span><i class="sa-fault">Fault</i></div>
+        <div class="sa-photo"><span>Photo attached</span></div>
+        <span class="sa-btn sa-press2">Send</span>
+      </div>
+
+      <div class="sa-view sa-v3">
+        <p class="sa-h">Sent</p>
+        <p class="sa-big">Batch 1042</p>
+        <p class="sa-note">Fault on the label, with one photo.</p>
+        <div class="sa-wait"><i></i><span>Waiting for the shift lead</span></div>
+        <div class="sa-toast"><b>Signed off</b><span>By the shift lead</span></div>
+      </div>
+    </div>
+
+    <div class="sa-wire" aria-hidden="true">
+      <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 10H100" /></svg>
+      <i class="sa-packet"></i>
+    </div>
+
+    <div class="sa-web" data-theme="paper">
+      <div class="sa-bar"><i></i><i></i><i></i><span>quality.example.com/line-3</span></div>
+      <div class="sa-body">
+        <div class="sa-nav">
+          <b>Quality</b>
+          <span class="is-on">Dashboard</span>
+          <span>Batches</span>
+          <span>Teams</span>
+          <span>Reports</span>
+        </div>
+        <div class="sa-main">
+          <div class="sa-kpis">
+            <div><span>Inspected today</span><b><em class="n0">128</em><em class="n1">129</em></b></div>
+            <div><span>Faults</span><b><em class="n0">6</em><em class="n1">7</em></b></div>
+            <div><span>Waiting</span><b><em class="n0">0</em><em class="n1">1</em><em class="n2">0</em></b></div>
+          </div>
+          <div class="sa-chart">
+            {[46, 62, 54, 74, 58, 82, 66, 90].map((h, i) => <i class:list={[{ 'is-new': i === 7 }]} data-h={h}></i>)}
+          </div>
+          <div class="sa-table">
+            <div class="sa-tr sa-th"><span>Batch</span><span>Check</span><span>Result</span><span>Status</span></div>
+            <div class="sa-tr sa-new">
+              <span>1042</span><span>Label</span><span><i class="sa-fault">Fault</i></span>
+              <span class="sa-state"><em class="n1">Waiting</em><em class="n2">Signed off</em></span>
+            </div>
+            {rows.map((r) => (
+              <div class="sa-tr">
+                <span>{r[0]}</span><span>{r[1]}</span><span><i class={r[2] === 'Pass' ? 'sa-pass' : 'sa-fault'}>{r[2]}</i></span><span>{r[3]}</span>
+              </div>
+            ))}
+          </div>
+          <div class="sa-act">
+            <span class="sa-mini">Excel</span>
+            <span class="sa-mini">PDF</span>
+            <span class="sa-sign">Sign off</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Scene>

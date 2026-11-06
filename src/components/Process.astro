@@ -1,0 +1,89 @@
+---
+// The five steps as one trace. Point at a step, or tab to it, and the signal runs
+// along the trace to it and the detail opens below. Without JavaScript all five
+// read as a list.
+import { STEPS } from '../lib/steps';
+---
+<div class="proc" data-tabs data-tabs-hover>
+  <div class="proc__rail" role="tablist" aria-label="The five steps">
+    <span class="proc__line" aria-hidden="true"><i></i></span>
+    {STEPS.map((s, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="proc__tab"
+        id={`proc-tab-${i}`}
+        aria-controls={`proc-panel-${i}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        data-tab
+      >
+        <span class="proc__pin" aria-hidden="true">{i + 1}</span>
+        <span class="proc__title">{s.title}</span>
+      </button>
+    ))}
+  </div>
+  <div class="proc__panels">
+    {STEPS.map((s, i) => (
+      <div class:list={['proc__panel', { 'is-on': i === 0 }]} role="tabpanel" id={`proc-panel-${i}`} aria-labelledby={`proc-tab-${i}`} data-panel>
+        <p class="lead">{s.happens}</p>
+        <dl class="pairs"><dt>We need</dt><dd>{s.need}</dd></dl>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import '../scripts/tabs';
+</script>
+
+<style>
+  .proc { --at: 0; display: grid; gap: var(--space-6); }
+  .proc__rail { position: relative; display: grid; gap: var(--space-1); }
+  .proc__line { display: none; }
+  .proc__tab {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+    min-height: 56px;
+    padding: var(--space-2) var(--space-2) var(--space-2) 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    color: var(--ink-soft);
+    text-align: left;
+    transition: color var(--state-time) var(--state-ease);
+  }
+  .proc__tab:hover, .proc__tab[aria-selected='true'] { color: var(--ink); }
+  .proc__pin {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-legend);
+    font-weight: 700;
+    font-size: 14px;
+    transition: background-color var(--state-time) var(--state-ease), border-color var(--state-time) var(--state-ease), color var(--state-time) var(--state-ease);
+  }
+  .proc__tab[aria-selected='true'] .proc__pin { background: var(--live); border-color: var(--live); color: var(--on-action); }
+  .proc__title { font-weight: 600; font-size: 17px; line-height: 1.25; }
+  .proc__panel { display: grid; gap: var(--space-4); max-width: 44em; }
+  @media (scripting: enabled) {
+    .proc__panel:not(.is-on) { display: none; }
+  }
+  @media (scripting: none) {
+    .proc__panels { display: grid; gap: var(--space-5); }
+  }
+  @media (min-width: 900px) {
+    .proc__rail { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+    .proc__line { display: block; position: absolute; left: 16px; right: calc(100% / 5 * 4 - 16px + 100% / 5 * 4 * 0 + 0px); top: 15px; height: 2px; background: var(--grey-600); right: calc(20% - 16px); }
+    .proc__line i { display: block; height: 100%; background: var(--live); width: calc(var(--at) * 25%); transition: width 420ms var(--ease-out); }
+    .proc__tab { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-3); border: 0; padding: 0; min-height: 120px; position: relative; }
+    .proc__title { font-size: 16px; }
+    .proc__panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-7); max-width: none; align-items: start; }
+  }
+</style>

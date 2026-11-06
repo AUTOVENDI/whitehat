@@ -1,7 +1,8 @@
 ---
-// A black page hero with the big hat low on the panel, brim off the right
-// edge. Once per page. Title, lead and actions sit flush left; an optional
-// aside (a spec plate) sits beside the copy on wide screens.
+// A page hero: the white page with its black panel brought along, the same
+// composition as the home page. Title, lead and actions sit flush left on the
+// white; the big hat sits low on the panel with its brim off the right edge.
+// Once per page.
 import BigHat from './BigHat.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import type { Crumb } from '../lib/seo';
@@ -17,74 +18,56 @@ interface Props {
   id?: string;
 }
 const { title, lead, crumbs, size = 'full', dark = false, id = 'page-title' } = Astro.props;
-const hasAside = Astro.slots.has('aside');
 ---
-<section class:list={['phero', `phero--${size}`, { 'phero--aside': hasAside }]} data-theme="black" aria-labelledby={id}>
+<section class:list={['phero', `phero--${size}`]} aria-labelledby={id}>
   <div class="wrap phero__grid">
     <div class="phero__copy">
       {crumbs && <Breadcrumbs crumbs={crumbs} />}
       <slot name="above" />
-      <h1 id={id} class={size === 'full' ? 'display-l' : 'h1'}>{title}</h1>
+      <h1 id={id} class={size === 'full' ? 'display-xl' : 'display-l'}>{title}</h1>
       {lead && <p class="lead">{lead}</p>}
       <slot />
     </div>
-    {hasAside && <div class="phero__aside"><slot name="aside" /></div>}
   </div>
-  <BigHat class="phero__hat" lit={!dark} />
+  <div class="phero__panel" data-theme="black">
+    <BigHat class="phero__hat" lit={!dark} />
+  </div>
 </section>
 
 <style>
   .phero {
-    --hat-w: min(96vw, 76vw + 40px, 620px);
+    --hat-w: min(100vw, 76vw + 40px, 560px);
     position: relative;
     overflow: hidden;
-    padding-top: clamp(40px, 4vw + 20px, 96px);
   }
-  .phero__grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    gap: var(--space-7);
-    align-items: start;
-  }
-  .phero__copy {
-    display: grid;
-    gap: var(--space-5);
-    max-width: 920px;
-  }
-  .phero :global(.phero__hat) {
-    width: var(--hat-w);
-    margin: var(--space-7) calc(var(--hat-w) * -0.085) var(--space-6) auto;
-  }
-  @media (max-width: 1023.98px) {
-    .phero--short :global(.phero__hat) { --hat-w: min(80vw, 60vw + 40px, 420px); }
-  }
+  .phero__grid { display: grid; padding-block: clamp(32px, 4vw + 16px, 72px) var(--space-6); }
+  .phero__copy { display: grid; gap: var(--space-5); justify-items: start; min-width: 0; }
+  .phero__copy :global(.cluster) { position: relative; z-index: 3; }
+  .phero__panel { display: flex; justify-content: flex-end; padding-top: var(--space-6); overflow: hidden; clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l)); }
+  .phero :global(.phero__hat) { width: var(--hat-w); margin: 0 calc(var(--hat-w) * -0.085) var(--space-6) 0; flex: none; }
+  .phero--short :global(.phero__hat) { --hat-w: min(80vw, 60vw + 40px, 420px); }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1100px) {
     .phero {
-      --hat-w: max(440px, 42vw);
-      min-height: calc(var(--hat-w) * 0.6228 + 260px);
-      padding-bottom: calc(var(--hat-w) * 0.6228 * 0.35 + 64px);
+      --panel-w: 40vw;
+      --hat-w: 38vw;
+      min-height: clamp(520px, 68vh, 720px);
+      display: grid;
+      align-items: center;
     }
-    .phero--aside .phero__grid {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--space-6);
-    }
-    .phero__copy { padding-bottom: var(--space-7); }
-    .phero :global(.phero__hat) {
+    .phero--short { --panel-w: 32vw; --hat-w: 29vw; min-height: clamp(360px, 46vh, 480px); }
+    .phero__grid { padding-block: var(--space-7); width: 100%; }
+    .phero__copy { max-width: calc(100% - var(--panel-w) - 24px + var(--page-gutter)); }
+    .phero__panel {
       position: absolute;
-      z-index: 1;
-      right: calc(var(--hat-w) * -0.085);
-      bottom: 48px;
-      margin: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--panel-w);
+      padding: 0;
+      align-items: flex-end;
+      clip-path: polygon(48px 0, 100% 0, 100% 100%, 0 100%, 0 48px);
     }
-    .phero--short {
-      --hat-w: max(400px, 38vw);
-      min-height: calc(var(--hat-w) * 0.6228 + 96px);
-      padding-bottom: 64px;
-    }
-    .phero--short .phero__copy { max-width: calc(100% - var(--hat-w) * 0.8); padding-bottom: 0; }
-    /* The aside never sits over the hat. */
-    .phero--aside .phero__aside { position: relative; z-index: 2; }
+    .phero :global(.phero__hat) { margin-bottom: clamp(32px, 5vh, 64px); }
   }
 </style>

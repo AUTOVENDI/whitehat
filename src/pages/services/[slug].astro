@@ -1,28 +1,31 @@
 ---
-// A service page: who it is for, what we build, real evidence, how it
-// connects to the other three inputs, what we do not do, and the questions
-// buyers ask (brief section 6). The hero gate has one switch: this input.
+// A service page: what it is, what it will look like running, who it is for,
+// what we build, real evidence, how it connects to the other inputs, what we do
+// not do, and the questions buyers ask. The hero gate has one switch: this input.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroGate from '../../components/HeroGate.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Claim from '../../components/Claim.astro';
-import SpecPlate from '../../components/SpecPlate.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import MiniDemo from '../../components/MiniDemo.astro';
+import ServiceScene from '../../components/scenes/ServiceScene.astro';
 import { ACTIONS, INPUTS } from '../../lib/site';
-import { allServices, allWork, specRows, type Service } from '../../lib/content';
+import { allServices, allWork, type Service } from '../../lib/content';
 import { claim, commitment } from '../../lib/facts';
 import { serviceLd, faqLd } from '../../lib/seo';
 import type { IconName } from '../../lib/icons';
 
 export async function getStaticPaths() {
   const services = await allServices();
-  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+  return services.map((service, i) => ({ params: { slug: service.id }, props: { service, next: services[(i + 1) % services.length] } }));
 }
 interface Props {
   service: Service;
+  next: Service;
 }
-const { service } = Astro.props;
+const { service, next } = Astro.props;
 const s = service.data;
 const input = INPUTS.find((i) => i.key === s.letter)!;
 const work = await allWork();
@@ -49,6 +52,7 @@ const limits = s.limits.map((id) => claim(id)).filter((c) => c !== null);
 const others = INPUTS.filter((i) => i.key !== s.letter);
 const site = Astro.site!;
 const path = `/services/${service.id}/`;
+const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.charAt(0).toLowerCase() + s.name.slice(1);
 ---
 <BaseLayout
   title={s.seo.title}
@@ -59,23 +63,38 @@ const path = `/services/${service.id}/`;
     ...(faqs.length ? [faqLd(faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.a })))] : []),
   ]}
 >
-  <HeroGate
-    labelledby="svc-title"
-    size="xl"
-    title={[s.name]}
-    lead={s.intro}
-    switchable={[s.letter]}
-    links
-    help={`Switch ${input.lower} off and see what happens to the product. The other inputs link to their own pages.`}
-    noscript={`The switch needs JavaScript. Without ${input.lower}: ${s.without}`}
-  >
-    <a class="btn btn--action" href={`/contact/?inputs=${s.letter}`} data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
-    <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
-  </HeroGate>
+  <section class="shero" aria-labelledby="svc-title">
+    <div class="wrap shero__grid">
+      <div class="shero__copy">
+        <p class="legend soft">Input {s.letter}, {input.lower}</p>
+        <h1 id="svc-title" class="display-xl">{s.name}</h1>
+        <p class="shero__line">{s.line}</p>
+        <p class="measure soft">{s.intro}</p>
+        <div class="cluster">
+          <a class="btn btn--action" href={`/contact/?inputs=${s.letter}`} data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+          <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+        </div>
+      </div>
+      <div class="shero__mini is-live" data-theme="black">
+        <MiniDemo kind={s.demo} />
+        <p class="legend soft">{s.short}</p>
+      </div>
+    </div>
+  </section>
 
-  <section class="band" data-theme="white" aria-labelledby="for-title">
+  <section class="band scene-band" data-theme="white" aria-labelledby="scene-title">
     <div class="wrap">
-      <h2 id="for-title" class="h1">Who it is for</h2>
+      <div class="section-head section-head--split">
+        <h2 id="scene-title" class="display-l">What it will look like.</h2>
+        <p class="lead">{s.demo === 'ai' ? 'Not a mock-up. This is our own system, running.' : 'One job from start to finish, on the kind of screens we build. Press a step to stop on it.'}</p>
+      </div>
+      <ServiceScene kind={s.demo} />
+    </div>
+  </section>
+
+  <section class="band band--sunk" data-theme="white" aria-labelledby="for-title">
+    <div class="wrap">
+      <h2 id="for-title" class="h1 sec-title">Who it is for</h2>
       <ul class="who" role="list">
         {s.audiences.map((a) => (
           <li class="who__row">
@@ -90,17 +109,17 @@ const path = `/services/${service.id}/`;
 
   <section class="band" data-theme="white" aria-labelledby="build-title">
     <div class="wrap">
-      <div class="head2">
-        <h2 id="build-title" class="h1">What we build</h2>
+      <div class="section-head section-head--split">
+        <h2 id="build-title" class="display-l">What we build.</h2>
         <p class="lead">{s.includes}</p>
       </div>
       <ul class="build" role="list">
         {s.build.map((b, i) => (
           <li class="build__item">
-            <Icon name={icons[s.demo][i % icons[s.demo].length]} />
-            <div>
+            <div class="inv build__in">
+              <Icon name={icons[s.demo][i % icons[s.demo].length]} size={32} />
               <h3 class="h3">{b.title}</h3>
-              <p class="measure">{b.text}</p>
+              <p class="small">{b.text}</p>
             </div>
           </li>
         ))}
@@ -110,24 +129,14 @@ const path = `/services/${service.id}/`;
 
   <section class="band" data-theme="black" aria-labelledby="evidence-title">
     <div class="wrap">
-      <div class="head2">
-        <h2 id="evidence-title" class="h1">Evidence</h2>
-        {evidence.length > 0 ? (
-          <p class="lead">Projects that used input {s.letter}, with what each one does.</p>
-        ) : (
-          <p class="lead">{s.evidenceNote}</p>
-        )}
+      <div class="section-head section-head--split">
+        <h2 id="evidence-title" class="display-l">Evidence.</h2>
+        {evidence.length > 0 ? <p class="lead">Published work that used this practice, with what each one does.</p> : <p class="lead">{s.evidenceNote}</p>}
       </div>
       {evidence.length > 0 && (
-        <ul class="ev" role="list">
-          {evidence.map((w) => (
-            <li class="ev__item">
-              <h3 class="h3"><a href={`/work/${w.id}/`}>{w.data.name}</a></h3>
-              <p class="small">{w.data.summary}</p>
-              <SpecPlate rows={specRows(w).filter((r) => ['Type', 'Inputs', 'Built with'].includes(r.label))} />
-            </li>
-          ))}
-        </ul>
+        <div class="ev" data-theme="white">
+          {evidence.map((w) => <WorkCard work={w} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" />)}
+        </div>
       )}
       {s.measured && (
         <div class="measured">
@@ -140,9 +149,9 @@ const path = `/services/${service.id}/`;
 
   <section class="band" data-theme="white" aria-labelledby="connect-title">
     <div class="wrap">
-      <div class="head2">
-        <h2 id="connect-title" class="h1">How it connects to the other three</h2>
-        <p class="lead">An input on its own is not a product. These are the places {s.name.toLowerCase() === 'ai' ? 'AI' : s.name.toLowerCase()} meets the rest.</p>
+      <div class="section-head section-head--split">
+        <h2 id="connect-title" class="display-l">How it connects.</h2>
+        <p class="lead">An input on its own is not a product. These are the places {lower} meets the rest.</p>
       </div>
       <ul class="conn" role="list">
         {s.connections.map((c) => {
@@ -167,9 +176,9 @@ const path = `/services/${service.id}/`;
   </section>
 
   {limits.length > 0 && (
-    <section class="band band--tight" data-theme="white" aria-labelledby="limits-title">
-      <div class="wrap">
-        <h2 id="limits-title" class="h2">What we do not do</h2>
+    <section class="band band--sunk band--tight" data-theme="white" aria-labelledby="limits-title">
+      <div class="wrap limits-wrap">
+        <h2 id="limits-title" class="h1">What we do not do</h2>
         <ul class="limits" role="list">
           {s.limits.map((id) => <Claim id={id} as="li" class="limits__item" />)}
         </ul>
@@ -179,58 +188,73 @@ const path = `/services/${service.id}/`;
 
   <section class="band" data-theme="white" aria-labelledby="faq-title">
     <div class="wrap faqwrap">
-      <h2 id="faq-title" class="h1">Questions buyers ask</h2>
+      <h2 id="faq-title" class="display-l">Questions buyers ask.</h2>
       <Faq items={faqs} />
     </div>
   </section>
+
+  <nav class="band band--tight next" data-theme="white" aria-label="Next service">
+    <div class="wrap next__inner">
+      <a class="next__link" href={`/services/${next.id}/`}>
+        <span class="legend soft">Next practice</span>
+        <span class="display-l">{next.data.name}</span>
+      </a>
+    </div>
+  </nav>
 
   <ClosingBand />
 </BaseLayout>
 
 <style>
-  .head2 { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
-  .who { margin: var(--space-7) 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .who__row {
-    display: grid;
-    gap: var(--space-3) var(--space-6);
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--line);
+  .shero__grid { display: grid; gap: var(--space-6); padding-block: clamp(32px, 4vw + 16px, 72px) var(--space-7); }
+  .shero__copy { display: grid; gap: var(--space-4); justify-items: start; align-content: start; min-width: 0; }
+  .shero__copy h1 { margin: 0; }
+  .shero__line { font-size: clamp(21px, 0.6vw + 18px, 26px); line-height: 1.3; font-weight: 600; max-width: 26em; }
+  .shero__copy .measure { font-size: 17px; }
+  .shero__mini { display: grid; gap: var(--space-3); align-content: center; padding: var(--space-5); clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l)); }
+  @media (min-width: 1100px) {
+    .shero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-7); align-items: stretch; }
+    .shero__mini { padding: var(--space-7) var(--space-6); }
   }
+  .scene-band { padding-top: var(--space-7); }
+
+  .sec-title { margin-bottom: var(--space-6); }
+  .who { display: grid; gap: var(--space-5); margin: 0; padding: 0; }
+  .who__row { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); }
   .who__who { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.3; }
   .who__fear, .who__answer { display: grid; gap: var(--space-1); }
-  .who__fear { font-size: 19px; line-height: 1.4; }
-  @media (min-width: 900px) {
-    .who__row { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); }
-  }
+  .who__fear { font-size: 17px; line-height: 1.4; }
+  @media (min-width: 900px) { .who { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  .build { display: grid; gap: var(--space-6) var(--space-6); margin: 0; padding: 0; }
-  @media (min-width: 900px) { .build { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .build__item { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
-  .build__item .h3 { margin: 0 0 var(--space-2); }
+  .build { display: grid; gap: var(--space-4); margin: 0; padding: 0; }
+  @media (min-width: 700px) { .build { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .build { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
+  .build__item { --cut: var(--chamfer-m); display: grid; padding: 1px; background: var(--line-strong); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
+  .build__in { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); background: var(--surface); clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px)); }
+  .build__in .h3 { margin: 0; }
 
-  .ev { display: grid; gap: var(--space-6); margin: 0; padding: 0; }
-  @media (min-width: 900px) { .ev { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1200px) { .ev { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .ev__item { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--line-strong); }
-  .ev__item .h3 { margin: 0; }
-  .ev__item .h3 a { display: inline-flex; align-items: center; min-height: 48px; }
+  .ev { display: grid; gap: var(--space-4); background: none; }
+  @media (min-width: 700px) { .ev { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .ev { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
   .measured { margin-top: var(--space-7); display: grid; gap: var(--space-3); }
 
-  .conn { display: grid; gap: var(--space-6); margin: 0; padding: 0; }
-  .conn__row { display: grid; gap: var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--line); }
-  @media (min-width: 900px) { .conn__row { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); } }
-  .conn__pins { display: flex; align-items: center; margin-top: 4px; }
-  .conn__pin {
-    font-family: var(--font-legend);
-    font-size: 24px;
-    line-height: 1;
-    font-weight: 700;
-  }
-  .conn__trace { flex: 0 1 96px; height: var(--stroke-trace); margin-inline: var(--space-2); background: var(--trace); }
+  .conn { display: grid; gap: var(--space-5); margin: 0; padding: 0; }
+  @media (min-width: 900px) { .conn { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .conn__row { display: grid; gap: var(--space-4); align-content: start; padding-top: var(--space-4); border-top: 2px solid var(--ink); }
+  .conn__pins { display: flex; align-items: center; }
+  .conn__pin { display: grid; place-items: center; width: 36px; height: 36px; background: var(--inv-bg); color: var(--inv-ink); font-family: var(--font-legend); font-size: 15px; line-height: 1; font-weight: 700; }
+  .conn__trace { flex: 0 1 96px; height: var(--stroke-trace); background: var(--trace); }
   .conn__row .h3 { margin: 0 0 var(--space-2); }
   .conn__link { min-width: 48px; display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 
-  .limits { display: grid; gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0 0 0 1.2em; max-width: 44em; }
+  .limits-wrap { display: grid; gap: var(--space-5); }
+  @media (min-width: 1100px) { .limits-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
+  .limits { display: grid; gap: var(--space-3); margin: 0; padding: 0 0 0 1.2em; max-width: 44em; list-style: disc; }
   .faqwrap { display: grid; gap: var(--space-6); }
-  @media (min-width: 1024px) { .faqwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  @media (min-width: 1100px) { .faqwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
+
+  .next { border-top: 1px solid var(--line); }
+  .next__link { display: grid; gap: var(--space-2); text-decoration: none; }
+  .next__link .display-l { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+  .next__link:hover .display-l { text-decoration-thickness: 5px; }
 </style>

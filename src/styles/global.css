@@ -155,6 +155,40 @@ a[aria-current="page"] { text-decoration-thickness: 2px; }
   --fg: var(--ink);
 }
 
+/* Section heads: the title and its lead, side by side on wide screens. */
+.section-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+@media (min-width: 1100px) {
+  .section-head--split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); align-items: end; }
+}
+
+/* A band one step down from the page, so white bands need no black between. */
+.band--sunk { background: var(--surface-raised); }
+
+/* Invert: a block that turns to the opposite ground when pointed at, wiping in
+   from its pin 1 corner along a 45 degree edge. The same move as the hero's
+   lens and the light switch. */
+.inv {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color var(--state-time) var(--state-ease), border-color var(--state-time) var(--state-ease);
+}
+.inv::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--inv-bg);
+  clip-path: polygon(0 0, 0 0, 0 0);
+  transition: clip-path var(--wipe-time) var(--ease-out);
+}
+@media (hover: hover) {
+  .inv:hover { color: var(--inv-ink); border-color: var(--inv-bg); --ink-soft: var(--inv-soft); }
+  .inv:hover::before { clip-path: polygon(0 0, 250% 0, 0 250%); }
+}
+.inv:focus-within { color: var(--inv-ink); border-color: var(--inv-bg); --ink-soft: var(--inv-soft); }
+.inv:focus-within::before { clip-path: polygon(0 0, 250% 0, 0 250%); }
+
 /* Plates: a thin outlined box with one cut corner (spec plates, offices). */
 .plate {
   --cut: var(--chamfer-m);

@@ -1,0 +1,58 @@
+---
+// AI automations: an enquiry comes in, gets read, checked and drafted, a person
+// approves it, and the record is saved. Nothing leaves without the approval.
+import Scene from './Scene.astro';
+
+const steps = [
+  'A customer sends a message on WhatsApp.',
+  'The automation reads it and pulls out what matters.',
+  'It checks stock and drafts the reply.',
+  'A person reads the draft and approves it.',
+  'The reply goes out and the record is saved.',
+];
+const nodes = ['Read', 'Match', 'Check', 'Draft', 'Ask', 'Send'];
+---
+<Scene title="What the automation does" steps={steps} times={[1900, 2300, 2400, 2500, 3400]} class="scene--auto">
+  <div class="sc sc-auto">
+    <div class="sb-chat" data-theme="paper">
+      <div class="sb-chathead"><i></i><div><b>Customer</b><span>WhatsApp</span></div></div>
+      <div class="sb-chatbody">
+        <p class="sb-msg">Hello, we need <mark class="m1">40 units</mark> of the <mark class="m2">blue case</mark> by <mark class="m3">Friday</mark>. Can you send a quote?</p>
+        <p class="sb-msg sb-out">Thanks for writing. All 40 are in stock and can reach you by Friday. Your quote is attached.</p>
+      </div>
+    </div>
+
+    <div class="sb-flow">
+      <p class="sb-label">Enquiry to quote</p>
+      <ol class="sb-nodes" role="list">
+        {nodes.map((n, i) => <li class={`sb-node sb-n${i + 1}`}><i></i><span>{n}</span></li>)}
+      </ol>
+    </div>
+
+    <div class="sb-record" data-theme="paper">
+      <p class="sb-rechead"><b>Enquiry 318</b><span class="sb-tag"><em class="n0">Reading</em><em class="n1">Needs approval</em><em class="n2">Sent</em></span></p>
+      <dl class="sb-fields">
+        <div class="f1"><dt>Item</dt><dd>Blue case</dd></div>
+        <div class="f2"><dt>Quantity</dt><dd>40</dd></div>
+        <div class="f3"><dt>Needed by</dt><dd>Friday</dd></div>
+        <div class="f4"><dt>In stock</dt><dd>120</dd></div>
+      </dl>
+      <div class="sb-draft">
+        <p><b>Draft reply</b></p>
+        <p class="sb-lines"><i></i><i></i><i></i></p>
+      </div>
+      <div class="sb-ask">
+        <span class="sb-reject">Change</span>
+        <span class="sb-approve">Approve</span>
+      </div>
+    </div>
+
+    <div class="sb-log">
+      <p class="l1"><span>12:04:51</span>message received</p>
+      <p class="l2"><span>12:04:52</span>read: blue case, 40, Friday</p>
+      <p class="l3"><span>12:04:53</span>stock: 120 in hand, reply drafted</p>
+      <p class="l4"><span>12:05:10</span>approved by the sales lead</p>
+      <p class="l5"><span>12:05:11</span>reply sent, record saved</p>
+    </div>
+  </div>
+</Scene>

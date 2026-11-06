@@ -1,0 +1,50 @@
+---
+// What we build with, by input. Each tool is a link to a project that used it,
+// so the list can only contain what is real.
+import { TOOLS } from '../lib/tools';
+import { allWork } from '../lib/content';
+
+const work = await allWork();
+const nameOf = (id: string) => work.find((w) => w.id === id)?.data.name ?? id;
+---
+<div class="tools">
+  {TOOLS.map((group) => (
+    <div class="tools__group">
+      <p class="tools__head"><span aria-hidden="true">{group.input}</span> {group.title}</p>
+      <ul role="list" class="tools__list">
+        {group.tools.map((t) => (
+          <li>
+            <a href={`/work/${t.work[0]}/`} class="tools__chip">
+              <span>{t.name}</span>
+              <span class="tools__where">{t.work.map(nameOf).join(', ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .tools { display: grid; gap: var(--space-6); }
+  .tools__head { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+  .tools__head span { display: grid; place-items: center; width: 28px; height: 28px; background: var(--inv-bg); color: var(--inv-ink); font-family: var(--font-legend); font-weight: 700; font-size: 13px; }
+  .tools__list { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .tools__chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding-block: var(--space-1);
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: padding-left var(--state-time) var(--state-ease), background-color var(--state-time) var(--state-ease), color var(--state-time) var(--state-ease);
+  }
+  .tools__where { font-family: var(--font-legend); font-size: 12.5px; font-weight: 400; color: var(--ink-soft); text-align: right; }
+  .tools__chip:hover, .tools__chip:focus-visible { padding-inline: var(--space-2); background: var(--inv-bg); color: var(--inv-ink); }
+  .tools__chip:hover .tools__where, .tools__chip:focus-visible .tools__where { color: inherit; }
+  @media (min-width: 900px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); } }
+</style>

@@ -1,0 +1,119 @@
+---
+// From circuit board to customer: seven layers fanned out along a 45 degree
+// line, one for each thing a product needs, built up as the page scrolls. The
+// words carry the same content, and each names a real project where we did it.
+// Without JavaScript the whole stack shows and the words read as a list.
+import { INPUTS, type InputKey } from '../lib/site';
+
+const LAYERS: { name: string; input: InputKey; text: string; work?: { label: string; href: string } }[] = [
+  { name: 'The board', input: 'A', text: 'Power, sensors, motor drives and the frame around them, designed to survive where they will run.', work: { label: 'Auto Vendi', href: '/work/auto-vendi/' } },
+  { name: 'The firmware', input: 'A', text: 'The code on the STM32 or ESP32 that keeps the machine moving and answers when it is asked.', work: { label: 'SKYLOCK', href: '/work/skylock/' } },
+  { name: 'The back end', input: 'B', text: 'Records, sign-in, audit logs and the link between the machine and the people.', work: { label: 'Quality inspection platform', href: '/work/quality-inspection-platform/' } },
+  { name: 'The apps', input: 'B', text: 'The phone in the operator’s hand and the dashboard in the office, reading the same record.', work: { label: 'Auto Vendi', href: '/work/auto-vendi/' } },
+  { name: 'The models', input: 'C', text: 'Detection, tracking and language models, sized for the hardware that has to run them.', work: { label: 'HARP', href: '/work/harp/' } },
+  { name: 'The automations', input: 'C', text: 'Routine work that runs by itself and asks a person when it should.', work: { label: 'SceneScribe', href: '/work/scenescribe/' } },
+  { name: 'The launch', input: 'D', text: 'The brand, the site, the search and the report that shows it worked.' },
+];
+const W = 360;
+const H = 210;
+const STEP = 40;
+const n = LAYERS.length;
+const width = W + STEP * (n - 1) + 2;
+const height = H + STEP * (n - 1) + 2;
+const cut = 16;
+const plate = (x: number, y: number) => `M${x + cut} ${y}H${x + W}V${y + H}H${x}V${y + cut}Z`;
+---
+<div class="story" data-story>
+  <div class="story__stage" aria-hidden="true">
+    <svg viewBox={`0 0 ${width} ${height}`} focusable="false">
+      {LAYERS.map((_, i) => {
+        // Drawn from the back, so the board stays in front.
+        const k = n - 1 - i;
+        const x = 1 + STEP * k;
+        const y = 1 + STEP * (n - 1 - k);
+        return (
+          <g class="story__layer" data-layer={k}>
+            <path class="story__plate" d={plate(x, y)} />
+            <text class="story__pin" x={x + 18} y={y + 28}>{LAYERS[k].input}</text>
+            <text class="story__name" x={x + 40} y={y + 28}>{LAYERS[k].name}</text>
+          </g>
+        );
+      })}
+      <path class="story__via" d={`M${1 + W - 24} ${1 + STEP * (n - 1) + 24}L${1 + W - 24 + STEP * (n - 1)} 25`} pathLength="1" />
+    </svg>
+  </div>
+  <ol class="story__steps" role="list">
+    {LAYERS.map((l, i) => {
+      const input = INPUTS.find((x) => x.key === l.input)!;
+      return (
+        <li class="story__step" data-step={i}>
+          <p class="legend soft">{l.input} {input.lower}</p>
+          <h3 class="h2">{l.name}</h3>
+          <p class="lead">{l.text}</p>
+          {l.work && <p class="legend soft">Where we did it: <a href={l.work.href}>{l.work.label}</a></p>}
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<script>
+  // Lights the layer whose words are in the middle of the screen.
+  const root = document.querySelector<HTMLElement>('[data-story]');
+  if (root && 'IntersectionObserver' in window) {
+    const stage = root.querySelector<HTMLElement>('.story__stage')!;
+    const layers = Array.from(root.querySelectorAll<SVGGElement>('[data-layer]'));
+    const set = (at: number) => {
+      for (const l of layers) {
+        const k = Number(l.dataset.layer);
+        l.classList.toggle('is-up', k <= at);
+        l.classList.toggle('is-now', k === at);
+      }
+      stage.style.setProperty('--via', String((at + 1) / layers.length));
+    };
+    root.dataset.live = '';
+    set(0);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) set(Number((e.target as HTMLElement).dataset.step));
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    root.querySelectorAll('[data-step]').forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .story { display: grid; gap: var(--space-6); }
+  .story__stage { position: sticky; top: calc(var(--header-h) + var(--space-3)); z-index: 1; align-self: start; background: var(--surface-raised); padding-bottom: var(--space-3); }
+  .story__stage svg { display: block; width: 100%; max-width: 520px; height: auto; overflow: visible; }
+  .story__plate { fill: var(--inv-bg); stroke: var(--surface-raised); stroke-width: 2; transition: fill 260ms var(--state-ease); }
+  .story__pin, .story__name { font-family: var(--font-legend); font-size: 16px; fill: var(--inv-ink); transition: fill 260ms var(--state-ease); }
+  .story__pin { font-weight: 700; }
+  .story__via { fill: none; stroke: var(--surface); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .story__steps { display: grid; gap: var(--space-8); margin: 0; padding: 0; }
+  .story__step { display: grid; gap: var(--space-2); max-width: 34em; }
+  .story__step .h2 { margin: 0; }
+  .story__step a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* Live: the stack builds as the words pass. */
+  .story[data-live] .story__layer { opacity: 0; translate: -18px 18px; transition: opacity 320ms var(--state-ease), translate 520ms var(--ease-out); }
+  .story[data-live] .story__layer.is-up { opacity: 1; translate: none; }
+  .story[data-live] .story__layer.is-now .story__plate { fill: var(--lime); stroke: var(--brand-black); }
+  .story[data-live] .story__layer.is-now .story__pin,
+  .story[data-live] .story__layer.is-now .story__name { fill: var(--on-lime); }
+  .story[data-live] .story__via { stroke: var(--lime); stroke-dashoffset: calc(1 - var(--via, 0)); transition: stroke-dashoffset 520ms var(--ease-out); opacity: 0; }
+
+  @media (min-width: 1100px) {
+    .story { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); }
+    .story__stage { top: calc(var(--header-h) + 12vh); padding: 0; }
+    .story__steps { gap: 0; padding-block: 4vh 20vh; }
+    .story__step { min-height: 52vh; align-content: center; }
+  }
+  @media (max-width: 1099.98px) {
+    .story__stage svg { max-width: min(100%, 300px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .story__stage { position: static; }
+  }
+</style>

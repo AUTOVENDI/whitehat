@@ -1,0 +1,45 @@
+---
+// AI: not a mock-up. The real SKYLOCK recording plays beside the pipeline that
+// produced it, and the second row shows where the other models run. The clip
+// loads only once the scene is on screen.
+import { getImage } from 'astro:assets';
+import Scene from './Scene.astro';
+import { poster, clipSrc } from '../../lib/media';
+
+const steps = [
+  'The camera on the gimbal streams live video.',
+  'A YOLO26 model finds the drone in each frame and scores it.',
+  'A Kalman filter predicts where it is going.',
+  'In auto track the gimbal follows it, with no operator needed.',
+];
+const stages = [
+  { name: 'Camera', sub: 'RTSP stream' },
+  { name: 'Detect', sub: 'YOLO26 on TensorRT' },
+  { name: 'Predict', sub: 'Kalman filter' },
+  { name: 'Follow', sub: 'Gimbal in auto track' },
+];
+const p = poster('skylock-tracking');
+const img = await getImage({ src: p, width: 960, format: 'webp', quality: 70 });
+---
+<Scene
+  title="How a model runs where the work is"
+  steps={steps}
+  times={[2200, 2400, 2400, 3200]}
+  note="A real recording from SKYLOCK, not sample data. The readings on screen are moments from one run."
+  class="scene--ai"
+>
+  <div class="sc sc-ai">
+    <div class="si-video">
+      <video muted loop playsinline preload="none" poster={img.src} data-src={clipSrc('skylock-tracking')} width={p.width} height={p.height}></video>
+    </div>
+    <ol class="si-pipe" role="list">
+      {stages.map((s, i) => (
+        <li class={`si-stage si-${i + 1}`}>
+          <i></i>
+          <b>{s.name}</b>
+          <span>{s.sub}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Scene>

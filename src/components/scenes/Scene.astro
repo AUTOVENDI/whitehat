@@ -1,0 +1,50 @@
+---
+// A scripted scene: what a piece of work will look like, running. The stage is
+// a black panel holding real-looking screens; the steps underneath say in words
+// what happens, and work as controls. The words are the text alternative, so
+// the stage itself is hidden from assistive technology.
+//
+// The markup is the finished state, with every step class set. Without
+// JavaScript, with reduced motion or with motion paused, that is what shows.
+// src/scripts/scenes.ts plays it while it is on screen.
+import '../../styles/scenes.css';
+
+interface Props {
+  /** A name for the steps list. */
+  title: string;
+  /** One sentence per step. */
+  steps: string[];
+  /** Milliseconds each step holds. */
+  times: number[];
+  /** Replaces the sample data note. */
+  note?: string;
+  class?: string;
+}
+const { title, steps, times, note = 'Sample data. It shows the kind of thing we build, not a client’s system.', class: className } = Astro.props;
+const done = steps.map((_, i) => `s${i + 1}`);
+---
+<figure class:list={['scene', className]} data-scene data-times={times.join(',')}>
+  <div class:list={['scene__stage', ...done]} data-theme="black" data-scene-stage aria-hidden="true">
+    <slot />
+  </div>
+  <figcaption class="scene__cap">
+    <ol class="scene__steps" role="list" aria-label={title}>
+      {steps.map((s, i) => (
+        <li>
+          <button type="button" class="scene__step" data-scene-step={i} aria-current={i === steps.length - 1 ? 'step' : undefined} disabled>
+            <span class="scene__no" aria-hidden="true">{i + 1}</span>
+            <span class="scene__text">{s}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <div class="scene__foot">
+      <span class="legend-small soft">{note}</span>
+      <button type="button" class="scene__toggle" data-scene-toggle aria-pressed="false" hidden>Pause</button>
+    </div>
+  </figcaption>
+</figure>
+
+<script>
+  import '../../scripts/scenes';
+</script>

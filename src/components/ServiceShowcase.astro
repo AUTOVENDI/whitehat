@@ -1,0 +1,88 @@
+---
+// The six practices, each with its scene. Tabs on wide screens and a stack of
+// tabs on phones. Without JavaScript every scene shows, one after another.
+import ServiceScene from './scenes/ServiceScene.astro';
+import { allServices } from '../lib/content';
+
+const services = await allServices();
+---
+<div class="show" data-tabs>
+  <div class="show__tabs" role="tablist" aria-label="Services" aria-orientation="vertical">
+    {services.map((s, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="show__tab"
+        id={`tab-${s.id}`}
+        aria-controls={`panel-${s.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        data-tab
+      >
+        <span class="show__pin" aria-hidden="true">{s.data.letter}</span>
+        <span class="show__name">{s.data.name}</span>
+        <span class="show__short">{s.data.short}</span>
+      </button>
+    ))}
+  </div>
+  <div class="show__panels">
+    {services.map((s, i) => (
+      <div class:list={['show__panel', { 'is-on': i === 0 }]} role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} data-panel>
+        <div class="show__head">
+          <h3 class="h3">{s.data.name}</h3>
+          <p class="show__line">{s.data.line}</p>
+          <a class="show__more" href={`/services/${s.id}/`}>Read more<span class="vh"> about {s.data.name}</span></a>
+        </div>
+        <ServiceScene kind={s.data.demo} />
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import '../scripts/tabs';
+</script>
+
+<style>
+  .show { display: grid; gap: var(--space-5); }
+  .show__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); align-content: start; }
+  .show__tab {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0 var(--space-2);
+    align-items: center;
+    min-height: 56px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-align: left;
+    transition: background-color var(--state-time) var(--state-ease), color var(--state-time) var(--state-ease), border-color var(--state-time) var(--state-ease);
+  }
+  .show__tab:hover { border-color: var(--ink); }
+  .show__tab[aria-selected='true'] { background: var(--inv-bg); border-color: var(--inv-bg); color: var(--inv-ink); }
+  .show__pin { grid-row: 1 / span 2; font-family: var(--font-legend); font-weight: 700; font-size: 14px; }
+  .show__name { font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .show__short { display: none; font-family: var(--font-legend); font-size: 12.5px; line-height: 1.3; opacity: 0.8; }
+  .show__panels { min-width: 0; display: grid; gap: var(--space-8); }
+  .show__head { display: grid; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-4); }
+  .show__head .h3 { margin: 0; }
+  .show__line { color: var(--ink-soft); }
+  .show__more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; justify-self: start; }
+  @media (scripting: enabled) {
+    .show__panel:not(.is-on) { display: none; }
+  }
+  @media (scripting: none) {
+    .show__tabs { display: none; }
+  }
+  @media (min-width: 1100px) {
+    .show { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--space-7); }
+    .show__tabs { grid-template-columns: minmax(0, 1fr); position: sticky; top: calc(var(--header-h) + var(--space-5)); align-self: start; }
+    .show__tab { min-height: 72px; }
+    .show__short { display: block; }
+    .show__head { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+    .show__head .h3 { grid-column: 1; }
+    .show__line { grid-column: 1; }
+    .show__more { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  }
+</style>

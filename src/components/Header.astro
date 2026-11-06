@@ -267,10 +267,11 @@ const previews = await Promise.all(
      bar. In dark mode the logo sits straight on the black. */
   .site-header__logo { display: flex; align-items: stretch; height: 100%; flex: none; margin-right: auto; }
   .site-header__logo img { display: block; }
-  .logo-panel { height: 100%; width: auto; }
-  .logo-black { display: none; align-self: center; width: 180px; height: auto; }
-  :root[data-mode='dark'] .logo-panel { display: none; }
-  :root[data-mode='dark'] .logo-black { display: block; }
+  /* The panel file's own proportions: 826.37 by 274.13. */
+  .logo-panel { height: 100%; width: calc(var(--header-h) * 3.0146); }
+  .site-header__logo .logo-black { display: none; align-self: center; width: 180px; height: auto; }
+  :root[data-mode='dark'] .site-header__logo .logo-panel { display: none; }
+  :root[data-mode='dark'] .site-header__logo .logo-black { display: block; }
 
   .site-nav { display: none; }
   .site-nav__list { display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: 0; }
@@ -385,7 +386,7 @@ const previews = await Promise.all(
   .mega__panetext { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
   .mega__go { display: inline-flex; align-items: center; min-height: 40px; margin-top: auto; font-size: 15px; font-weight: 600; }
 
-  .site-header__tools { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+  .site-header__tools { display: flex; align-items: center; gap: var(--space-2); flex: none; margin-left: var(--space-2); }
   .tool {
     display: inline-flex;
     align-items: center;
@@ -408,8 +409,10 @@ const previews = await Promise.all(
   .tool__word { display: none; }
   .site-header__action { display: none; }
   .site-header__menu[hidden] { display: none; }
-  @media (max-width: 379.98px) { .tool--theme.tool--bar { display: none; } }
-  @media (max-width: 339.98px) { .tool--wa { display: none; } }
+  /* Phones: the logo, WhatsApp and the menu are what fits. The light switch
+     lives in the menu. */
+  @media (max-width: 639.98px) { .tool--theme.tool--bar { display: none; } }
+  @media (max-width: 359.98px) { .tool--wa { display: none; } }
 
   @media (min-width: 1100px) {
     .site-nav { display: block; }
