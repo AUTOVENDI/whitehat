@@ -253,6 +253,8 @@ export function highlightedLines(f: WbFile): string[] {
       }
     }
     if (f.id === 'sql') html = html.replace('30 days', '<span data-bind="range">30 days</span>');
-    return html;
+    // Where the code wraps, on narrow screens, a long call may break after its
+    // opening bracket rather than leave its first line empty. No tag holds one.
+    return html.replace(/([([])(?![^<]*>)/g, '$1<wbr>');
   });
 }

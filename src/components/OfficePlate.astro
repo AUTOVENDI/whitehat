@@ -37,4 +37,10 @@ const Heading = headingLevel;
   .office .pairs a { overflow-wrap: anywhere; }
   .office .pairs { align-items: center; }
   .office .pairs dd a { display: inline-flex; align-items: center; min-height: 48px; }
+  /* On a phone each label sits over its value, so the email stays on one line. */
+  @media (max-width: 479.98px) {
+    .office .pairs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .office .pairs dt { margin-top: var(--space-2); }
+    .office .pairs dt:first-of-type { margin-top: 0; }
+  }
 </style>

@@ -98,7 +98,8 @@ for (const path of pages) {
       await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
       await page.goto(path, { waitUntil: 'load' });
       const report = await page.evaluate(() => {
-        const hats = Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-hat]'));
+        // Working pages leave the hat out below 1100 px (PageHero, hat="wide").
+        const hats = Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-hat]')).filter((h) => h.checkVisibility());
         if (!hats.length) return { count: 0, problems: [] as string[] };
         const hat = hats[0];
         const shape = hat.querySelector('path') as SVGPathElement;

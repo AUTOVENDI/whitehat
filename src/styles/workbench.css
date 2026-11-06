@@ -17,7 +17,7 @@
 }
 /* Off screen, the browser skips laying the window out until it is near: it
    is the largest thing on the home page. */
-.wb { content-visibility: auto; contain-intrinsic-size: auto 1180px; }
+.wb { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 @media (min-width: 1100px) { .wb { contain-intrinsic-size: auto 700px; } }
 .wb.is-max { content-visibility: visible; }
 .wb button { font: inherit; color: inherit; }
@@ -160,8 +160,9 @@
 .wb__term { min-width: 0; border-top: 1px solid var(--wb-line); }
 .wb__termhead { display: flex; gap: var(--space-4); min-height: 34px; align-items: center; padding: 0 var(--space-3); border-bottom: 1px solid var(--wb-line); background: var(--wb-side); font-family: var(--font-legend); font-size: 12.5px; color: var(--ink-soft); }
 .wb__termhead .is-on { color: var(--ink); text-decoration: underline; text-underline-offset: 11px; text-decoration-thickness: 2px; }
-.wb__lines { height: 150px; margin: 0; padding: var(--space-2) var(--space-3); overflow-y: auto; font-family: var(--font-mono); font-size: 13px; line-height: 20px; color: var(--grey-200); }
-.wb__lines li { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* .wb ol.wb__lines outranks the list reset in global.css, which took its padding. */
+.wb ol.wb__lines { height: 150px; margin: 0; padding: var(--space-2) var(--space-3); overflow-y: auto; font-family: var(--font-mono); font-size: 13px; line-height: 20px; color: var(--grey-200); }
+.wb__lines li { padding-left: 2ch; text-indent: -2ch; white-space: pre-wrap; overflow-wrap: anywhere; }
 .wb__prompt { color: var(--live); }
 .wb__lines .is-pass { color: var(--pass); }
 .wb__lines .is-fault { color: var(--fault); }
@@ -180,6 +181,70 @@
 .wb.is-max { position: fixed; inset: var(--space-3); z-index: 90; height: auto; clip-path: none; }
 .wb.is-max .wb__body { overflow: auto; }
 .wb.is-max .wb__code { max-height: none; }
+
+.wb__views { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--wb-line); background: var(--wb-side); }
+.wb .wb__view { min-height: 48px; padding: 0 var(--space-2); border: 0; border-right: 1px solid var(--wb-line); background: none; font-family: var(--font-legend); font-size: 13px; color: var(--ink-soft); }
+.wb .wb__view:last-child { border-right: 0; }
+.wb .wb__view:hover { color: var(--ink); }
+.wb .wb__view[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+
+/* Under 1100 px the code wraps instead of running off the side, each wrapped
+   line hanging under its first, as an editor with word wrap shows it. */
+@media (max-width: 1099.98px) {
+  .wb__code { font-size: 12.5px; line-height: 20px; }
+  .wb__code code { min-width: 0; }
+  .wb__ln { padding: 0 var(--space-3) 0 calc(44px + 2ch); text-indent: -2ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wb__ln::before { width: 30px; text-indent: 0; }
+}
+
+/* Under 1100 px the chart and the tracker's box take the room their pane
+   has, and give it up first when the screen is short. */
+@media (max-width: 1099.98px) {
+  .wbp-motor { grid-template-rows: minmax(96px, 1fr) auto auto auto; align-content: stretch; }
+  .wbp-chart { height: 100%; min-height: 0; max-height: 300px; }
+  .wbp-track { grid-template-rows: minmax(110px, 1fr) auto auto; align-content: stretch; }
+  .wbp-track canvas { height: 100%; min-height: 0; max-height: 360px; }
+}
+
+/* Tablets: the code and its preview side by side, the terminal under both,
+   the whole window on one screen. */
+@media (min-width: 720px) and (max-width: 1099.98px) {
+  .wb { --wb-term: clamp(110px, 18svh, 160px); height: min(744px, var(--fit-h)); }
+  .wb__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) var(--wb-term); }
+  .wb__tree { grid-column: 1 / -1; }
+  .wb__editor { grid-row: 2; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--wb-line); }
+  .wb__panes { flex: 1; min-height: 0; display: grid; }
+  .wb__code { max-height: none; height: 100%; }
+  .wb__preview { grid-row: 2; border-top: 0; min-height: 0; }
+  .wb__stage { min-height: 0; overflow: auto; }
+  .wb__term { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; }
+  .wb ol.wb__lines { flex: 1; height: auto; min-height: 0; }
+}
+
+/* Phones: one screen, one pane at a time, chosen under the files. Without
+   JavaScript the panes simply stack. */
+@media (max-width: 719.98px) {
+  .wb__title { gap: var(--space-2); padding-left: 36px; }
+  .wb__btn { padding: 2px 8px; }
+  .wb__tree { padding-block: var(--space-1); }
+  .wb__branch, .wb__pos { display: none; }
+  .wb.is-max { inset: 0; border: 0; }
+}
+@media (max-width: 399.98px) {
+  .wb__pads { display: none; }
+}
+@media (max-width: 719.98px) and (scripting: enabled) {
+  .wb { height: min(var(--fit-h), 680px); }
+  .wb__body { grid-template-rows: auto auto minmax(0, 1fr); }
+  .wb__views { display: grid; }
+  .wb__editor, .wb__preview, .wb__term { display: none; min-height: 0; border-top: 0; }
+  .wb:not([data-view]) .wb__editor, .wb[data-view='code'] .wb__editor { display: flex; flex-direction: column; }
+  .wb[data-view='preview'] .wb__preview, .wb[data-view='term'] .wb__term { display: flex; flex-direction: column; }
+  .wb__panes { flex: 1; min-height: 0; display: grid; }
+  .wb__code { max-height: none; height: 100%; }
+  .wb__stage { min-height: 0; overflow: auto; }
+  .wb ol.wb__lines { flex: 1; height: auto; min-height: 0; }
+}
 
 /* Wide: the full window, never taller than the screen. Panes that need more
    room scroll inside, as they would in a real editor. */
@@ -212,6 +277,6 @@
   .wb__preview { border-top: 0; min-height: 0; }
   .wb__stage { min-height: 0; overflow: auto; }
   .wb__term { grid-column: 3 / -1; }
-  .wb__lines { height: calc(var(--wb-term) - 36px); }
+  .wb ol.wb__lines { height: calc(var(--wb-term) - 36px); }
   .wb__pos span + span + span { display: inline; }
 }

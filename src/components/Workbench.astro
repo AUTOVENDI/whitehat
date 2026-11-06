@@ -6,6 +6,9 @@
 //
 // The whole window is in the page, so it reads without JavaScript, with the
 // first code file open. The script loads when the window nears the screen.
+// On a phone the window fills one screen and shows one pane at a time: the
+// code, the preview or the terminal, chosen with the switches under the
+// files. A run walks through the code and then shows its result.
 import '../styles/workbench.css';
 import Icon from './Icon.astro';
 import { FILES, FOLDERS, highlightedLines } from '../lib/workbench';
@@ -64,6 +67,12 @@ const previews = [...new Map(FILES.map((f) => [f.preview, f])).values()];
         );
       })}
     </nav>
+
+    <div class="wb__views" role="group" aria-label="Show">
+      <button type="button" class="wb__view" data-wb-view="code" aria-pressed="true">Code</button>
+      <button type="button" class="wb__view" data-wb-view="preview" aria-pressed="false">Preview</button>
+      <button type="button" class="wb__view" data-wb-view="term" aria-pressed="false">Terminal</button>
+    </div>
 
     <div class="wb__editor">
       <div class="wb__tabs" role="presentation">
@@ -140,7 +149,7 @@ const previews = [...new Map(FILES.map((f) => [f.preview, f])).values()];
               <div class="wbp-track">
                 <canvas data-wb-canvas width="480" height="300" role="img" aria-label="Dots mark noisy detections of the pointer, and a line shows the filtered path."></canvas>
                 <p class="wbp-read"><span>Detections off by <b data-wb-raw>0 px</b></span><span>Filter off by <b data-wb-est>0 px</b></span></p>
-                <p class="wbp-note">Move your pointer over the box. Without one, it follows a test path.</p>
+                <p class="wbp-note">Move your pointer or a finger across the box. Without one, it follows a test path.</p>
               </div>
             )}
             {f.preview === 'flow' && (

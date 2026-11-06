@@ -1,29 +1,35 @@
 ---
-// A project on the work grid. The photograph rests in black and white, takes its
-// colour on hover or focus, and where the project has a clip in the log the clip
-// plays over it, muted, while the pointer stays. A project with no photograph
-// shows its system diagram on a plate.
+// A project on the work grid. The frame is the photograph's own shape, so the
+// whole photograph shows (owner, 6 Nov 2026: nothing cut off), and WorkGrid
+// sizes the cards in a row to share one height. The photograph rests in black
+// and white, takes its colour on hover or focus, and where the project has a
+// clip in the log the clip plays over it, muted, while the pointer stays. A
+// project with no photograph shows its system diagram on a plate.
+import '../styles/ratios.css';
 import Photo from './Photo.astro';
 import Board from './Board.astro';
 import InputTag from './InputTag.astro';
 import { kindLine, type Work } from '../lib/content';
 import { clipSrc } from '../lib/media';
+import { cardRatio, ratioClass } from '../lib/rows';
 
 interface Props {
   work: Work;
-  /** The layout's slot on the grid. */
-  size?: 'wide' | 'third' | 'full';
+  /** On a row of its own: the words sit beside the picture. */
+  full?: boolean;
   sizes?: string;
+  /** On the first screen: load the photograph at once. */
+  priority?: boolean;
 }
-const { work, size = 'third', sizes = '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw' } = Astro.props;
+const { work, full = false, sizes = '(min-width: 1300px) 33vw, (min-width: 700px) 55vw, 100vw', priority = false } = Astro.props;
 const d = work.data;
 const lead = d.photos[0];
 const clip = d.clips[0];
 ---
-<a class:list={['wcard', `wcard--${size}`, `wcard--${work.id}`]} href={`/work/${work.id}/`} id={d.anchors[0]} data-tone-group data-clip={clip ? clipSrc(clip) : undefined} data-inputs={d.inputs.join('')}>
-  <div class="wcard__media">
+<a class:list={['wcard', ratioClass(cardRatio(work)), { 'wcard--full': full }, `wcard--${work.id}`]} href={`/work/${work.id}/`} id={d.anchors[0]} data-tone-group data-clip={clip ? clipSrc(clip) : undefined} data-inputs={d.inputs.join('')}>
+  <div class:list={['wcard__media', { 'wcard__media--board': !lead }]}>
     {lead ? (
-      <Photo id={lead.id} alt={lead.alt} sizes={sizes} cut="none" />
+      <Photo id={lead.id} alt={lead.alt} sizes={sizes} cut="none" priority={priority} />
     ) : (
       d.diagram && <div class="wcard__board"><Board id={d.diagram} /></div>
     )}
@@ -44,6 +50,7 @@ const clip = d.clips[0];
     display: flex;
     flex-direction: column;
     min-width: 0;
+    container-type: inline-size;
     color: var(--ink);
     text-decoration: none;
     background: var(--line);
@@ -51,28 +58,61 @@ const clip = d.clips[0];
     clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
     transition: background-color var(--state-time) var(--state-ease);
   }
+  .wcard[hidden] { display: none; }
   .wcard:hover { background: var(--ink); }
   .wcard:focus-visible { outline: none; background: var(--ink); }
-  .wcard__media { position: relative; overflow: hidden; background: var(--grey-900); aspect-ratio: 16 / 10; max-height: calc(var(--fit-h) - 180px); clip-path: polygon(calc(var(--cut) - 0.5px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.5px)); }
+  /* The photograph's own shape: cover fills it and cuts nothing off. */
+  .wcard__media { position: relative; flex: none; overflow: hidden; background: var(--grey-900); aspect-ratio: var(--ar); clip-path: polygon(calc(var(--cut) - 0.5px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.5px)); }
   .wcard__media :global(.photo), .wcard__media :global(.photo__frame), .wcard__media :global(picture) { display: block; height: 100%; max-width: none; }
-  .wcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .wcard__media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms var(--state-ease); }
+  .wcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  /* A clip of another shape shows whole too, on black, as a player shows it. */
+  .wcard__media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--brand-black); opacity: 0; transition: opacity 320ms var(--state-ease); }
   .wcard__media :global(video.is-on) { opacity: 1; }
-  .wcard__board { height: 100%; padding: var(--space-4); background: var(--surface-sunken); display: grid; place-items: center; }
+  /* The diagram fits its plate whole, at whatever shape the plate takes. */
+  .wcard__board { position: relative; height: 100%; background: var(--surface-sunken); }
+  .wcard__board :global(.board) { position: absolute; inset: var(--space-4); display: block; }
   .wcard__board :global(figcaption) { display: none; }
-  .wcard__board :global(.board__svg) { max-height: 100%; }
-  /* Each crop keeps the machine in frame. */
-  .wcard--reflex .wcard__media :global(img) { object-position: 50% 85%; }
-  .wcard--auto-vendi .wcard__media :global(img) { object-position: 50% 55%; }
+  .wcard__board :global(.board__svg) { display: block; width: 100%; height: 100%; max-width: none; max-height: none; }
   .wcard__body { flex: 1; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); background: var(--surface); }
-  .wcard__name { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: 22px; line-height: 1.15; letter-spacing: -0.012em; }
-  .wcard--wide .wcard__name, .wcard--full .wcard__name { font-size: clamp(24px, 1.4vw + 16px, 34px); }
-  @media (min-width: 1100px) {
+  .wcard__name { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: clamp(18px, 0.75vw + 10px, 24px); line-height: 1.15; letter-spacing: -0.012em; hyphens: auto; overflow-wrap: break-word; }
+  .wcard__does { color: var(--ink-soft); }
+  /* The inputs in words at legend size, so they sit beside their pins. */
+  .wcard__body :global(.itag__text) { font-family: var(--font-legend); font-size: 12.5px; line-height: 1.3; color: var(--ink-soft); }
+  /* A narrow card keeps the pins, and the words for screen readers only. */
+  @container (max-width: 319.98px) {
+    .wcard__body :global(.itag__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  .wcard:hover .wcard__name, .wcard:focus-visible .wcard__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+
+  /* Lying down: the picture at its own shape beside the words. Tablets and
+     smaller or shorter laptops list every card this way; where a row of cards
+     fits (WorkGrid.astro), only a card on a row of its own. */
+  @media (min-width: 700px) and (max-width: 1299.98px), (min-width: 1300px) and (max-height: 719.98px) {
+    .wcard { flex-direction: row; }
+    .wcard__media { width: min(55%, calc(var(--ar) * min(380px, var(--fit-h) - 40px))); }
+    .wcard__body { align-content: center; padding: var(--space-5); }
+    .wcard__name { font-size: clamp(22px, 2vw + 6px, 28px); }
+  }
+  @media (min-width: 1300px) and (min-height: 720px) {
     .wcard--full { flex-direction: row; }
-    .wcard--full .wcard__media { flex: 0 0 62%; aspect-ratio: 16 / 9; }
+    .wcard--full .wcard__media { width: min(62%, calc(var(--ar) * var(--fit-h))); }
     .wcard--full .wcard__body { align-content: center; padding: var(--space-6); }
+    .wcard--full .wcard__name { font-size: clamp(26px, 1.4vw + 16px, 36px); }
     .wcard--full .wcard__does { font-size: 17px; }
   }
-  .wcard__does { color: var(--ink-soft); }
-  .wcard:hover .wcard__name, .wcard:focus-visible .wcard__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+  /* Lying down, the column holds the photograph at its own shape at the top;
+     when the words beside it run longer, the column below it is plain. A
+     diagram's plate simply stretches: the diagram fits it at any shape. */
+  @media (min-width: 700px) and (max-width: 1299.98px), (min-width: 1300px) and (max-height: 719.98px) {
+    .wcard__media:not(.wcard__media--board) { aspect-ratio: auto; align-self: stretch; background: var(--surface); }
+    .wcard__media :global(.photo), .wcard__media :global(.photo__frame), .wcard__media :global(picture) { height: auto; }
+    .wcard__media :global(img) { height: auto; aspect-ratio: var(--ar); }
+    .wcard__media :global(video) { inset: 0 0 auto; height: auto; aspect-ratio: var(--ar); }
+  }
+  @media (min-width: 1300px) and (min-height: 720px) {
+    .wcard--full .wcard__media:not(.wcard__media--board) { aspect-ratio: auto; align-self: stretch; background: var(--surface); }
+    .wcard--full .wcard__media :global(.photo), .wcard--full .wcard__media :global(.photo__frame), .wcard--full .wcard__media :global(picture) { height: auto; }
+    .wcard--full .wcard__media :global(img) { height: auto; aspect-ratio: var(--ar); }
+    .wcard--full .wcard__media :global(video) { inset: 0 0 auto; height: auto; aspect-ratio: var(--ar); }
+  }
 </style>

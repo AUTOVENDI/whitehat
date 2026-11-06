@@ -9,6 +9,7 @@ import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Claim from '../../components/Claim.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import WorkGrid from '../../components/WorkGrid.astro';
 import Board from '../../components/Board.astro';
 import MiniDemo from '../../components/MiniDemo.astro';
 import ServiceScene from '../../components/scenes/ServiceScene.astro';
@@ -148,9 +149,10 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
         <h2 id="evidence-title" class="display-l">Evidence.</h2>
         <p class="lead">{s.evidenceNote ?? 'Published work that used this practice, with what each one does.'}</p>
       </div>
-      {evidence.length > 0 && (
-        <div class:list={['ev', { 'ev--one': loneDiagram }]}>
-          {evidence.map((w) => <WorkCard work={w} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" />)}
+      {evidence.length > 1 && <WorkGrid works={evidence} />}
+      {evidence.length === 1 && (
+        <div class="ev ev--one">
+          <WorkCard work={evidence[0]} sizes="(min-width: 1300px) 360px, (min-width: 700px) 55vw, 100vw" />
           {loneDiagram && <Board id={loneDiagram} />}
         </div>
       )}
@@ -249,10 +251,14 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
   .build__in { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); background: var(--surface); clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px)); }
   .build__in .h3 { margin: 0; }
 
-  .ev { display: grid; gap: var(--space-4); background: none; }
-  @media (min-width: 700px) { .ev { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .ev { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
-  @media (min-width: 1100px) { .ev--one { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
+  /* One project, with its system drawn beside it. The card keeps its
+     photograph's shape, as on the grid (WorkGrid.astro). */
+  .ev { display: grid; gap: var(--space-5); }
+  @media (max-width: 699.98px) { .ev > :global(.wcard) { max-width: calc(var(--ar) * (var(--fit-h) - 190px) + 2px); } }
+  @media (min-width: 1300px) and (min-height: 720px) {
+    .ev--one { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-7); }
+    .ev--one > :global(.wcard) { width: calc(var(--ar) * clamp(220px, calc(var(--fit-h) - 205px), 560px) + 2px); }
+  }
   .measured { margin-top: var(--space-7); display: grid; gap: var(--space-3); }
 
   .conn { display: grid; gap: var(--space-5); margin: 0; padding: 0; }

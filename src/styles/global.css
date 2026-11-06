@@ -219,6 +219,10 @@ a[aria-current="page"] { text-decoration-thickness: 2px; }
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
+/* On a phone the facts take the width: the label column only as wide as its words. */
+@media (max-width: 559.98px) {
+  .pairs { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-3); }
+}
 .pairs dt { color: var(--ink-soft); }
 .pairs dd { margin: 0; }
 

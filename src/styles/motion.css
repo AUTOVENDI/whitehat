@@ -168,18 +168,6 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
   .rv--scan:focus-within img, .rv--scan:focus-within video { clip-path: inset(0 0 0 0); transition: none; }
 }
 
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    /* Large photographs drift a little inside their frames. */
-    .photo--drift .photo__frame { view-timeline: --frame block; }
-    .photo--drift img { scale: 1.08; animation: drift linear both; animation-timeline: --frame; animation-range: cover; }
-    @media (hover: hover) {
-      .photo--drift:hover img,
-      [data-tone-group]:hover .photo--drift img { scale: calc(1.08 * var(--zoom)); }
-    }
-  }
-}
-@keyframes drift { from { translate: 0 -3%; } to { translate: 0 3%; } }
 
 /* ---- Print: everything in place, nothing moving ------------------------- */
 

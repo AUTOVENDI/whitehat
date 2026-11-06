@@ -69,7 +69,8 @@ import { STEPS } from '../lib/steps';
     font-size: 14px;
     transition: background-color var(--state-time) var(--state-ease), border-color var(--state-time) var(--state-ease), color var(--state-time) var(--state-ease);
   }
-  .proc__tab[aria-selected='true'] .proc__pin { background: var(--live); border-color: var(--live); color: var(--on-action); }
+  /* --surface reads on --live on every ground: black on lime, white on black. */
+  .proc__tab[aria-selected='true'] .proc__pin { background: var(--live); border-color: var(--live); color: var(--surface); }
   .proc__title { font-weight: 600; font-size: 17px; line-height: 1.25; }
   .proc__panel { display: grid; gap: var(--space-4); max-width: 44em; }
   @media (scripting: enabled) {

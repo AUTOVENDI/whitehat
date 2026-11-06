@@ -451,6 +451,117 @@ test.describe('the workbench', () => {
   });
 });
 
+// On a phone the editor is one screen with one pane at a time (owner, 6 Nov
+// 2026: the phone version, the editor most of all, could be better).
+test.describe('the workbench on a phone', () => {
+  test.use({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  const shows = (page: Page) =>
+    page.evaluate(() => ['.wb__editor', '.wb__preview', '.wb__term'].filter((s) => document.querySelector(s)!.checkVisibility()));
+
+  test('fits one screen and shows one pane at a time', async ({ page }) => {
+    await page.goto('/');
+    const wb = page.locator('[data-wb]');
+    await wb.scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-wb-run]')).toBeVisible();
+    const room = await page.evaluate(() => innerHeight - document.querySelector('.site-header')!.getBoundingClientRect().height);
+    expect((await wb.boundingBox())!.height).toBeLessThanOrEqual(room);
+    expect(await shows(page)).toEqual(['.wb__editor']);
+    // The brief's 48 px targets, measured once the script has shown the buttons.
+    for (const b of await page.locator('[data-wb] button:visible').all()) {
+      expect((await b.boundingBox())!.height, await b.textContent() ?? '').toBeGreaterThanOrEqual(47.5);
+    }
+    await page.locator('[data-wb-view="preview"]').click();
+    expect(await shows(page)).toEqual(['.wb__preview']);
+    await expect(page.locator('[data-wb-view="preview"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-wb-view="term"]').click();
+    expect(await shows(page)).toEqual(['.wb__term']);
+    await expect(page.locator('[data-wb-term]')).toContainText('one repository, four inputs');
+  });
+
+  test('a file opens on its code, which wraps, and a run shows its result', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-wb]').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-wb-run]')).toBeVisible();
+    await page.locator('[data-wb-view="term"]').click();
+    await page.locator('.wb__tree [data-wb-open="motor"]').click();
+    expect(await shows(page)).toEqual(['.wb__editor']);
+    const pane = page.locator('[data-wb-pane="motor"]');
+    await expect(pane).toBeVisible();
+    // Wrapped, the code needs no sideways scrolling to be read.
+    const sideways = await pane.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(sideways).toBeLessThanOrEqual(1);
+    await page.locator('[data-wb-run]').click();
+    await expect(page.locator('[data-wb-verdict]')).toBeVisible();
+    await expect(page.locator('[data-wb-verdict]')).toContainText('Pass');
+    expect(await shows(page)).toEqual(['.wb__preview']);
+    await expect(page.locator('[data-wb-spin="A"] b')).toHaveText('1');
+    await page.locator('[data-wb-view="term"]').click();
+    await expect(page.locator('[data-wb-term]')).toContainText('rise');
+  });
+
+  test('without JavaScript the panes stack, and the switches stay out of the way', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 }, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('.wb__views')).toBeHidden();
+    await expect(page.locator('[data-wb-pane="readme"]')).toBeVisible();
+    await expect(page.locator('.wb__preview')).toBeVisible();
+    await expect(page.locator('.wb__term')).toBeVisible();
+    await ctx.close();
+  });
+});
+
+test('the steps keep their number on every ground, in both modes', async ({ browser }) => {
+  for (const mode of ['light', 'dark']) {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+    await ctx.addInitScript((m) => localStorage.setItem('wh-mode', m), mode);
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const pin = page.locator('.proc__tab[aria-selected="true"] .proc__pin').first();
+    const { color, background } = await pin.evaluate((el) => { const s = getComputedStyle(el); return { color: s.color, background: s.backgroundColor }; });
+    expect(color, mode).not.toBe(background);
+    await ctx.close();
+  }
+});
+
+test.describe('on a phone a working page starts on its work', () => {
+  test.use({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('the contact form and the first project are on the first screen', async ({ page }) => {
+    await page.goto('/contact/');
+    await expect(page.locator('svg[data-hat]')).toBeHidden();
+    expect((await page.locator('form textarea').first().boundingBox())!.y).toBeLessThan(844);
+    await page.goto('/work/');
+    await expect(page.locator('svg[data-hat]')).toBeHidden();
+    expect((await page.locator('.wcard img').first().boundingBox())!.y).toBeLessThan(844 - 120);
+  });
+
+  test('the email stays on one line in the office card', async ({ page }) => {
+    await page.goto('/contact/');
+    const link = page.locator('.office a[href^="mailto:"]').first();
+    await link.scrollIntoViewIfNeeded();
+    const lines = await link.evaluate((el) => el.getClientRects().length);
+    const box = (await link.boundingBox())!;
+    expect(lines).toBe(1);
+    expect(box.height).toBeLessThanOrEqual(48);
+  });
+});
+
+test('on a tablet the code and its preview sit side by side on one screen', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1100 });
+  await page.goto('/');
+  const wb = page.locator('[data-wb]');
+  await wb.scrollIntoViewIfNeeded();
+  // Measured together, so a scroll still settling cannot come between them.
+  const [code, preview] = await page.evaluate(() => ['.wb__editor', '.wb__preview'].map((s) => document.querySelector(s)!.getBoundingClientRect().toJSON()));
+  expect(Math.abs(code.y - preview.y)).toBeLessThanOrEqual(1);
+  expect(code.x + code.width).toBeLessThanOrEqual(preview.x + 1);
+  await expect(page.locator('.wb__views')).toBeHidden();
+  const room = await page.evaluate(() => innerHeight - document.querySelector('.site-header')!.getBoundingClientRect().height);
+  expect((await wb.boundingBox())!.height).toBeLessThanOrEqual(room);
+});
+
 test.describe('the workbench, with motion', () => {
   test.use({ reducedMotion: 'no-preference' });
 
@@ -706,7 +817,7 @@ test('the work filter still keeps only what used every input', async ({ page }) 
   await page.goto('/work/');
   await page.locator('[data-filter-input="B"]').click();
   await page.locator('[data-filter-input="C"]').click();
-  const shown = page.locator('.rows__item:not([hidden])');
+  const shown = page.locator('.wgrid .wcard:not([hidden])');
   await expect(shown).toHaveCount(3);
   await expect(page.locator('[data-filter-out]')).toContainText('3 projects use');
   await page.locator('[data-filter-input="D"]').click();

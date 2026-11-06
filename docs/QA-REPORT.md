@@ -12,7 +12,7 @@ Every automated gate passes on all 31 pages. The mailbox exists and the site dep
 | Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 31 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
 | Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 31 pages at 1440 and 390 px, and on six pages in dark mode. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 301 Playwright tests, listed below | `reports/e2e.json` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 314 Playwright tests, listed below | `reports/e2e.json` |
 | Lighthouse | Mobile and desktop, home, a service page, the work index and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0.004 at most | `reports/lighthouse.json` |
 | Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 31 pages at all six widths. Nothing is taller than the screen on any page at ten sizes, from 360 by 640 to 2560 by 1300, including the owner's 1536 by 730. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
 | Links | No broken internal links or anchors | Pass. Every one of 4,817 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
@@ -42,6 +42,10 @@ The owner asked for the site to be "improved greatly" on 6 November 2026: the li
 - **Bovine Sense:** off the site at the owner's request, from the page, the photograph, the diagram, the facts, the copy and the build. Its URL answers 404 and the grids close without a gap.
 - **Light mode, all light (owner, 6 November 2026):** the hat panel, the footer, every black band and every black card follow the mode, and a lit hat takes the ink of its panel, black in light mode. Only screens stay black: the workbench and the scene stages. Tests hold the panel and the hat to the mode on every page, and axe finds no contrast problem in either mode.
 - **The Work menu:** its previews show each photograph whole on a dark mat; cropped to the frame, HARP showed only its middle.
+- **Whole photographs (owner, 6 November 2026):** every photograph on every page shows whole. Work cards had cut each one to 16:10, leaving 47% of HARP and 35% of SceneScribe, and galleries cut tall ones to 4:5. Cards now take the photograph's own shape and share a height along each row, or lie down beside their words on smaller screens. A test measures every photograph on every page at six sizes, from 1536 by 730 to 360 by 640, and fails anything showing under 98%. The photograph drift, which cut about 4% off each side at rest, is gone. Only the hover zoom, at 4.5%, trims the edges, and only while the pointer stays.
+- **The code editor on a phone (owner, 6 November 2026):** one screen, one pane at a time, with switches for the code, the preview and the terminal. It was 926 px tall on an 844 px phone and is now 680 px. The code wraps, a file opens on its code, a run walks through it and then shows the result, and the file row follows the tour. Tablets show the code and the preview side by side. Tests cover the panes, the wrap, a run from start to finish, and the stacked fallback without JavaScript.
+- **The rest of the phone version:** the contact form and the first project start on the first screen, the email stays on one line, spec plates give their values the width, and the tools list runs in two columns. Eight pages, one of each kind, were read by eye at 390 by 844 on contact sheets; the fit and photograph tests cover the rest.
+- **Found on the way:** the lit step on the home page was black on black, from moving that band to white in light mode. Axe skips `aria-hidden` text, so it passed. A test holds it now. A scan of all such text on every page, in both modes, at laptop and phone sizes, then a look under the lens, found nothing else. The terminal had lost its padding to the global list reset, on every screen size, and has it back.
 - **Live, 6 November 2026:** the site deploys to Vercel from github.com/AUTOVENDI/whitehat. `vercel.json` had fallen behind the build and would have blocked the theme script there; a test now holds the two together.
 - **Real Edge, 6 November 2026, against the local build:** the AI scene's clip plays when it comes on screen, a project card's clip and SKYLOCK's on the home page play on hover, and the card's stops on leaving. The lens holds 60 frames a second on an Intel Iris Xe (worst frame 17 ms, the same as an idle page). On software rendering, with no GPU, it runs at 30.
 
@@ -51,39 +55,39 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 2.18% | 2.83% |
-| `/404.html` | 0.31% | 0.69% |
+| `/` | 2.23% | 2.79% |
+| `/404.html` | 0.31% | 0.67% |
 | `/accessibility/` | 0.16% | 0.00% |
-| `/capability-statement/` | 0.54% | 0.78% |
+| `/capability-statement/` | 0.54% | 0.85% |
 | `/capability-statement/sent/` | 0.35% | 0.00% |
-| `/contact/` | 0.19% | 0.36% |
+| `/contact/` | 0.19% | 0.37% |
 | `/contact/sent/` | 0.00% | 0.00% |
-| `/handover-checklist/` | 5.56% | 5.22% |
-| `/how-we-work/` | 5.90% | 5.97% |
-| `/input-check/` | 0.76% | 0.98% |
-| `/log/` | 3.03% | 3.27% |
+| `/handover-checklist/` | 5.56% | 5.36% |
+| `/how-we-work/` | 5.90% | 5.93% |
+| `/input-check/` | 0.76% | 1.03% |
+| `/log/` | 3.03% | 3.34% |
 | `/privacy/` | 0.13% | 0.00% |
-| `/procurement/` | 7.06% | 7.17% |
-| `/services/` | 4.98% | 4.46% |
-| `/services/ai-automations/` | 3.84% | 3.91% |
-| `/services/ai/` | 3.75% | 3.61% |
-| `/services/growth/` | 4.42% | 4.51% |
-| `/services/hardware/` | 3.71% | 3.33% |
-| `/services/mobile-and-web-apps/` | 4.02% | 3.99% |
-| `/services/software/` | 3.77% | 3.69% |
-| `/studio/` | 6.06% | 5.88% |
-| `/style-guide/` | 7.11% | 5.74% |
+| `/procurement/` | 7.06% | 7.01% |
+| `/services/` | 4.98% | 4.43% |
+| `/services/ai-automations/` | 3.81% | 3.76% |
+| `/services/ai/` | 3.56% | 3.37% |
+| `/services/growth/` | 4.42% | 4.48% |
+| `/services/hardware/` | 3.58% | 3.13% |
+| `/services/mobile-and-web-apps/` | 3.89% | 3.94% |
+| `/services/software/` | 3.67% | 3.54% |
+| `/studio/` | 6.06% | 5.78% |
+| `/style-guide/` | 7.11% | 5.68% |
 | `/terms/` | 0.18% | 0.00% |
-| `/work/` | 4.31% | 4.43% |
-| `/work/auto-vendi/` | 4.59% | 3.89% |
-| `/work/harp/` | 4.44% | 3.37% |
-| `/work/quality-inspection-platform/` | 6.42% | 6.20% |
-| `/work/reflex/` | 5.05% | 4.73% |
+| `/work/` | 4.58% | 4.14% |
+| `/work/auto-vendi/` | 4.42% | 3.71% |
+| `/work/harp/` | 4.27% | 3.18% |
+| `/work/quality-inspection-platform/` | 6.42% | 6.19% |
+| `/work/reflex/` | 4.86% | 4.70% |
 | `/work/scenescribe/` | 4.87% | 4.55% |
-| `/work/skylock/` | 4.77% | 4.76% |
-| `/work/tree-planting-robot/` | 4.90% | 4.54% |
+| `/work/skylock/` | 4.77% | 4.77% |
+| `/work/tree-planting-robot/` | 4.90% | 4.52% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.17% (390 px). Across every page and both widths, weighted by page length, 7.8% of the pixels are black, 81.7% white and 3.8% lime; the rest are greys and photographs. In light mode only screens stay black: the workbench and the scene stages.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/style-guide/` at 7.11% (1440 px). Across every page and both widths, weighted by page length, 7.8% of the pixels are black, 81.2% white and 3.8% lime; the rest are greys and photographs. In light mode only screens stay black: the workbench and the scene stages.
 
 ## Lime and the black and white build
 
@@ -108,14 +112,14 @@ Nothing. The owner confirmed every commitment, claim, attribution and permission
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 50 ms | 0 |
+| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 60 ms | 0 |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
-| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 40 ms | 0 |
+| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.3 s | 20 ms | 0 |
 | `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
-| `/work/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
-| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
-| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.8 s | 0 ms | 0 |
-| `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 ms | 0.004 |
+| `/work/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 40 ms | 0 |
+| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
+| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 0 ms | 0 |
+| `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 ms | 0.004 |
 
 Best of three runs per page and device, as Lighthouse recommends, against the build served compressed, as every host in the README serves it.
 
@@ -128,7 +132,7 @@ Playwright runs against the production build, served the way a static host serve
 - **Lime is never seen through:** on six pages (home, studio, work, SKYLOCK, a service page and the 404), at 1440 and 390 px, on arrival and at every 350 px of scroll, the opacity of every lime element on screen, multiplied up through all its ancestors, is 1.
 - **Focus and print, with motion allowed:** keyboard focus on a link far below the fold shows it at full opacity at once. Printed straight after arrival, without scrolling, every block is opaque and no picture is clipped; real PDFs of SKYLOCK, HARP, the work index and the home page carry the same images as with reduced motion, at both widths.
 - **Colour:** photographs and clips rest in black and white and show their colour on hover; a work row colours its photograph from anywhere on the row; on a touch screen a photograph shows its colour while it crosses the middle of the screen and goes back to black and white when it leaves.
-- **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, exactly one big hat, low on its panel, which follows the mode, lit in the panel's ink, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
+- **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, never more than one big hat (working pages leave it out below 1100 px), low on its panel, which follows the mode, lit in the panel's ink, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
 - **Service pages:** one switch for the page's own input, the other three as links; switching it off shows that input's consequence.
 - **Without JavaScript:** the hero reads, the gate shows its on state and a note, the truth table's all-on row is lit; both forms post straight to Web3Forms with the access key and an absolute address to return to, and land on their thank-you page.
 - **WhatsApp and contact:** the WhatsApp action opens a chat with +92 311 2721007 from the header, the closing band, the contact hero and the phone menu; the header keeps it at every width from 360 px; the footer carries the email, the phone and the LinkedIn, Instagram and Facebook links, which also reach the structured data. The copy lint fails on any UK reference on any page.
@@ -271,4 +275,4 @@ It confirmed that anchor links land with their heading visible, resizing hides n
 - The procurement record and the footer legal line fill in as facts arrive. Nobody outside has reviewed the legal pages or the export question: the owner accepted them as they stand.
 - Lighthouse and axe are automated. They catch a large share of problems, not all. The keyboard and visual checks above were done by test and by eye; a pass with a screen reader by a regular screen reader user is recommended before launch.
 - The gates test the production build, not a dev server. On 6 November 2026 a long-running dev server held content parsed with an old schema while every gate passed. The repair and the reason are in `docs/DECISIONS.md`.
-- Below 1100 px the workbench stacks into a column to read down, taller than a phone's screen, with each pane its own height. A scene on a phone held sideways keeps its 640 px minimum, past the screen's height, so its small print stays readable.
+- A scene on a phone held sideways keeps its 640 px minimum, past the screen's height, so its small print stays readable.

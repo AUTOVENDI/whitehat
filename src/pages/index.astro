@@ -7,7 +7,7 @@ import HeroGate from '../components/HeroGate.astro';
 import TruthTable from '../components/TruthTable.astro';
 import ServiceShowcase from '../components/ServiceShowcase.astro';
 import Workbench from '../components/Workbench.astro';
-import WorkCard from '../components/WorkCard.astro';
+import WorkGrid from '../components/WorkGrid.astro';
 import Photo from '../components/Photo.astro';
 import SpecPlate from '../components/SpecPlate.astro';
 import StackStory from '../components/StackStory.astro';
@@ -25,9 +25,6 @@ const work = await allWork();
 const lead = work.find((w) => w.id === 'skylock')!;
 const order = ['harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot'];
 const rest = order.map((id) => work.find((w) => w.id === id)!);
-const wide = ['harp', 'auto-vendi'];
-// Two wide, three small, and the last card closes the grid on a row of its own.
-const closing = 'tree-planting-robot';
 const promised = commitments();
 const tested = await anyTested();
 
@@ -145,11 +142,7 @@ const icons = ['person', 'test-log', 'handover'] as const;
         </div>
       </article>
 
-      <div class="wgrid">
-        {rest.map((w) => (
-          <WorkCard work={w} size={w.id === closing ? 'full' : wide.includes(w.id) ? 'wide' : 'third'} sizes={w.id === closing ? '(min-width: 1100px) 62vw, (min-width: 700px) 50vw, 100vw' : wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
-        ))}
-      </div>
+      <WorkGrid works={rest} />
       <div class="cluster wgrid__more">
         <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
         <a class="more" href="/log/">Watch the test clips in the log</a>
@@ -271,16 +264,6 @@ const icons = ['person', 'test-log', 'handover'] as const;
     .lead-work__body { grid-column: 2; grid-row: 1 / -1; padding: var(--space-6); }
   }
 
-  .wgrid { display: grid; gap: var(--space-5); }
-  @media (min-width: 700px) {
-    .wgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .wgrid > :global(.wcard--wide) { grid-column: span 3; }
-    .wgrid > :global(.wcard--third), .wgrid > :global(.wcard--full) { grid-column: span 3; }
-  }
-  @media (min-width: 1100px) {
-    .wgrid > :global(.wcard--third) { grid-column: span 2; }
-    .wgrid > :global(.wcard--full) { grid-column: 1 / -1; }
-  }
   .wgrid__more { margin-top: var(--space-6); gap: var(--space-5); }
   .more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
   .how__more { margin-top: var(--space-5); }

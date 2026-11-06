@@ -1,0 +1,64 @@
+---
+// Projects in rows (src/lib/rows.ts). On a screen at least 1300 px wide and
+// 720 px tall each card in a row is as wide as its photograph is at the row's
+// height, so the row's photographs share one height and every one shows whole.
+// A row stops growing before a card would stand taller than the screen, and
+// then sits flush left with room to its right. A card on a row of its own lies
+// down, its words beside the picture. Narrower or shorter screens list the
+// cards lying down, since a row there would squeeze a slim photograph's words
+// into a column too narrow to read; phones stack them, a slim photograph making
+// a narrower card rather than one taller than the screen.
+import WorkCard from './WorkCard.astro';
+import { cardRatio, packRows } from '../lib/rows';
+import type { Work } from '../lib/content';
+
+interface Props {
+  works: Work[];
+  /** Opens the grid on a row of its own. */
+  lead?: Work;
+}
+const { works, lead } = Astro.props;
+const rows = packRows(works, cardRatio);
+const pct = (n: number) => `${Math.max(20, Math.ceil(n * 100))}vw`;
+const sizes = (w: Work, sum: number, alone: boolean) =>
+  alone
+    ? `(min-width: 1300px) 62vw, (min-width: 700px) 55vw, 100vw`
+    : `(min-width: 1300px) ${pct(cardRatio(w) / sum)}, (min-width: 700px) min(55vw, ${Math.round(cardRatio(w) * 380)}px), 100vw`;
+---
+<div class="wgrid">
+  {lead && (
+    <div class="wrow wrow--one">
+      <WorkCard work={lead} full priority sizes={sizes(lead, 1, true)} />
+    </div>
+  )}
+  {rows.map((row) => {
+    const sum = row.reduce((n, w) => n + cardRatio(w), 0);
+    const alone = row.length === 1;
+    return (
+      <div class:list={['wrow', { 'wrow--one': alone }]}>
+        {row.map((w) => <WorkCard work={w} full={alone} sizes={sizes(w, sum, alone)} />)}
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .wgrid {
+    /* The tallest a row's photographs may stand, leaving room for the words. */
+    --row-h: clamp(220px, calc(var(--fit-h) - 205px), 560px);
+    display: grid;
+    gap: var(--space-5);
+  }
+  .wrow { display: grid; gap: var(--space-5); min-width: 0; }
+  /* A row whose cards a filter has hidden takes no room. */
+  .wrow:not(:has(> :not([hidden]))) { display: none; }
+  @media (max-width: 699.98px) {
+    .wrow > :global(.wcard) { max-width: calc(var(--ar) * (var(--fit-h) - 190px) + 2px); }
+  }
+  @media (min-width: 1300px) and (min-height: 720px) {
+    .wrow { display: flex; align-items: stretch; }
+    /* Grown in step with their shapes from a 2 px start, the border, so the photographs share one height. */
+    .wrow > :global(.wcard) { flex: var(--ar) 1 2px; max-width: calc(var(--ar) * var(--row-h) + 2px); }
+    .wrow--one > :global(.wcard) { flex: 1 1 auto; max-width: none; }
+  }
+</style>

@@ -26,14 +26,61 @@ function tooTall() {
     if (h > limit) found.push(`${name(el)} is ${Math.round(h)} tall with ${Math.round(limit)} to spare`);
   };
   document.querySelectorAll('main img, main video, main canvas, main .board__svg, main .scene__stage, main .photo__frame, main .clip__frame').forEach((el) => check(el));
+  // The code editor fits one screen at every size: on a phone it shows one pane at a time.
+  document.querySelectorAll('main .wb').forEach((el) => check(el));
   // Below 1100 px these stack into a column to read down, not one thing to see at once.
-  if (innerWidth >= 1100) document.querySelectorAll('main .wb, main .lead-work, main .wcard').forEach((el) => check(el));
+  if (innerWidth >= 1100) document.querySelectorAll('main .lead-work, main .wcard').forEach((el) => check(el));
   // Pinned and taller than the window, the end of it could never be reached.
   document.querySelectorAll('main *').forEach((el) => {
     const s = getComputedStyle(el);
     if (s.position === 'sticky') check(el, innerHeight - (parseFloat(s.top) || 0));
   });
   return found;
+}
+
+/** Runs in the page: each photograph or clip shown with part of it cut off. */
+function cutOff() {
+  const found: string[] = [];
+  for (const el of document.querySelectorAll<HTMLImageElement | HTMLVideoElement>('main img, main video')) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || !el.checkVisibility()) continue;
+    const w = Number(el.getAttribute('width')) || ('naturalWidth' in el ? el.naturalWidth : el.videoWidth);
+    const h = Number(el.getAttribute('height')) || ('naturalHeight' in el ? el.naturalHeight : el.videoHeight);
+    if (!w || !h) continue;
+    const box = r.width / r.height;
+    let shown = getComputedStyle(el).objectFit === 'cover' ? Math.min(box / (w / h), w / h / box) : 1;
+    // A frame that clips it: the nearest ancestor that hides what overflows.
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (s.overflow !== 'visible' || s.clipPath !== 'none') {
+        const q = a.getBoundingClientRect();
+        const vw = Math.max(0, Math.min(q.right, r.right) - Math.max(q.left, r.left));
+        const vh = Math.max(0, Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top));
+        shown *= (vw * vh) / (r.width * r.height);
+        break;
+      }
+    }
+    if (shown < 0.98) found.push(`${(el.getAttribute('alt') || el.currentSrc).slice(0, 48)} shows ${Math.round(shown * 100)}%`);
+  }
+  return found;
+}
+
+// Every photograph shows whole (owner, 6 Nov 2026: the pages cut off the
+// important part of HARP and Auto Vendi, on phones and laptops both). Cards and
+// galleries take each photograph's own shape instead of cutting it to theirs.
+for (const screen of [OWNER, { width: 1280, height: 600 }, { width: 1024, height: 660 }, { width: 820, height: 1100 }, { width: 390, height: 844 }, { width: 360, height: 640 }]) {
+  test(`every photograph shows whole at ${screen.width} by ${screen.height}`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize(screen);
+    const found: string[] = [];
+    for (const path of pages) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      // Lay out what the browser would skip until it nears the screen (no style tag: the content policy forbids one).
+      await page.evaluate(() => document.querySelectorAll<HTMLElement>('*').forEach((el) => { if (getComputedStyle(el).contentVisibility === 'auto') el.style.contentVisibility = 'visible'; }));
+      found.push(...(await page.evaluate(cutOff)).map((f) => `${path}: ${f}`));
+    }
+    expect(found).toEqual([]);
+  });
 }
 
 for (const screen of SCREENS) {
@@ -282,12 +329,17 @@ test.describe('Bovine Sense', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const rowEnd = (l: { x: number; width: number }) => Math.round(l.x + l.width);
-    const cards = page.locator('.wgrid > .wcard');
-    await expect(cards).toHaveCount(6);
-    const end = rowEnd((await page.locator('.wgrid').boundingBox())!);
-    for (const i of [1, 4, 5]) expect(rowEnd((await cards.nth(i).boundingBox())!)).toBeGreaterThanOrEqual(end - 1);
+    await expect(page.locator('.wgrid .wcard')).toHaveCount(6);
+    // Each row of photographs fills the width, here and on the owner's screen.
+    for (const size of [{ width: 1440, height: 900 }, OWNER]) {
+      await page.setViewportSize(size);
+      const end = rowEnd((await page.locator('.wgrid').boundingBox())!);
+      for (const row of await page.locator('.wgrid > .wrow').all()) {
+        expect(rowEnd((await row.locator('.wcard').last().boundingBox())!), `${size.width}`).toBeGreaterThanOrEqual(end - 1);
+      }
+    }
     await page.goto('/work/');
-    await expect(page.locator('.rows__item')).toHaveCount(7);
+    await expect(page.locator('.wgrid .wcard')).toHaveCount(7);
     await expect(page.locator('[data-filter-out]')).toContainText('All 7 projects');
   });
 

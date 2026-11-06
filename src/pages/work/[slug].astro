@@ -54,7 +54,7 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
       </div>
       <div class="chero__media">
         {lead ? (
-          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 900px) min(46vw, 640px), 100vw" priority drift={!lead.screen} />
+          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 900px) min(46vw, 640px), 100vw" priority />
         ) : d.diagram ? (
           <Board id={d.diagram} class="board--lead" />
         ) : null}
@@ -103,7 +103,7 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
   {more.length > 0 && (
     <section class="band band--tight" data-theme="white" aria-label="More photographs">
       <div class:list={['wrap', 'gallery', { 'gallery--one': more.length === 1 }]}>
-        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" crop={photo(p.id).height > photo(p.id).width ? '45' : undefined} sizes={more.length === 1 ? (photo(p.id).height > photo(p.id).width ? '(min-width: 600px) 480px, 100vw' : '(min-width: 1100px) 760px, 100vw') : '(min-width: 1100px) 400px, (min-width: 600px) 50vw, 100vw'} />)}
+        {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" sizes={more.length === 1 ? (photo(p.id).height > photo(p.id).width ? '(min-width: 600px) 480px, 100vw' : '(min-width: 1100px) 760px, 100vw') : '(min-width: 1100px) 400px, (min-width: 600px) 50vw, 100vw'} />)}
       </div>
     </section>
   )}
@@ -233,7 +233,6 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
   @media (min-width: 1100px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   /* One extra photograph gets room, not a third of the row. */
   @media (min-width: 600px) { .gallery--one { grid-template-columns: minmax(0, 760px); } }
-  .gallery--one :global(.photo--crop45) { --photo-max: 480px; }
 
   .film { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .film { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

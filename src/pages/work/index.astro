@@ -3,7 +3,7 @@
 // inputs on and the list keeps only the work that used every one of them.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import WorkCard from '../../components/WorkCard.astro';
+import WorkGrid from '../../components/WorkGrid.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { INPUTS } from '../../lib/site';
@@ -12,11 +12,10 @@ import { allWork, allLog, anyTested } from '../../lib/content';
 const work = await allWork();
 const tested = await anyTested();
 const clips = (await allLog()).slice(0, 2);
-const order = ['skylock', 'harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot'];
+// SKYLOCK opens the grid on a row of its own (owner, 5 Nov 2026: the lead project).
+const order = ['harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot'];
+const lead = work.find((w) => w.id === 'skylock')!;
 const ordered = order.map((id) => work.find((w) => w.id === id)!);
-const wide = ['harp', 'auto-vendi'];
-// SKYLOCK opens the grid and the last card closes it, each on a row of its own.
-const closing = 'tree-planting-robot';
 ---
 <BaseLayout
   title="Engineering case studies"
@@ -24,6 +23,7 @@ const closing = 'tree-planting-robot';
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]}
 >
   <PageHero
+    hat="wide"
     title="Running, not rendered."
     lead={`Real systems, with what they do${tested ? ' and how they were tested' : ', and clips of them running'}. ${work.length} projects across drone tracking, robotics, wearables and factory software.`}
   >
@@ -46,13 +46,7 @@ const closing = 'tree-planting-robot';
   <section class="band" data-theme="white" aria-labelledby="cases-title">
     <div class="wrap">
       <h2 id="cases-title" class="vh">The projects</h2>
-      <div class="wgrid">
-        {ordered.map((w) => (
-          <div class:list={['rows__item', { 'rows__item--full': w.id === 'skylock', 'rows__item--end': w.id === closing, 'rows__item--wide': wide.includes(w.id) }]} data-inputs={w.data.inputs.join('')}>
-            <WorkCard work={w} size={w.id === 'skylock' || w.id === closing ? 'full' : wide.includes(w.id) ? 'wide' : 'third'} sizes={w.id === 'skylock' || w.id === closing ? '(min-width: 1100px) 62vw, 100vw' : wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
-          </div>
-        ))}
-      </div>
+      <WorkGrid works={ordered} lead={lead} />
       <p class="none" data-filter-none hidden>No published project uses every input you switched on yet. Growth results appear here once a client agrees to publish them.</p>
     </div>
   </section>
@@ -79,7 +73,7 @@ const closing = 'tree-planting-robot';
   if (root) {
     delete root.dataset.pending;
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-input]'));
-    const rows = Array.from(document.querySelectorAll<HTMLElement>('.rows__item'));
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.wcard[data-inputs]'));
     const out = root.querySelector<HTMLElement>('[data-filter-out]')!;
     const none = document.querySelector<HTMLElement>('[data-filter-none]')!;
     const names: Record<string, string> = { A: 'A hardware', B: 'B software', C: 'C AI', D: 'D growth' };
@@ -151,22 +145,6 @@ const closing = 'tree-planting-robot';
   .fswitch__val { grid-area: val; font-weight: 700; padding-right: 10px; }
   .filter__out { font-family: var(--font-legend); font-size: 15px; }
 
-  .wgrid { display: grid; gap: var(--space-5); }
-  .rows__item { display: grid; min-width: 0; }
-  .rows__item[hidden] { display: none; }
-  @media (min-width: 700px) {
-    .wgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .rows__item { grid-column: span 3; }
-    .rows__item--full { grid-column: 1 / -1; }
-  }
-  @media (min-width: 700px) and (max-width: 1099.98px) {
-    .rows__item--full :global(.wcard__media) { aspect-ratio: 21 / 9; }
-  }
-  @media (min-width: 1100px) {
-    .rows__item { grid-column: span 2; }
-    .rows__item--wide { grid-column: span 3; }
-    .rows__item--full, .rows__item--end { grid-column: 1 / -1; }
-  }
   .none { font-size: 19px; max-width: 32em; padding-block: var(--space-6); }
 
   .loghead { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }

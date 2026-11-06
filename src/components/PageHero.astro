@@ -15,9 +15,12 @@ interface Props {
   size?: 'full' | 'short';
   /** Output Y = 0: the hat switched off (404). */
   dark?: boolean;
+  /** 'wide' leaves the hat out below 1100 px, where it would stack under the
+   *  words and push a form, a list or a long read off the first screen. */
+  hat?: 'always' | 'wide';
   id?: string;
 }
-const { title, lead, crumbs, size = 'full', dark = false, id = 'page-title' } = Astro.props;
+const { title, lead, crumbs, size = 'full', dark = false, hat = 'always', id = 'page-title' } = Astro.props;
 ---
 <section class:list={['phero', `phero--${size}`]} aria-labelledby={id}>
   <div class="wrap phero__grid">
@@ -29,7 +32,7 @@ const { title, lead, crumbs, size = 'full', dark = false, id = 'page-title' } = 
       <slot />
     </div>
   </div>
-  <div class="phero__panel" data-theme="white" data-hat-panel>
+  <div class:list={['phero__panel', { 'phero__panel--wide': hat === 'wide' }]} data-theme="white" data-hat-panel>
     <BigHat class="phero__hat" lit={!dark} />
   </div>
 </section>
@@ -46,6 +49,7 @@ const { title, lead, crumbs, size = 'full', dark = false, id = 'page-title' } = 
   .phero__panel { display: flex; justify-content: flex-end; padding-top: var(--space-6); overflow: hidden; clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l)); }
   .phero :global(.phero__hat) { width: var(--hat-w); margin: 0 calc(var(--hat-w) * -0.085) var(--space-6) 0; flex: none; }
   .phero--short :global(.phero__hat) { --hat-w: min(80vw, 60vw + 40px, 420px); }
+  @media (max-width: 1099.98px) { .phero__panel--wide { display: none; } }
 
   @media (min-width: 1100px) {
     .phero {

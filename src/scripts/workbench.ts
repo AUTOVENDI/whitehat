@@ -8,6 +8,7 @@ import { track } from './track';
 
 type FileId = 'readme' | 'motor' | 'phone' | 'web' | 'track' | 'flow' | 'sql';
 type Pin = 'A' | 'B' | 'C' | 'D';
+type View = 'code' | 'preview' | 'term';
 
 interface FileMeta {
   input?: Pin;
@@ -53,6 +54,9 @@ export function start(root: HTMLElement) {
   let tourHeld = false;
   let visible = false;
   let touched = false;
+  // On a phone one pane shows at a time (src/styles/workbench.css).
+  const narrow = window.matchMedia('(max-width: 719.98px)');
+  let view: View = 'code';
 
   // Number the code lines once, for the typing stagger.
   for (const pane of qa('[data-wb-pane]')) {
@@ -106,6 +110,20 @@ export function start(root: HTMLElement) {
     }
   }
 
+  // ---- Panes, on a phone ------------------------------------------------
+  function setView(v: View) {
+    view = v;
+    root.dataset.view = v;
+    for (const b of qa('[data-wb-view]')) b.setAttribute('aria-pressed', String(b.dataset.wbView === v));
+    // The tracker draws only while it can be seen.
+    if (META[active].preview === 'track' && (!narrow.matches || v === 'preview')) tracker.resume();
+    else if (narrow.matches) tracker.pause();
+  }
+  /** A run's result is in the preview: from the code, go and show it. */
+  function reveal() {
+    if (narrow.matches && view === 'code') setView('preview');
+  }
+
   // ---- Files -------------------------------------------------------------
   function clearRunLine() {
     root.querySelectorAll('.wb__ln.is-run').forEach((l) => l.classList.remove('is-run'));
@@ -148,6 +166,20 @@ export function start(root: HTMLElement) {
     if (meta.preview === 'track') tracker.resume();
     else tracker.pause();
     if (meta.preview === 'motor') drawMotor();
+    // A file opened on a phone shows its code.
+    if (narrow.matches) setView('code');
+    showFile(id);
+  }
+
+  /** Under 1100 px the files run in a row that scrolls: keep the open one in it. */
+  function showFile(id: FileId) {
+    const row = q('.wb__tree');
+    if (row.scrollWidth <= row.clientWidth) return;
+    const file = q(`.wb__tree [data-wb-open="${id}"]`);
+    const a = row.getBoundingClientRect();
+    const b = file.getBoundingClientRect();
+    const left = row.scrollLeft + b.left - a.left - (a.width - b.width) / 2;
+    row.scrollTo({ left, behavior: motionAllowed() ? 'smooth' : 'auto' });
   }
 
   function close(id: FileId) {
@@ -193,6 +225,7 @@ export function start(root: HTMLElement) {
   // ---- README --------------------------------------------------------------
   async function runReadme(token: number) {
     await walkLines('readme', token, 260);
+    if (token === runId) reveal();
     const on = PINS.filter((k) => score[k]);
     print(on.length === 4 ? '  all four inputs pass' : `  ${on.length} of 4 inputs pass so far`);
   }
@@ -253,6 +286,7 @@ export function start(root: HTMLElement) {
     print('  simulating 2,000 steps at 1 kHz, in your browser');
     await walkLines('motor', token, 170);
     if (token !== runId) return;
+    reveal();
     const r = drawMotor();
     if (motionAllowed()) {
       const len = line.getTotalLength();
@@ -326,6 +360,7 @@ export function start(root: HTMLElement) {
     print('  phone and dashboard ready');
     await walkLines(active, token, 200);
     if (token !== runId) return;
+    reveal();
     if (user) {
       print('  press Send on the phone');
       return;
@@ -518,6 +553,7 @@ export function start(root: HTMLElement) {
     tracker.resume();
     print('  filtering noisy detections of a moving point, in your browser');
     await walkLines('track', token, 220);
+    if (token === runId) reveal();
     await wait(1200);
     if (token !== runId) return;
     // The verdict comes from 600 frames of the test path, computed now, so it
@@ -546,6 +582,7 @@ export function start(root: HTMLElement) {
 
   async function runFlow(token: number, user: boolean) {
     nodes.forEach((n) => n.classList.remove('is-on', 'is-wait'));
+    reveal();
     const steps = ['  read   item: blue case, quantity: 40, needed by: Friday', '  match  customer found', '  check  stock: 120', '  draft  reply written'];
     for (let i = 0; i < steps.length; i++) {
       if (token !== runId) return;
@@ -622,6 +659,7 @@ export function start(root: HTMLElement) {
   async function runReport(token: number) {
     await walkLines('sql', token, 220);
     if (token !== runId) return;
+    reveal();
     const r = drawReport();
     print(`  ${r.rows} rows, ${r.qual} qualified of ${r.enq} enquiries, sample rows`);
     print('  pass', 'is-pass');
@@ -663,6 +701,16 @@ export function start(root: HTMLElement) {
       close(b.dataset.wbClose as FileId);
     });
   }
+  for (const b of qa<HTMLButtonElement>('[data-wb-view]')) {
+    b.addEventListener('click', () => {
+      touched = true;
+      stopTour();
+      setView(b.dataset.wbView as View);
+    });
+  }
+  setView('code');
+  narrow.addEventListener('change', () => setView(view));
+
   runBtn.hidden = false;
   runBtn.addEventListener('click', () => {
     touched = true;
