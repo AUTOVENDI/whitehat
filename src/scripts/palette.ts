@@ -118,7 +118,8 @@ function render() {
 function choose(i: number) {
   const item = shown[i];
   if (!item) return;
-  track('Search used', { query: input.value.trim().slice(0, 40) });
+  // That search was used, never what was typed.
+  track('Search used');
   dialog.close();
   if (item.run) item.run();
   else if (item.href) location.assign(item.href);

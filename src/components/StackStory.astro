@@ -32,14 +32,23 @@ const plate = (x: number, y: number) => `M${x + cut} ${y}H${x + W}V${y + H}H${x}
         const x = 1 + STEP * k;
         const y = 1 + STEP * (n - 1 - k);
         return (
-          <g class="story__layer" data-layer={k}>
+          <g class="story__layer" data-layer={k} data-pin={LAYERS[k].input}>
             <path class="story__plate" d={plate(x, y)} />
             <text class="story__pin" x={x + 18} y={y + 28}>{LAYERS[k].input}</text>
             <text class="story__name" x={x + 40} y={y + 28}>{LAYERS[k].name}</text>
           </g>
         );
       })}
-      <path class="story__via" d={`M${1 + W - 24} ${1 + STEP * (n - 1) + 24}L${1 + W - 24 + STEP * (n - 1)} 25`} pathLength="1" />
+      <g class="story__meter">
+        <text class="story__count" x="19" y={1 + STEP * (n - 1) + 112}><tspan data-story-count>{n}</tspan> of {n} layers</text>
+        <text class="story__team" x="19" y={1 + STEP * (n - 1) + 136}>One team, one lead</text>
+        {['A', 'B', 'C', 'D'].map((pin, i) => (
+          <g class="story__input is-on" data-story-input={pin}>
+            <rect x={19 + i * 42} y={1 + STEP * (n - 1) + 154} width="34" height="34" />
+            <text x={19 + i * 42 + 17} y={1 + STEP * (n - 1) + 176} text-anchor="middle">{pin}</text>
+          </g>
+        ))}
+      </g>
     </svg>
   </div>
   <ol class="story__steps" role="list">
@@ -63,13 +72,19 @@ const plate = (x: number, y: number) => `M${x + cut} ${y}H${x + W}V${y + H}H${x}
   if (root && 'IntersectionObserver' in window) {
     const stage = root.querySelector<HTMLElement>('.story__stage')!;
     const layers = Array.from(root.querySelectorAll<SVGGElement>('[data-layer]'));
+    const count = root.querySelector('[data-story-count]')!;
+    const inputs = Array.from(root.querySelectorAll<SVGGElement>('[data-story-input]'));
     const set = (at: number) => {
       for (const l of layers) {
         const k = Number(l.dataset.layer);
         l.classList.toggle('is-up', k <= at);
         l.classList.toggle('is-now', k === at);
       }
-      stage.style.setProperty('--via', String((at + 1) / layers.length));
+      count.textContent = String(at + 1);
+      // A layer's input lights once the stack has reached it.
+      const reached = layers.filter((l) => Number(l.dataset.layer) <= at).map((l) => l.dataset.pin);
+      for (const i of inputs) i.classList.toggle('is-on', reached.includes(i.dataset.storyInput));
+      stage.classList.toggle('is-first', at === 0);
     };
     root.dataset.live = '';
     set(0);
@@ -90,7 +105,19 @@ const plate = (x: number, y: number) => `M${x + cut} ${y}H${x + W}V${y + H}H${x}
   .story__plate { fill: var(--inv-bg); stroke: var(--surface-raised); stroke-width: 2; transition: fill 260ms var(--state-ease); }
   .story__pin, .story__name { font-family: var(--font-legend); font-size: 16px; fill: var(--inv-ink); transition: fill 260ms var(--state-ease); }
   .story__pin { font-weight: 700; }
-  .story__via { fill: none; stroke: var(--surface); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  /* How far the stack has come, on the front plate. */
+  .story__count { font-family: var(--font-display); font-weight: 650; font-size: 26px; letter-spacing: -0.01em; fill: var(--inv-ink); }
+  .story__team { font-family: var(--font-legend); font-size: 14px; fill: var(--inv-soft); }
+  .story__input rect { fill: none; stroke: var(--inv-soft); stroke-width: 1.5; transition: fill var(--state-time) var(--state-ease), stroke var(--state-time) var(--state-ease); }
+  .story__input text { font-family: var(--font-legend); font-weight: 700; font-size: 15px; fill: var(--inv-ink); transition: fill var(--state-time) var(--state-ease); }
+  .story__input.is-on rect { fill: var(--lime); stroke: var(--brand-black); }
+  .story__input.is-on text { fill: var(--on-lime); }
+  /* While the front plate is the lime one, its words are black. */
+  .is-first .story__count, .is-first .story__team { fill: var(--on-lime); }
+  .is-first .story__input rect { stroke: var(--on-lime); }
+  .is-first .story__input.is-on rect { fill: var(--brand-black); }
+  .is-first .story__input.is-on text { fill: var(--lime); }
+  .is-first .story__input:not(.is-on) text { fill: var(--on-lime); }
   .story__steps { display: grid; gap: var(--space-8); margin: 0; padding: 0; }
   .story__step { display: grid; gap: var(--space-2); max-width: 34em; }
   .story__step .h2 { margin: 0; }
@@ -102,7 +129,6 @@ const plate = (x: number, y: number) => `M${x + cut} ${y}H${x + W}V${y + H}H${x}
   .story[data-live] .story__layer.is-now .story__plate { fill: var(--lime); stroke: var(--brand-black); }
   .story[data-live] .story__layer.is-now .story__pin,
   .story[data-live] .story__layer.is-now .story__name { fill: var(--on-lime); }
-  .story[data-live] .story__via { stroke: var(--lime); stroke-dashoffset: calc(1 - var(--via, 0)); transition: stroke-dashoffset 520ms var(--ease-out); opacity: 0; }
 
   @media (min-width: 1100px) {
     .story { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); }

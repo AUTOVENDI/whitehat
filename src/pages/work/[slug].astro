@@ -13,7 +13,7 @@ import Board from '../../components/Board.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { ACTIONS } from '../../lib/site';
-import { allWork, allLog, specRows, workFacts, KIND_LABEL, type Work } from '../../lib/content';
+import { allWork, allLog, specRows, workFacts, kindLine, type Work } from '../../lib/content';
 import { caseStudyLd } from '../../lib/seo';
 import { photo } from '../../lib/media';
 
@@ -47,7 +47,7 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
     <div class="wrap chero__grid">
       <div class="chero__copy">
         <Breadcrumbs crumbs={crumbs} />
-        <p class="legend soft">{KIND_LABEL[d.kind]}, {d.sector.toLowerCase()}</p>
+        <p class="legend soft">{kindLine(work)}</p>
         <h1 id="page-title" class="display-xl">{d.title}</h1>
         <p class="lead">{d.summary}</p>
         <p class="itagline"><InputTag inputs={d.inputs} /></p>

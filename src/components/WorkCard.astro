@@ -6,7 +6,7 @@
 import Photo from './Photo.astro';
 import Board from './Board.astro';
 import InputTag from './InputTag.astro';
-import { KIND_LABEL, type Work } from '../lib/content';
+import { kindLine, type Work } from '../lib/content';
 import { clipSrc } from '../lib/media';
 
 interface Props {
@@ -19,7 +19,6 @@ const { work, size = 'third', sizes = '(min-width: 1100px) 33vw, (min-width: 700
 const d = work.data;
 const lead = d.photos[0];
 const clip = d.clips[0];
-const label = d.kind === 'competition' ? KIND_LABEL[d.kind] : `${KIND_LABEL[d.kind]}, ${d.sector.toLowerCase()}`;
 ---
 <a class:list={['wcard', `wcard--${size}`, `wcard--${work.id}`]} href={`/work/${work.id}/`} id={d.anchors[0]} data-tone-group data-clip={clip ? clipSrc(clip) : undefined} data-inputs={d.inputs.join('')}>
   <div class="wcard__media">
@@ -30,7 +29,7 @@ const label = d.kind === 'competition' ? KIND_LABEL[d.kind] : `${KIND_LABEL[d.ki
     )}
   </div>
   <div class="wcard__body">
-    <p class="legend soft">{label}</p>
+    <p class="legend soft">{kindLine(work)}</p>
     <h3 class="wcard__name">{d.name}</h3>
     <p class="small wcard__does">{d.does}</p>
     <InputTag inputs={d.inputs} />

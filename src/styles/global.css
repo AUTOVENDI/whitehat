@@ -359,9 +359,12 @@ html.menu-open { overflow: hidden; }
     color: #000000 !important;
   }
   .site-header, .site-menu, .skip, .review-banner, .band-cta, .site-footer__logo, .site-footer__nav, .site-footer__offices,
-  .bighat, .clip, video, .cluster .btn, [data-print], .gate__traces, .hero__gate, .next { display: none !important; }
+  .bighat, .clip, video, .cluster .btn, [data-print], .gate__traces, .hero__gate, .next,
+  .hero__lens, .hero__panel, .phero__panel, .shero__mini, .scene__stage, .scene__foot, .wb, .wb-note, .show__tabs, .mega, dialog { display: none !important; }
   .band { padding-block: 8mm; }
-  .phero { min-height: 0 !important; padding: 0 !important; }
+  .phero, .hero { min-height: 0 !important; padding: 0 !important; }
+  .show__panel { display: block !important; content-visibility: visible; }
+  .show__panels { content-visibility: visible; }
   a { text-decoration: underline; }
   .prose a[href^="http"]::after, .facts__list a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
   .photo .photo__frame { max-width: 70%; }

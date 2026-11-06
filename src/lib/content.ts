@@ -13,6 +13,10 @@ export const KIND_LABEL: Record<Work['data']['kind'], string> = {
   competition: 'Competition robot',
 };
 
+/** What a project is, for lists: "Case study, manufacturing". */
+export const kindLine = (w: Work) =>
+  w.data.kind === 'competition' ? KIND_LABEL[w.data.kind] : `${KIND_LABEL[w.data.kind]}, ${w.data.sector.toLowerCase()}`;
+
 export async function allWork() {
   return (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 }

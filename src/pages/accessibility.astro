@@ -20,21 +20,24 @@ const contact = office();
       <div class="prose">
         <h2>What you should be able to do</h2>
         <ul>
-          <li>Use every page and control, including the AND gate switches and the forms, with a keyboard alone.</li>
+          <li>Use every page and control, including the AND gate switches, the header menus, the scenes, the workbench, search and the forms, with a keyboard alone.</li>
           <li>Hear the gate's state and message with a screen reader. The switches are buttons that announce whether they are on or off, and the output is read out when it changes.</li>
           <li>Read every state as words and numbers, not colour alone.</li>
           <li>Zoom to 400% and use the site at 320 pixels wide without scrolling sideways.</li>
-          <li>Turn off motion. With reduced motion set in your system, nothing animates: pages appear at once and everything is in place as you scroll.</li>
+          <li>Turn off motion. With reduced motion set in your system, nothing animates: pages appear at once and everything is in place as you scroll. Or press Pause all motion at the foot of any page, and the site remembers. Each scene and the workbench's tour can also be paused on its own.</li>
+          <li>Read what the scenes show. Under each one, every step is written out, and the steps work as buttons.</li>
+          <li>Choose light or dark. Both are tested against the same contrast rules.</li>
           <li>Use the site without JavaScript. The forms still send, and every page still reads.</li>
         </ul>
 
         <h2>How we test it</h2>
-        <p>Every page is checked with the axe accessibility engine at 1440 and 390 pixels wide, and for sideways scrolling at six widths from 320 to 1920 pixels. The gate, the phone menu and the forms are tested with a keyboard, the gate with and without reduced motion, and the gate and the contact form with JavaScript off. Automated tests catch part of the problem, so we also review pages by hand.</p>
+        <p>Every page is checked with the axe accessibility engine at 1440 and 390 pixels wide, a sample of pages again in dark mode, and every page for sideways scrolling at six widths from 320 to 1920 pixels. The gate, the header menus, search, the phone menu and the forms are tested with a keyboard, the gate with and without reduced motion, and the gate, the menus, the scenes and the contact form with JavaScript off. Automated tests catch part of the problem, so we also review pages by hand. No one who uses a screen reader every day has tested this version yet.</p>
 
         <h2>What is not yet right</h2>
         <ul>
           <li>The test clips have no sound. We removed it until each clip has captions. Every clip has a written description beside it instead.</li>
           <li>The system diagrams are images with a full text description, and the steps they show are also written out on the page.</li>
+          <li>The hero's window follows a pointer, and the tracker in the workbench is drawn on a canvas. Both are for pointers. Neither carries anything that is not also on the page in words.</li>
         </ul>
 
         <h2>Tell us about a problem</h2>

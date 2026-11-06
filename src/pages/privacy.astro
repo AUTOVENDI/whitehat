@@ -32,7 +32,10 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
         <p>The form also holds a box that people never see. It helps filter automated spam without a captcha.</p>
 
         <h3>When you message us on WhatsApp</h3>
-        <p>We receive your message and your phone number, and we use them to reply. WhatsApp carries the conversation under its own privacy policy.</p>
+        <p>We receive your message and your phone number, and we use them to reply. WhatsApp carries the conversation under its own privacy policy. If search cannot find what you asked and you choose to ask an engineer, your question opens in WhatsApp for you to send.</p>
+
+        <h3>When you search this website</h3>
+        <p>Search runs in your browser. What you type is not sent to us or to anyone else.</p>
 
         <h3>When you visit any page</h3>
         <p>Like every website, ours is served by a hosting provider whose servers record each request: the address of the device asking, the browser, the page and the time. These logs are kept by the host for security and to keep the site running. The lawful basis is our legitimate interest in a secure website.</p>
@@ -52,8 +55,8 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
           </>
         )}
 
-        <h2>Cookies</h2>
-        <p>This website sets no cookies.{analytics ? <> If you turn analytics off, one setting saying so is stored in your browser so that your choice is remembered; nothing else is stored.</> : <> Nothing is stored in your browser.</>}</p>
+        <h2>Cookies and your browser</h2>
+        <p>This website sets no cookies. If you choose dark mode or pause the motion, that choice is kept in your browser so the next page remembers it.{analytics ? <> If you turn analytics off, that choice is kept the same way.</> : null} It stays on your device and never reaches us, and nothing else is stored.</p>
 
         <h2>Who else receives it</h2>
         <p>Only the engineers who reply, and the service providers that carry your message to them and host this website.{known(l.processors) && <> {l.processors}</>} We do not sell personal data, and we do not use it for advertising.</p>

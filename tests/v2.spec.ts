@@ -546,6 +546,82 @@ test.describe('search', () => {
   });
 });
 
+test.describe('from circuit board to customer', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('the stack builds as the words pass, and the inputs light as it reaches them', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const story = page.locator('[data-story]');
+    const count = story.locator('[data-story-count]');
+    await story.locator('[data-step="2"]').scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.querySelector('[data-step="2"]')!.scrollIntoView({ block: 'center' }));
+    await expect(count).toHaveText('3');
+    await expect(story.locator('[data-story-input="B"]')).toHaveClass(/is-on/);
+    await expect(story.locator('[data-story-input="C"]')).not.toHaveClass(/is-on/);
+    await expect(story.locator('[data-layer="2"]')).toHaveClass(/is-now/);
+    await page.evaluate(() => document.querySelector('[data-step="6"]')!.scrollIntoView({ block: 'center' }));
+    await expect(count).toHaveText('7');
+    await expect(story.locator('[data-story-input="D"]')).toHaveClass(/is-on/);
+  });
+
+  test('without JavaScript the whole stack shows', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('[data-story-count]')).toHaveText('7');
+    await expect(page.locator('[data-story-input].is-on')).toHaveCount(4);
+    await ctx.close();
+  });
+});
+
+test('on a phone the scene keeps the moment that matters in view', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/services/mobile-and-web-apps/');
+  const steps = page.locator('[data-scene-step]');
+  await steps.first().click();
+  // Step 1: the phone's button is not under the dashboard.
+  const covered = () => page.evaluate(() => {
+    const a = document.querySelector('.sa-v1 .sa-btn')!.getBoundingClientRect();
+    const b = document.querySelector('.sa-web')!.getBoundingClientRect();
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  });
+  await expect.poll(covered).toBe(false);
+  // Step 4: the sign-off on the phone clears the dashboard.
+  await steps.last().click();
+  await expect
+    .poll(() => page.evaluate(() => {
+      const a = document.querySelector('.sa-toast')!.getBoundingClientRect();
+      const b = document.querySelector('.sa-web')!.getBoundingClientRect();
+      return a.bottom <= b.top + 1;
+    }))
+    .toBe(true);
+  await ctx.close();
+});
+
+test('what the privacy notice says about the browser is true', async ({ page }) => {
+  await page.goto('/privacy/');
+  const main = page.locator('main');
+  await expect(main).toContainText('that choice is kept in your browser');
+  await expect(main).toContainText('What you type is not sent to us or to anyone else.');
+  await expect(main).not.toContainText('Nothing is stored in your browser');
+  await page.goto('/');
+  await page.locator('[data-motion-toggle]').click();
+  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual(['wh-motion']);
+  expect(await page.evaluate(() => document.cookie)).toBe('');
+});
+
+test('printing keeps the words and drops the moving parts', async ({ page }) => {
+  await page.goto('/');
+  await page.emulateMedia({ media: 'print' });
+  for (const sel of ['.hero__lens', '.hero__panel', '.wb', '.scene__stage', '.show__tabs']) {
+    await expect(page.locator(sel).first()).toBeHidden();
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('#panel-growth [data-scene-step]').first()).toBeVisible();
+});
+
 test('all six practices have a page, in the nav, the footer and the sitemap', async ({ page, request }) => {
   const map = await (await request.get('/sitemap-0.xml')).text();
   for (const id of SERVICES) {

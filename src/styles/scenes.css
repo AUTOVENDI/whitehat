@@ -420,10 +420,28 @@
   .sc { font-size: calc(100cqw / 60); }
   .sc-sw { font-size: calc(100cqw / 60); inset: 1.6em; }
 
-  .sc-apps { grid-template-columns: 24em minmax(0, 1fr); padding: 2em; gap: 0; }
+  .sc-apps { grid-template-columns: 24em minmax(0, 1fr); padding: 2em; gap: 0; align-items: start; }
   .sa-wire { display: none; }
-  .sa-phone { height: 56em; grid-row: 1; grid-column: 1 / -1; width: 26em; }
-  .sa-web { position: absolute; right: 1.6em; bottom: 2em; left: 13em; height: 40em; outline: 0.3em solid var(--grey-800); }
+  /* The phone has the stage to itself until the record reaches the dashboard. */
+  .sa-phone { height: 74em; grid-row: 1; grid-column: 1 / -1; width: 34em; translate: 11em 0; transition: translate 520ms var(--ease-out); }
+  .s3 .sa-phone { translate: none; }
+  .sa-web { position: absolute; right: 1.6em; bottom: 2em; left: 13em; height: 42em; outline: 0.3em solid var(--grey-800); translate: 110% 0; transition: translate 520ms var(--ease-out); }
+  .s3 .sa-web { translate: none; }
+  .sa-status { font-size: 1.5em; }
+  .sa-h { font-size: 2.6em; }
+  .sa-job { font-size: 1.5em; }
+  .sa-check { font-size: 1.7em; }
+  .sa-btn { font-size: 1.7em; }
+  .sa-photo { height: 12em; font-size: 1.4em; }
+  .sa-big { font-size: 1.9em; }
+  .sa-note { font-size: 1.6em; }
+  .sa-wait { font-size: 1.4em; }
+  .sa-toast { top: 11.4em; bottom: auto; font-size: 1.5em; translate: none; opacity: 0; transition: opacity 300ms var(--state-ease) 900ms; }
+  .s4 .sa-toast { translate: none; opacity: 1; }
+  .sa-kpis span { font-size: 1.2em; }
+  .sa-table { font-size: 1.3em; }
+  .sa-mini { font-size: 1.3em; }
+  .sa-sign { font-size: 1.4em; }
   .sa-nav { display: none; }
   .sa-body { grid-template-columns: minmax(0, 1fr); }
   .sa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -441,16 +459,23 @@
   .sb-node { flex-direction: column; gap: 0.3em; font-size: 1.15em; }
   .sb-node + .sb-node::before { left: auto; right: 100%; bottom: auto; top: calc(0.75em - 1px); width: 6em; height: 2px; }
   .sb-chathead { display: none; }
-  .sb-chatbody { padding: 1em; min-height: 21em; }
-  .sb-msg { font-size: 1.35em; }
+  .sb-chatbody { padding: 1em; min-height: 26em; }
+  .sb-msg { font-size: 1.85em; line-height: 1.35; }
   .sb-record { gap: 0.6em; padding: 1em 1.2em; }
+  .sb-rechead { font-size: 1.6em; }
+  .sb-fields { gap: 0.4em 1em; }
+  .sb-fields dt { font-size: 1.2em; }
+  .sb-fields dd { font-size: 1.6em; }
+  .sb-draft { font-size: 1.4em; }
+  .sb-ask span { font-size: 1.5em; min-height: 2.4em; }
   .sb-log { display: none; }
 
   .sc-hw { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 1.2em; padding: 2em; }
   .sh-board svg { width: 44em; margin-inline: auto; }
   .sh-scope { height: 6em; }
   .sh-motor svg { width: 4.5em; height: 4.5em; }
-  .sh-log p { font-size: 1.2em; }
+  .sh-log p { font-size: 1.4em; }
+  .sh-title { font-size: 1.3em; }
 
   .sc-sw { grid-template-columns: minmax(0, 1fr); }
   .sw-rail { display: none; }
@@ -459,6 +484,14 @@
   .sw-low { grid-template-columns: minmax(0, 1fr); }
   .sw-tile svg { display: none; }
   .sw-pill { display: none; }
+  .sw-h { font-size: 2.4em; }
+  .sw-tile span { font-size: 1.25em; }
+  .sw-tile b { font-size: 1.4em; }
+  .sw-rechead { font-size: 1.5em; }
+  .sw-rec dl > div { font-size: 1.3em; grid-template-columns: 6em minmax(0, 1fr); }
+  .sw-log p:not(.sw-loghead) { font-size: 1.25em; }
+  .sw-export { font-size: 1.35em; }
+  .sw-alert { right: 0.8em; left: 0.8em; top: 0.8em; font-size: 1.5em; }
 
   .sc-ai { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 1.6em; padding: 2em; }
   .si-pipe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4em 1em; align-content: start; }
@@ -469,8 +502,12 @@
   .sg-page { padding-top: 0; }
   .sg-pagebar { margin-inline: -1em; padding-inline: 1em; }
   .sg-result.r3, .sg-pagep { display: none; }
-  .sg-result b { font-size: 1.2em; }
-  .sg-pageh { font-size: 1.6em; }
+  .sg-box { font-size: 1.25em; }
+  .sg-result i { font-size: 1.1em; }
+  .sg-result b { font-size: 1.4em; }
+  .sg-result span { font-size: 1.2em; }
+  .sg-pageh { font-size: 1.9em; }
+  .sg-form { font-size: 1.3em; }
   .sg-report { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 19em minmax(0, 1fr); gap: 0.4em 1.4em; }
   .sg-rephead { grid-column: 1 / -1; }
   .sg-one b { font-size: 6em; }

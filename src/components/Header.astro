@@ -19,7 +19,7 @@ import WhatsAppGlyph from './WhatsAppGlyph.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { ACTIONS, STUDIO_NAV } from '../lib/site';
 import { office, telHref, whatsappHref } from '../lib/facts';
-import { allServices, allWork, KIND_LABEL } from '../lib/content';
+import { allServices, allWork, kindLine } from '../lib/content';
 import { photoColour } from '../lib/media';
 
 interface Props {
@@ -105,7 +105,7 @@ const previews = await Promise.all(
                       <a class:list={['mega__row', { 'is-on': i === 0 }]} href={`/work/${w.id}/`} data-mega-row={w.id}>
                         <span class="mega__text">
                           <span class="mega__name">{w.data.name}</span>
-                          <span class="mega__sub">{KIND_LABEL[w.data.kind]}, {w.data.sector.toLowerCase()}</span>
+                          <span class="mega__sub">{kindLine(w)}</span>
                         </span>
                       </a>
                     </li>
@@ -324,7 +324,7 @@ const previews = await Promise.all(
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     background: var(--surface);
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--line-strong);
     outline-offset: -2px;
     clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
   }
