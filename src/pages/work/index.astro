@@ -24,7 +24,7 @@ const bench = work.filter((w) => w.data.kind !== 'case-study');
     title="Running, not rendered."
     lead={`Real systems, with what they do${tested ? ' and how they were tested' : ', and clips of them running'}. ${work.length} projects across drone tracking, robotics, wearables, factory software and agriculture.`}
   >
-    <div class="filter" data-filter hidden>
+    <div class="filter" data-filter data-pending>
       <p class="legend soft" id="filter-help">Switch inputs on to see the work that used every one of them.</p>
       <div class="filter__switches" role="group" aria-labelledby="filter-help">
         {INPUTS.map((i) => (
@@ -79,7 +79,7 @@ const bench = work.filter((w) => w.data.kind !== 'case-study');
   import { track } from '../../scripts/track';
   const root = document.querySelector<HTMLElement>('[data-filter]');
   if (root) {
-    root.hidden = false;
+    delete root.dataset.pending;
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-input]'));
     const rows = Array.from(document.querySelectorAll<HTMLElement>('.rows__item'));
     const out = root.querySelector<HTMLElement>('[data-filter-out]')!;
@@ -117,7 +117,9 @@ const bench = work.filter((w) => w.data.kind !== 'case-study');
 
 <style>
   .filter { display: grid; gap: var(--space-3); margin-top: var(--space-5); max-width: 620px; }
-  .filter[hidden] { display: none; }
+  /* The filter keeps its place from the first paint and shows once the script
+     makes it work, so nothing below it jumps. */
+  .filter[data-pending] { visibility: hidden; }
   .filter__switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   @media (min-width: 600px) { .filter__switches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .fswitch {

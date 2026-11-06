@@ -12,13 +12,13 @@ Every automated gate passes on all 30 pages. Launch is blocked only by facts, co
 | Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 30 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
 | Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 30 pages at 1440 and 390 px. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 181 Playwright tests, listed below | `reports/e2e.json` |
-| Lighthouse | Mobile and desktop, home and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0 everywhere | `reports/lighthouse.json` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 182 Playwright tests, listed below | `reports/e2e.json` |
+| Lighthouse | Mobile and desktop, home, the work index and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0 everywhere | `reports/lighthouse.json` |
 | Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 30 pages at all six widths. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
 | Links | No broken internal links or anchors | Pass. Every one of 2,233 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
 | Visual | Every page at 390 and 1440 px, looked at, weak things fixed | Done. Screenshots in `docs/qa/screens/`; what was fixed is listed below | This report |
 | Comparison | The home page beside the five best sites, honest weaknesses, then fixes | Done, below | `docs/qa/comparison-home.jpg` |
-| Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Two reviews found 23 gaps between them; each was checked, fixed, and every gate run again | This report |
+| Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Three reviews found 33 gaps between them; each was checked, then fixed or recorded as accepted, and every gate run again | This report |
 
 ## Lime share per page
 
@@ -26,7 +26,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 3.13% | 2.95% |
+| `/` | 3.15% | 2.96% |
 | `/404.html` | 0.35% | 0.84% |
 | `/accessibility/` | 0.20% | 0.00% |
 | `/capability-statement/` | 0.61% | 0.89% |
@@ -36,7 +36,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/handover-checklist/` | 6.01% | 4.77% |
 | `/how-we-work/` | 6.89% | 6.42% |
 | `/input-check/` | 0.84% | 1.10% |
-| `/log/` | 3.13% | 2.89% |
+| `/log/` | 3.16% | 2.90% |
 | `/privacy/` | 0.15% | 0.00% |
 | `/procurement/` | 8.02% | 6.89% |
 | `/services/` | 7.35% | 5.51% |
@@ -47,17 +47,17 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/studio/` | 7.53% | 6.30% |
 | `/style-guide/` | 7.43% | 5.99% |
 | `/terms/` | 0.20% | 0.00% |
-| `/work/` | 2.81% | 2.25% |
+| `/work/` | 2.84% | 2.27% |
 | `/work/auto-vendi/` | 4.39% | 3.40% |
 | `/work/bovine-sense/` | 6.30% | 5.55% |
 | `/work/harp/` | 4.22% | 2.94% |
 | `/work/quality-inspection-platform/` | 6.33% | 5.44% |
 | `/work/reflex/` | 5.03% | 4.39% |
 | `/work/scenescribe/` | 4.71% | 3.87% |
-| `/work/skylock/` | 4.45% | 4.20% |
+| `/work/skylock/` | 4.52% | 4.28% |
 | `/work/tree-planting-robot/` | 4.86% | 4.16% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 8.02% (1440 px), because it is short while its facts are missing; it falls as they arrive. Across every page and both widths, weighted by page length, 42.0% of the pixels are black, 45.2% white and 3.9% lime; the rest are greys and photographs. The brief asks for about 90% black and white, split roughly evenly, and treats 10% lime as a ceiling.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 8.02% (1440 px), because it is short while its facts are missing; it falls as they arrive. Across every page and both widths, weighted by page length, 42.1% of the pixels are black, 45.2% white and 3.9% lime; the rest are greys and photographs. The brief asks for about 90% black and white, split roughly evenly, and treats 10% lime as a ceiling.
 
 ## Lime and the black and white build
 
@@ -86,6 +86,8 @@ What lime adds: the primary action is unmistakable, and only one shows per scree
 |---|---|---|---|---|---|---|---|---|
 | `/` | mobile | 98 | 100 | 100 | 100 | 1.8 s | 0 ms | 0 |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
+| `/work/` | mobile | 99 | 100 | 100 | 100 | 1.7 s | 0 ms | 0 |
+| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
 | `/work/harp/` | mobile | 100 | 100 | 100 | 100 | 1.5 s | 0 ms | 0 |
 | `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
 
@@ -96,6 +98,7 @@ Playwright runs against the production build, served the way a static host serve
 - **Gate:** all 16 switch combinations, checking each switch's `aria-pressed`, its number and word, the output Y, the missing-input message, the consequence, the hat's lit state and the matching truth table row (or the live sixth row). The output is a polite live region. Keyboard: focus, Space, Enter, Tab order and accessible names. Every input has a trace, routed into the speed lines at 1440 px.
 - **Motion:** with motion, the gate's intro runs and ends with the hat lit; with reduced motion there is no intro and the final state shows at once. On How we work the trace through the steps draws once when it comes into view; under reduced motion it is simply there. On a case study only blocks below the fold wait at arrival, none that is on screen, and every one arrives as the page is scrolled; diagrams draw their traces as they arrive. With JavaScript off, and with reduced motion on four pages, nothing waits at all.
 - **Lime is never seen through:** on six pages (home, studio, work, SKYLOCK, a service page and the 404), at 1440 and 390 px, on arrival and at every 350 px of scroll, the opacity of every lime element on screen, multiplied up through all its ancestors, is 1.
+- **Focus and print, with motion allowed:** keyboard focus on a link far below the fold shows it at full opacity at once. Printed straight after arrival, without scrolling, every block is opaque and no picture is clipped; real PDFs of SKYLOCK, HARP, the work index and the home page carry the same images as with reduced motion, at both widths.
 - **Colour:** photographs and clips rest in black and white and show their colour on hover; a work row colours its photograph from anywhere on the row; on a touch screen a photograph shows its colour while it crosses the middle of the screen and goes back to black and white when it leaves.
 - **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, exactly one big hat, low on a black panel, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
 - **Service pages:** one switch for the page's own input, the other three as links; switching it off shows that input's consequence.
@@ -209,6 +212,25 @@ It covered what the first did not reach: phone views past the first screen, the 
 | 11 | A line could start with a comma in the home page's evidence lists | Each comma stays with its name |
 
 It could not check the live source sites (it had no external access, so it used `docs/research/01-current-site.md`), render printed pages as images (done since, as above), watch every clip end to end (it checked all seven poster frames and both Auto Vendi clips), or use a screen reader, and it tested hosting redirects and email only through the local server, the config files and the outbox. Every gate ran again after these fixes.
+
+### Third review
+
+A third fresh subagent reviewed SKYLOCK, the colour on hover and the motion, with print, keyboard, footage and performance checks of its own. It found ten things. Each was checked; its print, on-screen, focus and lime scripts were then run again on the fixed build.
+
+| # | Found | Done |
+|---|---|---|
+| 1 | Printing straight after loading dropped every photograph that had not scrolled in, and its caption | Everything that hides or moves is for screens only, and `beforeprint` settles the page. Real PDFs went from 0 images to the same count as with reduced motion. Tested |
+| 2 | SKYLOCK's source links led to pages that show the gun, and one would redirect back here after launch | The sources are named, not linked |
+| 3 | Guesses stated as fact: what the STM32 does, that the gimbal turns to the prediction, that the gimbal is WhiteHat's own hardware, and a tripod in alt text that is not in the frame | Reworded to what the sources and the screen show, the diagram redrawn, and the launch check asks the owner |
+| 4 | Focused links could be invisible (WCAG 2.4.7), in a block still waiting or one faded near the header | Focus now shows what it lands on, at once. Tested |
+| 5 | Blocks in the bottom 8% of the screen were painted, then vanished until the next scroll, including the "Case studies" heading on /work/ | Only blocks wholly below the screen wait. The test's cut-off had the same mistake and moved with it |
+| 6 | "Total targets" in the console's bottom bar, on the still, the clip and the poster | Cropped above the bar |
+| 7 | The lime swatches faded on the style guide | They stay put |
+| 8 | Comments and docs out of step: a lime band wipe that no longer existed, a wrong token name, "nothing is upscaled" | Corrected |
+| 9 | Durations over 180 ms, and the drift cut the SKYLOCK name off its own still | The durations are recorded as the hover animation and arrival the owner asked for, not control state changes. Stills of screens no longer drift |
+| 10 | /work/ on phones scored 94 with a layout shift of 0.137, on a page the gate never measured, from the filter appearing late. Colour photographs are 13% heavier as AVIF, and the motion CSS fails the unused CSS audit | The filter keeps its place and /work/ joined the gate. The other two are accepted as the cost of the colour and the motion |
+
+It confirmed that anchor links land with their heading visible, resizing hides nothing, the phone menu works, nothing is hidden with JavaScript off or with reduced motion, colour works on hover, on a work row, on focus, on touch and while playing (in Edge), the motion causes no layout shift, the gate's intro and the how-we-work trace are untouched, and the CSP holds. No gun, person or other organisation's logo appears in the SKYLOCK media, checked at ten frames a second across the cut. It could not test the back and forward cache: headless Chromium reloaded the page instead of restoring it, and the reload was fine.
 
 ## Known limits
 

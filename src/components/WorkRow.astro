@@ -23,7 +23,7 @@ const href = `/work/${work.id}/`;
 <article class:list={['wrow', { 'wrow--flip': flip }]} id={d.anchors[0]} aria-labelledby={`wrow-${work.id}`} data-tone-group>
   <div class="wrow__media">
     {lead ? (
-      <Photo id={lead.id} alt={lead.alt} sizes="(min-width: 1024px) 560px, 100vw" crop={photo(lead.id).height > photo(lead.id).width ? '45' : undefined} drift />
+      <Photo id={lead.id} alt={lead.alt} sizes="(min-width: 1024px) 560px, 100vw" crop={photo(lead.id).height > photo(lead.id).width ? '45' : undefined} drift={!lead.screen} />
     ) : d.diagram ? (
       <Board id={d.diagram} />
     ) : null}

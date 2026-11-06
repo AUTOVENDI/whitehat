@@ -229,7 +229,7 @@ test.describe('motion, with motion allowed', () => {
       const waiting = Array.from(document.querySelectorAll('.rv:not(.is-in)'));
       return {
         waiting: waiting.length,
-        onScreen: waiting.filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.92).length,
+        onScreen: waiting.filter((el) => el.getBoundingClientRect().top < window.innerHeight).length,
         limeSeeThrough: Array.from(document.querySelectorAll('.btn--action, [data-theme="lime"]')).filter((el) => getComputedStyle(el).opacity !== '1').length,
       };
     });
@@ -273,6 +273,30 @@ test.describe('motion, with motion allowed', () => {
         }
       }
     }
+  });
+
+  test('focus never lands on something see-through, and print shows everything', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/work/skylock/', { waitUntil: 'networkidle' });
+    await expect.poll(() => page.evaluate(() => document.querySelectorAll('.rv:not(.is-in)').length)).toBeGreaterThan(5);
+    // A link far below the fold, reached by keyboard focus.
+    const link = page.locator('.next .btn');
+    await link.focus();
+    const opacity = await link.evaluate((el) => {
+      let o = 1;
+      for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
+      return o;
+    });
+    expect(opacity).toBe(1);
+    // Printed straight after arrival, nothing still waiting is hidden.
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await page.emulateMedia({ media: 'print' });
+    const hidden = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('[data-rv], [data-rv] img, [data-rv] video, [data-rv] figcaption'))
+      .filter((el) => getComputedStyle(el).display !== 'none' && !el.closest('.film, .next, .band-cta, .gallery, .site-header'))
+      // Blocks and captions must be opaque; pictures must not be clipped by the scan (cut corners are fine).
+      .filter((el) => getComputedStyle(el).opacity !== '1' || (/^(IMG|VIDEO)$/.test(el.tagName) && /inset/.test(getComputedStyle(el).clipPath) && getComputedStyle(el).clipPath !== 'inset(0px)'))
+      .map((el) => el.tagName + '.' + el.className).slice(0, 5));
+    expect(hidden, hidden.join(', ')).toEqual([]);
   });
 
   test('diagrams draw their traces as they arrive', async ({ page }) => {

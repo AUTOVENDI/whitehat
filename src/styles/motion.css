@@ -7,13 +7,16 @@
      up and fades as the page scrolls on. The gate heroes (home, services)
      keep their own intro and nothing else.
    - Content rises into place as it scrolls in and fades and lifts away as
-     it nears the header. Photographs and clips scan in from the left; diagrams draw
-     their traces; the lime band switches on from the left.
-   All of it is decoration on a page that is complete without it. With
-   JavaScript off nothing is hidden; with reduced motion nothing moves and
-   the colour still changes, at once. State changes stay at 180 ms
-   (tokens.css). Lime is never faded, only wiped in, so it is never seen
-   through. The script half is src/scripts/motion.ts. */
+     it nears the header. Photographs and clips scan in from the left;
+     diagrams draw their traces.
+   All of it is decoration on a page that is complete without it, and all
+   of it is for screens. With JavaScript off nothing is hidden; with reduced
+   motion nothing moves and the colour still changes, at once; in print
+   everything is in place; focus always shows what it lands on. Control
+   state changes stay at 180 ms (tokens.css); the colour fade and zoom on
+   hover are the hover animation the owner asked for. Lime is never faded:
+   it rises without fading, so it is never seen through. The script half is
+   src/scripts/motion.ts. */
 
 /* ---- Colour on hover ---------------------------------------------------- */
 
@@ -36,7 +39,7 @@
 [data-tone='clip'].is-playing video,
 [data-tone='clip']:focus-within video { filter: var(--tone-clip-live); }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) {
   [data-tone='photo']:hover img,
   [data-tone-group]:hover [data-tone='photo'] img { scale: var(--zoom); }
 }
@@ -44,14 +47,14 @@
 /* ---- Small state changes ---------------------------------------------- */
 
 a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .btn { transition: color var(--state-time) var(--state-ease), translate var(--state-time) var(--state-ease); }
   .btn:active { translate: 0 1px; }
 }
 
 /* ---- Page to page ------------------------------------------------------- */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .site-header { view-transition-name: site-header; }
 }
@@ -62,7 +65,7 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
 
 /* ---- Heroes ------------------------------------------------------------- */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .phero__copy > * { animation: rise-in var(--rise-time) var(--ease-out) both; }
   .phero__copy > :nth-child(2) { animation-delay: 80ms; }
   .phero__copy > :nth-child(3) { animation-delay: 160ms; }
@@ -83,7 +86,7 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
 @keyframes hat-on { from { fill: var(--hat-off); } }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media screen and (prefers-reduced-motion: no-preference) {
     .phero { view-timeline: --phero block; }
     .phero__grid { animation: hero-out linear both; animation-timeline: --phero; animation-range: exit 0% exit 80%; }
     /* A hero holding lime drifts up without fading. */
@@ -103,7 +106,7 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
    and translate transitions, so the browser composites them off the main
    thread. */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .rv, .fx {
     transition:
       opacity var(--rise-time) var(--ease-out) var(--rv-delay, 0ms),
@@ -149,10 +152,14 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
   .rv--draw:not(.is-in) .board__wire { stroke-dashoffset: 1; }
   .rv--draw .board__wlabel { transition: opacity 400ms var(--ease-out) 1000ms; }
   .rv--draw:not(.is-in) .board__wlabel { opacity: 0; }
+
+  /* Focus always shows what it lands on, at once. */
+  .rv:focus-within, .fx.is-out:focus-within { opacity: 1; translate: none; transition: none; }
+  .rv--scan:focus-within img, .rv--scan:focus-within video { clip-path: inset(0 0 0 0); transition: none; }
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media screen and (prefers-reduced-motion: no-preference) {
     /* Large photographs drift a little inside their frames. */
     .photo--drift .photo__frame { view-timeline: --frame block; }
     .photo--drift img { scale: 1.08; animation: drift linear both; animation-timeline: --frame; animation-range: cover; }
@@ -175,5 +182,6 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
   }
   .rv--draw .board__node, .rv--draw .board__wlabel { opacity: 1 !important; translate: none !important; }
   .rv--draw .board__wire { stroke-dashoffset: 0 !important; }
-  [data-tone] img, [data-tone] video { scale: none !important; translate: none !important; animation: none !important; }
+  [data-tone] img, [data-tone] video { scale: none !important; translate: none !important; animation: none !important; clip-path: none !important; }
+  [data-tone] figcaption { opacity: 1 !important; }
 }

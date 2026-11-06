@@ -2,10 +2,10 @@
   {
     "page": "/",
     "width": 1440,
-    "height": 8864,
-    "share": 3.13,
-    "black": 36.82,
-    "white": 50.76
+    "height": 8824,
+    "share": 3.15,
+    "black": 36.92,
+    "white": 50.89
   },
   {
     "page": "/404.html",
@@ -52,7 +52,7 @@
     "width": 1440,
     "height": 1139,
     "share": 0,
-    "black": 91.25,
+    "black": 91.24,
     "white": 6.18
   },
   {
@@ -82,10 +82,10 @@
   {
     "page": "/log/",
     "width": 1440,
-    "height": 7884,
-    "share": 3.13,
-    "black": 17.21,
-    "white": 68.58
+    "height": 7843,
+    "share": 3.16,
+    "black": 17.26,
+    "white": 68.64
   },
   {
     "page": "/privacy/",
@@ -164,16 +164,16 @@
     "width": 1440,
     "height": 2518,
     "share": 0.2,
-    "black": 41.88,
+    "black": 41.87,
     "white": 55.47
   },
   {
     "page": "/work/",
     "width": 1440,
-    "height": 8778,
-    "share": 2.81,
-    "black": 33.61,
-    "white": 50.89
+    "height": 8738,
+    "share": 2.84,
+    "black": 33.47,
+    "white": 51.25
   },
   {
     "page": "/work/auto-vendi/",
@@ -226,10 +226,10 @@
   {
     "page": "/work/skylock/",
     "width": 1440,
-    "height": 5575,
-    "share": 4.45,
-    "black": 38.92,
-    "white": 46.13
+    "height": 5466,
+    "share": 4.52,
+    "black": 39.22,
+    "white": 46.09
   },
   {
     "page": "/work/tree-planting-robot/",
@@ -242,10 +242,10 @@
   {
     "page": "/",
     "width": 390,
-    "height": 12700,
-    "share": 2.95,
-    "black": 38.28,
-    "white": 45.39
+    "height": 12659,
+    "share": 2.96,
+    "black": 38.32,
+    "white": 45.52
   },
   {
     "page": "/404.html",
@@ -322,10 +322,10 @@
   {
     "page": "/log/",
     "width": 390,
-    "height": 9682,
-    "share": 2.89,
-    "black": 27.62,
-    "white": 41.31
+    "height": 9662,
+    "share": 2.9,
+    "black": 27.68,
+    "white": 41.36
   },
   {
     "page": "/privacy/",
@@ -410,10 +410,10 @@
   {
     "page": "/work/",
     "width": 390,
-    "height": 12432,
-    "share": 2.25,
+    "height": 12391,
+    "share": 2.27,
     "black": 26.54,
-    "white": 53.64
+    "white": 53.78
   },
   {
     "page": "/work/auto-vendi/",
@@ -466,10 +466,10 @@
   {
     "page": "/work/skylock/",
     "width": 390,
-    "height": 6672,
-    "share": 4.2,
-    "black": 37.07,
-    "white": 46.55
+    "height": 6550,
+    "share": 4.28,
+    "black": 37.6,
+    "white": 46.21
   },
   {
     "page": "/work/tree-planting-robot/",

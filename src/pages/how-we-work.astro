@@ -85,7 +85,7 @@ const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.c
 </BaseLayout>
 
 <script>
-  // The page's one motion moment: the trace through the five steps draws once
+  // The page's own motion moment: the trace through the five steps draws once
   // when it first comes into view. Without JavaScript, or with reduced motion,
   // the trace is simply there.
   const seq = document.querySelector<HTMLElement>('[data-seq]');

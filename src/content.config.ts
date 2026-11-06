@@ -35,9 +35,10 @@ const work = defineCollection({
     facts: z.string(),
     /** Ids from the old site, kept as anchors on /work/. */
     anchors: z.array(z.string()).default([]),
-    /** Photo ids from src/assets/photos, first is the lead image. */
+    /** Photo ids from src/assets/photos, first is the lead image. `screen`
+     *  marks a still of a screen recording, shown whole: it does not drift. */
     photos: z
-      .array(z.object({ id: z.string(), alt: z.string(), caption: z.string() }))
+      .array(z.object({ id: z.string(), alt: z.string(), caption: z.string(), screen: z.boolean().optional() }))
       .default([]),
     /** Clip ids from content/log. */
     clips: z.array(z.string()).default([]),
@@ -47,8 +48,10 @@ const work = defineCollection({
     how: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     /** Things a reader might assume that we do not claim. */
     notClaimed: z.array(z.string()).default([]),
-    /** Where each fact on the page comes from. */
-    sources: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
+    /** Where each fact on the page comes from. A source without a url is
+     *  named but not linked (SKYLOCK: the pages it comes from also show the
+     *  automated gun, which the site never shows or links to). */
+    sources: z.array(z.object({ label: z.string(), url: z.url().optional() })).min(1),
     seo: z.object({ title: z.string(), description: z.string() }),
   }),
 });

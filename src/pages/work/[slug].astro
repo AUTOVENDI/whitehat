@@ -54,7 +54,7 @@ const leadImage = lead ? photo(lead.id).src : undefined;
       <div class="intro">
         <div class="intro__media">
           {lead ? (
-            <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 560px, 100vw" priority drift />
+            <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1024px) 560px, 100vw" priority drift={!lead.screen} />
           ) : d.diagram ? (
             <Board id={d.diagram} />
           ) : null}
@@ -142,7 +142,7 @@ const leadImage = lead ? photo(lead.id).src : undefined;
         )}
         <h3 class="h3 facts__sub">Sources</h3>
         <ul class="facts__list legend">
-          {d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+          {d.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}
         </ul>
       </div>
     </div>

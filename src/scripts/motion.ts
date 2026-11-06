@@ -31,6 +31,15 @@ if (touch && canObserve) {
   document.querySelectorAll('[data-tone]').forEach((el) => middle.observe(el));
 }
 
+// ---- Printing ----------------------------------------------------------------
+// Everything in place, now. A running transition outranks even the print
+// styles, so a block caught arriving would print half see-through.
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.rv').forEach((el) => el.classList.add('is-in'));
+  document.querySelectorAll('.is-out').forEach((el) => el.classList.remove('is-out'));
+  for (const a of document.getAnimations()) if (a instanceof CSSTransition) a.finish();
+});
+
 // ---- Scrolling in and out ------------------------------------------------
 // Blocks, smallest first in meaning: a heading, a paragraph, a list item, a
 // plate, a photograph. A block inside another block moves with it.
@@ -100,8 +109,9 @@ function setUpReveal() {
             el.classList.add('fx');
             away.observe(el);
           }
-          // Hide only what the reader has not reached yet.
-          if (!e.isIntersecting && e.rootBounds !== null && r.top >= e.rootBounds.bottom) {
+          // Hide only what is wholly below the screen, never what is
+          // already painted, even at its bottom edge.
+          if (!e.isIntersecting && r.top >= window.innerHeight) {
             el.classList.add('rv');
             const kind = kinds.get(el);
             if (kind) el.classList.add(kind);
@@ -126,6 +136,16 @@ function setUpReveal() {
     { rootMargin: '0px 0px -8% 0px', threshold: 0 },
   );
   blocks.forEach((el) => reveal.observe(el));
+
+  // Focus never lands on something see-through: a block that gets focus
+  // arrives at once (motion.css also shows it while focus is inside).
+  document.addEventListener('focusin', (e) => {
+    const block = (e.target as Element).closest<HTMLElement>('.rv:not(.is-in)');
+    if (!block) return;
+    reveal.unobserve(block);
+    block.style.removeProperty('--rv-delay');
+    block.classList.add('is-in');
+  });
 }
 
 if (!reduce && canObserve) {

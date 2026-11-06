@@ -45,7 +45,7 @@ for (const [id, p] of Object.entries(f.projects)) {
   if ('clientPermission' in p && !p.clientPermission) need('Permissions', `${id}: written client permission to describe the client`, `projects.${id}.clientPermission`);
   if ('recordingPermission' in p && !p.recordingPermission) need('Permissions', `${id}: permission to publish the dashboard recording (it shows a named user)`, `projects.${id}.recordingPermission`);
   if ('acronym' in p && empty(p.acronym)) need('Projects', `${id}: which expansion of HARP is right`, `projects.${id}.acronym`);
-  const computing = { harp: 'what runs on the Raspberry Pi 5, and what on the laptop seen on the base in the clips', skylock: 'what computer runs the detector and the console, and whether the STM32 is the control hardware that turns the gimbal' };
+  const computing = { harp: 'what runs on the Raspberry Pi 5, and what on the laptop seen on the base in the clips', skylock: 'what computer runs the detector and the console, what the STM32 control hardware does, and whether the gimbal is your own or a bought-in unit (the console calls it MT11)' };
   if ('computing' in p && empty(p.computing)) need('Projects', `${id}: ${computing[id] ?? 'what computer it runs on'}`, `projects.${id}.computing`);
   if ('publishPermission' in p && !p.publishPermission) need('Permissions', `${id}: written agreement from whoever it was built for that it can be shown on the public site (the page does not name them)`, `projects.${id}.publishPermission`);
   if ('exportCleared' in p && !p.exportCleared) need('Legal review', `${id}: an export control adviser confirms the page, the stills and the clip can be published (UK Strategic Export Control Lists)`, `projects.${id}.exportCleared`);

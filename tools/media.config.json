@@ -1,7 +1,7 @@
 {
   "$comment": "Source media for `npm run media`. Photos are real, from whitehatdesignstudio.com (current site) and techxpert.io/portfolio, as the owner asked on 5 Nov 2026. Each becomes a high-contrast black and white master in src/assets/photos and a colour master in src/assets/photos-colour (shown through a black and white filter until hover). A photo with frameOf is a still from a clip. Clips lose their sound (no captions exist yet) and are kept in colour in public/media/clips, with a colour poster in src/assets/posters; the page shows them in black and white until hover or play.",
   "photos": [
-    { "id": "skylock-console", "frameOf": { "src": "video/skylock-tracking.mp4", "at": 33.5, "crop": "1728:1028:96:52" } },
+    { "id": "skylock-console", "frameOf": { "src": "video/skylock-tracking.mp4", "at": 33.5, "crop": "1728:932:96:52" } },
     { "id": "skylock-gimbal", "frameOf": { "src": "video/skylock-tracking.mp4", "at": 16, "crop": "1728:1006:96:52" } },
     { "id": "harp-front", "src": "photos/harp-front.jpg", "origin": "https://www.whitehatdesignstudio.com/assets/harp-D8lP0Whn.jpeg" },
     { "id": "auto-vendi", "src": "photos/auto-vendi.jpg", "origin": "https://www.whitehatdesignstudio.com/assets/bot-a1h5qTLL.jpg" },
@@ -20,7 +20,7 @@
     { "id": "bovine-tag", "src": "photos/bovine-prototype.webp", "origin": "https://www.techxpert.io/assets/portfolio/bovine-prototype.webp" }
   ],
   "clips": [
-    { "id": "skylock-tracking", "src": "video/skylock-tracking.mp4", "start": 26, "duration": 21, "posterAt": 4.5, "crop": "1728:1028:96:52", "width": 960, "origin": "https://www.whitehatdesignstudio.com/assets/SKYLOCK-CN0ACqkM.mp4" },
+    { "id": "skylock-tracking", "src": "video/skylock-tracking.mp4", "start": 26, "duration": 21, "posterAt": 4.5, "crop": "1728:932:96:52", "width": 960, "origin": "https://www.whitehatdesignstudio.com/assets/SKYLOCK-CN0ACqkM.mp4" },
     { "id": "autovendi-corridor", "src": "video/autovendi-navigation-demo.mp4", "posterAt": 6, "origin": "https://www.techxpert.io/assets/portfolio/autovendi-navigation-demo.mp4" },
     { "id": "autovendi-delivery", "src": "video/autovendi-delivery-demo.mp4", "posterAt": 30, "origin": "https://www.techxpert.io/assets/portfolio/autovendi-delivery-demo.mp4" },
     { "id": "harp-interaction", "src": "video/harp-demo.mp4", "duration": 30, "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/harp-demo.mp4" },

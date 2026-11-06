@@ -1,6 +1,7 @@
 // npm run check:lighthouse
-// Lighthouse on the production build, mobile and desktop, on the home page
-// and one case study. Pass: Performance 95 or more; Accessibility, Best
+// Lighthouse on the production build, mobile and desktop, on the home page,
+// the work index (the page with the most photographs and the filter) and one
+// case study. Pass: Performance 95 or more; Accessibility, Best
 // Practices and SEO 100 (brief section 9). Uses Playwright's Chromium.
 import fs from 'node:fs';
 import lighthouse from 'lighthouse';
@@ -10,7 +11,7 @@ import { chromium } from 'playwright';
 import { withServer } from './lib/pages.mjs';
 
 const dir = process.env.OUT_DIR || 'dist';
-const paths = (process.env.LH_PATHS || '/,/work/harp/').split(',');
+const paths = (process.env.LH_PATHS || '/,/work/,/work/harp/').split(',');
 const need = { performance: 95, accessibility: 100, 'best-practices': 100, seo: 100 };
 const runs = [];
 

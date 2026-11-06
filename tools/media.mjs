@@ -73,7 +73,7 @@ async function blackAndWhite(input, file) {
 }
 
 /** The same photograph in colour: the same stretch on every channel, so a
- *  grey filter with the same contrast (tokens.css, --tone-rest) gives back
+ *  grey filter with the same contrast (tokens.css, --tone-photo) gives back
  *  the black and white version, and removing the filter shows real colour. */
 async function colour(input, file) {
   const { lo, stretch } = await levels(input);

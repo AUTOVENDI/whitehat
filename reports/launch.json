@@ -206,7 +206,7 @@
   },
   {
     "area": "Projects",
-    "what": "skylock: what computer runs the detector and the console, and whether the STM32 is the control hardware that turns the gimbal",
+    "what": "skylock: what computer runs the detector and the console, what the STM32 control hardware does, and whether the gimbal is your own or a bought-in unit (the console calls it MT11)",
     "where": "projects.skylock.computing"
   },
   {

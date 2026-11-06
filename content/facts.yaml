@@ -194,9 +194,10 @@ projects:
     # Set true once an export control adviser confirms the page, the stills and
     # the clip can be published (UK Strategic Export Control Lists).
     exportCleared: false
-    # What computer runs the detector and the console, and is the STM32 the
-    # control hardware that turns the gimbal, as the page says? Once filled,
-    # this appears in the spec plate as Computing.
+    # What computer runs the detector and the console, what does the STM32
+    # control hardware do, and is the gimbal your own or a bought-in unit (the
+    # console calls it MT11)? The page says only "STM32 control hardware"
+    # until this is filled; then it appears in the spec plate as Computing.
     computing: null
     year: null
     result: null

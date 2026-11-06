@@ -4,8 +4,9 @@
 // colour on hover or focus, and on phones while it crosses the middle of the
 // screen (owner's request, 5 Nov 2026; src/styles/motion.css). The page loads
 // one colour master and draws the black and white with a filter, so the
-// colour costs nothing extra. Never shown wider than its source allows on a
-// 2x screen, so nothing is upscaled.
+// colour costs nothing extra. At rest it is never shown wider than its source
+// allows on a 2x screen; the drift and the hover zoom enlarge it by at most
+// about an eighth.
 import { Picture } from 'astro:assets';
 import { photoColour } from '../lib/media';
 

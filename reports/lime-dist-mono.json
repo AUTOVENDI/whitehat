@@ -2,10 +2,10 @@
   {
     "page": "/",
     "width": 1440,
-    "height": 8864,
+    "height": 8824,
     "share": 0,
-    "black": 37.08,
-    "white": 53.59
+    "black": 37.19,
+    "white": 53.74
   },
   {
     "page": "/404.html",
@@ -20,8 +20,8 @@
     "width": 1440,
     "height": 2469,
     "share": 0,
-    "black": 42.61,
-    "white": 54.63
+    "black": 42.62,
+    "white": 54.59
   },
   {
     "page": "/capability-statement/",
@@ -52,7 +52,7 @@
     "width": 1440,
     "height": 1139,
     "share": 0,
-    "black": 91.25,
+    "black": 91.24,
     "white": 6.18
   },
   {
@@ -82,10 +82,10 @@
   {
     "page": "/log/",
     "width": 1440,
-    "height": 7884,
+    "height": 7843,
     "share": 0,
-    "black": 17.2,
-    "white": 71.7
+    "black": 17.26,
+    "white": 71.79
   },
   {
     "page": "/privacy/",
@@ -170,10 +170,10 @@
   {
     "page": "/work/",
     "width": 1440,
-    "height": 8778,
+    "height": 8738,
     "share": 0,
-    "black": 33.61,
-    "white": 53.69
+    "black": 33.46,
+    "white": 54.08
   },
   {
     "page": "/work/auto-vendi/",
@@ -188,7 +188,7 @@
     "width": 1440,
     "height": 3939,
     "share": 0,
-    "black": 36.09,
+    "black": 36.08,
     "white": 55.98
   },
   {
@@ -226,10 +226,10 @@
   {
     "page": "/work/skylock/",
     "width": 1440,
-    "height": 5575,
+    "height": 5466,
     "share": 0,
-    "black": 38.91,
-    "white": 50.56
+    "black": 39.21,
+    "white": 50.59
   },
   {
     "page": "/work/tree-planting-robot/",
@@ -242,10 +242,10 @@
   {
     "page": "/",
     "width": 390,
-    "height": 12700,
+    "height": 12659,
     "share": 0,
-    "black": 38.83,
-    "white": 47.74
+    "black": 38.87,
+    "white": 47.88
   },
   {
     "page": "/404.html",
@@ -258,10 +258,10 @@
   {
     "page": "/accessibility/",
     "width": 390,
-    "height": 3352,
+    "height": 3378,
     "share": 0,
-    "black": 49.81,
-    "white": 43.4
+    "black": 49.45,
+    "white": 43.72
   },
   {
     "page": "/capability-statement/",
@@ -322,10 +322,10 @@
   {
     "page": "/log/",
     "width": 390,
-    "height": 9682,
+    "height": 9662,
     "share": 0,
-    "black": 27.61,
-    "white": 44.18
+    "black": 27.66,
+    "white": 44.24
   },
   {
     "page": "/privacy/",
@@ -410,10 +410,10 @@
   {
     "page": "/work/",
     "width": 390,
-    "height": 12432,
+    "height": 12391,
     "share": 0,
     "black": 26.53,
-    "white": 55.88
+    "white": 56.04
   },
   {
     "page": "/work/auto-vendi/",
@@ -466,10 +466,10 @@
   {
     "page": "/work/skylock/",
     "width": 390,
-    "height": 6672,
+    "height": 6550,
     "share": 0,
-    "black": 37.05,
-    "white": 50.72
+    "black": 37.58,
+    "white": 50.45
   },
   {
     "page": "/work/tree-planting-robot/",

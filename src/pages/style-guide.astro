@@ -35,7 +35,7 @@ const sampleRows = [
       <h1 class="display-l">Style guide</h1>
       <p class="lead">Every component on its grounds. Lime only marks what is switched on or what to press. Unlinked and not indexed.</p>
       <h2 class="h2">Colour tokens</h2>
-      <ul class="sg__swatches" role="list">
+      <ul class="sg__swatches" role="list" data-no-reveal>
         {colours.map(([name, hex]) => (
           <li><span class:list={['sg__swatch', `sg__swatch--${name}`]}></span><span class="legend">{name}<br />{hex}</span></li>
         ))}

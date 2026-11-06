@@ -287,7 +287,7 @@ One moment per page, 180 ms state changes, nothing under reduced motion. Since 5
 - Blocks rise into place as they scroll in, a few at a time in reading order, and fade and lift away as they near the header. Only blocks the reader has not reached are hidden, and only with JavaScript.
 - Photographs scan in from the left and settle from a slight zoom; large ones drift a little inside their frames. They rest in black and white and show their real colour on hover, on focus, and on phones while they cross the middle of the screen. Clips do the same, and stay in colour while they play.
 - Diagrams draw their traces after their plates rise in.
-- Lime never fades: lime buttons, the truth table and the band's text rise without fading.
+- Lime never fades: lime buttons, switches and the truth table rise without fading. The band's heading and lead are black on lime and fade like other text; its button rises without fading.
 - Reduced motion stops all of it; colour still changes, at once.
 
 | Page | The moment |
