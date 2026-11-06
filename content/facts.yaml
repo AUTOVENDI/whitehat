@@ -32,7 +32,7 @@ offices:
     country: Pakistan
     city: null
     address: null
-    # The one address on the site. Create this mailbox before launch.
+    # The one address on the site. The owner created the mailbox on 6 Nov 2026.
     email: contact@whitehatdesignstudio.com
     phone: "+92 311 2721007"
     whatsapp: "+92 311 2721007"

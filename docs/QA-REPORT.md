@@ -4,7 +4,7 @@ The evidence for every gate in brief section 9, run against the production build
 
 ## Result
 
-Every automated gate passes on all 31 pages. Launch needs three things outside the code: the mailbox, one test brief from a normal browser, and hosting and DNS. `LAUNCH-BLOCKERS.md` lists them, with the optional details that would add to the site.
+Every automated gate passes on all 31 pages. The mailbox exists and the site deploys to Vercel from GitHub (owner, 6 November 2026). Launch needs one thing outside the code: a test brief from a normal browser. `LAUNCH-BLOCKERS.md` lists them, with the optional details that would add to the site.
 
 | Gate | Pass means (brief section 9) | Result | Evidence |
 |---|---|---|---|

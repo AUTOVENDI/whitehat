@@ -479,6 +479,20 @@ test('security headers and security.txt', async ({ request }) => {
   expect(txt).toMatch(/^Expires: \d{4}-/m);
 });
 
+// Vercel reads vercel.json from the repository before it builds, so the file is
+// committed, not written by the build. It once lacked the theme script's hash,
+// which would have blocked the script on the live site while every test here,
+// served from dist/_headers, passed (6 Nov 2026). Run tools/write-vercel.mjs.
+test('vercel.json sends the same headers as the build', async ({ request }) => {
+  const { readFileSync } = await import('node:fs');
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const all = vercel.headers.find((h: { source: string }) => h.source === '/(.*)');
+  const sent = (await request.get('/')).headers();
+  for (const { key, value } of all.headers as { key: string; value: string }[]) {
+    expect(value, `${key} in vercel.json`).toBe(sent[key.toLowerCase()]);
+  }
+});
+
 test('the CSP holds: no inline scripts or styles in any page', async ({ request }) => {
   for (const path of pages) {
     const res = await request.get(path);

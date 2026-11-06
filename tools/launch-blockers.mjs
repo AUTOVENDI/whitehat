@@ -14,13 +14,11 @@ const missing = needed.length
 
 const md = `# What launch needs
 
-Everything is confirmed. Three things are left, and none of them is a question about the site.
+Everything is confirmed. The mailbox \`${email}\` exists and the site deploys to Vercel from github.com/AUTOVENDI/whitehat, both done by the owner on 6 November 2026. One thing is left.
 ${missing}
 | # | What | Who |
 |---|---|---|
-| 1 | **Create the mailbox \`${email}\`.** It is the only email address on the site. | You |
-| 2 | **Send one test brief from your own browser.** Open the contact page, fill it in and press Send your brief. It should land on the thank-you page, and the email should reach the inbox you created the Web3Forms key with. The automated tests stand in for Web3Forms, and Cloudflare stops automated browsers from sending for real, so this one has to be a person. | You |
-| 3 | **Choose a host and point the domain at it.** The site is static, so any host works, and Netlify, Vercel and Cloudflare Pages are already set up in the repo. Deploying and changing DNS wait for your go-ahead. Make \`whitehatdesignstudio.com\` redirect permanently to \`www.whitehatdesignstudio.com\`. | You, then Claude |
+| 1 | **Send one test brief from your own browser.** Open the contact page, fill it in and press Send your brief. It should land on the thank-you page, and the email should reach the inbox you created the Web3Forms key with. The automated tests stand in for Web3Forms, and Cloudflare stops automated browsers from sending for real, so this one has to be a person. | You |
 
 ## Not needed for launch
 
