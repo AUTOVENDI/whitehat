@@ -175,20 +175,6 @@ export const diagrams: Record<string, Diagram> = {
     ],
   },
 
-  bovine: {
-    title: 'How Bovine Sense fits together',
-    desc: 'The ear tag, a real 3D-printed part with its own ID and QR code, is the base. Temperature monitoring and a phone app for herd records and alerts are part of the concept.',
-    width: 440,
-    height: 274,
-    nodes: [
-      node(80, 0, 280, 66, 'Ear tag A00027', ['3D-printed, its own ID', 'and QR code']),
-      node(80, 110, 280, 50, 'Temperature monitoring', ['Concept'], { concept: true }),
-      node(80, 204, 280, 66, 'Phone app', ['Herd records and alerts,', 'concept'], { concept: true }),
-    ],
-    wires: [{ points: down(220, 66, 110) }, { points: down(220, 160, 204) }],
-    caption: 'Built: the tag. Concept: the sensing and the app.',
-  },
-
   nerc: {
     title: 'How the tree-planting robot fits together',
     desc: 'A grid map selected for the course sets the route. A QTR-8A sensor array reads the black grid lines and PID control keeps the robot on them, driving it along the grid, while a purpose-built payload mechanism carries and places the tree-marked blocks.',

@@ -18,7 +18,7 @@ Each of these simply appears on the site once it is added to `content/facts.yaml
 - Engineers' names and roles
 - Customer quotes
 - Growth results
-- Year, measured result and what was tested, for 7 projects
+- Year, measured result and what was tested, for 6 projects
 - Dates and conditions for 8 clips in the log
 - What HARP stands for (the two old sites disagree)
 - What runs on HARP's Raspberry Pi 5, and what on its laptop

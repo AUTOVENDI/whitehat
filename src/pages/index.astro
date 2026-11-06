@@ -23,9 +23,11 @@ import { clipSrc } from '../lib/media';
 
 const work = await allWork();
 const lead = work.find((w) => w.id === 'skylock')!;
-const order = ['harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot', 'bovine-sense'];
+const order = ['harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot'];
 const rest = order.map((id) => work.find((w) => w.id === id)!);
-const wide = ['harp', 'auto-vendi', 'tree-planting-robot', 'bovine-sense'];
+const wide = ['harp', 'auto-vendi'];
+// Two wide, three small, and the last card closes the grid on a row of its own.
+const closing = 'tree-planting-robot';
 const promised = commitments();
 const tested = await anyTested();
 
@@ -136,14 +138,16 @@ const icons = ['person', 'test-log', 'handover'] as const;
           <p class="legend soft">Our main project</p>
           <h3 id="lead-title" class="h1">{lead.data.title}</h3>
           <p>{lead.data.summary}</p>
-          <SpecPlate rows={specRows(lead).filter((r) => ['Sector', 'Inputs', 'Built with'].includes(r.label))} />
           <p><a class="lead-work__link" href={`/work/${lead.id}/`}>{ACTIONS.caseStudy}<span class="vh">: {lead.data.name}</span></a></p>
+        </div>
+        <div class="lead-work__spec">
+          <SpecPlate rows={specRows(lead).filter((r) => ['Sector', 'Inputs', 'Built with'].includes(r.label))} />
         </div>
       </article>
 
       <div class="wgrid">
         {rest.map((w) => (
-          <WorkCard work={w} size={wide.includes(w.id) ? 'wide' : 'third'} sizes={wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
+          <WorkCard work={w} size={w.id === closing ? 'full' : wide.includes(w.id) ? 'wide' : 'third'} sizes={w.id === closing ? '(min-width: 1100px) 62vw, (min-width: 700px) 50vw, 100vw' : wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
         ))}
       </div>
       <div class="cluster wgrid__more">
@@ -248,30 +252,34 @@ const icons = ['person', 'test-log', 'handover'] as const;
     margin-bottom: var(--space-5);
     clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
   }
-  .lead-work__media { position: relative; min-width: 0; overflow: hidden; background: var(--grey-900); }
-  .lead-work__media { min-height: clamp(240px, 54vw, 620px); }
-  .lead-work__media :global(.photo) { position: absolute; inset: 0; display: block; max-width: none; }
-  .lead-work__media :global(.photo__frame), .lead-work__media :global(picture) { display: block; height: 100%; }
-  .lead-work__media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
+  /* The console is a wide screen with words on it: it shows whole, at its own
+     shape, and the clip that plays over it is the same shape. */
+  .lead-work__media { position: relative; min-width: 0; overflow: hidden; aspect-ratio: 1728 / 932; background: var(--grey-900); }
+  .lead-work__media :global(.photo) { display: block; max-width: none; }
   .lead-work__media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms var(--state-ease); }
   .lead-work__media :global(video.is-on) { opacity: 1; }
-  .lead-work__body { display: grid; gap: var(--space-4); align-content: center; padding: var(--space-6) var(--space-5); }
+  .lead-work__body { display: grid; gap: var(--space-4); align-content: center; padding: var(--space-6) var(--space-5) var(--space-3); }
   .lead-work__body .h1 { margin: 0; }
   .lead-work__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .lead-work__spec { padding: 0 var(--space-5) var(--space-5); }
+  /* Wide: the plate under the photograph, not in the words, so the block stands
+     no taller than the two of them and fits a laptop's screen. */
   @media (min-width: 1100px) {
-    .lead-work { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-    .lead-work__media { min-height: 0; }
-    .lead-work__body { padding: var(--space-7) var(--space-6); }
+    .lead-work { grid-template-columns: min(58.33%, calc((var(--fit-h) - 180px) * 1.854)) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .lead-work__media { grid-column: 1; grid-row: 1; }
+    .lead-work__spec { grid-column: 1; grid-row: 2; padding: var(--space-4) var(--space-5) var(--space-5) var(--space-4); }
+    .lead-work__body { grid-column: 2; grid-row: 1 / -1; padding: var(--space-6); }
   }
 
   .wgrid { display: grid; gap: var(--space-5); }
   @media (min-width: 700px) {
     .wgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .wgrid > :global(.wcard--wide) { grid-column: span 3; }
-    .wgrid > :global(.wcard--third) { grid-column: span 3; }
+    .wgrid > :global(.wcard--third), .wgrid > :global(.wcard--full) { grid-column: span 3; }
   }
   @media (min-width: 1100px) {
     .wgrid > :global(.wcard--third) { grid-column: span 2; }
+    .wgrid > :global(.wcard--full) { grid-column: 1 / -1; }
   }
   .wgrid__more { margin-top: var(--space-6); gap: var(--space-5); }
   .more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }

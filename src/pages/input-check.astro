@@ -156,6 +156,8 @@ const questions = [
   .check__nojs { margin-top: var(--space-3); }
 
   .check__out { display: grid; gap: var(--space-4); position: sticky; top: calc(var(--header-h) + 24px); }
+  /* Pinned, a result taller than the window could never be read to its end. */
+  @media (max-height: 640px) { .check__out { position: static; } }
   .check__out .h3 { margin: 0; }
   .check__panel { display: grid; gap: var(--space-4); padding: var(--space-5); overflow: hidden; clip-path: polygon(var(--chamfer-m) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-m)); }
   .check__bits { white-space: pre; font-size: 15px; }

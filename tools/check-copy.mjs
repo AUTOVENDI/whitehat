@@ -19,7 +19,7 @@ const BANNED = [
   'target', 'targeting', 'kill', 'lethal', 'tactical', 'battle-tested', 'mission-critical',
 ];
 // Words allowed to start with a capital inside a sentence.
-const PROPER = new Set(`WhatsApp Instagram Facebook Web3Forms WhiteHat Design Studio HARP Auto Vendi AUTOVENDI II SceneScribe ReFlex Bovine Sense NERC National Engineering Robotics Contest
+const PROPER = new Set(`WhatsApp Instagram Facebook Web3Forms WhiteHat Design Studio HARP Auto Vendi AUTOVENDI II SceneScribe ReFlex NERC National Engineering Robotics Contest
 Raspberry Pi STM32 ESP32 AI Y A B C D SKYLOCK Ultralytics Kalman TensorRT PySide6 UK United Kingdom Pakistan England Wales Scotland Northern Ireland Excel PDF React TypeScript Tailwind CSS
 Node.js Express PostgreSQL Supabase Recharts Android YOLOv8 YOLO SLAM Gazebo MobileNetV2 TensorFlow Lite EMG TPU QTR-8A PID Wi-Fi NDA ISO PEC
 NTN e-PADS VAT Companies House WCAG Multiverse Security Jr Plausible Analytics Global Privacy Control GPC ICRAI COMPECC September April November

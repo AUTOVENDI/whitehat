@@ -320,7 +320,10 @@ a[aria-current="page"] { text-decoration-thickness: 2px; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Nothing transitions: any length at all would apply to every property of
+       every element, and each change would land a frame late. */
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }

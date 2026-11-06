@@ -112,7 +112,13 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
 </html>
 
 <style is:global>
-  :root { --header-h: 64px; }
+  :root {
+    --header-h: 64px;
+    /* The most any one picture may take: the screen under the header, with a
+       little air. A photograph, a clip, a diagram or a scene taller than this
+       could never be seen whole. */
+    --fit-h: max(240px, calc(100svh - var(--header-h) - var(--space-6)));
+  }
   @media (min-width: 1100px) { :root { --header-h: 80px; } }
   main:focus { outline: none; }
   .review-banner {

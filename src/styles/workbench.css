@@ -90,7 +90,7 @@
 
 /* Motor */
 .wbp-motor { display: grid; gap: var(--space-2); align-content: start; }
-.wbp-chart { width: 100%; height: 150px; background: var(--brand-black); }
+.wbp-chart { width: 100%; height: clamp(96px, 19svh, 150px); background: var(--brand-black); }
 .wbp-band { fill: none; stroke: var(--grey-800); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .wbp-goal { fill: none; stroke: var(--grey-400); stroke-width: 1; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
 .wbp-line { fill: none; stroke: var(--live); stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -177,14 +177,15 @@
 .wb__pos span + span + span { display: none; }
 .wb__ns { margin-top: var(--space-2); }
 
-.wb.is-max { position: fixed; inset: var(--space-3); z-index: 90; clip-path: none; }
+.wb.is-max { position: fixed; inset: var(--space-3); z-index: 90; height: auto; clip-path: none; }
 .wb.is-max .wb__body { overflow: auto; }
 .wb.is-max .wb__code { max-height: none; }
 
-/* Wide: the full window. */
+/* Wide: the full window, never taller than the screen. Panes that need more
+   room scroll inside, as they would in a real editor. */
 @media (min-width: 1100px) {
-  .wb { min-height: 660px; }
-  .wb__body { grid-template-columns: 48px 214px minmax(0, 1fr) minmax(0, 404px); grid-template-rows: minmax(0, 1fr) 208px; }
+  .wb { --wb-term: clamp(132px, 24svh, 208px); height: min(744px, var(--fit-h)); }
+  .wb__body { grid-template-columns: 48px 214px minmax(0, 1fr) minmax(0, 404px); grid-template-rows: minmax(0, 1fr) var(--wb-term); }
   .wb__rail { grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding-top: var(--space-2); border-right: 1px solid var(--wb-line); background: var(--wb-side); color: var(--grey-400); }
   .wb__rail span { display: grid; place-items: center; width: 40px; height: 40px; }
   .wb__rail .is-on { color: var(--ink); box-shadow: -2px 0 0 var(--ink); }
@@ -207,10 +208,10 @@
   .wb__tabx:hover { opacity: 1; }
   .wb__editor { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--wb-line); }
   .wb__panes { flex: 1; min-height: 0; display: grid; }
-  .wb__code { max-height: none; height: 100%; min-height: 380px; }
+  .wb__code { max-height: none; height: 100%; }
   .wb__preview { border-top: 0; min-height: 0; }
-  .wb__stage { min-height: 0; }
+  .wb__stage { min-height: 0; overflow: auto; }
   .wb__term { grid-column: 3 / -1; }
-  .wb__lines { height: 172px; }
+  .wb__lines { height: calc(var(--wb-term) - 36px); }
   .wb__pos span + span + span { display: inline; }
 }

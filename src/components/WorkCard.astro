@@ -12,7 +12,7 @@ import { clipSrc } from '../lib/media';
 interface Props {
   work: Work;
   /** The layout's slot on the grid. */
-  size?: 'wide' | 'third';
+  size?: 'wide' | 'third' | 'full';
   sizes?: string;
 }
 const { work, size = 'third', sizes = '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw' } = Astro.props;
@@ -53,7 +53,7 @@ const clip = d.clips[0];
   }
   .wcard:hover { background: var(--ink); }
   .wcard:focus-visible { outline: none; background: var(--ink); }
-  .wcard__media { position: relative; overflow: hidden; background: var(--grey-900); aspect-ratio: 16 / 10; clip-path: polygon(calc(var(--cut) - 0.5px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.5px)); }
+  .wcard__media { position: relative; overflow: hidden; background: var(--grey-900); aspect-ratio: 16 / 10; max-height: calc(var(--fit-h) - 180px); clip-path: polygon(calc(var(--cut) - 0.5px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.5px)); }
   .wcard__media :global(.photo), .wcard__media :global(.photo__frame), .wcard__media :global(picture) { display: block; height: 100%; max-width: none; }
   .wcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   .wcard__media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms var(--state-ease); }
@@ -64,10 +64,15 @@ const clip = d.clips[0];
   /* Each crop keeps the machine in frame. */
   .wcard--reflex .wcard__media :global(img) { object-position: 50% 85%; }
   .wcard--auto-vendi .wcard__media :global(img) { object-position: 50% 55%; }
-  .wcard--bovine-sense .wcard__media :global(img) { object-position: 50% 62%; }
   .wcard__body { flex: 1; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); background: var(--surface); }
   .wcard__name { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: 22px; line-height: 1.15; letter-spacing: -0.012em; }
-  .wcard--wide .wcard__name { font-size: clamp(24px, 1.4vw + 16px, 34px); }
+  .wcard--wide .wcard__name, .wcard--full .wcard__name { font-size: clamp(24px, 1.4vw + 16px, 34px); }
+  @media (min-width: 1100px) {
+    .wcard--full { flex-direction: row; }
+    .wcard--full .wcard__media { flex: 0 0 62%; aspect-ratio: 16 / 9; }
+    .wcard--full .wcard__body { align-content: center; padding: var(--space-6); }
+    .wcard--full .wcard__does { font-size: 17px; }
+  }
   .wcard__does { color: var(--ink-soft); }
   .wcard:hover .wcard__name, .wcard:focus-visible .wcard__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 </style>

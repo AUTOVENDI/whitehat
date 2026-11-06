@@ -4,18 +4,18 @@ The evidence for every gate in brief section 9, run against the production build
 
 ## Result
 
-Every automated gate passes on all 32 pages. Launch needs three things outside the code: the mailbox, one test brief from a normal browser, and hosting and DNS. `LAUNCH-BLOCKERS.md` lists them, with the optional details that would add to the site.
+Every automated gate passes on all 31 pages. Launch needs three things outside the code: the mailbox, one test brief from a normal browser, and hosting and DNS. `LAUNCH-BLOCKERS.md` lists them, with the optional details that would add to the site.
 
 | Gate | Pass means (brief section 9) | Result | Evidence |
 |---|---|---|---|
-| Build | Clean production build, no console errors | Pass. 32 pages, 32 Open Graph images, 0 type errors (`astro check`), 0 console errors on any page | `npm run build`, `tests/site.spec.ts` |
-| Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 32 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
+| Build | Clean production build, no console errors | Pass. 31 pages, 31 Open Graph images, 0 type errors (`astro check`), 0 console errors on any page | `npm run build`, `tests/site.spec.ts` |
+| Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 31 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
-| Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 32 pages at 1440 and 390 px, and on six pages in dark mode. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 253 Playwright tests, listed below | `reports/e2e.json` |
-| Lighthouse | Mobile and desktop, home, a service page, the work index and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0 everywhere | `reports/lighthouse.json` |
-| Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 32 pages at all six widths. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
-| Links | No broken internal links or anchors | Pass. Every one of 5,129 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
+| Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 31 pages at 1440 and 390 px, and on six pages in dark mode. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 299 Playwright tests, listed below | `reports/e2e.json` |
+| Lighthouse | Mobile and desktop, home, a service page, the work index and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0.004 at most | `reports/lighthouse.json` |
+| Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 31 pages at all six widths. Nothing is taller than the screen on any page at ten sizes, from 360 by 640 to 2560 by 1300, including the owner's 1536 by 730. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
+| Links | No broken internal links or anchors | Pass. Every one of 4,786 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
 | Visual | Every page at 390 and 1440 px, looked at, weak things fixed | Done. Screenshots in `docs/qa/screens/`; what was fixed is listed below | This report |
 | Comparison | The home page beside the five best sites, honest weaknesses, then fixes | Done, below | `docs/qa/comparison-home.jpg` |
 | Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Three reviews found 33 gaps between them; each was checked, then fixed or recorded as accepted, and every gate run again | This report |
@@ -36,6 +36,10 @@ The owner asked for the site to be "improved greatly" on 6 November 2026: the li
 - **Phones:** in a scene the moment that matters stays in view, so the phone's button is clear of the dashboard and the sign-off clears it too. The touch walk of the lens throws no errors.
 - **What the site says about itself:** the privacy notice matches what the browser really stores (the two choices, and no cookies), and search sends nothing anywhere. Printing keeps the words and drops the moving parts.
 - **Truth:** every sentence version 2 added was read against the project files. That found ten places that said more than the sources: a "Where we did it" link that named SKYLOCK's STM32, three more that claimed what their project does not show, the quality platform listed as AI evidence, "Android, as with Auto Vendi's app", phone apps carried "onto the floor", a made-up 0.97 detection score in the small demos, HARP's model "on its Raspberry Pi 5", and "we took" an award when the team is not recorded. Each is corrected and most now have a test. The reasons are in `docs/DECISIONS.md`.
+- **The screen, 6 November 2026:** the owner's window is 1536 by 730, with 649 px under the header, and the earlier gates checked desktop layouts at 1440 by 900 or taller. Measured at eleven sizes, 41 kinds of thing did not fit: every case study's lead photograph (HARP 1746 px tall, SceneScribe 2318), every service scene (820), the workbench (742), the larger diagrams (766), the portrait clips (605) and the home hero's switches, cut in half by the fold. A case study now opens on one screen with the words beside the machine, photographs keep their shape, the home hero and all its parts fit at every size tested from 1280 by 600 to 2560 by 1300, the tabs run across a stage with its steps beside it, and `tests/fit.spec.ts` holds all of it at ten sizes. The stacked phone workbench and a scene on a phone held sideways are the two allowed past the screen: see Known limits.
+- **The wiring labels:** the lens's labels ran behind the action buttons. They now stand on the panel, and a test holds them clear of the buttons, the lead, the headline and each other at seven sizes. The longest readout message stays inside the hero with three inputs off at four short sizes.
+- **Reduced motion:** the rule behind it used a transition of 0.01 ms, which made every change land a frame late, and that was failing two tests about one run in twelve. It now sets transitions to none. Repeated 30 times each under the same load, neither failure came back.
+- **Bovine Sense:** off the site at the owner's request, from the page, the photograph, the diagram, the facts, the copy and the build. Its URL answers 404 and the grids close without a gap.
 - **Real Edge, 6 November 2026, against the local build:** the AI scene's clip plays when it comes on screen, a project card's clip and SKYLOCK's on the home page play on hover, and the card's stops on leaving. The lens holds 60 frames a second on an Intel Iris Xe (worst frame 17 ms, the same as an idle page). On software rendering, with no GPU, it runs at 30.
 
 ## Lime share per page
@@ -44,7 +48,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 2.18% | 2.77% |
+| `/` | 2.20% | 2.86% |
 | `/404.html` | 0.31% | 0.69% |
 | `/accessibility/` | 0.16% | 0.00% |
 | `/capability-statement/` | 0.54% | 0.78% |
@@ -57,27 +61,26 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/log/` | 3.04% | 3.27% |
 | `/privacy/` | 0.13% | 0.00% |
 | `/procurement/` | 7.07% | 7.17% |
-| `/services/` | 5.10% | 4.66% |
-| `/services/ai-automations/` | 3.80% | 3.92% |
-| `/services/ai/` | 3.69% | 3.63% |
-| `/services/growth/` | 4.39% | 4.53% |
-| `/services/hardware/` | 3.46% | 3.24% |
-| `/services/mobile-and-web-apps/` | 4.07% | 4.09% |
-| `/services/software/` | 3.72% | 3.73% |
+| `/services/` | 5.15% | 4.64% |
+| `/services/ai-automations/` | 3.88% | 3.93% |
+| `/services/ai/` | 3.79% | 3.63% |
+| `/services/growth/` | 4.46% | 4.53% |
+| `/services/hardware/` | 3.76% | 3.36% |
+| `/services/mobile-and-web-apps/` | 4.13% | 4.08% |
+| `/services/software/` | 3.84% | 3.74% |
 | `/studio/` | 6.07% | 5.89% |
 | `/style-guide/` | 7.11% | 5.75% |
 | `/terms/` | 0.18% | 0.00% |
-| `/work/` | 4.04% | 4.20% |
-| `/work/auto-vendi/` | 3.75% | 3.89% |
-| `/work/bovine-sense/` | 4.80% | 6.17% |
-| `/work/harp/` | 3.47% | 3.37% |
-| `/work/quality-inspection-platform/` | 5.35% | 6.21% |
-| `/work/reflex/` | 4.01% | 4.76% |
-| `/work/scenescribe/` | 3.33% | 4.50% |
-| `/work/skylock/` | 4.04% | 4.76% |
-| `/work/tree-planting-robot/` | 4.01% | 4.54% |
+| `/work/` | 4.32% | 4.43% |
+| `/work/auto-vendi/` | 4.59% | 3.89% |
+| `/work/harp/` | 4.45% | 3.37% |
+| `/work/quality-inspection-platform/` | 6.42% | 6.20% |
+| `/work/reflex/` | 5.05% | 4.74% |
+| `/work/scenescribe/` | 4.87% | 4.55% |
+| `/work/skylock/` | 4.77% | 4.76% |
+| `/work/tree-planting-robot/` | 4.90% | 4.54% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.17% (390 px). Across every page and both widths, weighted by page length, 33.3% of the pixels are black, 54.8% white and 3.7% lime; the rest are greys and photographs. Version 2 is white by default, so white leads; the hat panel, the workbench, the evidence and process bands and the footer keep the black.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.17% (390 px). Across every page and both widths, weighted by page length, 34.2% of the pixels are black, 55.2% white and 3.8% lime; the rest are greys and photographs. Version 2 is white by default, so white leads; the hat panel, the workbench, the evidence and process bands and the footer keep the black.
 
 ## Lime and the black and white build
 
@@ -107,8 +110,8 @@ Nothing. The owner confirmed every commitment, claim, attribution and permission
 | `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
 | `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
 | `/work/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
-| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.8 s | 0 ms | 0 |
-| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.8 s | 50 ms | 0 |
+| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
+| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 0 ms | 0 |
 | `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 ms | 0.004 |
 
 Best of three runs per page and device, as Lighthouse recommends, against the build served compressed, as every host in the README serves it.
@@ -170,7 +173,7 @@ Every page was screenshotted at 1440 and 390 px and looked at. What looked weak,
 | An arrow added to "Read the case study" on hover | Removed: the brief's avoid list rules out arrows on actions, and the owner did not ask for them |
 | Lighthouse on the first motion build: home mobile 93 (Total Blocking Time 270 ms), HARP mobile 93 (LCP 3.2 s, the header logo, because the fading heading did not count) | The fade away moved from a main-thread custom-property animation to observers and composited transitions; the setup reads no layout and waits for idle; the hero heading and lead rise without fading. Home mobile 98 and HARP 100 after |
 
-Screenshots: `docs/qa/screens/<page>-1440.jpg` and `<page>-390.jpg` for all 32 pages.
+Screenshots: `docs/qa/screens/<page>-1440.jpg` and `<page>-390.jpg` for all 31 pages.
 
 ## Comparison with the five best sites
 
@@ -265,3 +268,4 @@ It confirmed that anchor links land with their heading visible, resizing hides n
 - The procurement record and the footer legal line fill in as facts arrive. Nobody outside has reviewed the legal pages or the export question: the owner accepted them as they stand.
 - Lighthouse and axe are automated. They catch a large share of problems, not all. The keyboard and visual checks above were done by test and by eye; a pass with a screen reader by a regular screen reader user is recommended before launch.
 - The gates test the production build, not a dev server. On 6 November 2026 a long-running dev server held content parsed with an old schema while every gate passed. The repair and the reason are in `docs/DECISIONS.md`.
+- Below 1100 px the workbench stacks into a column to read down, taller than a phone's screen, with each pane its own height. A scene on a phone held sideways keeps its 640 px minimum, past the screen's height, so its small print stays readable.

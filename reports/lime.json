@@ -2,10 +2,10 @@
   {
     "page": "/",
     "width": 1440,
-    "height": 14670,
-    "share": 2.18,
-    "black": 27.84,
-    "white": 63.77
+    "height": 14551,
+    "share": 2.2,
+    "black": 29.37,
+    "white": 62.78
   },
   {
     "page": "/404.html",
@@ -106,58 +106,58 @@
   {
     "page": "/services/",
     "width": 1440,
-    "height": 5034,
-    "share": 5.1,
-    "black": 53.62,
-    "white": 38.72
+    "height": 5018,
+    "share": 5.15,
+    "black": 55.36,
+    "white": 36.87
   },
   {
     "page": "/services/ai-automations/",
     "width": 1440,
-    "height": 7755,
-    "share": 3.8,
-    "black": 24.92,
-    "white": 68.24
+    "height": 7493,
+    "share": 3.88,
+    "black": 24.03,
+    "white": 69.06
   },
   {
     "page": "/services/ai/",
     "width": 1440,
-    "height": 7754,
-    "share": 3.69,
-    "black": 25.9,
-    "white": 62.23
+    "height": 7492,
+    "share": 3.79,
+    "black": 24.62,
+    "white": 64.38
   },
   {
     "page": "/services/growth/",
     "width": 1440,
-    "height": 6909,
-    "share": 4.39,
-    "black": 25.97,
-    "white": 67.39
+    "height": 6647,
+    "share": 4.46,
+    "black": 25.18,
+    "white": 68.06
   },
   {
     "page": "/services/hardware/",
     "width": 1440,
-    "height": 8346,
-    "share": 3.46,
-    "black": 27.45,
-    "white": 63.29
+    "height": 7629,
+    "share": 3.76,
+    "black": 26.54,
+    "white": 64.16
   },
   {
     "page": "/services/mobile-and-web-apps/",
     "width": 1440,
-    "height": 7406,
-    "share": 4.07,
-    "black": 24.46,
-    "white": 68.52
+    "height": 7144,
+    "share": 4.13,
+    "black": 24.16,
+    "white": 68.74
   },
   {
     "page": "/services/software/",
     "width": 1440,
-    "height": 7703,
-    "share": 3.72,
-    "black": 22.31,
-    "white": 70.05
+    "height": 7441,
+    "share": 3.84,
+    "black": 22.18,
+    "white": 69.98
   },
   {
     "page": "/studio/",
@@ -186,82 +186,74 @@
   {
     "page": "/work/",
     "width": 1440,
-    "height": 6098,
-    "share": 4.04,
-    "black": 44.11,
-    "white": 31.96
+    "height": 5707,
+    "share": 4.32,
+    "black": 46.77,
+    "white": 33.4
   },
   {
     "page": "/work/auto-vendi/",
     "width": 1440,
-    "height": 6564,
-    "share": 3.75,
-    "black": 33.36,
-    "white": 50.71
-  },
-  {
-    "page": "/work/bovine-sense/",
-    "width": 1440,
-    "height": 5114,
-    "share": 4.8,
-    "black": 33.77,
-    "white": 40.62
+    "height": 5366,
+    "share": 4.59,
+    "black": 31.81,
+    "white": 53.15
   },
   {
     "page": "/work/harp/",
     "width": 1440,
-    "height": 7066,
-    "share": 3.47,
-    "black": 29.81,
-    "white": 43.67
+    "height": 5541,
+    "share": 4.45,
+    "black": 32.65,
+    "white": 49.88
   },
   {
     "page": "/work/quality-inspection-platform/",
     "width": 1440,
-    "height": 4602,
-    "share": 5.35,
-    "black": 39.58,
-    "white": 52.8
+    "height": 3835,
+    "share": 6.42,
+    "black": 46.44,
+    "white": 44.66
   },
   {
     "page": "/work/reflex/",
     "width": 1440,
-    "height": 6138,
-    "share": 4.01,
-    "black": 27.11,
-    "white": 59.74
+    "height": 4874,
+    "share": 5.05,
+    "black": 33.21,
+    "white": 55.09
   },
   {
     "page": "/work/scenescribe/",
     "width": 1440,
-    "height": 7400,
-    "share": 3.33,
-    "black": 24.55,
-    "white": 57.41
+    "height": 5041,
+    "share": 4.87,
+    "black": 32.15,
+    "white": 57.58
   },
   {
     "page": "/work/skylock/",
     "width": 1440,
-    "height": 6088,
-    "share": 4.04,
-    "black": 27.92,
-    "white": 52
+    "height": 5161,
+    "share": 4.77,
+    "black": 31.54,
+    "white": 52.82
   },
   {
     "page": "/work/tree-planting-robot/",
     "width": 1440,
-    "height": 6133,
-    "share": 4.01,
-    "black": 27.01,
-    "white": 60.65
+    "height": 5003,
+    "share": 4.9,
+    "black": 30.71,
+    "white": 57.6
   },
   {
     "page": "/",
     "width": 390,
-    "height": 18458,
-    "share": 2.77,
-    "black": 30.27,
-    "white": 57.91
+    "height": 17959,
+    "share": 2.86,
+    "black": 30.77,
+    "white": 57.92
   },
   {
     "page": "/404.html",
@@ -362,56 +354,56 @@
   {
     "page": "/services/",
     "width": 390,
-    "height": 7898,
-    "share": 4.66,
-    "black": 56.14,
+    "height": 7896,
+    "share": 4.64,
+    "black": 56.15,
     "white": 34.5
   },
   {
     "page": "/services/ai-automations/",
     "width": 390,
-    "height": 10564,
-    "share": 3.92,
-    "black": 23.27,
-    "white": 66.9
+    "height": 10563,
+    "share": 3.93,
+    "black": 23.26,
+    "white": 66.93
   },
   {
     "page": "/services/ai/",
     "width": 390,
-    "height": 11232,
+    "height": 11231,
     "share": 3.63,
-    "black": 24.89,
+    "black": 24.88,
     "white": 60.62
   },
   {
     "page": "/services/growth/",
     "width": 390,
-    "height": 9420,
+    "height": 9419,
     "share": 4.53,
-    "black": 25.58,
+    "black": 25.56,
     "white": 65.03
   },
   {
     "page": "/services/hardware/",
     "width": 390,
-    "height": 12738,
-    "share": 3.24,
-    "black": 23.57,
-    "white": 62.34
+    "height": 12287,
+    "share": 3.36,
+    "black": 24.14,
+    "white": 62.57
   },
   {
     "page": "/services/mobile-and-web-apps/",
     "width": 390,
-    "height": 10529,
-    "share": 4.09,
+    "height": 10528,
+    "share": 4.08,
     "black": 23.99,
-    "white": 65.92
+    "white": 65.93
   },
   {
     "page": "/services/software/",
     "width": 390,
-    "height": 10974,
-    "share": 3.73,
+    "height": 10973,
+    "share": 3.74,
     "black": 22.81,
     "white": 65.45
   },
@@ -442,10 +434,10 @@
   {
     "page": "/work/",
     "width": 390,
-    "height": 7894,
-    "share": 4.2,
-    "black": 37.06,
-    "white": 38.73
+    "height": 7454,
+    "share": 4.43,
+    "black": 38.79,
+    "white": 37.7
   },
   {
     "page": "/work/auto-vendi/",
@@ -454,14 +446,6 @@
     "share": 3.89,
     "black": 34.22,
     "white": 41.2
-  },
-  {
-    "page": "/work/bovine-sense/",
-    "width": 390,
-    "height": 5358,
-    "share": 6.17,
-    "black": 44.86,
-    "white": 39.35
   },
   {
     "page": "/work/harp/",
@@ -474,26 +458,26 @@
   {
     "page": "/work/quality-inspection-platform/",
     "width": 390,
-    "height": 5317,
-    "share": 6.21,
-    "black": 45.95,
-    "white": 42.56
+    "height": 5316,
+    "share": 6.2,
+    "black": 46,
+    "white": 42.49
   },
   {
     "page": "/work/reflex/",
     "width": 390,
-    "height": 6922,
-    "share": 4.76,
-    "black": 40.72,
-    "white": 44.15
+    "height": 6962,
+    "share": 4.74,
+    "black": 40.53,
+    "white": 44.41
   },
   {
     "page": "/work/scenescribe/",
     "width": 390,
-    "height": 7341,
-    "share": 4.5,
-    "black": 38.8,
-    "white": 44.24
+    "height": 7261,
+    "share": 4.55,
+    "black": 39.09,
+    "white": 44.6
   },
   {
     "page": "/work/skylock/",

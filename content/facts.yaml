@@ -231,9 +231,6 @@ projects:
     papers: []
     year: null
     result: null
-  bovine-sense:
-    attributionConfirmed: true
-    year: null
   tree-planting-robot:
     attributionConfirmed: true
     # As stated on techxpert.io/portfolio.
@@ -284,7 +281,6 @@ permissions:
   reflex-hand: { people: true, place: none }
   reflex-lab: { people: none, place: true }
   scenescribe-wearer: { people: true, place: true }
-  bovine-tag: { people: none, place: none }
   clip-harp-interaction: { people: true, place: true }
   clip-autovendi-corridor: { people: true, place: true }
   clip-scenescribe-outdoors: { people: true, place: true }

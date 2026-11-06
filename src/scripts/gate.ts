@@ -73,9 +73,9 @@ function setup(root: HTMLElement) {
     KEYS.forEach((k, i) => paths[i].push(make(svg, 'trace', k)));
     if (svg.dataset.traces?.startsWith('panel')) outPaths.push(make(svg, 'trace trace--out'));
   }
-  const lensSvg = svgs.find((s) => s.dataset.traces === 'lens');
+  const wiringSvg = svgs.find((s) => s.dataset.traces === 'panelghost');
   const branches = tags.map((tag) => {
-    const line = make(lensSvg!, 'branch', tag.dataset.tag);
+    const line = make(wiringSvg!, 'branch', tag.dataset.tag);
     return { tag, line, key: tag.dataset.tag as InputKey };
   });
 
@@ -109,7 +109,9 @@ function setup(root: HTMLElement) {
 
   function route() {
     // Every measurement first, then every change, so the page is laid out once.
-    const panelY = panel ? rel(panel).y : 0;
+    const panelBox = panel ? rel(panel) : null;
+    const panelY = panelBox ? panelBox.y : 0;
+    const split = branches.length ? parseFloat(getComputedStyle(root).getPropertyValue('--split')) / 100 : 0;
     const boxes = svgs.map(rel);
     const h = rel(hat);
     const s = h.w / HAT_VIEWBOX.width;
@@ -176,21 +178,21 @@ function setup(root: HTMLElement) {
     }
     for (const p of outPaths) delete p.dataset.length;
 
-    // What the lens finds: a branch off each input's trace, rising to a pad
-    // and a label in the quiet band above the traces.
-    if (side && branches.length) {
-      const leftEdge = pads[0].x;
-      const span = hx(0) - leftEdge - 160;
-      const band = Math.min(...runs.map((r) => r.y)) - 44;
+    // What the lens finds: the practices behind each input, listed like a
+    // pinout on the panel with a branch rising to each from its input's trace.
+    // They stand on the panel because nothing else uses that part of the hero:
+    // on the white, the same labels ran behind the buttons. The list steps left
+    // as it rises, so no branch runs through a label.
+    if (side && branches.length && panelBox) {
+      const left = panelBox.x + panelBox.w * split + 24;
+      const foot = Math.min(...runs.map((r) => r.y)) - 28;
       branches.forEach((b, i) => {
         const run = runs[KEYS.indexOf(b.key)];
-        const x = leftEdge + (span * (i + 0.2)) / branches.length;
-        const up = 36 + (i % 3) * 30;
-        const tipY = band - up;
-        const startX = Math.max(x, run.from + 6);
-        const pts: Point[] = [[startX + 16, run.y], [startX, run.y - 16], [startX, tipY]];
+        const x = left + i * 10;
+        const tipY = foot - (branches.length - 1 - i) * 22;
+        const pts: Point[] = [[x + 16, run.y], [x, run.y - 16], [x, tipY]];
         b.line.setAttribute('d', pts.map(([a, c], n) => `${n ? 'L' : 'M'}${a.toFixed(1)} ${c.toFixed(1)}`).join(' '));
-        b.tag.style.transform = `translate(${(startX - 6).toFixed(1)}px, ${(tipY - 8).toFixed(1)}px)`;
+        b.tag.style.transform = `translate(${(x - 6).toFixed(1)}px, ${(tipY - 8).toFixed(1)}px)`;
       });
     }
 

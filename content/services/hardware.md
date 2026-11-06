@@ -26,12 +26,12 @@ build:
   - title: Motor control
     text: Drives for wheels, heads and fingers. ReFlex stops each finger on encoder feedback, so the grip ends where it should.
   - title: Sensors and communications
-    text: Cameras, depth sensors, muscle-signal (EMG) sensing and line sensors, and the links between devices. SceneScribe's cane joins the headset over its own Wi-Fi access point.
+    text: Cameras, depth sensors, muscle-signal (EMG) sensing and line sensors, and the links between devices.
   - title: IoT devices
-    text: Small connected devices and the records they feed. Bovine Sense is an ear tag prototype built around animal identity and temperature.
+    text: Small connected devices and what they talk to. SceneScribe's cane carries an ESP32 that joins the headset's own Wi-Fi access point.
   - title: Mechanical design
     text: Frames, enclosures, mechanisms and printed parts. The ReFlex fingers are 3D-printed in TPU 95A and pulled closed by strings, like tendons.
-evidence: [skylock, harp, auto-vendi, reflex, scenescribe, bovine-sense, tree-planting-robot]
+evidence: [skylock, harp, auto-vendi, reflex, scenescribe, tree-planting-robot]
 connections:
   - to: B
     title: Hardware and software

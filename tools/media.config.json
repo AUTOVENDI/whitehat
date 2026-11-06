@@ -16,8 +16,7 @@
     { "id": "nerc-robot", "src": "photos/nerc-robot.webp", "origin": "https://www.techxpert.io/assets/portfolio/nerc-robot.webp" },
     { "id": "reflex-hand", "src": "photos/prosthetic-hand.webp", "origin": "https://www.techxpert.io/assets/portfolio/prosthetic-hand.webp" },
     { "id": "reflex-lab", "src": "photos/reflex-lab-prototype.webp", "origin": "https://www.techxpert.io/assets/portfolio/reflex-lab-prototype.webp" },
-    { "id": "scenescribe-wearer", "src": "photos/scenescribe-poster.webp", "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-poster.webp" },
-    { "id": "bovine-tag", "src": "photos/bovine-prototype.webp", "origin": "https://www.techxpert.io/assets/portfolio/bovine-prototype.webp" }
+    { "id": "scenescribe-wearer", "src": "photos/scenescribe-poster.webp", "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-poster.webp" }
   ],
   "clips": [
     { "id": "skylock-tracking", "src": "video/skylock-tracking.mp4", "start": 26, "duration": 21, "posterAt": 4.5, "crop": "1728:932:96:52", "width": 960, "origin": "https://www.whitehatdesignstudio.com/assets/SKYLOCK-CN0ACqkM.mp4" },

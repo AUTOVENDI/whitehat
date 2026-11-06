@@ -12,9 +12,11 @@ import { allWork, allLog, anyTested } from '../../lib/content';
 const work = await allWork();
 const tested = await anyTested();
 const clips = (await allLog()).slice(0, 2);
-const order = ['skylock', 'harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot', 'bovine-sense'];
+const order = ['skylock', 'harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot'];
 const ordered = order.map((id) => work.find((w) => w.id === id)!);
-const wide = ['harp', 'auto-vendi', 'tree-planting-robot', 'bovine-sense'];
+const wide = ['harp', 'auto-vendi'];
+// SKYLOCK opens the grid and the last card closes it, each on a row of its own.
+const closing = 'tree-planting-robot';
 ---
 <BaseLayout
   title="Engineering case studies"
@@ -23,7 +25,7 @@ const wide = ['harp', 'auto-vendi', 'tree-planting-robot', 'bovine-sense'];
 >
   <PageHero
     title="Running, not rendered."
-    lead={`Real systems, with what they do${tested ? ' and how they were tested' : ', and clips of them running'}. ${work.length} projects across drone tracking, robotics, wearables, factory software and agriculture.`}
+    lead={`Real systems, with what they do${tested ? ' and how they were tested' : ', and clips of them running'}. ${work.length} projects across drone tracking, robotics, wearables and factory software.`}
   >
     <div class="filter" data-filter data-pending>
       <p class="legend soft" id="filter-help">Switch inputs on to see the work that used every one of them.</p>
@@ -46,8 +48,8 @@ const wide = ['harp', 'auto-vendi', 'tree-planting-robot', 'bovine-sense'];
       <h2 id="cases-title" class="vh">The projects</h2>
       <div class="wgrid">
         {ordered.map((w) => (
-          <div class:list={['rows__item', { 'rows__item--full': w.id === 'skylock', 'rows__item--wide': wide.includes(w.id) }]} data-inputs={w.data.inputs.join('')}>
-            <WorkCard work={w} size={wide.includes(w.id) || w.id === 'skylock' ? 'wide' : 'third'} sizes={w.id === 'skylock' ? '(min-width: 1400px) 1312px, 100vw' : wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
+          <div class:list={['rows__item', { 'rows__item--full': w.id === 'skylock', 'rows__item--end': w.id === closing, 'rows__item--wide': wide.includes(w.id) }]} data-inputs={w.data.inputs.join('')}>
+            <WorkCard work={w} size={w.id === 'skylock' || w.id === closing ? 'full' : wide.includes(w.id) ? 'wide' : 'third'} sizes={w.id === 'skylock' || w.id === closing ? '(min-width: 1100px) 62vw, 100vw' : wide.includes(w.id) ? '(min-width: 700px) 50vw, 100vw' : undefined} />
           </div>
         ))}
       </div>
@@ -156,12 +158,14 @@ const wide = ['harp', 'auto-vendi', 'tree-planting-robot', 'bovine-sense'];
     .wgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .rows__item { grid-column: span 3; }
     .rows__item--full { grid-column: 1 / -1; }
+  }
+  @media (min-width: 700px) and (max-width: 1099.98px) {
     .rows__item--full :global(.wcard__media) { aspect-ratio: 21 / 9; }
   }
   @media (min-width: 1100px) {
     .rows__item { grid-column: span 2; }
     .rows__item--wide { grid-column: span 3; }
-    .rows__item--full { grid-column: 1 / -1; }
+    .rows__item--full, .rows__item--end { grid-column: 1 / -1; }
   }
   .none { font-size: 19px; max-width: 32em; padding-block: var(--space-6); }
 

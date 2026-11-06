@@ -4,6 +4,11 @@
    readable. Each step adds a class to the stage (s1, s2 and so on): at the end
    of a scene all of them are set, which is the finished state in the markup.
 
+   A stage is never taller than the screen. Everything in it scales with its
+   width, so that limit is a limit on the width, down to 640 px, below which its
+   small print could not be read. On a wide screen the steps stand beside the
+   stage, not under it, so the stage and its words are seen together.
+
    Lime follows the rule everywhere else: on a white screen it is a fill holding
    black text, on the black stage it marks what is live. */
 
@@ -12,6 +17,7 @@
   position: relative;
   container-type: inline-size;
   aspect-ratio: 100 / 62.5;
+  max-width: max(640px, calc(var(--fit-h) * 1.6));
   overflow: hidden;
   background: var(--surface);
   color: var(--ink);
@@ -81,6 +87,11 @@
 .scene__toggle:hover { text-decoration-thickness: 2px; }
 @media (min-width: 720px) {
   .scene__steps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+@media (min-width: 1100px) {
+  /* On a service page the scene has the whole width. */
+  .scene-band .scene { grid-template-columns: minmax(0, max(640px, calc(var(--fit-h) * 1.6))) minmax(220px, 1fr); gap: var(--space-6); align-items: start; }
+  .scene-band .scene__steps { grid-auto-flow: row; gap: var(--space-1); }
 }
 
 /* ---- Mobile and web applications ---------------------------------------- */
@@ -414,9 +425,11 @@
 
 /* ---- Phones: a taller stage and larger units ------------------------------ */
 @media (max-width: 719.98px) {
-  .scene__stage { aspect-ratio: 60 / 78; clip-path: polygon(var(--chamfer-m) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-m)); }
+  .scene__stage { aspect-ratio: 60 / 78; max-width: calc(var(--fit-h) * 0.76); clip-path: polygon(var(--chamfer-m) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-m)); }
 }
-@container (max-width: 660px) {
+/* Follows the stage's shape above, which follows the screen: a stage held
+   narrow on a short laptop keeps its wide layout. */
+@media (max-width: 719.98px) {
   .sc { font-size: calc(100cqw / 60); }
   .sc-sw { font-size: calc(100cqw / 60); inset: 1.6em; }
 

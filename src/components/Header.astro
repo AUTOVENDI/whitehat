@@ -323,6 +323,8 @@ const previews = await Promise.all(
     --cut: var(--chamfer-m);
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    max-height: calc(100svh - var(--header-h) - var(--space-5));
+    overflow-y: auto;
     background: var(--surface);
     outline: 2px solid var(--line-strong);
     outline-offset: -2px;

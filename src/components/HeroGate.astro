@@ -43,7 +43,7 @@ interface Props {
   heading?: 'h1' | 'h2';
   /** The inverting lens under the pointer. */
   lens?: boolean;
-  /** What the lens finds under the headline: a label on each branch. */
+  /** What the lens finds on the panel: a label on each branch of the wiring. */
   wiring?: { input: InputKey; label: string }[];
   class?: string;
 }
@@ -171,11 +171,6 @@ const ghostActions = actions
           </div>
         </div>
         <svg class="gate__traces gate__traces--lens" data-traces="lens" focusable="false"></svg>
-        <div class="hero__tags">
-          {wiring.map((w) => (
-            <span class="hero__tag legend-small" data-tag={w.input}><i></i>{w.label}</span>
-          ))}
-        </div>
       </div>
       <div class="hero__panel hero__panel--ghost" data-theme="paper">
         <div class="hero__float">
@@ -185,6 +180,11 @@ const ghostActions = actions
             <span class="hero__ypad"></span>
             <p class="legend hero__y">Output <span class="hero__yval">Y = <b data-y>{allOn.y}</b></span></p>
             <p class="hero__msg"><span data-missing></span> <span data-consequence>{output ?? allOn.consequence}</span></p>
+          </div>
+          <div class="hero__tags">
+            {wiring.map((w) => (
+              <span class="hero__tag legend-small" data-tag={w.input}><i></i>{w.label}</span>
+            ))}
           </div>
         </div>
         <div class="wrap hero__grid hero__grid--ghost hero__grid--panel">
@@ -323,7 +323,14 @@ const ghostActions = actions
   .hero__yval b { font-weight: 700; }
   .hero__yval { color: var(--live-text); }
   [data-y-state='0'] .hero__yval { color: var(--ink); }
-  .hero__msg { font-family: var(--font-legend); font-size: 15px; line-height: 1.45; }
+  /* On a short screen there is less room above the hat, and the longest
+     message still has to fit there. */
+  .hero__msg { font-family: var(--font-legend); font-size: clamp(13px, 2.2svh, 15px); line-height: 1.4; }
+  /* Shorter still, the switches beside it show what is off, so the list steps
+     aside on screen and the consequence stays. Screen readers keep all of it. */
+  @media (min-width: 1100px) and (max-height: 640px) {
+    .hero__msg [data-missing] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
   [data-missing]:empty { display: none; }
 
   .gate__traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
@@ -371,12 +378,23 @@ const ghostActions = actions
   @media (min-width: 1100px) {
     .hero {
       --split: 51%;
-      --hat-w: clamp(560px, 47vw, 1240px);
+      /* The whole hero fits the screen under the header: the words, the four
+         switches and the hat. The height sets the hat and the headline, so a
+         short laptop loses size and never the switches. */
+      --hero-h: clamp(520px, calc(100svh - var(--header-h)), 960px);
+      --hat-w: clamp(460px, min(47vw, calc((var(--hero-h) - 200px) / 0.6228)), 1240px);
       --hat-bottom: max(40px, calc(176px - 0.1963 * var(--hat-w)));
+      /* The headline ends clear of the wiring, whose top sits about 380 px above
+         the hero's foot once the words under the headline are counted. */
+      --title-room: calc((var(--hero-h) - 380px) / 1.96);
       display: block;
-      min-height: max(clamp(720px, calc(100svh - var(--header-h)), 960px), calc(var(--hat-w) * 0.6228 + 300px));
+      min-height: var(--hero-h);
     }
-    .hero__grid { display: flex; flex-direction: column; justify-content: space-between; min-height: inherit; gap: var(--space-5); padding-bottom: var(--space-6); }
+    .hero .display-xxl { font-size: clamp(56px, min(6.6vw + 22px, var(--title-room)), 124px); }
+    .hero .display-xl { font-size: clamp(56px, min(7.5vw + 12px, var(--title-room)), 96px); }
+    .hero__copy { gap: clamp(16px, 2.6svh, 24px); }
+    .hero__lead { max-width: min(27em, 100vw * 0.51 - var(--page-gutter) - 24px); }
+    .hero__grid { display: flex; flex-direction: column; justify-content: space-between; min-height: inherit; gap: var(--space-5); padding-top: clamp(20px, calc(10svh - 48px), 72px); padding-bottom: var(--space-6); }
     .hero__grid--ghost { display: flex; }
     .hero__grid--panel { position: relative; }
     .hero__gate { width: min(640px, 100vw * 0.51 - var(--page-gutter) - 24px); }
@@ -393,8 +411,8 @@ const ghostActions = actions
     .hero__readout {
       position: absolute;
       left: calc(100% - 0.338 * var(--hat-w) - 7px);
-      bottom: calc(var(--hat-bottom) + 0.6228 * var(--hat-w) + 56px);
-      width: min(300px, calc(0.338 * var(--hat-w) + 7px - var(--page-gutter)));
+      bottom: calc(var(--hat-bottom) + 0.6228 * var(--hat-w) + clamp(20px, calc(var(--hero-h) * 0.1 - 30px), 56px));
+      width: min(300px, calc(0.338 * var(--hat-w) + 7px - min(var(--page-gutter), 24px)));
       margin: 0;
       max-width: none;
     }

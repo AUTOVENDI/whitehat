@@ -1,8 +1,8 @@
 ---
-// A project page. Real facts only: the machine large at the top, a spec plate
-// (sector, inputs, built with, does, result), a true system diagram that stays
-// beside the steps as they scroll past, the clips from the log, and what was
-// tested and how once known (brief section 6).
+// A project page. Real facts only: the machine beside its name on the first
+// screen, a spec plate (sector, inputs, built with, does, result), a true system
+// diagram that stays beside the steps as they scroll past, the clips from the
+// log, and what was tested and how once known (brief section 6).
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -52,11 +52,9 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
         <p class="lead">{d.summary}</p>
         <p class="itagline"><InputTag inputs={d.inputs} /></p>
       </div>
-    </div>
-    <div class="wrap">
       <div class="chero__media">
         {lead ? (
-          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 1400px) 1312px, 100vw" priority drift={!lead.screen} class="photo--full" />
+          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 900px) min(46vw, 640px), 100vw" priority drift={!lead.screen} />
         ) : d.diagram ? (
           <Board id={d.diagram} class="board--lead" />
         ) : null}
@@ -178,15 +176,33 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
 </BaseLayout>
 
 <style>
-  .chero { padding-block: clamp(24px, 3vw + 12px, 56px) var(--space-7); }
-  .chero__copy { display: grid; gap: var(--space-4); justify-items: start; max-width: 1040px; }
+  /* The words and the machine share the first screen. Stacked, the photograph
+     leaves room for the words above it; side by side, for its own caption. */
+  .chero {
+    --fit-h: max(240px, min(calc(100svh - var(--header-h) - var(--space-6)), 62svh));
+    padding-block: clamp(24px, 3vw + 12px, 56px) var(--space-7);
+  }
+  .chero__grid { display: grid; gap: var(--space-6); }
+  .chero__copy { display: grid; gap: var(--space-4); justify-items: start; min-width: 0; }
   .chero__copy h1 { margin: 0; }
   .chero__copy .lead { max-width: 34em; }
-  .chero__media { margin-top: var(--space-6); }
-  .chero__media :global(.photo--full) { max-width: none; }
-  .chero__media :global(.board--lead) { padding: var(--space-6); background: var(--surface-raised); }
-  .chero__media :global(.board--lead .board__svg) { max-width: 760px; margin-inline: auto; }
+  .chero__media { min-width: 0; }
+  .chero__media :global(.board--lead) { padding: var(--space-5); background: var(--surface-raised); }
+  .chero__media :global(.board--lead .board__svg) { max-width: 100%; max-height: calc(var(--fit-h) - 56px); margin-inline: auto; }
   .itagline { margin-top: var(--space-1); }
+  @media (min-width: 900px) {
+    .chero {
+      --fit-h: max(240px, min(calc(100svh - var(--header-h) - 96px), 720px));
+      --hero-w: min(46vw, 640px);
+      padding-block: var(--space-5);
+    }
+    /* The photograph sets its own column, so a tall one leaves the words the room. */
+    .chero__grid { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 4vw, 64px); }
+    .chero__copy { container-type: inline-size; }
+    .chero__copy h1 { font-size: clamp(34px, min(9.5cqw, 11.5svh), 80px); line-height: 1; }
+    .chero__media :global(.photo) { width: min(var(--hero-w), calc(var(--fit-h) * var(--r))); }
+    .chero__media :global(.board--lead) { width: var(--hero-w); }
+  }
 
   .story { display: grid; gap: var(--space-7); align-items: start; }
   .story__text { display: grid; gap: var(--space-5); min-width: 0; }
@@ -204,6 +220,9 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
   .how__steps .h3 { margin: 0 0 var(--space-2); }
   .how__steps p { max-width: 34em; }
   .how__board { padding: var(--space-5); clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l)); }
+  /* It stays on screen while the steps pass, so all of it has to fit: its
+     padding and its caption come out of the height. */
+  .how__board :global(.board__svg) { max-height: calc(var(--fit-h) - 96px); }
   @media (min-width: 1100px) {
     .how { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-8); }
     .how__board { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
@@ -214,7 +233,7 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
   @media (min-width: 1100px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   /* One extra photograph gets room, not a third of the row. */
   @media (min-width: 600px) { .gallery--one { grid-template-columns: minmax(0, 760px); } }
-  .gallery--one :global(.photo--crop45) { max-width: 480px; }
+  .gallery--one :global(.photo--crop45) { --photo-max: 480px; }
 
   .film { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .film { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

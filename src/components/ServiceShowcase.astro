@@ -1,13 +1,15 @@
 ---
-// The six practices, each with its scene. Tabs on wide screens and a stack of
-// tabs on phones. Without JavaScript every scene shows, one after another.
+// The six practices, each with its scene. On a wide screen the tabs run across
+// the top with the stage and its words side by side below, so all of it fits
+// one screen. On phones the tabs stack. Without JavaScript every scene shows,
+// one after another.
 import ServiceScene from './scenes/ServiceScene.astro';
 import { allServices } from '../lib/content';
 
 const services = await allServices();
 ---
 <div class="show" data-tabs>
-  <div class="show__tabs" role="tablist" aria-label="Services" aria-orientation="vertical">
+  <div class="show__tabs" role="tablist" aria-label="Services">
     {services.map((s, i) => (
       <button
         type="button"
@@ -51,6 +53,7 @@ const services = await allServices();
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 0 var(--space-2);
     align-items: center;
+    align-content: center;
     min-height: 56px;
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--line);
@@ -65,7 +68,7 @@ const services = await allServices();
   .show__name { font-weight: 600; font-size: 15px; line-height: 1.25; }
   .show__short { display: none; font-family: var(--font-legend); font-size: 12.5px; line-height: 1.3; opacity: 0.8; }
   /* Skipped by the browser until it is near the screen. */
-  .show__panels { min-width: 0; display: grid; gap: var(--space-8); content-visibility: auto; contain-intrinsic-size: auto 760px; }
+  .show__panels { min-width: 0; display: grid; gap: var(--space-8); content-visibility: auto; contain-intrinsic-size: auto 620px; }
   .show__head { display: grid; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-4); }
   .show__head .h3 { margin: 0; }
   .show__line { color: var(--ink-soft); }
@@ -77,13 +80,23 @@ const services = await allServices();
     .show__tabs { display: none; }
   }
   @media (min-width: 1100px) {
-    .show { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--space-7); }
-    .show__tabs { grid-template-columns: minmax(0, 1fr); position: sticky; top: calc(var(--header-h) + var(--space-5)); align-self: start; }
+    .show { gap: var(--space-4); }
+    .show__tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .show__tab { min-height: 72px; }
+    /* The stage takes the height the tabs leave, and its words the width it leaves. */
+    .show__panel {
+      display: grid;
+      grid-template-columns: minmax(0, max(640px, calc((var(--fit-h) - 112px) * 1.6))) minmax(220px, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: var(--space-6);
+    }
+    .show__panel :global(.scene) { display: contents; }
+    .show__panel :global(.scene__stage) { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+    .show__head { grid-column: 2; grid-row: 1; }
+    .show__panel :global(.scene__cap) { grid-column: 2; grid-row: 2; align-content: start; }
+    .show__panel :global(.scene__steps) { grid-auto-flow: row; gap: var(--space-1); }
+  }
+  @media (min-width: 1400px) {
     .show__short { display: block; }
-    .show__head { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
-    .show__head .h3 { grid-column: 1; }
-    .show__line { grid-column: 1; }
-    .show__more { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   }
 </style>
