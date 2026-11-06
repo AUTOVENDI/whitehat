@@ -31,7 +31,8 @@ build:
     text: Daily or weekly reports written from your own records, in the format you already read.
   - title: Approvals and logs
     text: A person signs off the steps that need one, and every run leaves a record you can check.
-evidence: [scenescribe, quality-inspection-platform]
+evidence: [scenescribe]
+evidenceNote: SceneScribe is the nearest published work, with language model agents in a chain. We have no business automation to publish yet. One will appear here once a client agrees.
 connections:
   - to: A
     title: Automations and hardware

@@ -9,6 +9,7 @@ import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Claim from '../../components/Claim.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import Board from '../../components/Board.astro';
 import MiniDemo from '../../components/MiniDemo.astro';
 import ServiceScene from '../../components/scenes/ServiceScene.astro';
 import { ACTIONS, INPUTS } from '../../lib/site';
@@ -30,6 +31,8 @@ const s = service.data;
 const input = INPUTS.find((i) => i.key === s.letter)!;
 const work = await allWork();
 const evidence = s.evidence.map((id) => work.find((w) => w.id === id)).filter((w) => w !== undefined);
+// One project gets its system drawn beside it, so the row shows how it works.
+const loneDiagram = evidence.length === 1 ? evidence[0].data.diagram : undefined;
 
 const icons: Record<string, IconName[]> = {
   hardware: ['robot-arm', 'chip', 'motor', 'sensor', 'board', 'design'],
@@ -143,11 +146,12 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 id="evidence-title" class="display-l">Evidence.</h2>
-        {evidence.length > 0 ? <p class="lead">Published work that used this practice, with what each one does.</p> : <p class="lead">{s.evidenceNote}</p>}
+        <p class="lead">{s.evidenceNote ?? 'Published work that used this practice, with what each one does.'}</p>
       </div>
       {evidence.length > 0 && (
-        <div class="ev">
+        <div class:list={['ev', { 'ev--one': loneDiagram }]}>
           {evidence.map((w) => <WorkCard work={w} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" />)}
+          {loneDiagram && <Board id={loneDiagram} />}
         </div>
       )}
       {s.measured && (
@@ -248,6 +252,7 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
   .ev { display: grid; gap: var(--space-4); background: none; }
   @media (min-width: 700px) { .ev { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .ev { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
+  @media (min-width: 1100px) { .ev--one { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
   .measured { margin-top: var(--space-7); display: grid; gap: var(--space-3); }
 
   .conn { display: grid; gap: var(--space-5); margin: 0; padding: 0; }

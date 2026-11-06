@@ -622,6 +622,51 @@ test('printing keeps the words and drops the moving parts', async ({ page }) => 
   await expect(page.locator('#panel-growth [data-scene-step]').first()).toBeVisible();
 });
 
+test('HARP and the award say no more than the sources', async ({ page }) => {
+  await page.goto('/services/');
+  await expect(page.locator('main')).toContainText('HARP: the language model runs on the robot itself.');
+  // The sources say "built around" a Raspberry Pi 5, and the clips show a laptop too.
+  await expect(page.locator('main')).not.toContainText("robot's own Raspberry Pi 5");
+  await page.goto('/');
+  await expect(page.locator('.proof')).toContainText('where our robot won the Best Engineering Design Award');
+});
+
+test('with reduced motion the stack stays beside the words on a wide screen', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.evaluate(() => document.querySelector('[data-step="4"]')!.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('[data-story-count]')).toHaveText('5');
+  await expect(page.locator('.story__stage')).toBeInViewport();
+  await ctx.close();
+});
+
+test('each story layer names a project that shows what the layer says', async ({ page }) => {
+  await page.goto('/');
+  const story = page.locator('[data-story]');
+  const links = (step: number) => story.locator(`[data-step="${step}"] a`).evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  // What the STM32 does on SKYLOCK is not ours to state; the ESP32 in SceneScribe's cane is.
+  expect(await links(1)).toEqual(['/work/scenescribe/']);
+  // Two claims, two projects: a phone app and a web app.
+  expect(await links(3)).toEqual(['/work/auto-vendi/', '/work/quality-inspection-platform/']);
+  await expect(story).not.toContainText('asks a person');
+});
+
+test('AI automations shows only work that used AI, and says what is not published', async ({ page }) => {
+  await page.goto('/services/ai-automations/');
+  const evidence = page.locator('section', { has: page.locator('#evidence-title') });
+  await expect(evidence.locator('a[href^="/work/"]')).not.toHaveCount(0);
+  const hrefs = await evidence.locator('a[href^="/work/"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href')))]);
+  expect(hrefs).toEqual(['/work/scenescribe/']);
+  await expect(evidence).toContainText('We have no business automation to publish yet.');
+});
+
+test('the small demos are drawings: no readings to mistake for results', async ({ page }) => {
+  await page.goto('/services/');
+  await expect(page.locator('.mini').first()).toBeAttached();
+  await expect(page.locator('.mini text')).toHaveCount(0);
+});
+
 test('all six practices have a page, in the nav, the footer and the sitemap', async ({ page, request }) => {
   const map = await (await request.get('/sitemap-0.xml')).text();
   for (const id of SERVICES) {

@@ -5,13 +5,13 @@
 // Without JavaScript the whole stack shows and the words read as a list.
 import { INPUTS, type InputKey } from '../lib/site';
 
-const LAYERS: { name: string; input: InputKey; text: string; work?: { label: string; href: string } }[] = [
-  { name: 'The board', input: 'A', text: 'Power, sensors, motor drives and the frame around them, designed to survive where they will run.', work: { label: 'Auto Vendi', href: '/work/auto-vendi/' } },
-  { name: 'The firmware', input: 'A', text: 'The code on the STM32 or ESP32 that keeps the machine moving and answers when it is asked.', work: { label: 'SKYLOCK', href: '/work/skylock/' } },
-  { name: 'The back end', input: 'B', text: 'Records, sign-in, audit logs and the link between the machine and the people.', work: { label: 'Quality inspection platform', href: '/work/quality-inspection-platform/' } },
-  { name: 'The apps', input: 'B', text: 'The phone in the operator’s hand and the dashboard in the office, reading the same record.', work: { label: 'Auto Vendi', href: '/work/auto-vendi/' } },
-  { name: 'The models', input: 'C', text: 'Detection, tracking and language models, sized for the hardware that has to run them.', work: { label: 'HARP', href: '/work/harp/' } },
-  { name: 'The automations', input: 'C', text: 'Routine work that runs by itself and asks a person when it should.', work: { label: 'SceneScribe', href: '/work/scenescribe/' } },
+const LAYERS: { name: string; input: InputKey; text: string; work?: { label: string; href: string }[] }[] = [
+  { name: 'The board', input: 'A', text: 'Power, sensors, motor drives and the frame around them, designed to survive where they will run.', work: [{ label: 'Auto Vendi', href: '/work/auto-vendi/' }] },
+  { name: 'The firmware', input: 'A', text: 'The code on the controller that reads the sensors and talks to the rest of the system.', work: [{ label: 'SceneScribe', href: '/work/scenescribe/' }] },
+  { name: 'The back end', input: 'B', text: 'Records, sign-in, audit logs and the link between the floor and the office.', work: [{ label: 'Quality inspection platform', href: '/work/quality-inspection-platform/' }] },
+  { name: 'The apps', input: 'B', text: 'The phone app a customer holds and the web app a team works in.', work: [{ label: 'Auto Vendi', href: '/work/auto-vendi/' }, { label: 'Quality inspection platform', href: '/work/quality-inspection-platform/' }] },
+  { name: 'The models', input: 'C', text: 'Detection, tracking and language models, sized for the hardware that has to run them.', work: [{ label: 'HARP', href: '/work/harp/' }] },
+  { name: 'The automations', input: 'C', text: 'Language model agents in a chain, so one reads what came in and the next works on the reply.', work: [{ label: 'SceneScribe', href: '/work/scenescribe/' }] },
   { name: 'The launch', input: 'D', text: 'The brand, the site, the search and the report that shows it worked.' },
 ];
 const W = 360;
@@ -59,7 +59,7 @@ const plate = (x: number, y: number) => `M${x + cut} ${y}H${x + W}V${y + H}H${x}
           <p class="legend soft">{l.input} {input.lower}</p>
           <h3 class="h2">{l.name}</h3>
           <p class="lead">{l.text}</p>
-          {l.work && <p class="legend soft">Where we did it: <a href={l.work.href}>{l.work.label}</a></p>}
+          {l.work && <p class="legend soft">Where we did it: {l.work.map((w, j) => <>{j > 0 && ', '}<a href={w.href}>{w.label}</a></>)}</p>}
         </li>
       );
     })}
@@ -139,7 +139,9 @@ const plate = (x: number, y: number) => `M${x + cut} ${y}H${x + W}V${y + H}H${x}
   @media (max-width: 1099.98px) {
     .story__stage svg { max-width: min(100%, 300px); }
   }
-  @media (prefers-reduced-motion: reduce) {
+  /* Pinned is not motion: on a wide screen the stack stays beside the words and
+     only its changes lose their movement. On a phone it would cover them. */
+  @media (prefers-reduced-motion: reduce) and (max-width: 1099.98px) {
     .story__stage { position: static; }
   }
 </style>

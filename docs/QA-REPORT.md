@@ -1,6 +1,6 @@
 # QA report
 
-The evidence for every gate in brief section 9, run against the production build on 6 November 2026, after version 2. To reproduce: `npm run check` (all automated gates, about five minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
+The evidence for every gate in brief section 9, run against the production build on 6 November 2026, after version 2. To reproduce: `npm run check` (all automated gates, eight to thirteen minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
 
 ## Result
 
@@ -12,7 +12,7 @@ Every automated gate passes on all 32 pages. Launch needs three things outside t
 | Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 32 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
 | Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 32 pages at 1440 and 390 px, and on six pages in dark mode. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 243 Playwright tests, listed below | `reports/e2e.json` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 253 Playwright tests, listed below | `reports/e2e.json` |
 | Lighthouse | Mobile and desktop, home, a service page, the work index and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0 everywhere | `reports/lighthouse.json` |
 | Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 32 pages at all six widths. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
 | Links | No broken internal links or anchors | Pass. Every one of 5,129 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
@@ -32,6 +32,11 @@ The owner asked for the site to be "improved greatly" on 6 November 2026: the li
 - **Workbench:** opening, tabs and closing; the motor loop is simulated, and a derivative gain of 0.05 overshoots past 10%, fails, raises a problem and changes the number in the code, while 0.80 passes; the phone and the dashboard read one record; the automation waits for a person, sending back sends nothing, approving sends; the report recomputes from its rows; Y goes to 1 only when all four inputs pass and falls when one fails; the code shown is the code that runs; with motion, the tour runs, and the tracker beats its raw detections; touching the window stops the tour.
 - **Search:** Ctrl K and the slash key open it, a search finds the right page and Enter goes there, arrows and Escape work, it opens from the phone menu, and a question it cannot answer opens WhatsApp with the question typed (stubbed: no test talks to WhatsApp); its index covers every practice and project and never mentions what stays off the site.
 - **The rest:** all six practices have a page, a footer link, a phone menu link and a sitemap entry; a service page's action ticks its own practice in the form; a project's clip plays over its photograph on hover and only then; the work filter still keeps only what used every input.
+- **From circuit board to customer:** the stack builds as its words pass and each input lights as the stack reaches it; without JavaScript all seven layers show; with reduced motion it stays beside the words on a wide screen and only loses its movement.
+- **Phones:** in a scene the moment that matters stays in view, so the phone's button is clear of the dashboard and the sign-off clears it too. The touch walk of the lens throws no errors.
+- **What the site says about itself:** the privacy notice matches what the browser really stores (the two choices, and no cookies), and search sends nothing anywhere. Printing keeps the words and drops the moving parts.
+- **Truth:** every sentence version 2 added was read against the project files. That found ten places that said more than the sources: a "Where we did it" link that named SKYLOCK's STM32, three more that claimed what their project does not show, the quality platform listed as AI evidence, "Android, as with Auto Vendi's app", phone apps carried "onto the floor", a made-up 0.97 detection score in the small demos, HARP's model "on its Raspberry Pi 5", and "we took" an award when the team is not recorded. Each is corrected and most now have a test. The reasons are in `docs/DECISIONS.md`.
+- **Real Edge, 6 November 2026, against the local build:** the AI scene's clip plays when it comes on screen, a project card's clip and SKYLOCK's on the home page play on hover, and the card's stops on leaving. The lens holds 60 frames a second on an Intel Iris Xe (worst frame 17 ms, the same as an idle page). On software rendering, with no GPU, it runs at 30.
 
 ## Lime share per page
 
@@ -39,9 +44,9 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 2.15% | 2.67% |
+| `/` | 2.18% | 2.77% |
 | `/404.html` | 0.31% | 0.69% |
-| `/accessibility/` | 0.18% | 0.00% |
+| `/accessibility/` | 0.16% | 0.00% |
 | `/capability-statement/` | 0.54% | 0.78% |
 | `/capability-statement/sent/` | 0.35% | 0.00% |
 | `/contact/` | 0.19% | 0.36% |
@@ -50,15 +55,15 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/how-we-work/` | 5.90% | 5.97% |
 | `/input-check/` | 0.76% | 0.98% |
 | `/log/` | 3.04% | 3.27% |
-| `/privacy/` | 0.14% | 0.00% |
+| `/privacy/` | 0.13% | 0.00% |
 | `/procurement/` | 7.07% | 7.17% |
-| `/services/` | 5.04% | 4.58% |
-| `/services/ai-automations/` | 3.98% | 3.97% |
+| `/services/` | 5.10% | 4.66% |
+| `/services/ai-automations/` | 3.80% | 3.92% |
 | `/services/ai/` | 3.69% | 3.63% |
-| `/services/growth/` | 4.39% | 4.48% |
+| `/services/growth/` | 4.39% | 4.53% |
 | `/services/hardware/` | 3.46% | 3.24% |
-| `/services/mobile-and-web-apps/` | 4.07% | 3.96% |
-| `/services/software/` | 3.72% | 3.72% |
+| `/services/mobile-and-web-apps/` | 4.07% | 4.09% |
+| `/services/software/` | 3.72% | 3.73% |
 | `/studio/` | 6.07% | 5.89% |
 | `/style-guide/` | 7.11% | 5.75% |
 | `/terms/` | 0.18% | 0.00% |
@@ -72,7 +77,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/work/skylock/` | 4.04% | 4.76% |
 | `/work/tree-planting-robot/` | 4.01% | 4.54% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.17% (390 px). Across every page and both widths, weighted by page length, 33.2% of the pixels are black, 54.9% white and 3.7% lime; the rest are greys and photographs. Version 2 is white by default, so white leads; the hat panel, the workbench, the evidence and process bands and the footer keep the black.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.17% (390 px). Across every page and both widths, weighted by page length, 33.3% of the pixels are black, 54.8% white and 3.7% lime; the rest are greys and photographs. Version 2 is white by default, so white leads; the hat panel, the workbench, the evidence and process bands and the footer keep the black.
 
 ## Lime and the black and white build
 
@@ -97,13 +102,13 @@ Nothing. The owner confirmed every commitment, claim, attribution and permission
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 30 ms | 0 |
+| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 ms | 0 |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
-| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.3 s | 0 ms | 0 |
-| `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
+| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
+| `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
 | `/work/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
-| `/work/` | desktop | 99 | 100 | 100 | 100 | 0.8 s | 0 ms | 0.004 |
-| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 0 ms | 0 |
+| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.8 s | 0 ms | 0 |
+| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.8 s | 50 ms | 0 |
 | `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 ms | 0.004 |
 
 Best of three runs per page and device, as Lighthouse recommends, against the build served compressed, as every host in the README serves it.
@@ -254,8 +259,9 @@ It confirmed that anchor links land with their heading visible, resizing hides n
 
 - The clips are muted until captions exist; each has a full text description.
 - The hero and photograph drift use CSS scroll-driven animations, which Chrome, Edge and Safari 26 have and Firefox does not yet; Firefox shows everything else, the reveal, the fade away and the colour on hover included.
-- The test browser cannot play H.264, so "a clip stays in colour while it plays, and returns to black and white when paused" was checked once in Microsoft Edge, which can, rather than in the test suite.
+- The test browser cannot play H.264, so clip playback is not in the test suite. It was checked in Microsoft Edge on 6 November 2026 (see Version 2), and "a clip stays in colour while it plays, and returns to black and white when paused" was checked there once.
 - The page's black and white is a CSS filter over the colour photograph. A browser with CSS turned off shows colour.
 - No machine has sent a real form: Cloudflare in front of Web3Forms stops automated browsers, so the suite stubs it. A probe with no access key confirmed that Web3Forms allows browser requests from any origin. Send one real brief from a normal browser, and with and without JavaScript after deploying; the return to the thank-you page after a plain form only works on the live domain.
 - The procurement record and the footer legal line fill in as facts arrive. Nobody outside has reviewed the legal pages or the export question: the owner accepted them as they stand.
 - Lighthouse and axe are automated. They catch a large share of problems, not all. The keyboard and visual checks above were done by test and by eye; a pass with a screen reader by a regular screen reader user is recommended before launch.
+- The gates test the production build, not a dev server. On 6 November 2026 a long-running dev server held content parsed with an old schema while every gate passed. The repair and the reason are in `docs/DECISIONS.md`.

@@ -3,9 +3,9 @@
     "page": "/",
     "width": 1440,
     "height": 14670,
-    "share": 2.15,
-    "black": 28.05,
-    "white": 63.75
+    "share": 2.18,
+    "black": 27.84,
+    "white": 63.77
   },
   {
     "page": "/404.html",
@@ -18,10 +18,10 @@
   {
     "page": "/accessibility/",
     "width": 1440,
-    "height": 2742,
-    "share": 0.18,
-    "black": 36.81,
-    "white": 60.43
+    "height": 3055,
+    "share": 0.16,
+    "black": 33.18,
+    "white": 63.8
   },
   {
     "page": "/capability-statement/",
@@ -90,10 +90,10 @@
   {
     "page": "/privacy/",
     "width": 1440,
-    "height": 3668,
-    "share": 0.14,
-    "black": 27.67,
-    "white": 69.59
+    "height": 3874,
+    "share": 0.13,
+    "black": 26.3,
+    "white": 70.85
   },
   {
     "page": "/procurement/",
@@ -107,17 +107,17 @@
     "page": "/services/",
     "width": 1440,
     "height": 5034,
-    "share": 5.04,
-    "black": 45.87,
-    "white": 46.85
+    "share": 5.1,
+    "black": 53.62,
+    "white": 38.72
   },
   {
     "page": "/services/ai-automations/",
     "width": 1440,
-    "height": 7419,
-    "share": 3.98,
-    "black": 25.67,
-    "white": 67.51
+    "height": 7755,
+    "share": 3.8,
+    "black": 24.92,
+    "white": 68.24
   },
   {
     "page": "/services/ai/",
@@ -149,7 +149,7 @@
     "height": 7406,
     "share": 4.07,
     "black": 24.46,
-    "white": 68.51
+    "white": 68.52
   },
   {
     "page": "/services/software/",
@@ -258,10 +258,10 @@
   {
     "page": "/",
     "width": 390,
-    "height": 18486,
-    "share": 2.67,
-    "black": 28.38,
-    "white": 60.44
+    "height": 18458,
+    "share": 2.77,
+    "black": 30.27,
+    "white": 57.91
   },
   {
     "page": "/404.html",
@@ -274,10 +274,10 @@
   {
     "page": "/accessibility/",
     "width": 390,
-    "height": 3741,
+    "height": 4239,
     "share": 0,
-    "black": 47.79,
-    "white": 45.97
+    "black": 42.53,
+    "white": 50.5
   },
   {
     "page": "/capability-statement/",
@@ -346,10 +346,10 @@
   {
     "page": "/privacy/",
     "width": 390,
-    "height": 4917,
+    "height": 5175,
     "share": 0,
-    "black": 36.97,
-    "white": 56.42
+    "black": 35.35,
+    "white": 57.66
   },
   {
     "page": "/procurement/",
@@ -362,58 +362,58 @@
   {
     "page": "/services/",
     "width": 390,
-    "height": 7910,
-    "share": 4.58,
-    "black": 50.98,
-    "white": 40.3
+    "height": 7898,
+    "share": 4.66,
+    "black": 56.14,
+    "white": 34.5
   },
   {
     "page": "/services/ai-automations/",
     "width": 390,
-    "height": 10415,
-    "share": 3.97,
-    "black": 23.42,
-    "white": 66.79
+    "height": 10564,
+    "share": 3.92,
+    "black": 23.27,
+    "white": 66.9
   },
   {
     "page": "/services/ai/",
     "width": 390,
     "height": 11232,
     "share": 3.63,
-    "black": 24.88,
+    "black": 24.89,
     "white": 60.62
   },
   {
     "page": "/services/growth/",
     "width": 390,
     "height": 9420,
-    "share": 4.48,
-    "black": 25.57,
-    "white": 65.11
+    "share": 4.53,
+    "black": 25.58,
+    "white": 65.03
   },
   {
     "page": "/services/hardware/",
     "width": 390,
     "height": 12738,
     "share": 3.24,
-    "black": 23.58,
+    "black": 23.57,
     "white": 62.34
   },
   {
     "page": "/services/mobile-and-web-apps/",
     "width": 390,
-    "height": 10550,
-    "share": 3.96,
-    "black": 24.49,
-    "white": 65.57
+    "height": 10529,
+    "share": 4.09,
+    "black": 23.99,
+    "white": 65.92
   },
   {
     "page": "/services/software/",
     "width": 390,
     "height": 10974,
-    "share": 3.72,
+    "share": 3.73,
     "black": 22.81,
-    "white": 65.48
+    "white": 65.45
   },
   {
     "page": "/studio/",
@@ -509,6 +509,6 @@
     "height": 7276,
     "share": 4.54,
     "black": 35.94,
-    "white": 46.04
+    "white": 46.07
   }
 ]

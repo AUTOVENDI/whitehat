@@ -32,7 +32,7 @@ White by default whatever the system prefers; dark mode one click away and remem
 
 ## Commands
 
-- `npm run dev`: local dev server.
+- `npm run dev`: local dev server. After a schema change in `src/content.config.ts`, delete `.astro/data-store.json` and restart it, or it can keep entries parsed with the old schema (docs/DECISIONS.md).
 - `npm run build`: production build into `dist/`.
 - `npm run preview`: serve `dist/` at http://localhost:4321 as a static host does, compressed, with real 404s, redirects and headers.
 - `npm run check`: every automated gate against the production build (copy lint, links, lime share, axe, Playwright, layout, Lighthouse).

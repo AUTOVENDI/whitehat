@@ -20,7 +20,7 @@ audiences:
     answer: The same team writes both ends, so the button on the screen and the machine agree.
 build:
   - title: Phone apps
-    text: Apps people carry onto the floor or use to call a machine. Auto Vendi's app takes the order and releases the lock on the robot's compartment when it arrives.
+    text: Apps that reach the machine. Auto Vendi's app takes the order and releases the lock on the robot's compartment when it arrives.
   - title: Web apps
     text: Sign-in, roles and the screens people work in all day, built with React and TypeScript.
   - title: Customer portals
@@ -46,7 +46,7 @@ limits: [software-real-machine, software-no-lock-in]
 faqs:
   - q: Which phones do you build for?
     a:
-      text: Android, as with Auto Vendi's app. Tell us which phones your users carry and we will say what we would build and why.
+      text: We build Android apps. Tell us which phones your users carry and we will say what we would build and why.
   - q: Which web stack do you use?
     a:
       text: React and TypeScript with Node.js and Express behind them and PostgreSQL for data, as in the quality platform. We choose per project and say why.
