@@ -1,6 +1,8 @@
 ---
 letter: A
 name: Hardware
+short: Boards, firmware and machines
+demo: hardware
 order: 1
 line: Machines that survive the real world.
 includes: Robotics and autonomous platforms, embedded systems on STM32 and ESP32, motor control, sensors and communications, IoT devices, mechanical design and industrial automation.

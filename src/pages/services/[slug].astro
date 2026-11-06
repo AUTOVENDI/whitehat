@@ -29,10 +29,12 @@ const work = await allWork();
 const evidence = s.evidence.map((id) => work.find((w) => w.id === id)).filter((w) => w !== undefined);
 
 const icons: Record<string, IconName[]> = {
-  A: ['robot-arm', 'chip', 'motor', 'sensor', 'board', 'design'],
-  B: ['code', 'dashboard', 'phone-app', 'workflow', 'cloud'],
-  C: ['vision', 'search', 'model', 'edge'],
-  D: ['design', 'code', 'search', 'megaphone', 'content', 'analytics'],
+  hardware: ['robot-arm', 'chip', 'motor', 'sensor', 'board', 'design'],
+  software: ['code', 'dashboard', 'phone-app', 'workflow', 'cloud'],
+  apps: ['phone-app', 'code', 'person', 'dashboard', 'cloud', 'design'],
+  ai: ['vision', 'search', 'model', 'edge'],
+  automations: ['mail', 'content', 'agent', 'workflow', 'analytics', 'check'],
+  growth: ['design', 'code', 'search', 'megaphone', 'content', 'analytics'],
 };
 
 const faqs = s.faqs
@@ -59,18 +61,16 @@ const path = `/services/${service.id}/`;
 >
   <HeroGate
     labelledby="svc-title"
+    size="xl"
+    title={[s.name]}
+    lead={s.intro}
     switchable={[s.letter]}
     links
     help={`Switch ${input.lower} off and see what happens to the product. The other inputs link to their own pages.`}
     noscript={`The switch needs JavaScript. Without ${input.lower}: ${s.without}`}
   >
-    <p class="legend soft">Input {s.letter}</p>
-    <h1 id="svc-title" class="display-l">{s.name}. {s.line}</h1>
-    <p class="lead">{s.intro}</p>
-    <div class="cluster">
-      <a class="btn btn--action" href={`/contact/?inputs=${s.letter}`} data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
-      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
-    </div>
+    <a class="btn btn--action" href={`/contact/?inputs=${s.letter}`} data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+    <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
   </HeroGate>
 
   <section class="band" data-theme="white" aria-labelledby="for-title">
@@ -97,7 +97,7 @@ const path = `/services/${service.id}/`;
       <ul class="build" role="list">
         {s.build.map((b, i) => (
           <li class="build__item">
-            <Icon name={icons[s.letter][i % icons[s.letter].length]} />
+            <Icon name={icons[s.demo][i % icons[s.demo].length]} />
             <div>
               <h3 class="h3">{b.title}</h3>
               <p class="measure">{b.text}</p>

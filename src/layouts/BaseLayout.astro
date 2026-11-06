@@ -3,6 +3,7 @@ import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/motion.css';
+import boot from '../scripts/boot.inline.js?raw';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_NAME, accent } from '../lib/site';
@@ -52,6 +53,7 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
 <!doctype html>
 <html
   lang="en-GB"
+  data-mode="light"
   data-accent={accent}
   data-review={reviewMode ? '1' : undefined}
   data-analytics-domain={analyticsDomain || undefined}
@@ -64,8 +66,9 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline set:html={boot.trim()}></script>
     <link rel="preload" href="/fonts/ArchivoExpanded-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/B612-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -108,7 +111,7 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
 
 <style is:global>
   :root { --header-h: 64px; }
-  @media (min-width: 1024px) { :root { --header-h: 80px; } }
+  @media (min-width: 1100px) { :root { --header-h: 80px; } }
   main:focus { outline: none; }
   .review-banner {
     margin: 0;

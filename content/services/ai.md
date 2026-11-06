@@ -1,7 +1,9 @@
 ---
 letter: C
 name: AI
-order: 3
+short: Vision and models on the device
+demo: ai
+order: 4
 line: Intelligence that runs where the work is.
 includes: Real-time computer vision, detection and tracking, onboard language models and edge deployment.
 without: The model works in the lab and not on the floor.

@@ -58,6 +58,13 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
   @view-transition { navigation: auto; }
   .site-header { view-transition-name: site-header; }
 }
+/* The light switch: the new mode wipes in on a 45 degree edge (theme.ts draws
+   it). The header belongs to the page for that moment. */
+.is-wiping::view-transition-old(root),
+.is-wiping::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.is-wiping::view-transition-new(root) { z-index: 2; }
+.is-wiping .site-header { view-transition-name: none; }
+
 ::view-transition-old(root) { animation: 200ms var(--state-ease) both page-out; }
 ::view-transition-new(root) { animation: 460ms var(--ease-out) both page-in; }
 @keyframes page-out { to { opacity: 0; } }
@@ -184,4 +191,18 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
   .rv--draw .board__wire { stroke-dashoffset: 0 !important; }
   [data-tone] img, [data-tone] video { scale: none !important; translate: none !important; animation: none !important; clip-path: none !important; }
   [data-tone] figcaption { opacity: 1 !important; }
+}
+
+/* ---- Pause all motion --------------------------------------------------- */
+/* The switch in the footer (WCAG 2.2.2). Anything that plays by itself ends
+   on its finished state; the scripts listen for the same switch. */
+:root[data-motion='off'] *,
+:root[data-motion='off'] *::before,
+:root[data-motion='off'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
 }

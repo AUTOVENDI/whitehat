@@ -61,6 +61,10 @@ const services = defineCollection({
   schema: z.object({
     letter: input,
     name: z.string(),
+    /** A few words for the header menu. */
+    short: z.string(),
+    /** The scene that shows what this looks like (src/components/scenes). */
+    demo: z.enum(['hardware', 'software', 'apps', 'ai', 'automations', 'growth']),
     order: z.number(),
     /** The approved service line: "Machines that survive the real world." */
     line: z.string(),

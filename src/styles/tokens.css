@@ -74,6 +74,10 @@
   --tone-time: 700ms;
   --zoom: 1.045;
   --zoom-time: 1200ms;
+  /* The 45 degree wipe: cards inverting on hover, the mode change. */
+  --wipe-time: 420ms;
+  /* Scenes and the workbench: one em is a hundredth of the stage's width. */
+  --stage-ratio: 16 / 10;
 
   /* Layout: 12 columns, space-6 gutters, space-9 between sections */
   --page-gutter: clamp(16px, 4.57vw - 1.8px, 64px);
@@ -81,9 +85,28 @@
   --section-gap: clamp(64px, 3.05vw + 52.1px, 96px);
 }
 
-/* Themes (kit). A section sets data-theme and everything inside follows. */
-:root,
-[data-theme="black"] {
+/* Themes (kit). A section sets data-theme and everything inside follows.
+
+   The site is white by default and carries its black with it, as panels
+   (owner, 6 Nov 2026: "the light theme, maybe invert the blacks and whites";
+   brand book: "On white, bring the black with it"). The mode on <html> swaps
+   the page ground, and only the page ground:
+
+     white   follows the mode: white in light mode, black in dark mode
+     black   black in both modes: the hat panel, the workbench, the footer
+     paper   white in both modes: the screens inside the scenes
+     invert  the opposite of the mode: what the hero's lens shows */
+:root {
+  color-scheme: light;
+}
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="black"],
+[data-theme="invert"],
+:root[data-mode="dark"],
+:root[data-mode="dark"] [data-theme="white"] {
   --surface: #000000;
   --surface-raised: #1A1A1A;
   --surface-sunken: #0D0D0D;
@@ -115,7 +138,10 @@
   --on-selection: var(--on-lime);
 }
 
-[data-theme="white"] {
+:root,
+[data-theme="white"],
+[data-theme="paper"],
+:root[data-mode="dark"] [data-theme="invert"] {
   --surface: #FFFFFF;
   --surface-raised: #F7F7F7;
   --surface-sunken: #EDEDED;
@@ -177,8 +203,10 @@
 
 /* Comparison build (PUBLIC_ACCENT=mono): the kit's black and white primary
    states, with no accent anywhere. */
-[data-accent="mono"],
-[data-accent="mono"] [data-theme="black"] {
+[data-accent="mono"] [data-theme="black"],
+[data-accent="mono"] [data-theme="invert"],
+:root[data-accent="mono"][data-mode="dark"],
+:root[data-accent="mono"][data-mode="dark"] [data-theme="white"] {
   --action: var(--brand-white);
   --action-hover: #D9D9D9;
   --on-action: var(--brand-black);
@@ -189,7 +217,9 @@
   --selection: var(--brand-white);
   --on-selection: var(--brand-black);
 }
-[data-accent="mono"] [data-theme="white"] {
+:root[data-accent="mono"],
+[data-accent="mono"] [data-theme="white"],
+[data-accent="mono"] [data-theme="paper"] {
   --action: var(--brand-black);
   --action-hover: #333333;
   --on-action: var(--brand-white);

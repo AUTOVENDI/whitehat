@@ -77,8 +77,8 @@ function setUpReveal() {
 
   // Positions come from the observers, never from reading layout here, so
   // nothing forces the browser to lay the page out while it loads. The
-  // header is 64 px tall, 80 px from 1024 px (BaseLayout, --header-h).
-  const headerH = window.matchMedia('(min-width: 1024px)').matches ? 80 : 64;
+  // header is 64 px tall, 80 px from 1100 px (BaseLayout, --header-h).
+  const headerH = window.matchMedia('(min-width: 1100px)').matches ? 80 : 64;
   const kinds = new Map<HTMLElement, string>(blocks.map((el) => [el, variant(el)]));
   const seen = new Set<Element>();
 

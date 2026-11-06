@@ -1,16 +1,30 @@
 ---
-// A black hero that is also a working AND gate. Four inputs, each wired by a
-// trace into one of the hat's four speed lines; the hat is the output.
-// Switch any input off and the hat goes dark and the readout names what is
-// missing. Without JavaScript the gate shows its "all on" state.
+// The hero: a white page with its black brought along, and a working AND gate
+// wired across the two. Four inputs on the white, each joined by a trace to one
+// of the hat's speed lines on the black panel; the hat is the output. Switch an
+// input off and the hat goes dark and the readout says what is missing.
+//
+// The layers, back to front:
+//   the page       the real headline and lead, and the traces in black
+//   the lens       the page inverted, under the pointer: the wiring under the
+//                  headline shows, with what each line feeds (home page only)
+//   the panel      black, with the hat, the output and the traces in lime
+//   the controls   the actions and the switches, above everything
+// The headline runs under the panel's edge and turns white as it crosses,
+// because the panel carries a white copy of it in exactly the same place.
+// Without JavaScript the gate shows its "all on" state and there is no lens.
 //
 // `switchable` lists the inputs the visitor can switch. The home page offers
-// all four; a service page offers its own input and shows the other three as
-// fixed pins.
+// all four; the services page shows them as links.
 import BigHat from './BigHat.astro';
 import { INPUTS, gateMessage, type InputKey } from '../lib/site';
 
 interface Props {
+  /** The headline, one string per line. */
+  title: string[];
+  lead: string;
+  /** Size of the headline. */
+  size?: 'xxl' | 'xl';
   switchable?: InputKey[];
   /** Inputs shown as links to their service page instead of fixed pins. */
   links?: boolean;
@@ -20,43 +34,55 @@ interface Props {
   output?: string;
   /** Legend under the switches. */
   help?: string;
-  /** id for the hero heading, used as the section's accessible name. */
+  /** id for the heading, used as the section's accessible name. */
   labelledby: string;
-  /** Lowercase input to name in the readout when it is the only switch. */
+  /** The inverting lens under the pointer. */
+  lens?: boolean;
+  /** What the lens finds under the headline: a label on each branch. */
+  wiring?: { input: InputKey; label: string }[];
   class?: string;
 }
 const {
+  title,
+  lead,
+  size = 'xxl',
   switchable = ['A', 'B', 'C', 'D'],
   links = false,
   noscript: noscriptNote = 'The switches need JavaScript. The truth table below shows what happens when each input is off.',
   output,
   help = 'An AND gate switches on only when every input is on. Products are the same. Switch one off.',
   labelledby,
+  lens = false,
+  wiring = [],
   class: className,
 } = Astro.props;
 
 const allOn = gateMessage({ A: true, B: true, C: true, D: true });
 const single = switchable.length === 1;
+const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
 ---
 <section
-  class:list={['hero', className]}
-  data-theme="black"
+  class:list={['hero', `hero--${size}`, className]}
   data-gate
   data-intro-pending
+  data-lensed={lens ? '1' : undefined}
   data-single={single ? '1' : undefined}
   data-static={output ? '1' : undefined}
   aria-labelledby={labelledby}
 >
+  <svg class="gate__traces gate__traces--page" data-traces="page" aria-hidden="true" focusable="false"></svg>
+
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <slot />
-    </div>
-    <div class="hero__readout" data-readout aria-atomic={output ? undefined : 'true'}>
-      <span class="hero__ypad" data-out aria-hidden="true"></span>
-      <p class="legend hero__y">Output <span class="hero__yval">Y = <b data-y>{allOn.y}</b></span></p>
-      <p class="hero__msg"><span data-missing></span> <span data-consequence>{output ?? allOn.consequence}</span></p>
+      <h1 id={labelledby} class:list={[titleClass, 'hero__title']}>
+        {title.map((line) => <span class="hero__line"><span>{line}</span> </span>)}
+      </h1>
+      <p class="lead hero__lead">{lead}</p>
+      <div class="cluster hero__actions"><slot /></div>
     </div>
     <div class="hero__gate">
+      <p class="legend hero__help">{help}</p>
+      {switchable.length > 0 && <noscript><p class="legend hero__help">{noscriptNote}</p></noscript>}
       <div class="gate__inputs" role="group" aria-label={single ? 'The input on this page' : 'The four inputs'}>
         {INPUTS.map((input) =>
           switchable.includes(input.key) ? (
@@ -83,47 +109,154 @@ const single = switchable.length === 1;
           ),
         )}
       </div>
-      <p class="legend hero__help">{help}</p>
-      {switchable.length > 0 && <noscript><p class="legend hero__help">{noscriptNote}</p></noscript>}
     </div>
   </div>
-  <BigHat class="hero__hat" />
-  <svg class="gate__traces" data-traces aria-hidden="true" focusable="false"></svg>
+
+  {lens && (
+    <div class="hero__lens" data-theme="invert" data-lens aria-hidden="true">
+      <div class="wrap hero__grid hero__grid--ghost">
+        <div class="hero__copy">
+          <p class:list={[titleClass, 'hero__title']}>
+            {title.map((line) => <span class="hero__line"><span>{line}</span> </span>)}
+          </p>
+          <p class="lead hero__lead">{lead}</p>
+        </div>
+      </div>
+      <svg class="gate__traces gate__traces--lens" data-traces="lens" focusable="false"></svg>
+      <div class="hero__tags">
+        {wiring.map((w) => (
+          <span class="hero__tag legend-small" data-tag={w.input}><i></i>{w.label}</span>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="hero__panel" data-theme="black" data-hero-panel>
+    <div class="hero__float" data-hero-float>
+      <BigHat class="hero__hat" />
+      <svg class="gate__traces gate__traces--panel" data-traces="panel" aria-hidden="true" focusable="false"></svg>
+      <div class="hero__readout" data-readout aria-atomic={output ? undefined : 'true'}>
+        <span class="hero__ypad" data-out aria-hidden="true"></span>
+        <p class="legend hero__y">Output <span class="hero__yval">Y = <b data-y>{allOn.y}</b></span></p>
+        <p class="hero__msg"><span data-missing></span> <span data-consequence>{output ?? allOn.consequence}</span></p>
+      </div>
+    </div>
+    <div class="wrap hero__grid hero__grid--ghost hero__grid--panel" aria-hidden="true">
+      <div class="hero__copy">
+        <p class:list={[titleClass, 'hero__title']}>
+          {title.map((line) => <span class="hero__line"><span>{line}</span> </span>)}
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script>
   import '../scripts/gate';
 </script>
 
-<style>
+<style is:global>
   .hero {
-    --hat-w: min(108vw, 86vw + 60px, 680px);
+    --hat-w: min(112vw, 92vw + 48px, 720px);
+    --px: 0;
     position: relative;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    padding-bottom: var(--space-7);
-  }
-  .hero[data-static] {
-    --live: var(--brand-white);
-    --live-text: var(--brand-white);
+    background: var(--surface);
   }
   .hero__grid {
-    position: relative;
-    z-index: 2;
     display: grid;
     gap: var(--space-6);
-    padding-top: clamp(40px, 5vh, 96px);
+    padding-top: clamp(32px, 5vh, 72px);
+    padding-bottom: var(--space-5);
   }
-  .hero__copy {
-    display: grid;
-    gap: var(--space-5);
-    max-width: 880px;
-  }
+  .hero__copy { display: grid; gap: var(--space-5); justify-items: start; }
+  .hero__title { margin: 0; max-width: 100%; }
+  .hero__line { display: block; }
+  .hero__line > span { display: inline-block; }
+  .hero__lead { max-width: 27em; }
+  .hero__actions { position: relative; z-index: 4; }
+  .hero__gate { position: relative; z-index: 4; display: grid; gap: var(--space-3); width: 100%; }
 
-  /* Readout: the output */
+  /* The switches: on white, a switched-on input is a lime fill holding black
+     text, with its 2 px black edge. Off, it is an empty outline. */
+  .gate__inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); max-width: 640px; }
+  .switch {
+    --cut: var(--chamfer-s);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    min-height: 80px;
+    padding: 8px 10px;
+    border: 0;
+    background: var(--action-edge);
+    color: var(--on-lime);
+    text-align: left;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+    transition: background-color var(--state-time) var(--state-ease);
+  }
+  .switch::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    background: var(--lime);
+    clip-path: polygon(calc(var(--cut) - 1.2px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 1.2px));
+    transition: background-color var(--state-time) var(--state-ease);
+  }
+  [data-accent='mono'] .switch::before { background: var(--grey-100); }
+  button.switch:hover::before, a.switch:hover::before { background: var(--lime-hover); }
+  button.switch:focus-visible, a.switch:focus-visible { outline: 2px solid var(--on-lime); outline-offset: -6px; }
+  a.switch { text-decoration: none; }
+  a.switch .switch__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a.switch:hover .switch__name { text-decoration-thickness: 2px; }
+  .switch__pin { color: inherit; }
+  .switch__name { font-family: var(--font-text); font-weight: 600; font-size: clamp(13px, 0.38vw + 11.5px, 16px); line-height: 1.2; overflow-wrap: anywhere; }
+  .switch__value { font-family: var(--font-legend); font-size: 13px; line-height: 1.3; }
+  .switch__value b { font-weight: 700; }
+  .switch__pad {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-pad);
+    background: var(--on-lime);
+    transition: background-color var(--state-time) var(--state-ease);
+  }
+  .switch[data-on='0'] { background: var(--line-strong); color: var(--ink); }
+  .switch[data-on='0']::before { inset: 1px; background: var(--surface); }
+  .switch[data-on='0']:hover::before { background: var(--surface-raised); }
+  .switch[data-on='0'] .switch__pad { background: var(--off); }
+  .hero[data-static] .switch::before { background: var(--surface); }
+  .hero[data-static] .switch { color: var(--ink); background: var(--line-strong); }
+  .hero[data-static] .switch::before { inset: 1px; }
+  .hero[data-static] a.switch:hover::before { background: var(--surface-raised); }
+  .hero[data-static] .switch__pad { background: var(--live); }
+
+  .hero__help { color: var(--ink-soft); max-width: 40em; }
+  @media (min-width: 1100px) { .hero__help { order: 2; } }
+
+  /* The panel, on phones: a block below the switches, cut at its corner. */
+  .hero__panel {
+    position: relative;
+    z-index: 2;
+    margin-top: var(--space-3);
+    padding-top: var(--space-6);
+    clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l));
+  }
+  .hero__float { display: flex; flex-direction: column; }
+  .hero__hat { width: var(--hat-w); margin: 0 calc(var(--hat-w) * -0.085) var(--space-6) auto; }
+  .hero__grid--ghost { display: none; }
+
   .hero__readout {
     position: relative;
     display: grid;
     gap: var(--space-1);
+    margin: 0 var(--page-gutter) var(--space-7);
     padding-left: 28px;
     max-width: 22em;
   }
@@ -142,215 +275,109 @@ const single = switchable.length === 1;
   .hero__yval b { font-weight: 700; }
   .hero__yval { color: var(--live-text); }
   [data-y-state='0'] .hero__yval { color: var(--ink); }
-  .hero__msg {
-    font-family: var(--font-legend);
-    font-size: 15px;
-    line-height: 1.45;
-  }
+  .hero__msg { font-family: var(--font-legend); font-size: 15px; line-height: 1.45; }
   [data-missing]:empty { display: none; }
 
-  /* The switches */
-  .hero__gate {
-    display: grid;
-    gap: var(--space-3);
-  }
-  .gate__inputs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-2);
-    max-width: 640px;
-  }
-  .switch {
-    --cut: var(--chamfer-s);
-    position: relative;
-    display: grid;
-    grid-template-rows: auto auto auto;
-    align-content: start;
-    gap: 2px;
-    min-height: 76px;
-    padding: 8px 10px 8px 10px;
-    border: 0;
-    background: var(--line-strong);
-    color: var(--ink);
-    text-align: left;
-    isolation: isolate;
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
-  }
-  .switch::before {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    z-index: -1;
-    background: var(--surface);
-    clip-path: polygon(calc(var(--cut) - 0.586px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.586px));
-    transition: background-color var(--state-time) var(--state-ease);
-  }
-  button.switch:hover::before,
-  a.switch:hover::before { background: var(--surface-raised); }
-  button.switch:focus-visible,
-  a.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
-  a.switch { text-decoration: none; }
-  a.switch .switch__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  a.switch:hover .switch__name { text-decoration-thickness: 2px; }
-  .switch--fixed { background: var(--line); }
-  .switch__pin { color: var(--ink-soft); }
-  .switch__name {
-    font-family: var(--font-text);
-    font-weight: 600;
-    font-size: clamp(13px, 0.38vw + 11.5px, 16px);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  .switch__value {
-    font-family: var(--font-legend);
-    font-size: 13px;
-    line-height: 1.3;
-    color: var(--ink-soft);
-  }
-  .switch__value b {
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .switch__pad {
-    position: absolute;
-    top: 9px;
-    right: 10px;
-    width: 12px;
-    height: 12px;
-    border-radius: var(--radius-pad);
-    background: var(--live);
-    transition: background-color var(--state-time) var(--state-ease);
-  }
-  .switch[data-on='0'] .switch__pad { background: var(--off); }
-  .switch[data-on='0'] { background: var(--grey-600); }
+  .gate__traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .gate__traces--page { z-index: 0; }
+  .gate__traces path { fill: none; stroke-width: var(--stroke-trace); stroke-linecap: butt; stroke-linejoin: miter; transition: stroke var(--state-time) var(--state-ease); }
+  .gate__traces .trace { stroke: var(--live); }
+  .gate__traces .trace[data-on='0'] { stroke: var(--off); }
+  .gate__traces .branch { stroke: var(--live); }
+  .gate__traces .branch[data-on='0'] { stroke: var(--off); }
+  .gate__traces circle { fill: var(--live); }
+  .gate__traces circle[data-on='0'] { fill: var(--off); }
 
-  .hero__help {
-    color: var(--ink-soft);
-    max-width: 40em;
-  }
-
-  /* The hat and the traces */
-  .hero :global(.hero__hat) {
-    position: relative;
-    z-index: 1;
-    width: var(--hat-w);
-    margin-left: auto;
-    margin-right: calc(var(--hat-w) * -0.085);
-  }
-  .gate__traces {
+  /* The lens: the page inverted, shown through a window under the pointer.
+     hero-lens.ts sets the window with a clip-path, so it costs one repaint of
+     this layer and never moves anything else. */
+  .hero__lens {
     position: absolute;
     inset: 0;
-    z-index: 3;
-    width: 100%;
-    height: 100%;
+    z-index: 1;
     pointer-events: none;
-    overflow: visible;
+    background: var(--surface);
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0);
+    will-change: clip-path;
   }
+  .hero__lens .hero__grid--ghost { display: grid; }
+  .hero__tags { position: absolute; inset: 0; }
+  .hero__tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--ink); }
+  .hero__tag i { width: 12px; height: 12px; border-radius: var(--radius-pad); background: var(--live); }
+  .hero__tag[data-on='0'] i { background: var(--off); }
 
-  /* Narrow: the hat sits above the switches; traces rise into its brim. */
-  .hero__gate { order: 3; margin-top: calc(var(--space-5) * -1); }
-
-  @media (max-width: 1099.98px) {
-    .hero {
-      display: flex;
-      flex-direction: column;
-    }
-    .hero__grid { display: contents; }
-    .hero__copy { order: 1; padding: clamp(40px, 5vh, 96px) var(--page-gutter) 0; }
-    .hero__readout { order: 2; margin: var(--space-6) var(--page-gutter) 0; }
-    .hero :global(.hero__hat) { order: 3; margin-top: var(--space-6); }
-    /* The switch row sits under the hat's brim, so every trace lands on it. */
-    .hero__gate {
-      order: 4;
-      position: relative;
-      z-index: 2;
-      align-self: stretch;
-      margin: var(--space-7) var(--page-gutter) 0;
-    }
-    @media (min-width: 600px) {
-      .hero__gate {
-        align-self: flex-end;
-        width: min(100% - 2 * var(--page-gutter), var(--hat-w) * 0.8);
-      }
-    }
-    .gate__inputs { max-width: none; }
-  }
-
-  /* Wide: copy left, hat low right, switches bottom left; traces run into
-     the speed lines. */
+  /* Wide: copy left, on white; the panel takes the right of the hero from
+     top to bottom, with the pin 1 cut. The hat sits low on it with its brim
+     off the right edge. */
   @media (min-width: 1100px) {
     .hero {
-      --hat-w: clamp(560px, 52vw, 1400px);
-      --hat-bottom: max(48px, calc(184px - 0.1963 * var(--hat-w)));
-      min-height: max(clamp(760px, calc(100svh - var(--header-h)), 980px), calc(var(--hat-w) * 0.6228 + 260px));
-      padding-bottom: 0;
+      --split: 51%;
+      --hat-w: clamp(560px, 47vw, 1240px);
+      --hat-bottom: max(40px, calc(176px - 0.1963 * var(--hat-w)));
+      display: block;
+      min-height: max(clamp(720px, calc(100svh - var(--header-h)), 960px), calc(var(--hat-w) * 0.6228 + 300px));
     }
-    /* The grid stays static so the readout positions against the hero, as the
-       hat does. Copy and switches sit above the hat. */
-    .hero__grid {
-      position: static;
-      min-height: inherit;
-      grid-template-rows: auto 1fr auto;
-      padding-bottom: 40px;
+    .hero__grid { display: flex; flex-direction: column; justify-content: space-between; min-height: inherit; gap: var(--space-5); padding-bottom: var(--space-6); }
+    .hero__grid--ghost { display: flex; }
+    .hero__grid--panel { position: relative; }
+    .hero__gate { width: min(640px, 100vw * 0.51 - var(--page-gutter) - 24px); }
+    .hero__panel {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      clip-path: polygon(calc(var(--split) + 48px) 0, 100% 0, 100% 100%, var(--split) 100%, var(--split) 48px);
     }
-    .hero__copy { grid-row: 1; position: relative; z-index: 2; }
-    .hero__gate { grid-row: 3; align-self: end; margin-top: 0; position: relative; z-index: 2; }
-    /* The switches stop short of the brim, so every trace runs into the hat. */
-    .gate__inputs { max-width: min(640px, calc(100vw - 0.915 * var(--hat-w) - 2 * var(--page-gutter) - 56px)); }
-    /* The readout's pad sits straight above the crown (34% of the hat's
-       width in from the right edge of the hero). */
+    .hero__float { position: absolute; inset: 0; display: block; translate: calc(var(--px) * 14px) 0; transition: translate 600ms var(--ease-out); }
+    .hero__hat { position: absolute; right: calc(var(--hat-w) * -0.085); bottom: var(--hat-bottom); margin: 0; }
     .hero__readout {
       position: absolute;
-      z-index: 2;
       left: calc(100% - 0.338 * var(--hat-w) - 7px);
-      bottom: calc(var(--hat-bottom) + 0.6228 * var(--hat-w) + 64px);
+      bottom: calc(var(--hat-bottom) + 0.6228 * var(--hat-w) + 56px);
       width: min(300px, calc(0.338 * var(--hat-w) + 7px - var(--page-gutter)));
+      margin: 0;
       max-width: none;
     }
-    .hero :global(.hero__hat) {
-      position: absolute;
-      right: calc(var(--hat-w) * -0.085);
-      bottom: var(--hat-bottom);
-      margin: 0;
-    }
+    .switch { min-height: 88px; }
+    .switch__pad { top: 9px; right: 10px; bottom: auto; }
+    .hero__lens { display: block; }
+  }
+  @media (max-width: 1099.98px) {
+    /* Phones and tablets: the lens stays over the white part. */
+    .hero__lens .gate__traces, .hero__tags { display: none; }
   }
 
-  /* The load moment: the four inputs come on along their traces, then the
-     hat lights. Only with scripting and motion allowed. If the script never
-     runs, the final state appears after 3 s. */
+  /* The load moment: the four inputs come on along their traces, then the hat
+     lights. Only with scripting and motion allowed. If the script never runs,
+     the final state appears after 3 s. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     [data-intro-pending] .switch__value,
-    [data-intro-pending] .hero__readout {
-      visibility: hidden;
-      animation: gate-show 0s 3s forwards;
-    }
-    [data-intro-pending] .switch__pad {
-      background: var(--off);
-      animation: gate-pad 0s 3s forwards;
-    }
-    [data-intro-pending] :global(.bighat__shape) {
-      fill: var(--hat-off);
-      animation: gate-hat 0s 3s forwards;
-    }
+    [data-intro-pending] .hero__readout { visibility: hidden; animation: gate-show 0s 3s forwards; }
+    [data-intro-pending] .switch__pad { background: var(--off); animation: gate-pad 0s 3s forwards; }
+    [data-intro-pending] .bighat__shape { fill: var(--hat-off); animation: gate-hat 0s 3s forwards; }
   }
   [data-intro='running'] [data-shown='0'] .switch__value { visibility: hidden; }
   [data-intro='running'] [data-shown='0'] .switch__pad { background: var(--off); }
   [data-intro='running'] .hero__readout { visibility: hidden; }
-  [data-intro='running'] :global(.bighat__shape) { fill: var(--hat-off); }
-
+  [data-intro='running'] .bighat__shape { fill: var(--hat-off); }
   @keyframes gate-show { to { visibility: visible; } }
-  @keyframes gate-pad { to { background: var(--live); } }
+  @keyframes gate-pad { to { background: var(--on-lime); } }
   @keyframes gate-hat { to { fill: var(--hat-on); } }
-</style>
 
-<style is:global>
-  .gate__traces path {
-    fill: none;
-    stroke-width: var(--stroke-trace);
-    stroke-linecap: butt;
-    stroke-linejoin: miter;
-    transition: stroke var(--state-time) var(--state-ease);
+  /* The headline rises into place line by line. Solid, so the largest text on
+     the page paints at once and lime is never seen through. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero__line { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+    .hero__line > span { animation: line-up 900ms var(--ease-out) both; }
+    .hero__line:nth-child(2) > span { animation-delay: 90ms; }
+    .hero__line:nth-child(3) > span { animation-delay: 180ms; }
+    .hero__lead, .hero__actions, .hero__gate { animation: rise-in-solid var(--rise-time) var(--ease-out) 120ms both; }
+    .hero__gate { animation-delay: 200ms; }
+    @media (min-width: 1100px) {
+      .hero__panel { animation: panel-in 1000ms var(--ease-out) both; }
+    }
   }
-  .gate__traces .trace { stroke: var(--live); }
-  .gate__traces .trace[data-on='0'] { stroke: var(--off); }
+  @keyframes line-up { from { transform: translateY(104%); } }
+  @keyframes panel-in { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 48px); } }
 </style>

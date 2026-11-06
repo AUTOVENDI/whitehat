@@ -1,14 +1,16 @@
 // The AND gate. Routes a trace from each input's pad into the hat, keeps the
-// hat, the readout and the truth table in step with the switches, and plays
-// the page's one motion moment: the inputs come on along their traces, then
-// the hat lights.
+// hat, the readout and the truth table in step with the switches, and plays the
+// load moment: the inputs come on along their traces, then the hat lights.
+//
+// Each trace exists once per layer (page, panel, lens) in the same coordinates,
+// so it is black on the white and lime on the black, and the lens shows it lit.
 import { gateMessage, type InputKey } from '../lib/site';
 import { SPEED_LINE_TIPS, SLOT_ENTRY_Y, SLOT_JOG_X, CROWN_TOP, HAT_VIEWBOX } from '../lib/hat-geometry';
 import { track } from './track';
+import { motionAllowed } from './theme';
 
 const KEYS: InputKey[] = ['A', 'B', 'C', 'D'];
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 type Point = [number, number];
 export type GateState = Record<InputKey, boolean>;
@@ -43,24 +45,36 @@ function setup(root: HTMLElement) {
   const buttons = inputs.filter((el): el is HTMLButtonElement => el instanceof HTMLButtonElement);
   const hat = root.querySelector<SVGSVGElement>('[data-hat]')!;
   const hatShape = hat.querySelector<SVGPathElement>('path')!;
-  const svg = root.querySelector<SVGSVGElement>('[data-traces]')!;
+  const svgs = Array.from(root.querySelectorAll<SVGSVGElement>('[data-traces]'));
   const readout = root.querySelector<HTMLElement>('[data-readout]')!;
   const outPad = root.querySelector<HTMLElement>('[data-out]');
   const yEl = root.querySelector<HTMLElement>('[data-y]')!;
   const missingEl = root.querySelector<HTMLElement>('[data-missing]')!;
   const consequenceEl = root.querySelector<HTMLElement>('[data-consequence]')!;
+  const tags = Array.from(root.querySelectorAll<HTMLElement>('[data-tag]'));
 
   const state: GateState = { A: true, B: true, C: true, D: true };
-  const paths = KEYS.map((k) => {
+
+  // One path per layer for each input, and for the output. The output and the
+  // lens's branches live only where they can be seen.
+  const paths: SVGPathElement[][] = KEYS.map(() => []);
+  const outPaths: SVGPathElement[] = [];
+  const make = (svg: SVGSVGElement, cls: string, key?: string) => {
     const p = document.createElementNS(SVG_NS, 'path');
-    p.setAttribute('class', 'trace');
-    p.dataset.input = k;
+    p.setAttribute('class', cls);
+    if (key) p.dataset.input = key;
     svg.appendChild(p);
     return p;
+  };
+  for (const svg of svgs) {
+    KEYS.forEach((k, i) => paths[i].push(make(svg, 'trace', k)));
+    if (svg.dataset.traces === 'panel') outPaths.push(make(svg, 'trace trace--out'));
+  }
+  const lensSvg = svgs.find((s) => s.dataset.traces === 'lens');
+  const branches = tags.map((tag) => {
+    const line = make(lensSvg!, 'branch', tag.dataset.tag);
+    return { tag, line, key: tag.dataset.tag as InputKey };
   });
-  const outPath = document.createElementNS(SVG_NS, 'path');
-  outPath.setAttribute('class', 'trace trace--out');
-  svg.appendChild(outPath);
 
   // ---- Routing ----------------------------------------------------------
   function rel(el: Element) {
@@ -69,10 +83,10 @@ function setup(root: HTMLElement) {
     return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
   }
 
-  /** Lowest y of the hat's ink at hat-x u (the underside of the brim). */
-  function brimBottom(u: number): number | null {
+  /** Highest y of the hat's ink at hat-x u (the top of the crown or the brim). */
+  function hatTop(u: number): number | null {
     const pt = new DOMPoint(u, 0);
-    for (let v = HAT_VIEWBOX.height; v > 0; v -= 0.5) {
+    for (let v = 0; v < HAT_VIEWBOX.height; v += 0.5) {
       pt.y = v;
       if (hatShape.isPointInFill(pt)) return v;
     }
@@ -80,17 +94,21 @@ function setup(root: HTMLElement) {
   }
 
   function route() {
-    const box = root.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${box.width.toFixed(1)} ${box.height.toFixed(1)}`);
+    // Every layer draws in the hero's own coordinates, wherever it sits.
+    for (const svg of svgs) {
+      const r = rel(svg);
+      svg.setAttribute('viewBox', `${r.x.toFixed(1)} ${r.y.toFixed(1)} ${r.w.toFixed(1)} ${r.h.toFixed(1)}`);
+    }
     const h = rel(hat);
     const s = h.w / HAT_VIEWBOX.width;
     const hx = (u: number) => h.x + u * s;
     const hy = (v: number) => h.y + v * s;
     const pads = inputs.map((el) => rel(el.querySelector('[data-pad]')!));
     const padPoint = (i: number): Point => [pads[i].x + pads[i].w / 2, pads[i].y + pads[i].h / 2];
-    // Side: every pad sits left of the hat. Traces run into the speed lines.
+    // Side: every pad sits left of the hat, and traces run into the speed lines.
     const side = pads.every((p) => p.x + p.w < hx(40));
-    root.dataset.route = side ? 'side' : 'under';
+    root.dataset.route = side ? 'side' : 'over';
+    const runs: { y: number; from: number; to: number }[] = [];
 
     KEYS.forEach((_, i) => {
       const [px, py] = padPoint(i);
@@ -104,13 +122,16 @@ function setup(root: HTMLElement) {
         pts = [[px, py], [px, cy], [jx, cy]];
         if (rise > 0.5) pts.push([jx + rise, ty]);
         pts.push([hx(tu), ty]);
+        runs.push({ y: cy, from: px, to: jx });
       } else {
+        // Stacked: straight down from each switch onto the hat.
         const u = (px - h.x) / s;
-        const v = u > 0 && u < HAT_VIEWBOX.width ? brimBottom(u) : null;
-        const end = v === null ? h.y + h.h : hy(v) - 0.5;
+        const v = u > 0 && u < HAT_VIEWBOX.width ? hatTop(u) : null;
+        const end = v === null ? h.y + h.h * 0.7 : hy(v) + 0.5;
         pts = [[px, py], [px, end]];
       }
-      paths[i].setAttribute('d', tracePath(pts));
+      const d = tracePath(pts);
+      for (const p of paths[i]) p.setAttribute('d', d);
     });
 
     // The output leaves the crown for the readout (wide layout only).
@@ -121,15 +142,31 @@ function setup(root: HTMLElement) {
       const cx = hx(CROWN_TOP[0]);
       const cy = hy(CROWN_TOP[1]) + 0.5;
       const pts: Point[] = Math.abs(cx - ox) < 1 ? [[cx, cy], [cx, oy]] : [[cx, cy], [cx, oy + Math.abs(cx - ox)], [ox, oy]];
-      outPath.setAttribute('d', tracePath(pts));
-      outPath.removeAttribute('hidden');
+      for (const p of outPaths) p.setAttribute('d', tracePath(pts));
     } else {
-      outPath.setAttribute('d', '');
+      for (const p of outPaths) p.setAttribute('d', '');
     }
-    for (const p of [...paths, outPath]) {
-      const len = p.getTotalLength();
-      p.dataset.length = String(len);
+
+    // What the lens finds: a branch off each input's trace, rising to a pad
+    // and a label in the quiet band above the traces.
+    if (side && branches.length) {
+      const leftEdge = pads[0].x;
+      const span = hx(0) - leftEdge - 160;
+      const band = Math.min(...runs.map((r) => r.y)) - 44;
+      branches.forEach((b, i) => {
+        const run = runs[KEYS.indexOf(b.key)];
+        const x = leftEdge + (span * (i + 0.2)) / branches.length;
+        const up = 36 + (i % 3) * 30;
+        const tipY = band - up;
+        const startX = Math.max(x, run.from + 6);
+        const pts: Point[] = [[startX + 16, run.y], [startX, run.y - 16], [startX, tipY]];
+        b.line.setAttribute('d', pts.map(([a, c], n) => `${n ? 'L' : 'M'}${a.toFixed(1)} ${c.toFixed(1)}`).join(' '));
+        b.tag.style.transform = `translate(${(startX - 6).toFixed(1)}px, ${(tipY - 8).toFixed(1)}px)`;
+      });
     }
+
+    for (const p of [...paths.flat(), ...outPaths]) p.dataset.length = String(p.getTotalLength());
+    window.dispatchEvent(new CustomEvent('hero:routed'));
   }
 
   // ---- State -------------------------------------------------------------
@@ -138,14 +175,19 @@ function setup(root: HTMLElement) {
     inputs.forEach((el, i) => {
       const on = state[KEYS[i]];
       el.dataset.on = on ? '1' : '0';
-      paths[i].dataset.on = on ? '1' : '0';
+      for (const p of paths[i]) p.dataset.on = on ? '1' : '0';
       if (el instanceof HTMLButtonElement) {
         el.setAttribute('aria-pressed', String(on));
         el.querySelector('[data-value]')!.textContent = on ? '1' : '0';
         el.querySelector('[data-word]')!.textContent = on ? 'on' : 'off';
       }
     });
-    outPath.dataset.on = String(msg.y);
+    for (const b of branches) {
+      const on = state[b.key] ? '1' : '0';
+      b.line.dataset.on = on;
+      b.tag.dataset.on = on;
+    }
+    for (const p of outPaths) p.dataset.on = String(msg.y);
     hat.dataset.lit = String(msg.y);
     root.dataset.yState = String(msg.y);
     if (!announce) readout.removeAttribute('aria-live');
@@ -179,7 +221,7 @@ function setup(root: HTMLElement) {
     introTimers.forEach((t) => clearTimeout(t));
     introTimers = [];
     animations.forEach((a) => a.finish());
-    for (const p of [...paths, outPath]) p.removeAttribute('visibility');
+    for (const p of [...paths.flat(), ...outPaths]) p.removeAttribute('visibility');
     animations = [];
     delete root.dataset.intro;
     inputs.forEach((el) => delete el.dataset.shown);
@@ -200,23 +242,27 @@ function setup(root: HTMLElement) {
   function intro() {
     root.dataset.intro = 'running';
     inputs.forEach((el) => (el.dataset.shown = '0'));
-    for (const p of [...paths, outPath]) p.setAttribute('visibility', 'hidden');
+    for (const p of [...paths.flat(), ...outPaths]) p.setAttribute('visibility', 'hidden');
     const step = 260;
     KEYS.forEach((_, i) => {
       introTimers.push(
         window.setTimeout(() => {
           inputs[i].dataset.shown = '1';
-          paths[i].removeAttribute('visibility');
-          draw(paths[i], 340);
-        }, 200 + i * step),
+          for (const p of paths[i]) {
+            p.removeAttribute('visibility');
+            draw(p, 340);
+          }
+        }, 500 + i * step),
       );
     });
-    const lightAt = 200 + KEYS.length * step + 220;
+    const lightAt = 500 + KEYS.length * step + 220;
     introTimers.push(
       window.setTimeout(() => {
         delete root.dataset.intro;
-        outPath.removeAttribute('visibility');
-        draw(outPath, 240);
+        for (const p of outPaths) {
+          p.removeAttribute('visibility');
+          draw(p, 240);
+        }
       }, lightAt),
     );
     introTimers.push(window.setTimeout(finishIntro, lightAt + 300));
@@ -237,7 +283,7 @@ function setup(root: HTMLElement) {
   relayout();
   const pending = root.hasAttribute('data-intro-pending');
   root.removeAttribute('data-intro-pending');
-  if (pending && !reduceMotion.matches && routed) intro();
+  if (pending && motionAllowed() && routed) intro();
   else finishIntro();
 }
 

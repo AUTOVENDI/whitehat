@@ -1,14 +1,20 @@
 // Security headers shared by tools/postbuild.mjs (Netlify, Cloudflare) and
 // tools/write-vercel.mjs (Vercel).
 // Both forms post to Web3Forms: with JavaScript by fetch, without it directly.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+
 const forms = 'https://api.web3forms.com';
+// The one inline script: the theme, set before first paint so a dark page never
+// flashes white. BaseLayout inlines this file, and this is its hash.
+const boot = crypto.createHash('sha256').update(fs.readFileSync('src/scripts/boot.inline.js', 'utf8').trim()).digest('base64');
 const analytics = process.env.PUBLIC_PLAUSIBLE_DOMAIN ? new URL(process.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.tagged-events.js').origin : null;
 
 export function csp() {
   const extra = analytics ? ` ${analytics}` : '';
   return [
     "default-src 'self'",
-    `script-src 'self'${extra}`,
+    `script-src 'self' 'sha256-${boot}'${extra}`,
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",

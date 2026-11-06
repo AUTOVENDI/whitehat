@@ -1,6 +1,8 @@
 ---
 letter: B
 name: Software
+short: Systems that run the operation
+demo: software
 order: 2
 line: Software that runs the operation.
 includes: Web and Android apps, dashboards, admin portals, workflow automation, IT and cloud.

@@ -1,0 +1,30 @@
+---
+// The light switch: a plate half black and half white that turns over. The
+// script (src/scripts/theme.ts) keeps its label true and wipes the page across
+// on a 45 degree line. Hidden until the script arrives, because it does
+// nothing without one.
+interface Props {
+  /** Show the word beside the plate (phone menu). */
+  labelled?: boolean;
+}
+const { labelled = false } = Astro.props;
+---
+<button
+  type="button"
+  class:list={['tool', 'tool--theme', { 'tool--bar': !labelled }]}
+  data-theme-toggle
+  aria-label="Switch to dark mode"
+  hidden
+>
+  <svg class="tool__half" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+    <path d="M9 3H21V21H3V9Z" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M12 3H21V21H12Z" fill="currentColor" />
+  </svg>
+  {labelled && <span data-theme-word>Dark mode</span>}
+</button>
+
+<style is:global>
+  .tool--theme[hidden] { display: none; }
+  .tool__half { transition: rotate 320ms var(--ease-out); }
+  :root[data-mode='dark'] .tool__half { rotate: 180deg; }
+</style>

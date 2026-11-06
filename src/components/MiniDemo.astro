@@ -1,0 +1,156 @@
+---
+// A small drawing of each practice, running. Used in the header menu and on
+// the service cards. Drawn in the brand's own language: plates with one cut
+// corner, traces at 0, 45 and 90 degrees, lime only on what is live. It only
+// moves while its parent carries .is-live, so a closed menu costs nothing.
+// At rest, and with motion off, it shows its finished state.
+interface Props {
+  kind: 'hardware' | 'software' | 'apps' | 'ai' | 'automations' | 'growth';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+---
+<svg class:list={['mini', `mini--${kind}`, className]} viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+  {kind === 'hardware' && (
+    <>
+      <path class="m-edge" d="M36 18H302V162H18V36Z" />
+      <path class="m-plate" d="M140 62H190V118H130V72Z" />
+      <path class="m-trace" pathLength="1" d="M130 78H100L76 54H48" />
+      <path class="m-trace m-d1" pathLength="1" d="M130 102H100L76 126H48" />
+      <path class="m-trace m-d2" pathLength="1" d="M190 78H220L244 54H272" />
+      <path class="m-trace m-d3" pathLength="1" d="M190 102H220L244 126H272" />
+      <path class="m-trace m-d4" pathLength="1" d="M160 62V36" />
+      <path class="m-trace m-d5" pathLength="1" d="M160 118V144" />
+      <circle class="m-pad" cx="48" cy="54" r="6" />
+      <circle class="m-pad m-d1" cx="48" cy="126" r="6" />
+      <circle class="m-pad m-d2" cx="272" cy="54" r="6" />
+      <circle class="m-pad m-d3" cx="272" cy="126" r="6" />
+      <circle class="m-pad m-d4" cx="160" cy="36" r="6" />
+      <circle class="m-pad m-d5" cx="160" cy="144" r="6" />
+    </>
+  )}
+  {kind === 'software' && (
+    <>
+      <path class="m-edge" d="M36 18H302V162H18V36Z" />
+      <path class="m-dim" d="M72 18V162" />
+      <path class="m-dim" d="M32 56H60M32 76H60M32 96H60" />
+      <path class="m-dim" d="M72 56H302" />
+      <circle class="m-pad m-live" cx="284" cy="37" r="6" />
+      <path class="m-dim" d="M90 37H180" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const h = [36, 58, 44, 72, 54, 84, 66][i];
+        return <rect class:list={['m-bar', `m-d${i}`]} x={92 + i * 28} y={150 - h} width="16" height={h} />;
+      })}
+    </>
+  )}
+  {kind === 'apps' && (
+    <>
+      <path class="m-edge" d="M50 18H110V162H38V30Z" />
+      <path class="m-dim" d="M50 44H98M50 58H98M50 72H84" />
+      <rect class="m-tap" x="50" y="124" width="48" height="20" />
+      <path class="m-edge" d="M148 40H302V148H134V54Z" />
+      <path class="m-dim" d="M134 62H302" />
+      <path class="m-dim" d="M150 84H286M150 104H286" />
+      <rect class="m-row" x="150" y="118" width="136" height="16" />
+      <path class="m-trace m-still" d="M110 96H122L134 96" />
+      <rect class="m-packet" x="-5" y="-5" width="10" height="10" />
+    </>
+  )}
+  {kind === 'ai' && (
+    <>
+      <path class="m-edge" d="M36 18H302V162H18V36Z" />
+      <path class="m-dim m-path" d="M44 132C96 44 164 150 276 58" />
+      <g class="m-track">
+        <rect class="m-subject" x="-7" y="-7" width="14" height="14" />
+        <path class="m-box" d="M-17 -19H21V19H-21V-15Z" />
+        <text class="m-text" x="-20" y="-27">0.97</text>
+      </g>
+      <circle class="m-ahead" r="7" />
+    </>
+  )}
+  {kind === 'automations' && (
+    <>
+      <path class="m-trace m-still" d="M72 70H104M156 70H188M240 70H272" />
+      <path class="m-trace m-still" d="M214 96V120" />
+      <path class="m-node" d="M28 44H72V96H20V52Z" />
+      <path class="m-node m-d2" d="M112 44H156V96H104V52Z" />
+      <path class="m-node m-d4" d="M196 44H240V96H188V52Z" />
+      <path class="m-node m-d6" d="M280 44H304V96H272V52Z" />
+      <path class="m-edge" d="M196 120H240V156H188V128Z" />
+      <circle class="m-pad m-d5" cx="214" cy="138" r="6" />
+      <rect class="m-packet" x="-5" y="-5" width="10" height="10" />
+    </>
+  )}
+  {kind === 'growth' && (
+    <>
+      <path class="m-dim" d="M24 156H300M24 18V156" />
+      <path class="m-trace m-long" pathLength="1" d="M36 138H84L108 114H156L180 90H228L272 46H296" />
+      <circle class="m-pad m-end" cx="296" cy="46" r="7" />
+      <path class="m-dim" d="M84 150V156M156 150V156M228 150V156" />
+    </>
+  )}
+</svg>
+
+<style is:global>
+  .mini { display: block; width: 100%; height: auto; overflow: hidden; }
+  .mini path, .mini rect, .mini circle { vector-effect: non-scaling-stroke; }
+  .m-edge { fill: none; stroke: var(--grey-400); stroke-width: 1.5; }
+  .m-plate { fill: var(--surface-raised); stroke: var(--ink); stroke-width: 2; }
+  .m-dim { fill: none; stroke: var(--grey-600); stroke-width: 1.5; }
+  .m-trace { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: miter; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .m-trace.m-still { stroke-dasharray: none; stroke: var(--grey-400); }
+  .m-pad { fill: var(--live); }
+  .m-bar { fill: var(--ink); transform-box: fill-box; transform-origin: 50% 100%; }
+  .m-bar.m-d5 { fill: var(--live); }
+  .m-tap { fill: var(--live); }
+  .m-row { fill: var(--live); }
+  .m-packet { fill: var(--live); }
+  .m-subject { fill: var(--ink); }
+  .m-box { fill: none; stroke: var(--live); stroke-width: 2; }
+  .m-text { fill: var(--live); font-family: var(--font-legend); font-size: 13px; }
+  .m-ahead { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .m-node { fill: var(--surface-raised); stroke: var(--grey-400); stroke-width: 1.5; }
+
+  /* Finished state for what moves along a path. */
+  .m-track, .m-ahead { offset-path: path('M44 132C96 44 164 150 276 58'); offset-rotate: 0deg; offset-distance: 62%; }
+  .m-ahead { offset-distance: 76%; }
+  .mini--apps .m-packet { offset-path: path('M74 134V96H134'); offset-rotate: 0deg; offset-distance: 100%; opacity: 0; }
+  .mini--automations .m-packet { offset-path: path('M46 70H214V138'); offset-rotate: 0deg; offset-distance: 100%; opacity: 0; }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .is-live .m-trace:not(.m-still) { animation: m-draw 3.4s var(--state-ease) infinite; }
+    .is-live .m-trace.m-long { animation: m-draw-long 4s var(--state-ease) infinite; }
+    .is-live .m-pad:not(.m-live):not(.m-end) { animation: m-pad 3.4s linear infinite; }
+    .is-live .m-end { animation: m-end 4s linear infinite; }
+    .is-live .m-bar { animation: m-rise 3.2s var(--ease-out) infinite; }
+    .is-live .m-live { animation: m-blink 1.6s steps(1) infinite; }
+    .is-live .m-track, .is-live .m-ahead { animation: m-along 5s linear infinite; }
+    .is-live .m-ahead { animation-name: m-along-ahead; }
+    .is-live .m-box { animation: m-lock 5s linear infinite; }
+    .is-live .mini--apps .m-tap, .mini.is-live.mini--apps .m-tap { animation: m-tap 3.6s linear infinite; }
+    .is-live .mini--apps .m-packet { animation: m-send 3.6s linear infinite; }
+    .is-live .mini--apps .m-row { animation: m-row 3.6s linear infinite; }
+    .is-live .mini--automations .m-packet { animation: m-flow 4.2s linear infinite; }
+    .is-live .mini--automations .m-node { animation: m-node 4.2s linear infinite; }
+    .is-live .m-d1 { animation-delay: 0.12s; }
+    .is-live .m-d2 { animation-delay: 0.24s; }
+    .is-live .m-d3 { animation-delay: 0.36s; }
+    .is-live .m-d4 { animation-delay: 0.48s; }
+    .is-live .m-d5 { animation-delay: 0.6s; }
+    .is-live .m-d6 { animation-delay: 0.72s; }
+  }
+  @keyframes m-draw { 0% { stroke-dashoffset: 1; } 42%, 100% { stroke-dashoffset: 0; } }
+  @keyframes m-draw-long { 0% { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
+  @keyframes m-pad { 0%, 40% { fill: var(--grey-600); } 44%, 100% { fill: var(--live); } }
+  @keyframes m-end { 0%, 68% { fill: var(--grey-600); } 72%, 100% { fill: var(--live); } }
+  @keyframes m-rise { 0% { transform: scaleY(0.08); } 44%, 100% { transform: scaleY(1); } }
+  @keyframes m-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
+  @keyframes m-along { from { offset-distance: 4%; } to { offset-distance: 84%; } }
+  @keyframes m-along-ahead { from { offset-distance: 18%; } to { offset-distance: 98%; } }
+  @keyframes m-lock { 0%, 12% { stroke: var(--grey-400); } 14%, 100% { stroke: var(--live); } }
+  @keyframes m-tap { 0%, 18% { fill: var(--grey-600); } 20%, 100% { fill: var(--live); } }
+  @keyframes m-send { 0%, 18% { offset-distance: 0%; opacity: 0; } 20% { opacity: 1; } 52% { offset-distance: 100%; opacity: 1; } 54%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes m-row { 0%, 52% { opacity: 0; } 54%, 100% { opacity: 1; } }
+  @keyframes m-flow { 0% { offset-distance: 0%; opacity: 1; } 76% { offset-distance: 100%; opacity: 1; } 78%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes m-node { 0%, 6% { stroke: var(--grey-400); } 12%, 100% { stroke: var(--ink); } }
+</style>

@@ -1,5 +1,7 @@
-// Runs on every page: the header action, the phone menu and click tracking.
+// Runs on every page: the header action, the menus, the phone menu, search
+// and click tracking.
 import { track } from './track';
+import './theme';
 
 // Queue events until the analytics script (if configured) has loaded.
 window.plausible =
@@ -85,8 +87,71 @@ if (menuLink && menuButton && menu) {
   menu.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) setOpen(false);
   });
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => {
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', (m) => {
     if (m.matches) setOpen(false);
+  });
+}
+
+// ---- Header menus ------------------------------------------------------------
+// Open on hover with a short grace period, so a diagonal move towards the menu
+// does not close it; open and close from the keyboard with the caret; Escape
+// closes and puts focus back. Without this script the CSS opens them on hover
+// and focus.
+const navRoot = document.querySelector<HTMLElement>('[data-nav-root]');
+if (navRoot) {
+  navRoot.dataset.enhanced = '';
+  const items = Array.from(navRoot.querySelectorAll<HTMLElement>('[data-nav]'));
+  let timer = 0;
+  const shut = (item: HTMLElement) => {
+    delete item.dataset.open;
+    item.querySelector('button')?.setAttribute('aria-expanded', 'false');
+    item.querySelectorAll('.is-live').forEach((el) => el.classList.remove('is-live'));
+  };
+  const showPane = (item: HTMLElement, key: string | undefined) => {
+    if (!key) return;
+    for (const row of item.querySelectorAll<HTMLElement>('[data-mega-row]')) row.classList.toggle('is-on', row.dataset.megaRow === key);
+    for (const pane of item.querySelectorAll<HTMLElement>('[data-mega-pane]')) {
+      const on = pane.dataset.megaPane === key;
+      pane.hidden = !on;
+      pane.classList.toggle('is-live', on);
+    }
+  };
+  const open = (item: HTMLElement) => {
+    items.forEach((other) => other !== item && shut(other));
+    item.dataset.open = '';
+    item.querySelector('button')?.setAttribute('aria-expanded', 'true');
+    item.querySelector<HTMLElement>('[data-mega-pane]:not([hidden])')?.classList.add('is-live');
+  };
+  for (const item of items) {
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      open(item);
+    });
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => shut(item), 180);
+    });
+    item.querySelector('button')?.addEventListener('click', () => {
+      if ('open' in item.dataset) shut(item);
+      else open(item);
+    });
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node | null)) shut(item);
+    });
+    for (const row of item.querySelectorAll<HTMLElement>('[data-mega-row]')) {
+      const show = () => showPane(item, row.dataset.megaRow);
+      row.addEventListener('pointerenter', show);
+      row.addEventListener('focus', show);
+    }
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openItem = items.find((i) => 'open' in i.dataset);
+    if (!openItem) return;
+    shut(openItem);
+    openItem.querySelector('button')?.focus();
   });
 }
 

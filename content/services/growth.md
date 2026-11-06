@@ -1,7 +1,9 @@
 ---
 letter: D
 name: Growth
-order: 4
+short: Brand, search and campaigns
+demo: growth
+order: 6
 line: Customers who know it exists.
 includes: Brand, websites, search, paid media and content, reported against results that matter.
 without: It works, and nobody knows it exists.

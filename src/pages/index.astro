@@ -30,14 +30,26 @@ const filmed = ['skylock-tracking', 'autovendi-delivery'].map((id) => log.find((
   og="home"
   ogAlt="For when it all has to work. The WhiteHat Design Studio logo and the white hat on black."
 >
-  <HeroGate labelledby="hero-title">
-    <h1 id="hero-title" class="display-xl">For when it all has to work.</h1>
-    <p class="lead">We design hardware, software, AI and growth as one system, so nothing falls between suppliers.</p>
-    <div class="cluster">
-      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
-      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
-    </div>
+  <HeroGate
+    labelledby="hero-title"
+    title={['For when it all', 'has to work.']}
+    lead="We design hardware, software, AI and growth as one system, so nothing falls between suppliers."
+    lens
+    wiring={[
+      { input: 'A', label: 'Boards and firmware' },
+      { input: 'B', label: 'Software' },
+      { input: 'B', label: 'Mobile and web apps' },
+      { input: 'C', label: 'AI on the device' },
+      { input: 'C', label: 'AI automations' },
+      { input: 'D', label: 'Growth' },
+    ]}
+  >
+    <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+    <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
   </HeroGate>
+  <script>
+    import '../scripts/hero-lens';
+  </script>
 
   <section class="band" data-theme="white" id="about" aria-labelledby="idea-title">
     <div class="wrap idea">

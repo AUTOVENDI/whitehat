@@ -30,17 +30,16 @@ const site = Astro.site!;
 >
   <HeroGate
     labelledby="services-title"
+    size="xl"
+    title={['One studio,', 'four inputs.']}
+    lead="Hardware, software, AI and growth, designed as one system. Each is a practice of its own, and each is wired to the other three."
     switchable={[]}
     links
     output="Y, the result: a product working in the market."
     help="The pinout. Four inputs join the hat and one output leaves it. Choose an input to see what it covers."
   >
-    <h1 id="services-title" class="display-l">One studio, four inputs.</h1>
-    <p class="lead">Hardware, software, AI and growth, designed as one system. Each is a practice of its own, and each is wired to the other three.</p>
-    <div class="cluster">
-      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
-      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
-    </div>
+    <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+    <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
   </HeroGate>
 
   <section class="band" data-theme="white" aria-labelledby="inputs-title">

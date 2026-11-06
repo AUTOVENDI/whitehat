@@ -57,22 +57,52 @@ export function gateMessage(on: Record<InputKey, boolean>): { y: 0 | 1; missing:
   return { y: 0, missing, consequence: 'Either gap on its own would stop it.' };
 }
 
-/** Footer and sitemap order. */
-export const FOOTER_NAV = [
-  { label: 'Services', href: '/services/' },
-  { label: 'Hardware', href: '/services/hardware/' },
-  { label: 'Software', href: '/services/software/' },
-  { label: 'AI', href: '/services/ai/' },
-  { label: 'Growth', href: '/services/growth/' },
-  { label: 'Work', href: '/work/' },
-  { label: 'The log', href: '/log/' },
-  { label: 'How we work', href: '/how-we-work/' },
-  { label: 'Handover checklist', href: '/handover-checklist/' },
-  { label: 'Weak input check', href: '/input-check/' },
-  { label: 'Studio', href: '/studio/' },
-  { label: 'For procurement teams', href: '/procurement/' },
-  { label: 'Capability statement', href: '/capability-statement/' },
-  { label: 'Contact', href: '/contact/' },
+/** The Studio menu in the header. */
+export const STUDIO_NAV = [
+  { label: 'The studio', href: '/studio/', text: 'Who we are and how the four inputs joined up' },
+  { label: 'How we work', href: '/how-we-work/', text: 'Five steps from definition to launch' },
+  { label: 'The log', href: '/log/', text: 'Short clips of real tests' },
+  { label: 'Handover checklist', href: '/handover-checklist/', text: 'What to ask any supplier for' },
+  { label: 'Weak input check', href: '/input-check/', text: 'Which input puts your product at risk' },
+  { label: 'For procurement teams', href: '/procurement/', text: 'The record your office asks for' },
+  { label: 'Capability statement', href: '/capability-statement/', text: 'On request, for institutions' },
+  { label: 'Contact', href: '/contact/', text: 'Write, call or message an engineer' },
+] as const;
+
+/** Footer and sitemap order, in three columns. */
+export const FOOTER_GROUPS = [
+  {
+    title: 'Services',
+    items: [
+      { label: 'All services', href: '/services/' },
+      { label: 'Hardware', href: '/services/hardware/' },
+      { label: 'Software', href: '/services/software/' },
+      { label: 'Mobile and web applications', href: '/services/mobile-and-web-apps/' },
+      { label: 'AI', href: '/services/ai/' },
+      { label: 'AI automations', href: '/services/ai-automations/' },
+      { label: 'Growth', href: '/services/growth/' },
+    ],
+  },
+  {
+    title: 'Work',
+    items: [
+      { label: 'All the work', href: '/work/' },
+      { label: 'SKYLOCK', href: '/work/skylock/' },
+      { label: 'The log', href: '/log/' },
+      { label: 'Handover checklist', href: '/handover-checklist/' },
+      { label: 'Weak input check', href: '/input-check/' },
+    ],
+  },
+  {
+    title: 'Studio',
+    items: [
+      { label: 'The studio', href: '/studio/' },
+      { label: 'How we work', href: '/how-we-work/' },
+      { label: 'For procurement teams', href: '/procurement/' },
+      { label: 'Capability statement', href: '/capability-statement/' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
 ] as const;
 
 export const LEGAL_NAV = [
