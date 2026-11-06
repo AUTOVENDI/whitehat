@@ -167,10 +167,10 @@ const previews = await Promise.all(
     </nav>
 
     <div class="site-header__tools">
-      <button type="button" class="tool tool--search" data-palette-open hidden aria-label="Search the site">
+      <button type="button" class="tool tool--search" data-palette-open hidden>
         <Icon name="search" size={20} />
-        <span class="tool__word">Search</span>
-        <kbd class="tool__kbd" data-palette-key>Ctrl K</kbd>
+        <span class="vh">Search</span>
+        <kbd class="tool__kbd" data-palette-key aria-hidden="true">Ctrl K</kbd>
       </button>
       <ThemeToggle />
       <a
@@ -181,7 +181,7 @@ const previews = await Promise.all(
         aria-label={ACTIONS.whatsapp}
         data-track="whatsapp"
         data-track-place="header"
-      ><WhatsAppGlyph /></a>
+      ><WhatsAppGlyph /><span class="tool__word">WhatsApp</span></a>
       <a
         class="btn btn--quiet site-header__action"
         href="/contact/"
@@ -403,6 +403,8 @@ const previews = await Promise.all(
   }
   .tool:hover { border-color: var(--ink); }
   .tool--search { display: none; color: var(--ink-soft); }
+  /* WhatsApp is a proper action on wide screens: the glyph and the word. */
+  .tool--wa { font-size: 16px; }
   .tool__kbd { padding: 2px 5px; border: 1px solid var(--line); font-family: var(--font-legend); font-size: 11px; line-height: 1.2; color: var(--ink-soft); }
   .tool__word { display: none; }
   .site-header__action { display: none; }

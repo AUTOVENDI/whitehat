@@ -26,9 +26,9 @@ test.describe('home gate', () => {
         await expect(sw(page, k).locator('[data-value]')).toHaveText(want[k] ? '1' : '0');
         await expect(sw(page, k).locator('[data-word]')).toHaveText(want[k] ? 'on' : 'off');
       }
-      await expect(page.locator('.hero [data-y]')).toHaveText(String(msg.y));
-      await expect(page.locator('.hero [data-consequence]')).toHaveText(msg.consequence);
-      await expect(page.locator('.hero [data-missing]')).toHaveText(msg.missing);
+      await expect(page.locator('.hero [data-readout] [data-y]')).toHaveText(String(msg.y));
+      await expect(page.locator('.hero [data-readout] [data-consequence]')).toHaveText(msg.consequence);
+      await expect(page.locator('.hero [data-readout] [data-missing]')).toHaveText(msg.missing);
       await expect(page.locator('.hero [data-hat]')).toHaveAttribute('data-lit', String(msg.y));
       // The truth table lights the matching row, or shows the live row.
       const bits = KEYS.map((k) => (want[k] ? '1' : '0')).join('');
@@ -62,7 +62,7 @@ test.describe('home gate', () => {
     await expect(sw(page, 'B')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(sw(page, 'B')).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.hero [data-missing]')).toHaveText('Missing: A hardware and B software.');
+    await expect(page.locator('.hero [data-readout] [data-missing]')).toHaveText('Missing: A hardware and B software.');
     // Every switch has an accessible name that matches its label.
     for (const [k, name] of [['A', 'A Hardware'], ['B', 'B Software'], ['C', 'C AI'], ['D', 'D Growth']] as const) {
       await expect(sw(page, k)).toHaveAccessibleName(name);
@@ -71,7 +71,7 @@ test.describe('home gate', () => {
 
   test('traces run from every pad into the hat', async ({ page }) => {
     await page.goto('/');
-    const paths = page.locator('.hero [data-traces] path.trace');
+    const paths = page.locator('.hero [data-traces="panel"] path.trace');
     await expect(paths).toHaveCount(5);
     for (let i = 0; i < 4; i++) {
       const d = await paths.nth(i).getAttribute('d');
@@ -105,7 +105,7 @@ test.describe('service page gate', () => {
     await expect(page.locator('.hero button[data-gate-input]')).toHaveCount(1);
     await expect(page.locator('.hero a[data-gate-input]')).toHaveCount(3);
     await sw(page, 'A').click();
-    await expect(page.locator('.hero [data-consequence]')).toHaveText('The board fails in the field.');
+    await expect(page.locator('.hero [data-readout] [data-consequence]')).toHaveText('The board fails in the field.');
     await expect(page.locator('.hero [data-hat]')).toHaveAttribute('data-lit', '0');
   });
 });
@@ -115,7 +115,7 @@ test.describe('without JavaScript', () => {
   test('the hero reads, the gate shows its on state and a note', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('For when it all has to work.');
-    await expect(page.locator('.hero [data-y]')).toHaveText('1');
+    await expect(page.locator('.hero [data-readout] [data-y]')).toHaveText('1');
     await expect(page.locator('.hero noscript')).toHaveCount(1);
     await expect(page.locator('[data-truth-table] tr[data-bits="1111"]')).toHaveAttribute('data-lit', '1');
   });

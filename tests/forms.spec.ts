@@ -68,13 +68,13 @@ test('a valid brief goes to Web3Forms and lands on the thank-you page', async ({
     from_name: 'WhiteHat Design Studio website',
     message: 'Our robot arm has to pick parts from a moving conveyor.',
     email: 'engineer@example.com',
-    'Input A': 'Hardware',
-    'Input C': 'AI',
+    'Need: Hardware': 'Yes',
+    'Need: AI': 'Yes',
   });
   // The honeypot stays out, and only the plain form asks for a redirect.
   expect(sent[0]).not.toHaveProperty('botcheck');
   expect(sent[0]).not.toHaveProperty('redirect');
-  expect(sent[0]).not.toHaveProperty('Input B');
+  expect(sent[0]).not.toHaveProperty('Need: Software');
 });
 
 test('a capability statement request goes with its own subject', async ({ page }) => {

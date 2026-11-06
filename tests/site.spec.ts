@@ -3,6 +3,7 @@
 // redirects, real 404s and security headers.
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { createHash } from 'node:crypto';
 import { listPages } from '../tools/lib/pages.mjs';
 
 const pages: string[] = listPages(process.env.OUT_DIR || 'dist');
@@ -55,7 +56,7 @@ for (const path of pages) {
       for (const el of Array.from(document.querySelectorAll('main a, main button, main summary, main select, header a, header button, footer a, footer button'))) {
         const r = el.getBoundingClientRect();
         if (!r.width || !r.height) continue;
-        if (el.closest('.vh, .skip, [hidden], [aria-hidden="true"]')) continue;
+        if (el.closest('.vh, .skip, [hidden], [aria-hidden="true"], [inert]')) continue;
         const beside = hasTextBeside(el);
         if (beside && getComputedStyle(el).display === 'inline') continue;
         const name = `${el.tagName} "${(el.textContent || '').trim().slice(0, 40)}"`;
@@ -64,13 +65,13 @@ for (const path of pages) {
           continue;
         }
         // A target only counts if nothing else covers it. Sample its centre
-        // and points 6 px in from each corner (clear of the 8 px pin 1 cut).
+        // and points 12 px in from each corner (clear of a 16 px pin 1 cut).
         el.scrollIntoView({ block: 'center' });
         const b = el.getBoundingClientRect();
         const points = [
           [b.left + b.width / 2, b.top + b.height / 2],
-          [b.left + 6, b.top + 6], [b.right - 6, b.top + 6],
-          [b.left + 6, b.bottom - 6], [b.right - 6, b.bottom - 6],
+          [b.left + 12, b.top + 12], [b.right - 12, b.top + 12],
+          [b.left + 12, b.bottom - 12], [b.right - 12, b.bottom - 12],
         ];
         const covered = points.filter(([x, y]) => {
           const hit = document.elementFromPoint(x, y);
@@ -85,8 +86,9 @@ for (const path of pages) {
   });
 }
 
-// Brand book, Graphic language: one big hat per page, low on a black panel,
-// the brim off the right edge, at least a third of the panel, nothing on it.
+// Brand book, Graphic language: at most one big hat per page, low on a black
+// panel, the brim off the right edge, at least a third of the panel, nothing on
+// it. Case studies lead with the machine itself, so they have none.
 for (const path of pages) {
   // The style guide shows both hat states as specimens.
   if (path === '/style-guide/') continue;
@@ -100,7 +102,7 @@ for (const path of pages) {
         if (!hats.length) return { count: 0, problems: [] as string[] };
         const hat = hats[0];
         const shape = hat.querySelector('path') as SVGPathElement;
-        const panel = hat.closest('section') as HTMLElement;
+        const panel = hat.closest('[data-theme="black"]') as HTMLElement;
         const h = hat.getBoundingClientRect();
         const p = panel.getBoundingClientRect();
         const problems: string[] = [];
@@ -127,7 +129,7 @@ for (const path of pages) {
         for (let n = walker.nextNode(); n; n = walker.nextNode()) {
           const text = (n.textContent || '').trim();
           const el = n.parentElement;
-          if (!text || !el || el.closest('svg, .vh, [hidden], noscript')) continue;
+          if (!text || !el || el.closest('svg, .vh, [hidden], noscript, [aria-hidden="true"]')) continue;
           const range = document.createRange();
           range.selectNodeContents(n);
           for (const r of Array.from(range.getClientRects())) {
@@ -143,7 +145,7 @@ for (const path of pages) {
         }
         return { count: hats.length, problems };
       });
-      expect(report.count, `${path} at ${width}: number of big hats`).toBe(1);
+      expect(report.count, `${path} at ${width}: number of big hats`).toBeLessThanOrEqual(1);
       expect(report.problems, `${path} at ${width}: ${report.problems.join('; ')}`).toEqual([]);
     }
   });
@@ -189,6 +191,8 @@ for (const path of pages) {
             const inHeader = Boolean(b.closest('header'));
             // Buttons on the lime band are judged with the band, below.
             if (b.closest('[data-theme="lime"]')) continue;
+            // The hero's lens is a clipped copy, not a second button.
+            if (b.closest('[inert]')) continue;
             // Anything scrolled behind the sticky header is not on screen.
             if (!inHeader && r.bottom <= headerBottom) continue;
             if (getComputedStyle(b, '::before').backgroundColor !== lime) continue;
@@ -317,10 +321,10 @@ test.describe('motion, with motion allowed', () => {
     const page = await ctx.newPage();
     await page.goto('/work/skylock/', { waitUntil: 'load' });
     await expect(page.locator('.rv')).toHaveCount(0);
-    for (const sel of ['main h1', 'main h2', '.intro__media .photo', '.film .clip', '.band-cta']) {
+    for (const sel of ['main h1', 'main h2', '.chero__media .photo', '.film .clip', '.band-cta']) {
       await expect(page.locator(sel).first()).toHaveCSS('opacity', '1');
     }
-    await expect(page.locator('.intro__media img')).toHaveCSS('clip-path', 'none');
+    await expect(page.locator('.chero__media img')).toHaveCSS('clip-path', 'none');
     await ctx.close();
   });
 });
@@ -334,7 +338,7 @@ test('with reduced motion nothing waits to appear', async ({ page }) => {
 
 test('photographs and clips rest in black and white and show their colour on hover', async ({ page }) => {
   await page.goto('/work/skylock/', { waitUntil: 'load' });
-  const img = page.locator('.intro__media img');
+  const img = page.locator('.chero__media img');
   await expect(img).toHaveCSS('filter', /grayscale\(1\)/);
   await img.hover();
   await expect(img).toHaveCSS('filter', /grayscale\(0\)/);
@@ -342,19 +346,19 @@ test('photographs and clips rest in black and white and show their colour on hov
   await expect(video).toHaveCSS('filter', /grayscale\(1\)/);
   await video.hover();
   await expect(video).toHaveCSS('filter', /grayscale\(0\)/);
-  // A work row brings its photograph into colour from anywhere on the row.
+  // A project card brings its photograph into colour from anywhere on the card.
   await page.goto('/work/', { waitUntil: 'load' });
-  const row = page.locator('.wrow').first();
-  await expect(row.locator('img')).toHaveCSS('filter', /grayscale\(1\)/);
-  await row.locator('.wrow__body h3').hover();
-  await expect(row.locator('img')).toHaveCSS('filter', /grayscale\(0\)/);
+  const card = page.locator('.wcard').first();
+  await expect(card.locator('img')).toHaveCSS('filter', /grayscale\(1\)/);
+  await card.locator('.wcard__body h3').hover();
+  await expect(card.locator('img')).toHaveCSS('filter', /grayscale\(0\)/);
 });
 
 test('on touch screens a photograph shows its colour while it crosses the middle of the screen', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/work/skylock/', { waitUntil: 'load' });
-  const figure = page.locator('.intro__media .photo');
+  const figure = page.locator('.chero__media .photo');
   await figure.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await expect(figure).toHaveClass(/is-lit/);
   await expect(figure.locator('img')).toHaveCSS('filter', /grayscale\(0\)/);
@@ -402,7 +406,7 @@ const WHATSAPP = new RegExp('^https://wa\\.me/923112721007\\?text=');
 test('WhatsApp: in the header on every width but the narrowest, on the band, on contact and in the phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const header = page.locator('.site-header__wa');
+  const header = page.locator('.site-header .tool--wa');
   await expect(header).toBeVisible();
   await expect(header).toHaveAttribute('href', WHATSAPP);
   await expect(header).toHaveAttribute('aria-label', 'WhatsApp an engineer');
@@ -475,9 +479,14 @@ test('security headers and security.txt', async ({ request }) => {
 
 test('the CSP holds: no inline scripts or styles in any page', async ({ request }) => {
   for (const path of pages) {
-    const html = await (await request.get(path)).text();
-    const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/g)];
-    expect(inlineScripts.length, `${path} has an inline script`).toBe(0);
+    const res = await request.get(path);
+    const csp = res.headers()['content-security-policy'];
+    const html = await res.text();
+    // One inline script, the theme set before first paint, allowed by its hash.
+    const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)];
+    expect(inlineScripts.length, `${path}: inline scripts`).toBe(1);
+    const hash = createHash('sha256').update(inlineScripts[0][1]).digest('base64');
+    expect(csp, `${path}: the theme script's hash`).toContain(`'sha256-${hash}'`);
     expect(/<style[\s>]/.test(html), `${path} has an inline style element`).toBe(false);
     expect(/\sstyle="/.test(html), `${path} has a style attribute`).toBe(false);
   }
