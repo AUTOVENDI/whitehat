@@ -379,14 +379,51 @@ export function start(root: HTMLElement) {
     };
     const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
 
+    // The canvas's size comes from an observer, so drawing a frame never makes
+    // the browser lay the page out.
+    let cw = 0;
+    let ch = 0;
+    new ResizeObserver((entries) => {
+      const r = entries[0].contentRect;
+      cw = r.width;
+      ch = r.height;
+    }).observe(canvas);
     const size = () => {
-      const r = canvas.getBoundingClientRect();
       const d = Math.min(2, window.devicePixelRatio || 1);
-      if (canvas.width !== Math.round(r.width * d)) {
-        canvas.width = Math.round(r.width * d);
-        canvas.height = Math.round(r.height * d);
+      if (canvas.width !== Math.round(cw * d)) {
+        canvas.width = Math.round(cw * d);
+        canvas.height = Math.round(ch * d);
       }
-      return { w: r.width, h: r.height, d };
+      return { w: cw, h: ch, d };
+    };
+
+    /** The same filter on the test path, as fast as it computes: what the
+     *  terminal reports, whatever the screen's frame rate. */
+    const simulate = (n: number) => {
+      const w = 400;
+      const h = 190;
+      const fx = axis();
+      const fy = axis();
+      let raw = 0;
+      let est = 0;
+      for (let i = 0; i < n; i++) {
+        const s = i * dt;
+        const tx = w / 2 + w * 0.38 * Math.sin(s * 0.9);
+        const ty = h / 2 + h * 0.34 * Math.sin(s * 1.7 + 0.8);
+        const mx = tx + gauss() * 8;
+        const my = ty + gauss() * 8;
+        if (i === 0) {
+          fx.x = mx;
+          fy.x = my;
+        }
+        step(fx, mx);
+        step(fy, my);
+        if (i >= 30) {
+          raw += Math.hypot(mx - tx, my - ty);
+          est += Math.hypot(fx.x - tx, fy.x - ty);
+        }
+      }
+      return { frames: n, raw: raw / (n - 30), est: est / (n - 30) };
     };
 
     const frame = () => {
@@ -465,6 +502,7 @@ export function start(root: HTMLElement) {
         running = false;
       },
       stats: () => ({ frames, raw: frames > 30 ? rawSum / (frames - 30) : 0, est: frames > 30 ? estSum / (frames - 30) : 0 }),
+      simulate,
       reset() {
         frames = 0;
         rawSum = 0;
@@ -480,18 +518,16 @@ export function start(root: HTMLElement) {
     tracker.resume();
     print('  filtering noisy detections of a moving point, in your browser');
     await walkLines('track', token, 220);
-    await wait(motionAllowed() ? 2000 : 0);
+    await wait(1200);
     if (token !== runId) return;
-    const s = tracker.stats();
-    if (s.frames > 60) {
-      print(`  ${s.frames} frames: detections off by ${s.raw.toFixed(1)} px, filter off by ${s.est.toFixed(1)} px`);
-      const pass = s.est < s.raw;
-      print(pass ? '  pass' : '  fault: the filter should beat the raw detections', pass ? 'is-pass' : 'is-fault');
-      setPin('C', pass);
-    } else {
-      // With motion off the filter does not run, so there is nothing to report.
-      print('  motion is paused, so the filter did not run');
-    }
+    // The verdict comes from 600 frames of the test path, computed now, so it
+    // does not depend on how fast this screen draws. The box above keeps
+    // running the same filter live, on your pointer if it is there.
+    const s = tracker.simulate(600);
+    print(`  ${s.frames} frames on the test path: detections off by ${s.raw.toFixed(1)} px, filter off by ${s.est.toFixed(1)} px`);
+    const pass = s.est < s.raw;
+    print(pass ? '  pass' : '  fault: the filter should beat the raw detections', pass ? 'is-pass' : 'is-fault');
+    setPin('C', pass);
   }
 
   // ---- Automation ----------------------------------------------------------

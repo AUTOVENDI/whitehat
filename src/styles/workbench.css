@@ -15,6 +15,11 @@
   font-family: var(--font-text);
   clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l));
 }
+/* Off screen, the browser skips laying the window out until it is near: it
+   is the largest thing on the home page. */
+.wb { content-visibility: auto; contain-intrinsic-size: auto 1180px; }
+@media (min-width: 1100px) { .wb { contain-intrinsic-size: auto 700px; } }
+.wb.is-max { content-visibility: visible; }
 .wb button { font: inherit; color: inherit; }
 .wb :focus-visible { outline-offset: -2px; }
 

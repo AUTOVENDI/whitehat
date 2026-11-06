@@ -117,6 +117,7 @@ const { kind, class: className } = Astro.props;
   .mini--apps .m-packet { offset-path: path('M74 134V96H134'); offset-rotate: 0deg; offset-distance: 100%; opacity: 0; }
   .mini--automations .m-packet { offset-path: path('M46 70H214V138'); offset-rotate: 0deg; offset-distance: 100%; opacity: 0; }
 
+  .mini * { animation-iteration-count: var(--loops, infinite) !important; }
   @media screen and (prefers-reduced-motion: no-preference) {
     .is-live .m-trace:not(.m-still) { animation: m-draw 3.4s var(--state-ease) infinite; }
     .is-live .m-trace.m-long { animation: m-draw-long 4s var(--state-ease) infinite; }

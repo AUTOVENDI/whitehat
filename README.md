@@ -1,6 +1,8 @@
 # WhiteHat Design Studio website
 
-The website for WhiteHat Design Studio: hardware, software, AI and growth, designed as one system. Static pages built with Astro and plain CSS, a small form function, and almost no JavaScript.
+The website for WhiteHat Design Studio: hardware, software, AI and growth, designed as one system. Static pages built with Astro, plain CSS and small scripts, with no framework and no server.
+
+What a visitor finds: a white site with dark mode, header menus that open on hover with live previews, a hero whose cursor inverts everything under it, six service pages that each show one job running, a code editor whose motor and tracker really run in the browser, search on Ctrl K, and real photographs and clips of real machines.
 
 The brief is `WEBSITE-BRIEF.md`; the short rules are in `CLAUDE.md`. The brand kit in `WhiteHat-brand-kit/` is read-only and never shipped.
 
@@ -35,6 +37,9 @@ Nothing in this list needs a developer.
 | A service page | `content/services/<name>.md` |
 | A test clip in the log | `content/log/<name>.yaml` |
 | The email address, phone, WhatsApp number or social links | `content/facts.yaml` |
+| What a service page's scene shows | `src/components/scenes/` (one file per practice; the steps are the words under it) |
+| The code in the workbench | `src/lib/workbench.ts`. Keep the gains in `motor_control.c` and the matrices in `track.py` the same as `src/scripts/workbench.ts`, which runs them; a test checks. |
+| The tools in "What we build with" | `src/lib/tools.ts`. Only tools a published project used, each linked to it. |
 
 ### Fill in a fact
 
@@ -65,7 +70,11 @@ Only real photographs of real work, with written permission from every person an
 
 ### Motion
 
-Pages cross-fade, heroes rise in, blocks rise into place as they scroll in and fade away near the header, photographs scan in and turn to colour on hover, diagrams draw their traces. It is all in `src/styles/motion.css` (timings are tokens in `src/styles/tokens.css`) and `src/scripts/motion.ts`. To keep any block still, give it `data-no-reveal`. Reduced motion stops all of it, and without JavaScript nothing is hidden.
+Pages cross-fade, heroes rise in, blocks rise into place as they scroll in and fade away near the header, photographs scan in and turn to colour on hover, clips play over their photographs on hover, diagrams draw their traces, cards invert from their cut corner. It is all in `src/styles/motion.css` (timings are tokens in `src/styles/tokens.css`) and `src/scripts/motion.ts`; the hero's lens is `src/scripts/hero-lens.ts`, the scenes `src/scripts/scenes.ts`, the workbench `src/scripts/workbench.ts`. To keep any block still, give it `data-no-reveal`. Reduced motion stops all of it, the footer's "Pause all motion" stops it for anyone, and without JavaScript nothing is hidden.
+
+### Light and dark
+
+The site is white by default. The light switch in the header (and in the phone menu, and in search) turns it dark and remembers. Grounds are tokens in `src/styles/tokens.css`: `white` follows the mode, `black` stays black (the hat panel, the workbench, the footer), `paper` stays white (the screens in the scenes), `invert` is the opposite of the mode (the hero's lens). The theme is set before first paint by `src/scripts/boot.inline.js`, the one inline script, allowed by its hash in the security headers.
 
 ## Check it
 
@@ -89,7 +98,7 @@ Runs every automated gate against the production build:
 | Copy lint: banned words, dashes, exclamation marks, name spelling, placeholders, sentence case | `npm run check:copy` |
 | Internal links and anchors | `npm run check:links` |
 | Lime share under 10% on every page, at 1440 and 390 px | `npm run check:lime` |
-| axe on every page, the gate (all 16 combinations), keyboard, reduced motion, no JavaScript, forms, header action swap, one lime button per screen, the big hat's rules, 48 px targets, layout at six widths, redirects, CSP, the scroll motion (only unseen blocks wait, all arrive, nothing hidden without JavaScript or with reduced motion, lime never faded), colour on hover and on touch screens | `npm run check:e2e` |
+| axe on every page in both modes, the gate (all 16 combinations), keyboard, reduced motion, no JavaScript, forms, header action swap, one lime button per screen, the big hat's rules, 48 px targets, layout at six widths, redirects, CSP and its one hash, the scroll motion, colour on hover and on touch screens, the menus, the lens, the scenes, the workbench (a bad gain fails, the tracker beats its raw detections, Y only goes to 1 when all four pass), search | `npm run check:e2e` |
 | Lighthouse, mobile and desktop | `npm run check:lighthouse` |
 
 Results are written to `reports/`. Launch readiness is separate:
@@ -121,9 +130,9 @@ After deploying, send one real brief with and without JavaScript, and submit `/s
 |---|---|
 | `content/` | Everything a non-developer edits |
 | `src/pages/` | One file per page or page template |
-| `src/components/` | The hero gate, big hat, spec plate, board diagram, clip, forms and the rest |
-| `src/styles/tokens.css` | Every colour token. Lime lives only here. |
-| `src/scripts/` | The gate, the form, the header action, analytics |
+| `src/components/` | The hero gate, big hat, spec plate, board diagram, clip, forms, the workbench, search, and the scenes in `scenes/` |
+| `src/styles/tokens.css` | Every colour token and the four grounds. Lime lives only here. |
+| `src/scripts/` | The gate, the lens, the scenes, the workbench, search, the theme, the form, the header and analytics |
 | `src/diagrams/` | The system diagrams, drawn from facts |
 | `tools/` | Build steps, media pipeline and quality gates |
 | `tests/` | Playwright tests |

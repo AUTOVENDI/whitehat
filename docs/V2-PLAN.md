@@ -22,15 +22,17 @@ with it." The owner said "maybe invert the blacks and whites". So:
 
 - The site is white by default, and black panels are brought in for the hat, the
   workbench and the moments that matter. A dark mode swaps the page ground.
-- The hero's cursor is a window onto the black side of the page: under the
-  pointer the page inverts and the wiring under the headline lights up.
+- The hero's cursor is a window onto the other side of the page: under the
+  pointer, anywhere in the hero, everything inverts. On the white the wiring
+  under the headline lights up; on the black panel the hat turns black on white.
 - Cards invert on hover, wiping from the pin 1 corner along 45 degrees.
 - Theme changes wipe across the page on the same 45 degree line.
 
 ## What stays, whatever else changes
 
-- The logo, unredrawn: the panel on white, the white logo on black. No black hat
-  on white, ever.
+- The logo, unredrawn. The owner changed this one after seeing the first light
+  build: on the white header it is now the kit's one-ink logo in black, and the
+  white logo on black. The only black hat is the copy inside the hero's lens.
 - Lime means live. On white it is only a fill holding black text.
 - Pin 1 cut, no rounded corners, no shadows, no gradients, no glows.
 - Traces at 0, 45 and 90 degrees, connecting real things.

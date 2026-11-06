@@ -63,6 +63,7 @@ function setup(root: HTMLElement) {
     stop();
     label();
     syncVideo();
+    root.classList.toggle('is-playing', playing());
     if (playing()) tick();
   };
 
@@ -74,6 +75,7 @@ function setup(root: HTMLElement) {
       show(Number(b.dataset.sceneStep));
       label();
       syncVideo();
+      root.classList.remove('is-playing');
     });
   }
   toggle.addEventListener('click', () => {

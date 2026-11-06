@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 import { withServer } from './lib/pages.mjs';
 
 const dir = process.env.OUT_DIR || 'dist';
-const paths = (process.env.LH_PATHS || '/,/work/,/work/harp/').split(',');
+const paths = (process.env.LH_PATHS || '/,/services/ai-automations/,/work/,/work/harp/').split(',');
 const need = { performance: 95, accessibility: 100, 'best-practices': 100, seo: 100 };
 const runs = [];
 
@@ -42,7 +42,8 @@ await withServer(dir, async (base) => {
             cls: lhr.audits['cumulative-layout-shift']?.displayValue,
             fcp: lhr.audits['first-contentful-paint']?.displayValue,
           };
-          const run = { path: p, form, scores, metrics, failing };
+          const consoleErrors = (lhr.audits['errors-in-console']?.details?.items || []).map((i) => `${i.source}: ${String(i.description).slice(0, 140)}`);
+          const run = { path: p, form, scores, metrics, failing, consoleErrors };
           if (!best || scores.performance > best.scores.performance) best = run;
           if (scores.performance >= need.performance && scores.accessibility === 100 && scores['best-practices'] === 100 && scores.seo === 100) break;
         }
@@ -62,5 +63,6 @@ for (const r of runs) {
   ok &&= pass;
   console.log(`${pass ? 'pass ' : 'FAIL '} ${r.path.padEnd(14)} ${r.form.padEnd(8)} perf ${r.scores.performance}  a11y ${r.scores.accessibility}  bp ${r.scores['best-practices']}  seo ${r.scores.seo}  LCP ${r.metrics.lcp}  TBT ${r.metrics.tbt}  CLS ${r.metrics.cls}`);
   if (!pass) console.log(`        audits below 1: ${r.failing.join(', ')}`);
+  if (r.consoleErrors?.length) console.log(`        console: ${r.consoleErrors.join(' | ')}`);
 }
 process.exit(ok ? 0 : 1);

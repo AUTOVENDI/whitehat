@@ -283,7 +283,7 @@
 .sh-rotor path { fill: none; stroke: var(--ink); stroke-width: 3; }
 .sh-rotor circle { fill: var(--brand-black); stroke: var(--ink); stroke-width: 3; }
 .sh-rotor { transform-box: view-box; transform-origin: 50% 50%; }
-.s3 .sh-rotor { animation: sh-spin 900ms linear infinite; }
+.is-playing .s3 .sh-rotor { animation: sh-spin 900ms linear infinite; }
 .sh-stator { fill: none; stroke: var(--grey-600); stroke-width: 2; transition: stroke 200ms var(--state-ease) 600ms; }
 .s3 .sh-stator { stroke: var(--live); }
 @keyframes sh-spin { to { rotate: 360deg; } }

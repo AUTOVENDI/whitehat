@@ -211,6 +211,18 @@ test.describe('the lens', () => {
   });
 });
 
+test('on a touch screen the lens takes its walk without an error', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto('/');
+  await page.waitForTimeout(9000);
+  expect(errors, errors.join('\n')).toEqual([]);
+  await ctx.close();
+});
+
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('there is no lens', async ({ page }) => {
@@ -472,7 +484,7 @@ test.describe('search', () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await expect(page.locator('[data-palette-open]')).toBeVisible();
+    await expect(page.locator('.site-header__tools [data-palette-open]')).toBeVisible();
   });
 
   test('Ctrl K opens it, a search finds real things, Enter goes there', async ({ page }) => {
@@ -501,7 +513,7 @@ test.describe('search', () => {
   test('what it cannot find goes to an engineer, with the question typed', async ({ page, context }) => {
     // Stubbed: no test talks to WhatsApp.
     await context.route(/wa\.me/, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
-    await page.locator('[data-palette-open]').click();
+    await page.locator('.site-header__tools [data-palette-open]').click();
     await page.locator('[data-pal-input]').fill('can you build a zeppelin');
     const row = page.locator('.pal__opt').last();
     await expect(row).toContainText('Ask an engineer: can you build a zeppelin');
@@ -512,6 +524,16 @@ test.describe('search', () => {
     const url = new URL(opened.url());
     expect(url.pathname).toBe('/923112721007');
     expect(url.searchParams.get('text')).toContain('can you build a zeppelin');
+  });
+
+  test('on a phone it opens from the menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.locator('[data-menu-button]').click();
+    await page.locator('#site-menu [data-palette-open]').click();
+    await expect(page.locator('[data-pal-input]')).toBeFocused();
+    await page.locator('[data-pal-input]').fill('harp');
+    await expect(page.locator('.pal__opt b').first()).toHaveText('HARP');
   });
 
   test('its index covers the site and never mentions what stays off it', async ({ request }) => {

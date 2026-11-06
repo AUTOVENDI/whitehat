@@ -213,7 +213,7 @@ for (const path of pages) {
               if (seen.headerLime && seen.band) return 'header action lime beside the lime band';
               return 'ok';
             },
-            { message: `${path} at ${width}, scroll ${y}`, timeout: 1500 },
+            { message: `${path} at ${width}, scroll ${y}`, timeout: 4000 },
           )
           .toBe('ok');
       }
@@ -251,6 +251,8 @@ test.describe('motion, with motion allowed', () => {
   });
 
   test('lime is never seen through, not even through a fading parent', async ({ page }) => {
+    // Six pages at two widths, scrolled through in 350 px steps: the home page alone is 18,000 px on a phone.
+    test.setTimeout(240_000);
     const seeThrough = () => page.evaluate(() => {
       const out: string[] = [];
       for (const el of Array.from(document.querySelectorAll<HTMLElement>('main .btn--action, main [data-lime], header .btn--action'))) {

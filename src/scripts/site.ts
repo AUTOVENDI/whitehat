@@ -55,7 +55,9 @@ if (action && header && !action.dataset.quietAlways && 'IntersectionObserver' in
       }
       update();
     },
-    { rootMargin: `-${Math.round(header.offsetHeight)}px 0px 0px 0px`, threshold: 0 },
+    // The header is 64 px tall, 80 px from 1100 px (BaseLayout, --header-h),
+    // known without measuring it while the page loads.
+    { rootMargin: `-${window.matchMedia('(min-width: 1100px)').matches ? 80 : 64}px 0px 0px 0px`, threshold: 0 },
   );
   lime.forEach((el) => io.observe(el));
   if (lime.length === 0) update();

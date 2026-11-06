@@ -86,34 +86,52 @@ function setup(root: HTMLElement) {
     return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
   }
 
-  /** Highest y of the hat's ink at hat-x u (the top of the crown or the brim). */
+  /** Highest y of the hat's ink at hat-x u (the top of the crown or the brim).
+   *  Coarse steps first, then half units back from the first hit: a quarter of
+   *  the hit tests of a plain scan, for the same answer within half a unit. */
   function hatTop(u: number): number | null {
     const pt = new DOMPoint(u, 0);
-    for (let v = 0; v < HAT_VIEWBOX.height; v += 0.5) {
+    const inside = (v: number) => {
       pt.y = v;
-      if (hatShape.isPointInFill(pt)) return v;
+      return hatShape.isPointInFill(pt);
+    };
+    for (let v = 0; v < HAT_VIEWBOX.height; v += 2) {
+      if (!inside(v)) continue;
+      let top = v;
+      for (let w = v - 0.5; w > v - 2 && w >= 0; w -= 0.5) {
+        if (inside(w)) top = w;
+        else break;
+      }
+      return top;
     }
     return null;
   }
 
   function route() {
-    // The lens's copy of the panel sits exactly over the real one.
-    if (panel) root.style.setProperty('--panel-top', `${rel(panel).y.toFixed(1)}px`);
-    // Every layer draws in the hero's own coordinates, wherever it sits.
-    for (const svg of svgs) {
-      const r = rel(svg);
-      svg.setAttribute('viewBox', `${r.x.toFixed(1)} ${r.y.toFixed(1)} ${r.w.toFixed(1)} ${r.h.toFixed(1)}`);
-    }
+    // Every measurement first, then every change, so the page is laid out once.
+    const panelY = panel ? rel(panel).y : 0;
+    const boxes = svgs.map(rel);
     const h = rel(hat);
     const s = h.w / HAT_VIEWBOX.width;
     const hx = (u: number) => h.x + u * s;
     const hy = (v: number) => h.y + v * s;
     const pads = inputs.map((el) => rel(el.querySelector('[data-pad]')!));
+    const out = outPad ? rel(outPad) : null;
     const padPoint = (i: number): Point => [pads[i].x + pads[i].w / 2, pads[i].y + pads[i].h / 2];
     // Side: every pad sits left of the hat, and traces run into the speed lines.
     const side = pads.every((p) => p.x + p.w < hx(40));
-    root.dataset.route = side ? 'side' : 'over';
     const runs: { y: number; from: number; to: number }[] = [];
+    const inputD: string[] = [];
+
+    // The changes, now that everything is measured.
+    // The lens's copy of the panel sits exactly over the real one.
+    if (panel) root.style.setProperty('--panel-top', `${panelY.toFixed(1)}px`);
+    // Every layer draws in the hero's own coordinates, wherever it sits.
+    svgs.forEach((svg, i) => {
+      const r = boxes[i];
+      svg.setAttribute('viewBox', `${r.x.toFixed(1)} ${r.y.toFixed(1)} ${r.w.toFixed(1)} ${r.h.toFixed(1)}`);
+    });
+    root.dataset.route = side ? 'side' : 'over';
 
     KEYS.forEach((_, i) => {
       const [px, py] = padPoint(i);
@@ -135,13 +153,18 @@ function setup(root: HTMLElement) {
         const end = v === null ? h.y + h.h * 0.7 : hy(v) + 0.5;
         pts = [[px, py], [px, end]];
       }
-      const d = tracePath(pts);
-      for (const p of paths[i]) p.setAttribute('d', d);
+      inputD[i] = tracePath(pts);
+    });
+    KEYS.forEach((_, i) => {
+      for (const p of paths[i]) {
+        p.setAttribute('d', inputD[i]);
+        delete p.dataset.length;
+      }
     });
 
     // The output leaves the crown for the readout (wide layout only).
-    if (side && outPad) {
-      const o = rel(outPad);
+    if (side && out) {
+      const o = out;
       const ox = o.x + o.w / 2;
       const oy = o.y + o.h / 2;
       const cx = hx(CROWN_TOP[0]);
@@ -151,6 +174,7 @@ function setup(root: HTMLElement) {
     } else {
       for (const p of outPaths) p.setAttribute('d', '');
     }
+    for (const p of outPaths) delete p.dataset.length;
 
     // What the lens finds: a branch off each input's trace, rising to a pad
     // and a label in the quiet band above the traces.
@@ -170,8 +194,6 @@ function setup(root: HTMLElement) {
       });
     }
 
-    for (const p of [...paths.flat(), ...outPaths]) p.dataset.length = String(p.getTotalLength());
-    window.dispatchEvent(new CustomEvent('hero:routed'));
   }
 
   // ---- State -------------------------------------------------------------
@@ -250,6 +272,13 @@ function setup(root: HTMLElement) {
     animations.push(a);
   }
 
+  // Only the layers someone can see draw their traces; the lens's copies,
+  // hidden at load, simply appear with them.
+  const seen = (p: SVGPathElement) => {
+    const layer = (p.ownerSVGElement as SVGSVGElement | null)?.dataset.traces;
+    return layer === 'page' || layer === 'panel';
+  };
+
   function intro() {
     root.dataset.intro = 'running';
     inputs.forEach((el) => (el.dataset.shown = '0'));
@@ -261,7 +290,7 @@ function setup(root: HTMLElement) {
           inputs[i].dataset.shown = '1';
           for (const p of paths[i]) {
             p.removeAttribute('visibility');
-            draw(p, 340);
+            if (seen(p)) draw(p, 340);
           }
         }, 500 + i * step),
       );
@@ -272,7 +301,7 @@ function setup(root: HTMLElement) {
         delete root.dataset.intro;
         for (const p of outPaths) {
           p.removeAttribute('visibility');
-          draw(p, 240);
+          if (seen(p)) draw(p, 240);
         }
       }, lightAt),
     );
@@ -281,14 +310,25 @@ function setup(root: HTMLElement) {
 
   // ---- Start -------------------------------------------------------------
   let routed = false;
+  let queued = 0;
   const relayout = () => {
+    queued = 0;
     route();
     routed = true;
   };
-  const ro = new ResizeObserver(() => requestAnimationFrame(relayout));
+  // Later layouts wait for the next frame, and several in a row route once.
+  const later = () => {
+    if (!queued) queued = requestAnimationFrame(relayout);
+  };
+  // The observer's first report repeats the routing done just below.
+  let first = true;
+  const ro = new ResizeObserver(() => {
+    if (first) first = false;
+    else later();
+  });
   ro.observe(root);
   ro.observe(hat);
-  document.fonts?.ready.then(() => requestAnimationFrame(relayout));
+  document.fonts?.ready.then(later);
 
   render(false);
   relayout();

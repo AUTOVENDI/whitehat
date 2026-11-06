@@ -425,19 +425,15 @@ const ghostActions = actions
   @keyframes gate-pad { to { background: var(--on-lime); } }
   @keyframes gate-hat { to { fill: var(--hat-on); } }
 
-  /* The headline rises into place line by line. Solid, so the largest text on
-     the page paints at once and lime is never seen through. */
+  /* The headline rises into place line by line, solid and never clipped, so
+     the largest text on the page paints at once and lime is never seen
+     through. The real headline and its white copy on the panel move together. */
   @media screen and (prefers-reduced-motion: no-preference) {
-    .hero__line { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
     .hero__line > span { animation: line-up 900ms var(--ease-out) both; }
     .hero__line:nth-child(2) > span { animation-delay: 90ms; }
     .hero__line:nth-child(3) > span { animation-delay: 180ms; }
     .hero__lead, .hero__actions, .hero__gate { animation: rise-in-solid var(--rise-time) var(--ease-out) 120ms both; }
     .hero__gate { animation-delay: 200ms; }
-    @media (min-width: 1100px) {
-      .hero__panel:not(.hero__panel--ghost) { animation: panel-in 1000ms var(--ease-out) both; }
-    }
   }
-  @keyframes line-up { from { transform: translateY(104%); } }
-  @keyframes panel-in { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 48px); } }
+  @keyframes line-up { from { transform: translateY(0.32em); } }
 </style>

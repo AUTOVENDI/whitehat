@@ -8,6 +8,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { redirects } from './redirects.mjs';
 
 const args = process.argv.slice(2);
@@ -95,6 +96,17 @@ const server = http.createServer(async (req, res) => {
     const end = endText ? Number(endText) : stat.size - 1;
     res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${start}-${end}/${stat.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1 });
     fs.createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
+  // Text goes out compressed, as Netlify, Cloudflare Pages and Vercel send it.
+  const text = /^(text\/|application\/(json|xml|manifest)|image\/svg)/.test(type);
+  const accepts = String(req.headers['accept-encoding'] || '');
+  const coding = text ? (accepts.includes('br') ? 'br' : accepts.includes('gzip') ? 'gzip' : null) : null;
+  if (coding) {
+    res.writeHead(200, { 'Content-Type': type, 'Content-Encoding': coding, Vary: 'Accept-Encoding' });
+    if (req.method === 'HEAD') return res.end();
+    const squeeze = coding === 'br' ? zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }) : zlib.createGzip({ level: 9 });
+    fs.createReadStream(file).pipe(squeeze).pipe(res);
     return;
   }
   res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size, 'Accept-Ranges': 'bytes' });

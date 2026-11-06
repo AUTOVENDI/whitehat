@@ -24,7 +24,8 @@ if (hero && lens) {
   let raf = 0;
   let inside = false;
   let walking = false;
-  let box = hero.getBoundingClientRect();
+  // Measured when the pointer arrives, never while the page loads.
+  let box = new DOMRect();
 
   const full = () => Math.min(300, Math.max(190, window.innerWidth * 0.2));
 
@@ -93,8 +94,10 @@ if (hero && lens) {
     }
   });
   window.addEventListener('resize', () => {
-    box = hero.getBoundingClientRect();
-    if (size > 1) goal = inside ? full() : 0;
+    if (size > 1) {
+      box = hero.getBoundingClientRect();
+      goal = inside ? full() : 0;
+    }
   });
 
   // ---- The walk, on touch screens ----------------------------------------
@@ -119,8 +122,8 @@ if (hero && lens) {
       y = stops[0].y;
       const step = (now: number) => {
         if (!walking) return;
-        const t = Math.min(1, (now - started) / dur);
-        const leg = Math.min(1, Math.floor(t * 2));
+        const t = Math.max(0, Math.min(1, (now - started) / dur));
+        const leg = Math.max(0, Math.min(1, Math.floor(t * 2)));
         const part = t * 2 - leg;
         const e = 0.5 - 0.5 * Math.cos(part * Math.PI);
         tx = stops[leg].x + (stops[leg + 1].x - stops[leg].x) * e;

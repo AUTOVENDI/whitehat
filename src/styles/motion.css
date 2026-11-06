@@ -113,6 +113,9 @@ a { transition: text-decoration-thickness var(--state-time) var(--state-ease); }
    and translate transitions, so the browser composites them off the main
    thread. */
 
+/* While a block is first hidden, nothing in it animates (motion.ts). */
+.rv-now, .rv-now * { transition: none !important; }
+
 @media screen and (prefers-reduced-motion: no-preference) {
   .rv, .fx {
     transition:

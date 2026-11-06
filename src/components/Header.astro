@@ -46,7 +46,7 @@ const previews = await Promise.all(
   <div class="wrap site-header__inner">
     <a class="site-header__logo" href="/" aria-label="WhiteHat Design Studio, home">
       <img class="logo-ink" src="/brand/whitehat-logo-one-ink.svg" alt="" width="200" height="52" />
-      <img class="logo-white" src="/brand/whitehat-logo-on-black.svg" alt="" width="200" height="52" />
+      <img class="logo-white" src="/brand/whitehat-logo-on-black.svg" alt="" width="200" height="52" loading="lazy" />
     </a>
 
     <nav class="site-nav" aria-label="Main" data-nav-root>
@@ -243,6 +243,10 @@ const previews = await Promise.all(
         <dd><a href={telHref(contact.phone)}>{contact.phone}</a></dd>
       </dl>
       <div class="site-menu__tools">
+        <button type="button" class="tool" data-palette-open hidden>
+          <Icon name="search" size={20} />
+          <span>Search</span>
+        </button>
         <ThemeToggle labelled />
       </div>
     </div>
@@ -307,10 +311,12 @@ const previews = await Promise.all(
     z-index: 60;
     width: min(1040px, 100% - 2 * var(--page-gutter));
     padding-top: var(--space-3);
+    /* Closed menus are not laid out at all, so they cost nothing while the
+       page loads. They fade in from below as they open. */
+    display: none;
     translate: -50% 8px;
     opacity: 0;
-    visibility: hidden;
-    transition: opacity 160ms var(--state-ease), translate 160ms var(--state-ease), visibility 0s linear 160ms;
+    transition: opacity 160ms var(--state-ease), translate 160ms var(--state-ease), display 160ms allow-discrete;
   }
   .mega--narrow { width: min(760px, 100% - 2 * var(--page-gutter)); }
   .mega__in {
@@ -327,10 +333,17 @@ const previews = await Promise.all(
   .site-nav:not([data-enhanced]) .nav-item:hover .mega,
   .site-nav:not([data-enhanced]) .nav-item:focus-within .mega,
   .nav-item[data-open] .mega {
+    display: block;
     translate: -50% 0;
     opacity: 1;
-    visibility: visible;
-    transition: opacity 160ms var(--state-ease), translate 160ms var(--state-ease), visibility 0s;
+  }
+  @starting-style {
+    .site-nav:not([data-enhanced]) .nav-item:hover .mega,
+    .site-nav:not([data-enhanced]) .nav-item:focus-within .mega,
+    .nav-item[data-open] .mega {
+      translate: -50% 8px;
+      opacity: 0;
+    }
   }
 
   .mega__col { display: flex; flex-direction: column; padding: var(--space-3); min-width: 0; }

@@ -101,14 +101,20 @@ function variant(el: HTMLElement) {
 function setUpReveal() {
   const main = document.getElementById('main');
   const blocks: HTMLElement[] = [];
-  if (main) {
-    for (const el of Array.from(main.querySelectorAll<HTMLElement>(BLOCKS))) {
-      if (el.closest(SKIP)) continue;
-      if (el.parentElement?.closest('[data-rv]')) continue; // moves with its block
-      el.dataset.rv = '';
-      blocks.push(el);
+  // One walk down the page: a block's own contents move with it, so the walk
+  // never goes inside one, or inside anything that stays put.
+  const collect = (node: Element) => {
+    for (const child of Array.from(node.children)) {
+      if (child.matches(SKIP)) continue;
+      if (child.matches(BLOCKS)) {
+        (child as HTMLElement).dataset.rv = '';
+        blocks.push(child as HTMLElement);
+        continue;
+      }
+      collect(child);
     }
-  }
+  };
+  if (main) collect(main);
 
   // Positions come from the observers, never from reading layout here, so
   // nothing forces the browser to lay the page out while it loads. The
@@ -128,34 +134,46 @@ function setUpReveal() {
     },
     { rootMargin: `-${headerH + Math.round(window.innerHeight * 0.08)}px 0px 0px 0px`, threshold: 0 },
   );
-  const fades = (el: HTMLElement, height: number) =>
-    !kinds.get(el) && !el.matches('form, details, [data-no-fade] *, [data-no-fade]') && !el.querySelector('input, textarea, select, video') && height < window.innerHeight * 0.4;
+  const fades = (el: HTMLElement, height: number, vh: number) =>
+    !kinds.get(el) && !el.matches('form, details, [data-no-fade] *, [data-no-fade]') && !el.querySelector('input, textarea, select, video') && height < vh * 0.4;
 
   const reveal = new IntersectionObserver(
     (entries) => {
+      // Read once, before any class changes: reading it after one would make
+      // the browser lay the page out again for every block.
+      const vh = window.innerHeight;
       const arriving: { el: HTMLElement; top: number; left: number }[] = [];
+      const hidden: HTMLElement[] = [];
       for (const e of entries) {
         const el = e.target as HTMLElement;
         const r = e.boundingClientRect;
         if (!seen.has(el)) {
           // First report: decide once whether this block waits.
           seen.add(el);
-          if (fades(el, r.height)) {
+          if (fades(el, r.height, vh)) {
             el.classList.add('fx');
             away.observe(el);
           }
           // Hide only what is wholly below the screen, never what is
           // already painted, even at its bottom edge.
-          if (!e.isIntersecting && r.top >= window.innerHeight) {
-            el.classList.add('rv');
+          if (!e.isIntersecting && r.top >= vh) {
+            // Hidden at once, not faded out: a block nobody can see yet has
+            // nothing to animate, and a hundred fades below the fold would
+            // keep the browser busy while the page loads.
+            el.classList.add('rv', 'rv-now');
             const kind = kinds.get(el);
             if (kind) el.classList.add(kind);
+            hidden.push(el);
             continue;
           }
           reveal.unobserve(el);
           continue;
         }
         if (e.isIntersecting) arriving.push({ el, top: r.top, left: r.left });
+      }
+      // Once a frame has drawn them hidden, their arrival may animate.
+      if (hidden.length) {
+        requestAnimationFrame(() => requestAnimationFrame(() => hidden.forEach((el) => el.classList.remove('rv-now'))));
       }
       // Arrivals cascade in reading order, a few at a time.
       arriving.sort((a, b) => a.top - b.top || a.left - b.left);
@@ -170,7 +188,15 @@ function setUpReveal() {
     },
     { rootMargin: '0px 0px -8% 0px', threshold: 0 },
   );
-  blocks.forEach((el) => reveal.observe(el));
+  // A few dozen blocks a frame, top of the page first, so no single frame
+  // carries the whole page's worth of work.
+  let next = 0;
+  const watch = () => {
+    const end = Math.min(blocks.length, next + 30);
+    for (; next < end; next++) reveal.observe(blocks[next]);
+    if (next < blocks.length) requestAnimationFrame(watch);
+  };
+  watch();
 
   // A jump back up (the Home key, a link) can carry a faded block past the
   // screen without it ever crossing the line the observer watches.
