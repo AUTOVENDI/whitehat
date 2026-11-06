@@ -17,8 +17,9 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
   // Prefill from the gate, a service page or the weak input check.
   const params = new URLSearchParams(location.search);
   const inputs = (params.get('inputs') || '').toUpperCase();
-  for (const box of form.querySelectorAll<HTMLInputElement>('[data-input-box]')) {
-    if (inputs.includes(box.dataset.inputBox!)) box.checked = true;
+  const need = params.get('need');
+  for (const box of form.querySelectorAll<HTMLInputElement>('[data-need]')) {
+    if (box.dataset.need === need || (box.dataset.inputBox && inputs.includes(box.dataset.inputBox))) box.checked = true;
   }
   const brief = params.get('brief');
   const briefField = form.querySelector<HTMLTextAreaElement>('[data-field="brief"] textarea');

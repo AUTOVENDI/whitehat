@@ -5,13 +5,16 @@
 // input off and the hat goes dark and the readout says what is missing.
 //
 // The layers, back to front:
-//   the page       the real headline and lead, and the traces in black
-//   the lens       the page inverted, under the pointer: the wiring under the
-//                  headline shows, with what each line feeds (home page only)
+//   the page       the real headline, lead, actions and switches, traces in black
 //   the panel      black, with the hat, the output and the traces in lime
-//   the controls   the actions and the switches, above everything
+//   the lens       the whole hero inverted, under the pointer (home page only)
 // The headline runs under the panel's edge and turns white as it crosses,
 // because the panel carries a white copy of it in exactly the same place.
+//
+// The lens is a complete copy of the hero the other way round: black ground and
+// white words where the page is white, with the wiring under the headline lit,
+// and white ground and a black hat where the panel is black. It takes no clicks
+// and no focus, so the real controls underneath keep working.
 // Without JavaScript the gate shows its "all on" state and there is no lens.
 //
 // `switchable` lists the inputs the visitor can switch. The home page offers
@@ -36,6 +39,8 @@ interface Props {
   help?: string;
   /** id for the heading, used as the section's accessible name. */
   labelledby: string;
+  /** The heading's level: h2 when the gate sits further down a page. */
+  heading?: 'h1' | 'h2';
   /** The inverting lens under the pointer. */
   lens?: boolean;
   /** What the lens finds under the headline: a label on each branch. */
@@ -52,6 +57,7 @@ const {
   output,
   help = 'An AND gate switches on only when every input is on. Products are the same. Switch one off.',
   labelledby,
+  heading = 'h1',
   lens = false,
   wiring = [],
   class: className,
@@ -60,11 +66,19 @@ const {
 const allOn = gateMessage({ A: true, B: true, C: true, D: true });
 const single = switchable.length === 1;
 const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
+const Heading = heading;
+
+// The lens repeats the actions as plain shapes: the real ones stay the only links.
+const actions = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+const ghostActions = actions
+  .replace(/<a\b/g, '<span')
+  .replace(/<\/a>/g, '</span>')
+  .replace(/\s(?:href|data-lime|data-track|data-track-place)(?:="[^"]*")?/g, '');
 ---
 <section
   class:list={['hero', `hero--${size}`, className]}
   data-gate
-  data-intro-pending
+  data-intro-pending={heading === 'h1' ? '' : undefined}
   data-lensed={lens ? '1' : undefined}
   data-single={single ? '1' : undefined}
   data-static={output ? '1' : undefined}
@@ -74,11 +88,11 @@ const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
 
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <h1 id={labelledby} class:list={[titleClass, 'hero__title']}>
+      <Heading id={labelledby} class:list={[titleClass, 'hero__title']}>
         {title.map((line) => <span class="hero__line"><span>{line}</span> </span>)}
-      </h1>
+      </Heading>
       <p class="lead hero__lead">{lead}</p>
-      <div class="cluster hero__actions"><slot /></div>
+      {actions && <div class="cluster hero__actions" set:html={actions} />}
     </div>
     <div class="hero__gate">
       <p class="legend hero__help">{help}</p>
@@ -112,25 +126,6 @@ const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
     </div>
   </div>
 
-  {lens && (
-    <div class="hero__lens" data-theme="invert" data-lens aria-hidden="true">
-      <div class="wrap hero__grid hero__grid--ghost">
-        <div class="hero__copy">
-          <p class:list={[titleClass, 'hero__title']}>
-            {title.map((line) => <span class="hero__line"><span>{line}</span> </span>)}
-          </p>
-          <p class="lead hero__lead">{lead}</p>
-        </div>
-      </div>
-      <svg class="gate__traces gate__traces--lens" data-traces="lens" focusable="false"></svg>
-      <div class="hero__tags">
-        {wiring.map((w) => (
-          <span class="hero__tag legend-small" data-tag={w.input}><i></i>{w.label}</span>
-        ))}
-      </div>
-    </div>
-  )}
-
   <div class="hero__panel" data-theme="black" data-hero-panel>
     <div class="hero__float" data-hero-float>
       <BigHat class="hero__hat" />
@@ -149,6 +144,59 @@ const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
       </div>
     </div>
   </div>
+
+  {lens && (
+    <div class="hero__lens" data-lens aria-hidden="true" inert>
+      <div class="hero__lenspage" data-theme="invert">
+        <div class="wrap hero__grid hero__grid--ghost">
+          <div class="hero__copy">
+            <p class:list={[titleClass, 'hero__title']}>
+              {title.map((line) => <span class="hero__line"><span>{line}</span> </span>)}
+            </p>
+            <p class="lead hero__lead">{lead}</p>
+            {ghostActions && <div class="cluster hero__actions" set:html={ghostActions} />}
+          </div>
+          <div class="hero__gate">
+            <p class="legend hero__help">{help}</p>
+            <div class="gate__inputs">
+              {INPUTS.map((input) => (
+                <span class="switch" data-ghost-input={input.key} data-on="1">
+                  <span class="switch__pin legend">{input.key}</span>
+                  <span class="switch__name">{input.name}</span>
+                  <span class="switch__value"><b data-value>1</b> <span data-word>on</span></span>
+                  <span class="switch__pad"></span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <svg class="gate__traces gate__traces--lens" data-traces="lens" focusable="false"></svg>
+        <div class="hero__tags">
+          {wiring.map((w) => (
+            <span class="hero__tag legend-small" data-tag={w.input}><i></i>{w.label}</span>
+          ))}
+        </div>
+      </div>
+      <div class="hero__panel hero__panel--ghost" data-theme="paper">
+        <div class="hero__float">
+          <BigHat class="hero__hat" ghost />
+          <svg class="gate__traces gate__traces--panel" data-traces="panelghost" focusable="false"></svg>
+          <div class="hero__readout">
+            <span class="hero__ypad"></span>
+            <p class="legend hero__y">Output <span class="hero__yval">Y = <b data-y>{allOn.y}</b></span></p>
+            <p class="hero__msg"><span data-missing></span> <span data-consequence>{output ?? allOn.consequence}</span></p>
+          </div>
+        </div>
+        <div class="wrap hero__grid hero__grid--ghost hero__grid--panel">
+          <div class="hero__copy">
+            <p class:list={[titleClass, 'hero__title']}>
+              {title.map((line) => <span class="hero__line"><span>{line}</span> </span>)}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
 </section>
 
 <script>
@@ -176,8 +224,8 @@ const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
   .hero__line { display: block; }
   .hero__line > span { display: inline-block; }
   .hero__lead { max-width: 27em; }
-  .hero__actions { position: relative; z-index: 4; }
-  .hero__gate { position: relative; z-index: 4; display: grid; gap: var(--space-3); width: 100%; }
+  .hero__actions { position: relative; z-index: 1; }
+  .hero__gate { position: relative; z-index: 1; display: grid; gap: var(--space-3); width: 100%; }
 
   /* The switches: on white, a switched-on input is a lime fill holding black
      text, with its 2 px black edge. Off, it is an empty outline. */
@@ -288,19 +336,30 @@ const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
   .gate__traces circle { fill: var(--live); }
   .gate__traces circle[data-on='0'] { fill: var(--off); }
 
-  /* The lens: the page inverted, shown through a window under the pointer.
+  /* The lens: the hero inverted, shown through a window under the pointer.
      hero-lens.ts sets the window with a clip-path, so it costs one repaint of
      this layer and never moves anything else. */
   .hero__lens {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 3;
     pointer-events: none;
-    background: var(--surface);
     clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0);
     will-change: clip-path;
   }
+  .hero__lenspage { position: absolute; inset: 0; background: var(--surface); color: var(--ink); }
   .hero__lens .hero__grid--ghost { display: grid; }
+  /* Where the panel is black, the lens shows it white with the hat in black. */
+  .hero .hero__panel--ghost {
+    --hat-on: var(--brand-black);
+    --hat-off: var(--grey-400);
+    position: absolute;
+    top: var(--panel-top, 0);
+    left: 0;
+    right: 0;
+    margin: 0;
+    animation: none;
+  }
   .hero__tags { position: absolute; inset: 0; }
   .hero__tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--ink); }
   .hero__tag i { width: 12px; height: 12px; border-radius: var(--radius-pad); background: var(--live); }
@@ -341,11 +400,12 @@ const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
     }
     .switch { min-height: 88px; }
     .switch__pad { top: 9px; right: 10px; bottom: auto; }
-    .hero__lens { display: block; }
+    .hero .hero__panel--ghost { inset: 0; }
+    .hero__lens .hero__grid--ghost { display: flex; height: 100%; min-height: 0; }
   }
   @media (max-width: 1099.98px) {
-    /* Phones and tablets: the lens stays over the white part. */
-    .hero__lens .gate__traces, .hero__tags { display: none; }
+    /* The labels on the wiring need the wide layout's quiet band. */
+    .hero__tags { display: none; }
   }
 
   /* The load moment: the four inputs come on along their traces, then the hat
@@ -375,7 +435,7 @@ const titleClass = size === 'xxl' ? 'display-xxl' : 'display-xl';
     .hero__lead, .hero__actions, .hero__gate { animation: rise-in-solid var(--rise-time) var(--ease-out) 120ms both; }
     .hero__gate { animation-delay: 200ms; }
     @media (min-width: 1100px) {
-      .hero__panel { animation: panel-in 1000ms var(--ease-out) both; }
+      .hero__panel:not(.hero__panel--ghost) { animation: panel-in 1000ms var(--ease-out) both; }
     }
   }
   @keyframes line-up { from { transform: translateY(104%); } }

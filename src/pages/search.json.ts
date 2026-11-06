@@ -1,0 +1,65 @@
+// What the command palette searches, written once at build time: every page,
+// service, project, clip, tool and question. Actions are added by the script.
+import type { APIRoute } from 'astro';
+import { allLog, allServices, allWork, KIND_LABEL } from '../lib/content';
+import { claim, commitment } from '../lib/facts';
+import { STUDIO_NAV } from '../lib/site';
+import { TOOLS } from '../lib/tools';
+
+export interface SearchItem {
+  group: 'Services' | 'Work' | 'Pages' | 'The log' | 'Tools' | 'Questions';
+  title: string;
+  text: string;
+  href: string;
+  keys?: string;
+}
+
+export const GET: APIRoute = async () => {
+  const [services, work, log] = await Promise.all([allServices(), allWork(), allLog()]);
+  const items: SearchItem[] = [];
+
+  for (const s of services) {
+    items.push({
+      group: 'Services',
+      title: s.data.name,
+      text: s.data.line,
+      href: `/services/${s.id}/`,
+      keys: `${s.data.includes} ${s.data.short} ${s.data.build.map((b) => b.title).join(' ')}`,
+    });
+    for (const f of s.data.faqs) {
+      const a = 'text' in f.a ? f.a.text : (f.a.claim === 'files-handover' ? commitment(f.a.claim) : claim(f.a.claim))?.text;
+      if (a) items.push({ group: 'Questions', title: f.q, text: a, href: `/services/${s.id}/#faq-title`, keys: s.data.name });
+    }
+  }
+  for (const w of work) {
+    items.push({
+      group: 'Work',
+      title: w.data.name,
+      text: w.data.does,
+      href: `/work/${w.id}/`,
+      keys: `${KIND_LABEL[w.data.kind]} ${w.data.sector} ${w.data.builtWith.join(' ')} ${w.data.title}`,
+    });
+  }
+  for (const c of log) {
+    items.push({ group: 'The log', title: c.data.title, text: c.data.shows, href: `/log/#${c.id}`, keys: c.data.tested });
+  }
+  for (const group of TOOLS) {
+    for (const t of group.tools) {
+      const names = t.work.map((id) => work.find((w) => w.id === id)?.data.name).filter(Boolean);
+      items.push({ group: 'Tools', title: t.name, text: `Used on ${names.join(' and ')}.`, href: `/work/${t.work[0]}/`, keys: group.title });
+    }
+  }
+  for (const p of STUDIO_NAV) {
+    items.push({ group: 'Pages', title: p.label, text: p.text, href: p.href });
+  }
+  items.push(
+    { group: 'Pages', title: 'All services', text: 'Six practices behind four inputs.', href: '/services/' },
+    { group: 'Pages', title: 'All the work', text: 'Every project, with an input filter.', href: '/work/' },
+    { group: 'Pages', title: 'The workbench', text: 'A code editor you can run, on the home page.', href: '/#workbench', keys: 'ide vs code editor code run simulation' },
+    { group: 'Pages', title: 'Privacy notice', text: 'What we collect and why.', href: '/privacy/' },
+    { group: 'Pages', title: 'Website terms', text: 'The terms for using this site.', href: '/terms/' },
+    { group: 'Pages', title: 'Accessibility statement', text: 'How this site is built to be used.', href: '/accessibility/' },
+  );
+
+  return new Response(JSON.stringify(items), { headers: { 'Content-Type': 'application/json' } });
+};

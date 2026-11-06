@@ -1,5 +1,6 @@
 ---
-// The header. The logo on its black panel (on white, bring the black with it),
+// The header. The logo in black on the white bar, and in white in dark mode, both
+// from the kit (the owner's choice, 6 Nov 2026: no black panel in the bar),
 // three menus that open on hover, focus or tap, search, the light switch,
 // WhatsApp and the one action.
 //
@@ -44,8 +45,8 @@ const previews = await Promise.all(
 <header class="site-header" data-theme="white" data-header>
   <div class="wrap site-header__inner">
     <a class="site-header__logo" href="/" aria-label="WhiteHat Design Studio, home">
-      <img class="logo-panel" src="/brand/whitehat-logo-panel.svg" alt="" width="241" height="80" />
-      <img class="logo-black" src="/brand/whitehat-logo-on-black.svg" alt="" width="200" height="52" />
+      <img class="logo-ink" src="/brand/whitehat-logo-one-ink.svg" alt="" width="200" height="52" />
+      <img class="logo-white" src="/brand/whitehat-logo-on-black.svg" alt="" width="200" height="52" />
     </a>
 
     <nav class="site-nav" aria-label="Main" data-nav-root>
@@ -263,15 +264,12 @@ const previews = await Promise.all(
     height: var(--header-h);
   }
 
-  /* The panel fills the bar from top to bottom: a tab of black on the white
-     bar. In dark mode the logo sits straight on the black. */
-  .site-header__logo { display: flex; align-items: stretch; height: 100%; flex: none; margin-right: auto; }
-  .site-header__logo img { display: block; }
-  /* The panel file's own proportions: 826.37 by 274.13. */
-  .logo-panel { height: 100%; width: calc(var(--header-h) * 3.0146); }
-  .site-header__logo .logo-black { display: none; align-self: center; width: 180px; height: auto; }
-  :root[data-mode='dark'] .site-header__logo .logo-panel { display: none; }
-  :root[data-mode='dark'] .site-header__logo .logo-black { display: block; }
+  .site-header__logo { display: flex; align-items: center; min-height: 48px; flex: none; margin-right: auto; }
+  .site-header__logo img { display: block; width: 180px; height: auto; }
+  .site-header__logo .logo-white { display: none; }
+  :root[data-mode='dark'] .site-header__logo .logo-ink { display: none; }
+  :root[data-mode='dark'] .site-header__logo .logo-white { display: block; }
+  @media (min-width: 1100px) { .site-header__logo img { width: 200px; } }
 
   .site-nav { display: none; }
   .site-nav__list { display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: 0; }

@@ -68,6 +68,10 @@ await withServer(dir, async (base) => {
           if (v) attrs.push(v);
         }
       }
+      // Code is code, not copy: brackets and operators are allowed in it. Banned
+      // words are still checked, against its own text below.
+      const code = Array.from(document.querySelectorAll('[data-code]')).map((c) => c.textContent || '').join('\n');
+      document.querySelectorAll('[data-code]').forEach((c) => c.remove());
       // Text inside closed details elements is real content too.
       document.querySelectorAll('details').forEach((d) => (d.open = true));
       const svgText = Array.from(document.querySelectorAll('svg text, svg title, svg desc')).map((t) => t.textContent || '');
@@ -80,6 +84,7 @@ await withServer(dir, async (base) => {
         ogTitle: meta('meta[property="og:title"]'),
         ogDesc: meta('meta[property="og:description"]'),
         body: document.body.innerText,
+        code,
         attrs,
         svgText,
         heads,
@@ -87,10 +92,11 @@ await withServer(dir, async (base) => {
     });
     const all = [data.title, data.description, data.ogTitle, data.ogDesc, data.body, ...data.attrs, ...data.svgText].join('\n');
 
+    const withCode = `${all}\n${data.code}`;
     for (const w of BANNED) {
       const re = new RegExp(`(^|[^a-z-])${w.replace(/[-]/g, '[- ]?')}(?![a-z])`, 'i');
-      const m = all.match(re);
-      if (m) add(p, 'banned word', `"${w}" in "...${all.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, ' ')}..."`);
+      const m = withCode.match(re);
+      if (m) add(p, 'banned word', `"${w}" in "...${withCode.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, ' ')}..."`);
     }
     if (/[—–]/.test(all)) add(p, 'dash', 'em or en dash in the text');
     const bang = all.match(/[^\s]*!\s/);

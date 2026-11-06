@@ -1,0 +1,82 @@
+---
+// Search and commands, on every page: Ctrl K, or the slash key, or the Search
+// button in the header. A native dialog, so focus stays inside it and Escape
+// closes it. The results load the first time it opens. What it cannot find goes
+// to an engineer on WhatsApp, with the question already typed.
+import Icon from './Icon.astro';
+import { whatsappNumber } from '../lib/facts';
+---
+<dialog class="pal" data-palette data-theme="white" data-wa={whatsappNumber()} aria-label="Search the site">
+  <div class="pal__box">
+    <div class="pal__bar">
+      <Icon name="search" size={20} />
+      <input
+        class="pal__input"
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="pal-list"
+        aria-autocomplete="list"
+        aria-label="Search services, work and questions"
+        placeholder="Search services, work and questions"
+        autocomplete="off"
+        spellcheck="false"
+        data-pal-input
+      />
+      <button type="button" class="pal__close" data-pal-close>Close</button>
+    </div>
+    <div class="pal__body">
+      <ul class="pal__list" id="pal-list" role="listbox" aria-label="Results" data-pal-list></ul>
+      <div class="pal__side" data-theme="black" data-pal-side aria-live="polite"></div>
+    </div>
+    <p class="pal__foot legend-small">Arrow keys move, Enter opens, Escape closes.</p>
+  </div>
+</dialog>
+
+<style is:global>
+  .pal {
+    width: min(920px, 100vw - 2 * var(--space-4));
+    max-width: none;
+    max-height: min(640px, 100dvh - 2 * var(--space-5));
+    margin: clamp(16px, 10vh, 96px) auto auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    overflow: visible;
+  }
+  /* The page behind goes to grey: lime is never seen dimmed. */
+  .pal::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: grayscale(1); }
+  .pal__box {
+    --cut: var(--chamfer-m);
+    display: flex;
+    flex-direction: column;
+    max-height: min(640px, 100dvh - 2 * var(--space-5));
+    background: var(--surface);
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  }
+  .pal__bar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--line); }
+  .pal__input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; color: var(--ink); font-size: 18px; outline: none; }
+  .pal__input::placeholder { color: var(--ink-soft); opacity: 1; }
+  .pal__close { min-height: 40px; padding: 0 var(--space-2); border: 1px solid var(--line); background: none; font-family: var(--font-legend); font-size: 12px; color: var(--ink-soft); }
+  .pal__body { flex: 1; display: grid; min-height: 0; }
+  .pal__list { margin: 0; padding: var(--space-2); list-style: none; overflow-y: auto; min-height: 0; }
+  .pal__group { padding: var(--space-3) var(--space-3) var(--space-1); font-family: var(--font-legend); font-size: 12px; color: var(--ink-soft); }
+  .pal__opt { display: grid; gap: 1px; padding: var(--space-2) var(--space-3); cursor: pointer; }
+  .pal__opt b { font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .pal__opt span { font-size: 13px; line-height: 1.35; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pal__opt[aria-selected='true'] { background: var(--inv-bg); color: var(--inv-ink); }
+  .pal__opt[aria-selected='true'] span { color: var(--inv-soft); }
+  .pal__side { display: none; }
+  .pal__sidetitle { font-family: var(--font-display); font-weight: 650; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+  .pal__sidetext { margin-top: var(--space-3); font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+  .pal__sidekind { margin-bottom: var(--space-2); font-family: var(--font-legend); font-size: 12px; color: var(--ink-soft); }
+  .pal__foot { padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); color: var(--ink-soft); }
+  @media (min-width: 760px) {
+    .pal__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .pal__side { display: block; padding: var(--space-5); overflow-y: auto; min-height: 0; }
+  }
+  @media (hover: none) { .pal__foot { display: none; } }
+</style>

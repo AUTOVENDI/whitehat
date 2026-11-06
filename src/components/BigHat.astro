@@ -11,12 +11,15 @@ interface Props {
   lit?: boolean;
   class?: string;
   label?: string;
+  /** The hero lens's copy: it follows the real hat and is not counted as one. */
+  ghost?: boolean;
 }
-const { lit = true, class: className, label } = Astro.props;
+const { lit = true, class: className, label, ghost = false } = Astro.props;
 ---
 <svg
   class:list={['bighat', className]}
-  data-hat
+  data-hat={ghost ? undefined : ''}
+  data-hat-ghost={ghost ? '' : undefined}
   data-lit={lit ? '1' : '0'}
   viewBox={`0 0 ${HAT_VIEWBOX.width} ${HAT_VIEWBOX.height}`}
   role={label ? 'img' : undefined}

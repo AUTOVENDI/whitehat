@@ -6,8 +6,9 @@
 // With JavaScript, checks run in the browser first and the form is sent
 // without leaving the page, so a failure keeps what was typed. Field names are
 // what the email shows.
-import { ACTIONS, INPUTS } from '../lib/site';
+import { ACTIONS } from '../lib/site';
 import { facts, office } from '../lib/facts';
+import { allServices } from '../lib/content';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -16,6 +17,10 @@ interface Props {
 const { kind = 'brief' } = Astro.props;
 const capability = kind === 'capability';
 const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/sent/', Astro.site).href;
+const services = await allServices();
+// The first practice under each input takes that input's prefill.
+const firstOf = new Map<string, string>();
+for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.letter, s.id);
 ---
 <form class="bform" method="post" action="https://api.web3forms.com/submit" data-brief-form data-kind={kind} data-email={office().email}>
   <input type="hidden" name="access_key" value={facts.forms.web3formsKey} />
@@ -59,15 +64,20 @@ const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/se
 
   {!capability && (
     <fieldset class="bform__inputs">
-      <legend class="field__label">Which inputs are involved? (optional)</legend>
+      <legend class="field__label">What do you need? (optional)</legend>
       <div class="bform__switches">
-        {INPUTS.map((i) => (
+        {services.map((s) => (
           <label class="cswitch">
-            <input type="checkbox" name={`Input ${i.key}`} value={i.name} data-input-box={i.key} />
+            <input
+              type="checkbox"
+              name={`Need: ${s.data.name}`}
+              value="Yes"
+              data-need={s.id}
+              data-input-box={firstOf.get(s.data.letter) === s.id ? s.data.letter : undefined}
+            />
             <span class="cswitch__face">
-              <span class="cswitch__pad" aria-hidden="true"></span>
-              <span class="legend cswitch__pin" aria-hidden="true">{i.key}</span>
-              <span class="cswitch__name">{i.name}</span>
+              <span class="legend cswitch__pin" aria-hidden="true">{s.data.letter}</span>
+              <span class="cswitch__name">{s.data.name}</span>
             </span>
           </label>
         ))}
@@ -146,7 +156,7 @@ const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/se
   .bform__inputs { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2); }
   .bform__inputs legend { padding: 0; margin-bottom: var(--space-2); }
   .bform__switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-  @media (min-width: 600px) { .bform__switches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 600px) { .bform__switches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .cswitch { position: relative; display: block; cursor: pointer; }
   .cswitch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .cswitch__face {
@@ -155,24 +165,17 @@ const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/se
     grid-template-columns: auto 1fr;
     align-items: center;
     gap: var(--space-2);
-    min-height: 52px;
-    padding: 8px 28px 8px 12px;
+    min-height: 56px;
+    padding: 8px 12px;
     border: 1px solid var(--line-strong);
     background: var(--surface);
+    line-height: 1.2;
+    transition: background-color var(--state-time) var(--state-ease);
   }
   .cswitch:hover .cswitch__face { border-color: var(--ink); }
-  .cswitch__pad {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 10px;
-    height: 10px;
-    border-radius: var(--radius-pad);
-    border: 1px solid var(--line-strong);
-    background: transparent;
-  }
-  .cswitch input:checked + .cswitch__face { border: 2px solid var(--ink); padding: 7px 27px 7px 11px; }
-  .cswitch input:checked + .cswitch__face .cswitch__pad { background: var(--live); border-color: var(--live); }
+  /* Switched on: a lime fill holding black text, with its 2 px edge. */
+  .cswitch input:checked + .cswitch__face { border: 2px solid var(--action-edge); padding: 7px 11px; background: var(--lime); color: var(--on-lime); }
+  .cswitch input:checked + .cswitch__face .cswitch__pin { color: inherit; }
   .cswitch input:focus-visible + .cswitch__face { outline: 2px solid var(--focus); outline-offset: 2px; }
   .cswitch__pin { color: var(--ink-soft); }
   .cswitch__name { font-weight: 600; }

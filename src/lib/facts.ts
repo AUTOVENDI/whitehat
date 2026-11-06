@@ -166,9 +166,12 @@ export function office() {
 }
 
 /** A WhatsApp chat with the studio, with the first line already typed. */
+/** The WhatsApp number as digits, for a wa.me link. */
+export const whatsappNumber = () => office().whatsapp.replace(/\D/g, '');
+
 export function whatsappHref() {
   const text = 'Hello WhiteHat Design Studio, I would like to talk to an engineer about my project.';
-  return `https://wa.me/${office().whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${whatsappNumber()}?text=${encodeURIComponent(text)}`;
 }
 
 /** Social profiles that are filled in, for the footer. */

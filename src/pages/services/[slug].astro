@@ -71,7 +71,7 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
         <p class="shero__line">{s.line}</p>
         <p class="measure soft">{s.intro}</p>
         <div class="cluster">
-          <a class="btn btn--action" href={`/contact/?inputs=${s.letter}`} data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+          <a class="btn btn--action" href={`/contact/?need=${service.id}`} data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
           <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
         </div>
       </div>
@@ -127,14 +127,26 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
     </div>
   </section>
 
-  <section class="band" data-theme="black" aria-labelledby="evidence-title">
+  <HeroGate
+    labelledby="gate-title"
+    heading="h2"
+    size="xl"
+    title={['Switch it off.']}
+    lead={`An input on its own is not a product, and a product without ${lower} is not finished either. Try it.`}
+    switchable={[s.letter]}
+    links
+    help={`Switch ${input.lower} off and see what happens to the product. The other inputs link to their own pages.`}
+    noscript={`The switch needs JavaScript. Without ${lower}: ${s.without}`}
+  />
+
+  <section class="band" data-theme="white" aria-labelledby="evidence-title">
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 id="evidence-title" class="display-l">Evidence.</h2>
         {evidence.length > 0 ? <p class="lead">Published work that used this practice, with what each one does.</p> : <p class="lead">{s.evidenceNote}</p>}
       </div>
       {evidence.length > 0 && (
-        <div class="ev" data-theme="white">
+        <div class="ev">
           {evidence.map((w) => <WorkCard work={w} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" />)}
         </div>
       )}

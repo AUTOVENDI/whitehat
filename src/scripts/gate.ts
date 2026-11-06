@@ -44,13 +44,16 @@ function setup(root: HTMLElement) {
   const inputs = KEYS.map((k) => root.querySelector<HTMLElement>(`[data-gate-input="${k}"]`)!);
   const buttons = inputs.filter((el): el is HTMLButtonElement => el instanceof HTMLButtonElement);
   const hat = root.querySelector<SVGSVGElement>('[data-hat]')!;
+  const hats = Array.from(root.querySelectorAll<SVGSVGElement>('[data-hat], [data-hat-ghost]'));
+  const ghosts = KEYS.map((k) => root.querySelector<HTMLElement>(`[data-ghost-input="${k}"]`));
+  const panel = root.querySelector<HTMLElement>('[data-hero-panel]');
   const hatShape = hat.querySelector<SVGPathElement>('path')!;
   const svgs = Array.from(root.querySelectorAll<SVGSVGElement>('[data-traces]'));
   const readout = root.querySelector<HTMLElement>('[data-readout]')!;
   const outPad = root.querySelector<HTMLElement>('[data-out]');
-  const yEl = root.querySelector<HTMLElement>('[data-y]')!;
-  const missingEl = root.querySelector<HTMLElement>('[data-missing]')!;
-  const consequenceEl = root.querySelector<HTMLElement>('[data-consequence]')!;
+  const yEls = Array.from(root.querySelectorAll<HTMLElement>('[data-y]'));
+  const missingEls = Array.from(root.querySelectorAll<HTMLElement>('[data-missing]'));
+  const consequenceEls = Array.from(root.querySelectorAll<HTMLElement>('[data-consequence]'));
   const tags = Array.from(root.querySelectorAll<HTMLElement>('[data-tag]'));
 
   const state: GateState = { A: true, B: true, C: true, D: true };
@@ -68,7 +71,7 @@ function setup(root: HTMLElement) {
   };
   for (const svg of svgs) {
     KEYS.forEach((k, i) => paths[i].push(make(svg, 'trace', k)));
-    if (svg.dataset.traces === 'panel') outPaths.push(make(svg, 'trace trace--out'));
+    if (svg.dataset.traces?.startsWith('panel')) outPaths.push(make(svg, 'trace trace--out'));
   }
   const lensSvg = svgs.find((s) => s.dataset.traces === 'lens');
   const branches = tags.map((tag) => {
@@ -94,6 +97,8 @@ function setup(root: HTMLElement) {
   }
 
   function route() {
+    // The lens's copy of the panel sits exactly over the real one.
+    if (panel) root.style.setProperty('--panel-top', `${rel(panel).y.toFixed(1)}px`);
     // Every layer draws in the hero's own coordinates, wherever it sits.
     for (const svg of svgs) {
       const r = rel(svg);
@@ -181,6 +186,12 @@ function setup(root: HTMLElement) {
         el.querySelector('[data-value]')!.textContent = on ? '1' : '0';
         el.querySelector('[data-word]')!.textContent = on ? 'on' : 'off';
       }
+      const ghost = ghosts[i];
+      if (ghost) {
+        ghost.dataset.on = on ? '1' : '0';
+        ghost.querySelector('[data-value]')!.textContent = on ? '1' : '0';
+        ghost.querySelector('[data-word]')!.textContent = on ? 'on' : 'off';
+      }
     });
     for (const b of branches) {
       const on = state[b.key] ? '1' : '0';
@@ -188,13 +199,13 @@ function setup(root: HTMLElement) {
       b.tag.dataset.on = on;
     }
     for (const p of outPaths) p.dataset.on = String(msg.y);
-    hat.dataset.lit = String(msg.y);
+    for (const h of hats) h.dataset.lit = String(msg.y);
     root.dataset.yState = String(msg.y);
     if (!announce) readout.removeAttribute('aria-live');
     if (!root.hasAttribute('data-static')) {
-      yEl.textContent = String(msg.y);
-      missingEl.textContent = msg.missing;
-      consequenceEl.textContent = msg.consequence;
+      for (const el of yEls) el.textContent = String(msg.y);
+      for (const el of missingEls) el.textContent = msg.missing;
+      for (const el of consequenceEls) el.textContent = msg.consequence;
     }
     if (announce) if (!root.hasAttribute('data-static')) readout.setAttribute('aria-live', 'polite');
     window.dispatchEvent(new CustomEvent<GateState>('gate:change', { detail: { ...state } }));

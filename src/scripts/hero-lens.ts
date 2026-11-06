@@ -1,7 +1,8 @@
 // The hero's cursor. A window with the pin 1 cut follows the pointer, a little
-// behind it, and inside the window the page is inverted: black ground, white
-// words, and the wiring under the headline, lit. The hat and its traces drift
-// the other way, so the panel has depth.
+// behind it, anywhere in the hero, and inside the window everything is the other
+// way round: on the white, a black ground, white words and the wiring under the
+// headline, lit; on the black panel, a white ground and a black hat. The hat and
+// its traces drift the other way, so the panel has depth.
 //
 // On a touch screen, where there is no pointer to follow, the window takes one
 // slow walk along the wiring after the page has settled, and follows a finger
@@ -101,21 +102,29 @@ if (hero && lens) {
     const walk = () => {
       if (!motionAllowed() || inside) return;
       const title = hero.querySelector<HTMLElement>('.hero__title')?.getBoundingClientRect();
-      if (!title) return;
+      const hat = hero.querySelector<HTMLElement>('[data-hat]')?.getBoundingClientRect();
+      if (!title || !hat) return;
       walking = true;
       box = hero.getBoundingClientRect();
-      const from = { x: title.left - box.left + 30, y: title.top - box.top + title.height * 0.3 };
-      const to = { x: title.right - box.left - 30, y: title.top - box.top + title.height * 0.72 };
+      // Across the headline, then down onto the hat.
+      const stops = [
+        { x: title.left - box.left + 30, y: title.top - box.top + title.height * 0.3 },
+        { x: title.right - box.left - 30, y: title.top - box.top + title.height * 0.7 },
+        { x: Math.min(box.width - 60, hat.left - box.left + hat.width * 0.5), y: hat.top - box.top + hat.height * 0.45 },
+      ];
       const started = performance.now();
-      const dur = 3800;
-      goal = Math.min(150, window.innerWidth * 0.36);
-      x = from.x;
-      y = from.y;
+      const dur = 5200;
+      goal = Math.min(170, window.innerWidth * 0.42);
+      x = stops[0].x;
+      y = stops[0].y;
       const step = (now: number) => {
         if (!walking) return;
         const t = Math.min(1, (now - started) / dur);
-        tx = from.x + (to.x - from.x) * t;
-        ty = from.y + (to.y - from.y) * (0.5 - 0.5 * Math.cos(t * Math.PI * 2.5));
+        const leg = Math.min(1, Math.floor(t * 2));
+        const part = t * 2 - leg;
+        const e = 0.5 - 0.5 * Math.cos(part * Math.PI);
+        tx = stops[leg].x + (stops[leg + 1].x - stops[leg].x) * e;
+        ty = stops[leg].y + (stops[leg + 1].y - stops[leg].y) * e;
         wake();
         if (t < 1) requestAnimationFrame(step);
         else {

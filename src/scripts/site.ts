@@ -155,6 +155,30 @@ if (navRoot) {
   });
 }
 
+// ---- Search ------------------------------------------------------------------
+// The palette's code loads the first time it is wanted.
+const openers = Array.from(document.querySelectorAll<HTMLElement>('[data-palette-open]'));
+if (document.querySelector('[data-palette]')) {
+  const load = () => import('./palette');
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  for (const b of openers) {
+    b.hidden = false;
+    b.addEventListener('click', () => load().then((m) => m.open()));
+    const key = b.querySelector('[data-palette-key]');
+    if (key && mac) key.textContent = '\u2318 K';
+  }
+  document.addEventListener('keydown', (e) => {
+    const typing = (e.target as Element).matches?.('input, textarea, select, [contenteditable]');
+    if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      load().then((m) => (m.isOpen() ? m.close() : m.open()));
+    } else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      load().then((m) => m.open());
+    }
+  });
+}
+
 // ---- Tracking ------------------------------------------------------------
 document.addEventListener('click', (e) => {
   const el = (e.target as Element).closest<HTMLElement>('[data-track]');
