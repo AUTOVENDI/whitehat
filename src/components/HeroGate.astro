@@ -1,19 +1,21 @@
 ---
-// The hero: a white page with its black brought along, and a working AND gate
-// wired across the two. Four inputs on the white, each joined by a trace to one
-// of the hat's speed lines on the black panel; the hat is the output. Switch an
-// input off and the hat goes dark and the readout says what is missing.
+// The hero: the page and the hat's panel, with a working AND gate wired across
+// the two. Four inputs, each joined by a trace to one of the hat's speed lines;
+// the hat is the output. Switch an input off and the hat turns grey and the
+// readout says what is missing.
 //
 // The layers, back to front:
-//   the page       the real headline, lead, actions and switches, traces in black
-//   the panel      black, with the hat, the output and the traces in lime
+//   the page       the real headline, lead, actions and switches, and traces
+//   the panel      the hat, the output and the traces; it follows the mode, so
+//                  in light mode it is white with a black hat (owner, 6 Nov
+//                  2026) and in dark mode black with a white hat and lime traces
 //   the lens       the whole hero inverted, under the pointer (home page only)
-// The headline runs under the panel's edge and turns white as it crosses,
-// because the panel carries a white copy of it in exactly the same place.
+// The panel carries a copy of the headline in exactly the same place, so the
+// headline reads across the panel's edge whatever the two grounds are.
 //
-// The lens is a complete copy of the hero the other way round: black ground and
-// white words where the page is white, with the wiring under the headline lit,
-// and white ground and a black hat where the panel is black. It takes no clicks
+// The lens is a complete copy of the hero the other way round, the page and the
+// panel both: in light mode a black ground, white words, lit wiring and a white
+// hat. It takes no clicks
 // and no focus, so the real controls underneath keep working.
 // Without JavaScript the gate shows its "all on" state and there is no lens.
 //
@@ -126,7 +128,7 @@ const ghostActions = actions
     </div>
   </div>
 
-  <div class="hero__panel" data-theme="black" data-hero-panel>
+  <div class="hero__panel" data-theme="white" data-hat-panel data-hero-panel>
     <div class="hero__float" data-hero-float>
       <BigHat class="hero__hat" />
       <svg class="gate__traces gate__traces--panel" data-traces="panel" aria-hidden="true" focusable="false"></svg>
@@ -172,7 +174,7 @@ const ghostActions = actions
         </div>
         <svg class="gate__traces gate__traces--lens" data-traces="lens" focusable="false"></svg>
       </div>
-      <div class="hero__panel hero__panel--ghost" data-theme="paper">
+      <div class="hero__panel hero__panel--ghost" data-theme="invert" data-hat-panel>
         <div class="hero__float">
           <BigHat class="hero__hat" ghost />
           <svg class="gate__traces gate__traces--panel" data-traces="panelghost" focusable="false"></svg>
@@ -356,10 +358,8 @@ const ghostActions = actions
   }
   .hero__lenspage { position: absolute; inset: 0; background: var(--surface); color: var(--ink); }
   .hero__lens .hero__grid--ghost { display: grid; }
-  /* Where the panel is black, the lens shows it white with the hat in black. */
+  /* The lens shows the panel the other way round, its hat included. */
   .hero .hero__panel--ghost {
-    --hat-on: var(--brand-black);
-    --hat-off: var(--grey-400);
     position: absolute;
     top: var(--panel-top, 0);
     left: 0;

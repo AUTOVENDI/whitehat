@@ -77,7 +77,7 @@ const previews = await Promise.all(
                   <a href="/input-check/">Check your weakest input</a>
                 </p>
               </div>
-              <div class="mega__side" data-theme="black">
+              <div class="mega__side" data-theme="white" data-card>
                 {services.map((s, i) => (
                   <div class:list={['mega__pane', { 'is-live': false }]} data-mega-pane={s.id} hidden={i > 0}>
                     <MiniDemo kind={s.data.demo} />
@@ -116,7 +116,7 @@ const previews = await Promise.all(
                   <a href="/log/">Watch the test clips</a>
                 </p>
               </div>
-              <div class="mega__side" data-theme="black">
+              <div class="mega__side" data-theme="white" data-card>
                 {work.map((w, i) => {
                   const prev = previews.find((p) => p.id === w.id)!;
                   return (
@@ -394,7 +394,9 @@ const previews = await Promise.all(
   .mega__pane { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; }
   .mega__pane[hidden] { display: none; }
   .mega__pane .mini, .mega__photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: var(--space-2); }
-  img.mega__photo { background: var(--grey-900); }
+  /* The whole photograph, at its own shape, on a dark mat: cropped to the frame,
+     a full-height robot showed only its middle (owner, 6 Nov 2026). */
+  img.mega__photo { object-fit: contain; background: var(--grey-900); }
   .mega__panetitle { font-family: var(--font-display); font-weight: 650; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
   .mega__panetext { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
   .mega__go { display: inline-flex; align-items: center; min-height: 40px; margin-top: auto; font-size: 15px; font-weight: 600; }

@@ -51,7 +51,7 @@ const site = Astro.site!;
         {services.map((s) => (
           <li class="svc__item" data-live-hover>
             <a class="svc__card" href={`/services/${s.id}/`}>
-              <div class="svc__demo" data-theme="black">
+              <div class="svc__demo" data-theme="white" data-card>
                 <MiniDemo kind={s.data.demo} />
               </div>
               <div class="svc__body">
@@ -76,7 +76,7 @@ const site = Astro.site!;
     </div>
   </section>
 
-  <section class="band" data-theme="black" aria-labelledby="gaps-title">
+  <section class="band" data-theme="white" aria-labelledby="gaps-title">
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 id="gaps-title" class="display-l">Where products fail.</h2>

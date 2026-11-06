@@ -238,7 +238,14 @@ test('the code editor works at its smallest', async ({ page }) => {
   await page.goto('/');
   const wb = page.locator('.wb');
   await wb.scrollIntoViewIfNeeded();
-  await wb.getByRole('button', { name: 'motor_control.c', exact: true }).first().click();
+  // The editor's script may still be starting on a busy machine: open the file
+  // until the editor says it is open, and only then run it.
+  const file = wb.locator('[data-wb-open="motor"], button.wb__file', { hasText: 'motor_control.c' }).first();
+  await expect(async () => {
+    await file.click();
+    await expect(file).toHaveAttribute('aria-current', 'true', { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+  await expect(page.locator('[data-wb-run]')).toBeVisible();
   await page.locator('[data-wb-run]').click();
   await expect(page.locator('.wb__lines')).toContainText('rise', { timeout: 15_000 });
   const pane = await page.locator('.wb__stage').first().evaluate((el) => ({ shows: el.clientHeight, holds: el.scrollHeight, scrolls: getComputedStyle(el).overflowY }));
@@ -247,6 +254,15 @@ test('the code editor works at its smallest', async ({ page }) => {
   await page.locator('.wb__btn--max').click();
   await expect(wb).toHaveClass(/is-max/);
   expect((await wb.boundingBox())!.height).toBeGreaterThan(560);
+});
+
+test('the Work menu shows every preview photograph whole', async ({ page }) => {
+  await page.setViewportSize(OWNER);
+  await page.goto('/');
+  await page.locator('.nav-item:has(.mega)').nth(1).hover();
+  const photos = page.locator('img.mega__photo');
+  expect(await photos.count()).toBeGreaterThan(5);
+  for (const fit of await photos.evaluateAll((els) => els.map((e) => getComputedStyle(e).objectFit))) expect(fit).toBe('contain');
 });
 
 test.describe('Bovine Sense', () => {

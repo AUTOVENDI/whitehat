@@ -102,7 +102,7 @@ for (const path of pages) {
         if (!hats.length) return { count: 0, problems: [] as string[] };
         const hat = hats[0];
         const shape = hat.querySelector('path') as SVGPathElement;
-        const panel = hat.closest('[data-theme="black"]') as HTMLElement;
+        const panel = hat.closest('[data-hat-panel]') as HTMLElement;
         const h = hat.getBoundingClientRect();
         const p = panel.getBoundingClientRect();
         const problems: string[] = [];
@@ -111,7 +111,9 @@ for (const path of pages) {
         if (h.right <= p.right) problems.push('brim does not run off the right edge');
         // On phones the switches sit under the brim, so the hat is low but not last.
         if (p.bottom - h.bottom > 200 && (p.bottom - h.bottom) / p.height > 0.33) problems.push(`sits ${Math.round(p.bottom - h.bottom)} px above the bottom of a ${Math.round(p.height)} px panel`);
-        if (getComputedStyle(panel).backgroundColor !== 'rgb(0, 0, 0)') problems.push('panel is not black');
+        // The panel follows the mode, and the lit hat takes its ink (owner, 6 Nov 2026).
+        if (getComputedStyle(panel).backgroundColor !== getComputedStyle(document.body).backgroundColor) problems.push('panel does not follow the mode');
+        if (hat.dataset.lit === '1' && getComputedStyle(shape).fill !== getComputedStyle(panel).color) problems.push('lit hat is not the ink of its panel');
         const inverse = hat.getScreenCTM()!.inverse();
         const onHat = (x: number, y: number) => {
           const pt = new DOMPoint(x, y).matrixTransform(inverse);

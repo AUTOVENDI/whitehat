@@ -1,13 +1,14 @@
 ---
 // The big hat: the one big gesture of the brand (brand book, Graphic language).
-// Taken from the logo's own mark, set low on a black panel with the tail of
-// its brim running off the right edge. Once per page. White when lit,
-// grey-600 when switched off. Nothing overlaps it.
+// Taken from the logo's own mark, set low on its panel with the tail of its
+// brim running off the right edge. Once per page. Lit, it takes the ink of its
+// ground, black in light mode and white in dark (owner, 6 Nov 2026); switched
+// off, grey-600. Nothing overlaps it.
 import { HAT_PATH } from '../lib/hat';
 import { HAT_VIEWBOX } from '../lib/hat-geometry';
 
 interface Props {
-  /** Lit (white) or switched off (grey-600). */
+  /** Lit (the ground's ink) or switched off (grey-600). */
   lit?: boolean;
   class?: string;
   label?: string;

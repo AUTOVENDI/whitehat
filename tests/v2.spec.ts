@@ -40,12 +40,14 @@ test.describe('light and dark', () => {
     await ctx.close();
   });
 
-  test('the black panel, the workbench and the screens keep their own grounds in both modes', async ({ page }) => {
+  test('the hat panel follows the mode, and the workbench and the screens keep their own grounds', async ({ page }) => {
     const ground = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
     for (const mode of ['light', 'dark']) {
       await page.addInitScript((m) => localStorage.setItem('wh-mode', m), mode);
       await page.goto('/');
-      expect(await ground('.hero__panel:not(.hero__panel--ghost)'), mode).toBe('rgb(0, 0, 0)');
+      // No dark card in light mode (owner, 6 Nov 2026).
+      expect(await ground('.hero__panel:not(.hero__panel--ghost)'), mode).toBe(mode === 'light' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)');
+      expect(await page.locator('[data-hat] .bighat__shape').evaluate((el) => getComputedStyle(el).fill), mode).toBe(mode === 'light' ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)');
       expect(await ground('.wb'), mode).toBe('rgb(0, 0, 0)');
       expect(await ground('.sa-phone'), mode).toBe('rgb(255, 255, 255)');
     }
@@ -144,7 +146,7 @@ test.describe('the lens', () => {
       return Math.max(...pts.filter((_, i) => i % 2 === 0)) - Math.min(...pts.filter((_, i) => i % 2 === 0));
     });
 
-  test('it follows the pointer over the white and over the black panel', async ({ page }) => {
+  test('it follows the pointer over the page and over the panel', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.waitForTimeout(1600);
@@ -152,7 +154,7 @@ test.describe('the lens', () => {
     await page.mouse.move(300, 300);
     await page.mouse.move(320, 310, { steps: 4 });
     await expect.poll(() => area(page)).toBeGreaterThan(150);
-    // Over the hat, on the panel: the window is above the panel and shows it white.
+    // Over the hat, on the panel: the window is above the panel and shows it the other way round.
     await page.mouse.move(1150, 560, { steps: 8 });
     await expect
       .poll(() => page.locator('[data-lens]').evaluate((el) => {
@@ -166,8 +168,8 @@ test.describe('the lens', () => {
     }));
     expect(z.lens).toBeGreaterThan(z.panel);
     const ghost = page.locator('.hero__panel--ghost');
-    await expect(ghost).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-    await expect(ghost.locator('.bighat__shape')).toHaveCSS('fill', 'rgb(0, 0, 0)');
+    await expect(ghost).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+    await expect(ghost.locator('.bighat__shape')).toHaveCSS('fill', 'rgb(255, 255, 255)');
     await page.mouse.move(700, 880);
     await page.mouse.move(700, 895);
   });

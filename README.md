@@ -74,7 +74,7 @@ Pages cross-fade, heroes rise in, blocks rise into place as they scroll in and f
 
 ### Light and dark
 
-The site is white by default. The light switch in the header (and in the phone menu, and in search) turns it dark and remembers. Grounds are tokens in `src/styles/tokens.css`: `white` follows the mode, `black` stays black (the hat panel, the workbench, the footer), `paper` stays white (the screens in the scenes), `invert` is the opposite of the mode (the hero's lens). The theme is set before first paint by `src/scripts/boot.inline.js`, the one inline script, allowed by its hash in the security headers.
+The site is white by default. The light switch in the header (and in the phone menu, and in search) turns it dark and remembers. Grounds are tokens in `src/styles/tokens.css`: `white` follows the mode, `black` stays black only for screens (the workbench, the scene stages); the hat panel, the footer, the bands and the cards follow the mode, `paper` stays white (the screens in the scenes), `invert` is the opposite of the mode (the hero's lens). The theme is set before first paint by `src/scripts/boot.inline.js`, the one inline script, allowed by its hash in the security headers.
 
 ## Check it
 

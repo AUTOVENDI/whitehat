@@ -1,6 +1,6 @@
 ---
-// A page hero: the white page with its black panel brought along, the same
-// composition as the home page. Title, lead and actions sit flush left on the
+// A page hero: the same composition as the home page, its panel following the
+// mode (white in light mode, black in dark). Title, lead and actions sit flush left on the
 // white; the big hat sits low on the panel with its brim off the right edge.
 // Once per page.
 import BigHat from './BigHat.astro';
@@ -29,7 +29,7 @@ const { title, lead, crumbs, size = 'full', dark = false, id = 'page-title' } = 
       <slot />
     </div>
   </div>
-  <div class="phero__panel" data-theme="black">
+  <div class="phero__panel" data-theme="white" data-hat-panel>
     <BigHat class="phero__hat" lit={!dark} />
   </div>
 </section>

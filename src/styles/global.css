@@ -39,6 +39,12 @@ table { border-collapse: collapse; }
 
 /* Grounds */
 [data-theme] { background: var(--surface); color: var(--ink); }
+/* The black cards and bands follow the mode (owner, 6 Nov 2026: light mode all
+   light). A card keeps its shape as a sunken plate; two plain bands that now
+   meet on the same ground are ruled apart. */
+[data-theme][data-card] { background: var(--surface-sunken); }
+.band[data-theme='white']:not(.band--sunk) + .band[data-theme='white']:not(.band--sunk),
+.band--sunk[data-theme='white'] + .band--sunk[data-theme='white'] { border-top: 1px solid var(--line); }
 
 .wrap {
   width: 100%;

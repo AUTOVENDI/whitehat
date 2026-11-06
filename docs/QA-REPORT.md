@@ -12,10 +12,10 @@ Every automated gate passes on all 31 pages. The mailbox exists and the site dep
 | Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 31 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
 | Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 31 pages at 1440 and 390 px, and on six pages in dark mode. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 299 Playwright tests, listed below | `reports/e2e.json` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 301 Playwright tests, listed below | `reports/e2e.json` |
 | Lighthouse | Mobile and desktop, home, a service page, the work index and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0.004 at most | `reports/lighthouse.json` |
 | Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 31 pages at all six widths. Nothing is taller than the screen on any page at ten sizes, from 360 by 640 to 2560 by 1300, including the owner's 1536 by 730. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
-| Links | No broken internal links or anchors | Pass. Every one of 4,786 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
+| Links | No broken internal links or anchors | Pass. Every one of 4,817 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
 | Visual | Every page at 390 and 1440 px, looked at, weak things fixed | Done. Screenshots in `docs/qa/screens/`; what was fixed is listed below | This report |
 | Comparison | The home page beside the five best sites, honest weaknesses, then fixes | Done, below | `docs/qa/comparison-home.jpg` |
 | Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Three reviews found 33 gaps between them; each was checked, then fixed or recorded as accepted, and every gate run again | This report |
@@ -24,10 +24,10 @@ Every automated gate passes on all 31 pages. The mailbox exists and the site dep
 
 The owner asked for the site to be "improved greatly" on 6 November 2026: the light theme, the hover menus, the code editor and the cursor tracking hero from the Beart & Gibson site, two new services shown running, and more besides; then for the black logo on the white header and the lens across the whole hero. `docs/DECISIONS.md` records each choice. What the tests check, in `tests/v2.spec.ts`:
 
-- **Light and dark:** white by default even when the system prefers dark; the switch changes the mode, says what it will do next, sets the browser's theme colour and is remembered across pages; a dark page is dark before its stylesheets arrive; the hat panel and the workbench stay black, and the screens in the scenes stay white, in both modes; axe finds nothing on six pages in dark mode.
+- **Light and dark:** white by default even when the system prefers dark; the switch changes the mode, says what it will do next, sets the browser's theme colour and is remembered across pages; a dark page is dark before its stylesheets arrive; the hat panel follows the mode (white with a black hat in light mode), the workbench stays black and the screens in the scenes stay white; axe finds nothing on six pages in dark mode.
 - **The logo:** the kit's one-ink logo in black on the white bar, at least 180 px wide, and the white logo in dark mode; no black tab; it fits at 360 px with the controls.
 - **Menus:** open on hover with previews that change with the row, all six practices listed; the caret opens them from the keyboard and Escape returns focus; moving to the next menu swaps them; without JavaScript hover still opens them.
-- **The lens:** it follows the pointer over the white and over the black panel, where it shows the panel white with the hat black; leaving the hero closes it; the switches and links under it keep working and the copy follows them; it takes no focus and adds no heading or hat; it never shows with reduced motion; on a touch screen its walk runs without an error.
+- **The lens:** it follows the pointer over the page and over the panel, where it shows the panel the other way round with its hat; leaving the hero closes it; the switches and links under it keep working and the copy follows them; it takes no focus and adds no heading or hat; it never shows with reduced motion; on a touch screen its walk runs without an error.
 - **Scenes:** on every service page the scene says it is sample data (the AI one says it is SKYLOCK's real recording), plays when it comes on screen, and stops on any step pressed, with Play to carry on; "Pause all motion" leaves it on its finished state; without JavaScript it shows the finished state and its steps as words; the AI scene's clip loads only when it is on screen.
 - **Workbench:** opening, tabs and closing; the motor loop is simulated, and a derivative gain of 0.05 overshoots past 10%, fails, raises a problem and changes the number in the code, while 0.80 passes; the phone and the dashboard read one record; the automation waits for a person, sending back sends nothing, approving sends; the report recomputes from its rows; Y goes to 1 only when all four inputs pass and falls when one fails; the code shown is the code that runs; with motion, the tour runs, and the tracker beats its raw detections; touching the window stops the tour.
 - **Search:** Ctrl K and the slash key open it, a search finds the right page and Enter goes there, arrows and Escape work, it opens from the phone menu, and a question it cannot answer opens WhatsApp with the question typed (stubbed: no test talks to WhatsApp); its index covers every practice and project and never mentions what stays off the site.
@@ -40,6 +40,9 @@ The owner asked for the site to be "improved greatly" on 6 November 2026: the li
 - **The wiring labels:** the lens's labels ran behind the action buttons. They now stand on the panel, and a test holds them clear of the buttons, the lead, the headline and each other at seven sizes. The longest readout message stays inside the hero with three inputs off at four short sizes.
 - **Reduced motion:** the rule behind it used a transition of 0.01 ms, which made every change land a frame late, and that was failing two tests about one run in twelve. It now sets transitions to none. Repeated 30 times each under the same load, neither failure came back.
 - **Bovine Sense:** off the site at the owner's request, from the page, the photograph, the diagram, the facts, the copy and the build. Its URL answers 404 and the grids close without a gap.
+- **Light mode, all light (owner, 6 November 2026):** the hat panel, the footer, every black band and every black card follow the mode, and a lit hat takes the ink of its panel, black in light mode. Only screens stay black: the workbench and the scene stages. Tests hold the panel and the hat to the mode on every page, and axe finds no contrast problem in either mode.
+- **The Work menu:** its previews show each photograph whole on a dark mat; cropped to the frame, HARP showed only its middle.
+- **Live, 6 November 2026:** the site deploys to Vercel from github.com/AUTOVENDI/whitehat. `vercel.json` had fallen behind the build and would have blocked the theme script there; a test now holds the two together.
 - **Real Edge, 6 November 2026, against the local build:** the AI scene's clip plays when it comes on screen, a project card's clip and SKYLOCK's on the home page play on hover, and the card's stops on leaving. The lens holds 60 frames a second on an Intel Iris Xe (worst frame 17 ms, the same as an idle page). On software rendering, with no GPU, it runs at 30.
 
 ## Lime share per page
@@ -48,7 +51,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 2.20% | 2.86% |
+| `/` | 2.18% | 2.83% |
 | `/404.html` | 0.31% | 0.69% |
 | `/accessibility/` | 0.16% | 0.00% |
 | `/capability-statement/` | 0.54% | 0.78% |
@@ -58,29 +61,29 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/handover-checklist/` | 5.56% | 5.22% |
 | `/how-we-work/` | 5.90% | 5.97% |
 | `/input-check/` | 0.76% | 0.98% |
-| `/log/` | 3.04% | 3.27% |
+| `/log/` | 3.03% | 3.27% |
 | `/privacy/` | 0.13% | 0.00% |
-| `/procurement/` | 7.07% | 7.17% |
-| `/services/` | 5.15% | 4.64% |
-| `/services/ai-automations/` | 3.88% | 3.93% |
-| `/services/ai/` | 3.79% | 3.63% |
-| `/services/growth/` | 4.46% | 4.53% |
-| `/services/hardware/` | 3.76% | 3.36% |
-| `/services/mobile-and-web-apps/` | 4.13% | 4.08% |
-| `/services/software/` | 3.84% | 3.74% |
-| `/studio/` | 6.07% | 5.89% |
-| `/style-guide/` | 7.11% | 5.75% |
+| `/procurement/` | 7.06% | 7.17% |
+| `/services/` | 4.98% | 4.46% |
+| `/services/ai-automations/` | 3.84% | 3.91% |
+| `/services/ai/` | 3.75% | 3.61% |
+| `/services/growth/` | 4.42% | 4.51% |
+| `/services/hardware/` | 3.71% | 3.33% |
+| `/services/mobile-and-web-apps/` | 4.02% | 3.99% |
+| `/services/software/` | 3.77% | 3.69% |
+| `/studio/` | 6.06% | 5.88% |
+| `/style-guide/` | 7.11% | 5.74% |
 | `/terms/` | 0.18% | 0.00% |
-| `/work/` | 4.32% | 4.43% |
+| `/work/` | 4.31% | 4.43% |
 | `/work/auto-vendi/` | 4.59% | 3.89% |
-| `/work/harp/` | 4.45% | 3.37% |
+| `/work/harp/` | 4.44% | 3.37% |
 | `/work/quality-inspection-platform/` | 6.42% | 6.20% |
-| `/work/reflex/` | 5.05% | 4.74% |
+| `/work/reflex/` | 5.05% | 4.73% |
 | `/work/scenescribe/` | 4.87% | 4.55% |
 | `/work/skylock/` | 4.77% | 4.76% |
 | `/work/tree-planting-robot/` | 4.90% | 4.54% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.17% (390 px). Across every page and both widths, weighted by page length, 34.2% of the pixels are black, 55.2% white and 3.8% lime; the rest are greys and photographs. Version 2 is white by default, so white leads; the hat panel, the workbench, the evidence and process bands and the footer keep the black.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.17% (390 px). Across every page and both widths, weighted by page length, 7.8% of the pixels are black, 81.7% white and 3.8% lime; the rest are greys and photographs. In light mode only screens stay black: the workbench and the scene stages.
 
 ## Lime and the black and white build
 
@@ -105,14 +108,14 @@ Nothing. The owner confirmed every commitment, claim, attribution and permission
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 ms | 0 |
+| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 50 ms | 0 |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
-| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
-| `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
+| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 40 ms | 0 |
+| `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
 | `/work/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
 | `/work/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
-| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 0 ms | 0 |
-| `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 ms | 0.004 |
+| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.8 s | 0 ms | 0 |
+| `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 ms | 0.004 |
 
 Best of three runs per page and device, as Lighthouse recommends, against the build served compressed, as every host in the README serves it.
 
@@ -125,7 +128,7 @@ Playwright runs against the production build, served the way a static host serve
 - **Lime is never seen through:** on six pages (home, studio, work, SKYLOCK, a service page and the 404), at 1440 and 390 px, on arrival and at every 350 px of scroll, the opacity of every lime element on screen, multiplied up through all its ancestors, is 1.
 - **Focus and print, with motion allowed:** keyboard focus on a link far below the fold shows it at full opacity at once. Printed straight after arrival, without scrolling, every block is opaque and no picture is clipped; real PDFs of SKYLOCK, HARP, the work index and the home page carry the same images as with reduced motion, at both widths.
 - **Colour:** photographs and clips rest in black and white and show their colour on hover; a work row colours its photograph from anywhere on the row; on a touch screen a photograph shows its colour while it crosses the middle of the screen and goes back to black and white when it leaves.
-- **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, exactly one big hat, low on a black panel, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
+- **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, exactly one big hat, low on its panel, which follows the mode, lit in the panel's ink, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
 - **Service pages:** one switch for the page's own input, the other three as links; switching it off shows that input's consequence.
 - **Without JavaScript:** the hero reads, the gate shows its on state and a note, the truth table's all-on row is lit; both forms post straight to Web3Forms with the access key and an absolute address to return to, and land on their thank-you page.
 - **WhatsApp and contact:** the WhatsApp action opens a chat with +92 311 2721007 from the header, the closing band, the contact hero and the phone menu; the header keeps it at every width from 360 px; the footer carries the email, the phone and the LinkedIn, Instagram and Facebook links, which also reach the structured data. The copy lint fails on any UK reference on any page.

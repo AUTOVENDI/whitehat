@@ -1,5 +1,6 @@
 ---
-// Footer: the black end of every page. The logo, the tagline, three columns of
+// Footer: the end of every page. It follows the mode (owner, 6 Nov 2026), with
+// the black logo in light mode and the white one in dark, as the header does. The logo, the tagline, three columns of
 // links, how to reach us, and the legal line, which renders only once the
 // registered details are in content/facts.yaml.
 import OfficePlate from './OfficePlate.astro';
@@ -10,11 +11,12 @@ const line = legalLine();
 const socials = socialProfiles();
 const year = BUILD_DATE.getUTCFullYear();
 ---
-<footer class="site-footer" data-theme="black">
+<footer class="site-footer" data-theme="white">
   <div class="wrap">
     <div class="site-footer__head">
       <a class="site-footer__logo" href="/" aria-label="WhiteHat Design Studio, home">
-        <img src="/brand/whitehat-logo-on-black.svg" alt="" width="200" height="52" loading="lazy" decoding="async" />
+        <img class="logo-ink" src="/brand/whitehat-logo-one-ink.svg" alt="" width="200" height="52" loading="lazy" decoding="async" />
+        <img class="logo-white" src="/brand/whitehat-logo-on-black.svg" alt="" width="200" height="52" loading="lazy" decoding="async" />
       </a>
       <p class="site-footer__tagline">{TAGLINE}</p>
       <p class="small soft site-footer__line">Hardware, software, AI and growth, designed as one system.</p>
@@ -52,6 +54,10 @@ const year = BUILD_DATE.getUTCFullYear();
 </footer>
 
 <style>
+  .site-footer { border-top: 1px solid var(--line); }
+  .site-footer__logo .logo-white { display: none; }
+  :root[data-mode='dark'] .site-footer__logo .logo-ink { display: none; }
+  :root[data-mode='dark'] .site-footer__logo .logo-white { display: block; }
   .site-footer {
     padding-block: var(--space-9) var(--space-6);
   }

@@ -5,7 +5,7 @@ The full brief is `WEBSITE-BRIEF.md`. Re-read it at the start of each phase. The
 ## Hard limits (never break)
 
 - Logo: use the supplied SVGs as they are. Never recolour, retype or redraw. Header logo at least 180 px wide. On the white header it is the kit's one-ink logo in black, and the white logo in dark mode and on black (owner, 6 Nov 2026: no black panel in the bar).
-- Hat: always white when on, `grey-600` (#595959) when off. At most one big hat per page, low on a black panel, brim off the right edge. The only black hat is the copy inside the hero's lens, at the owner's request.
+- Hat: lit, it takes the ink of its panel, and the panel follows the mode (owner, 6 Nov 2026: no dark card in light mode): black on white in light mode, white on black in dark mode. `grey-600` (#595959) when off. At most one big hat per page, low on its panel, brim off the right edge.
 - Truth: invent nothing. No results, clients, quotes, people, part numbers, certifications, logos, statistics or headcount. No stock or generated images. Photos are real. They rest in high-contrast black and white and show their real colour on hover, focus or play (owner, 5 Nov 2026). Where no photo exists, draw a true system diagram with traces.
 - Scenes and the workbench: a screen made up to show what we build says "Sample data" where it is shown. A number the workbench prints is computed from the code it shows, and a bad setting fails. A tool appears in "What we build with" only if a published project used it.
 - Every fact only WhiteHat can supply lives in `content/facts.yaml`. An empty fact means the row or section does not render. Square-bracket placeholders never reach a build.
@@ -29,7 +29,7 @@ Lime `#C6F432`, hover `#A9D61F`, text on lime `#000000`. Tokens live only in `sr
 
 ## Light and dark
 
-White by default whatever the system prefers; dark mode one click away and remembered. Grounds: `white` follows the mode, `black` stays black (hat panel, workbench, footer), `paper` stays white (screens in the scenes), `invert` is the opposite (the lens). The theme is set before first paint by `src/scripts/boot.inline.js`, the only inline script, allowed by its hash: `tools/postbuild-headers.mjs` computes it, so edit the script and rebuild.
+White by default whatever the system prefers; dark mode one click away and remembered. Grounds: `white` follows the mode, `black` stays black only for screens: the workbench and the scene stages. Everything else, the hat panel, the footer, the bands and the cards, is `white` and follows the mode (owner, 6 Nov 2026: light mode all light, no dark cards), `paper` stays white (screens in the scenes), `invert` is the opposite (the lens). The theme is set before first paint by `src/scripts/boot.inline.js`, the only inline script, allowed by its hash: `tools/postbuild-headers.mjs` computes it, so edit the script and rebuild.
 
 ## Commands
 

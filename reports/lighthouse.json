@@ -10,12 +10,14 @@
     },
     "metrics": {
       "lcp": "1.4 s",
-      "tbt": "0 ms",
+      "tbt": "50 ms",
       "cls": "0",
       "fcp": "1.4 s"
     },
     "failing": [
       "first-contentful-paint (0.97)",
+      "max-potential-fid (0.22)",
+      "mainthread-work-breakdown (0)",
       "cache-insight (0.5)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"
@@ -38,6 +40,7 @@
       "fcp": "0.4 s"
     },
     "failing": [
+      "speed-index (0.99)",
       "cache-insight (0.5)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"
@@ -55,12 +58,14 @@
     },
     "metrics": {
       "lcp": "1.2 s",
-      "tbt": "0 ms",
+      "tbt": "40 ms",
       "cls": "0",
       "fcp": "1.2 s"
     },
     "failing": [
       "first-contentful-paint (0.99)",
+      "max-potential-fid (0.44)",
+      "mainthread-work-breakdown (0)",
       "cache-insight (0.5)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"
@@ -77,10 +82,10 @@
       "seo": 100
     },
     "metrics": {
-      "lcp": "0.3 s",
+      "lcp": "0.4 s",
       "tbt": "0 ms",
       "cls": "0.004",
-      "fcp": "0.3 s"
+      "fcp": "0.4 s"
     },
     "failing": [
       "cache-insight (0.5)",
@@ -106,7 +111,9 @@
     },
     "failing": [
       "first-contentful-paint (0.99)",
+      "mainthread-work-breakdown (0.5)",
       "cache-insight (0.5)",
+      "forced-reflow-insight (0)",
       "image-delivery-insight (0.5)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"
@@ -146,13 +153,14 @@
       "seo": 100
     },
     "metrics": {
-      "lcp": "2.7 s",
+      "lcp": "2.8 s",
       "tbt": "0 ms",
       "cls": "0",
       "fcp": "1.1 s"
     },
     "failing": [
-      "largest-contentful-paint (0.85)",
+      "first-contentful-paint (0.99)",
+      "largest-contentful-paint (0.83)",
       "interactive (0.97)",
       "cache-insight (0.5)",
       "image-delivery-insight (0)",
@@ -171,7 +179,7 @@
       "seo": 100
     },
     "metrics": {
-      "lcp": "0.6 s",
+      "lcp": "0.7 s",
       "tbt": "0 ms",
       "cls": "0.004",
       "fcp": "0.3 s"
