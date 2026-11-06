@@ -4,8 +4,13 @@
 // other lime button or band is on screen (at most one lime button per
 // viewport, brief section 4). On phones, "Menu" is a link to the footer
 // navigation until the script turns it into a button that opens a panel.
+// WhatsApp sits beside them on every screen: it is a word and the glyph on
+// wide screens, the glyph alone on phones, and only leaves below 360 px, where
+// the logo and the menu fill the bar.
+import WhatsAppButton from './WhatsAppButton.astro';
+import WhatsAppGlyph from './WhatsAppGlyph.astro';
 import { NAV, ACTIONS } from '../lib/site';
-import { office, telHref } from '../lib/facts';
+import { office, telHref, whatsappHref } from '../lib/facts';
 
 interface Props {
   quiet?: boolean;
@@ -13,8 +18,7 @@ interface Props {
 const { quiet = false } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
-const uk = office('uk');
-const pk = office('pk');
+const contact = office();
 ---
 <header class="site-header" data-theme="black" data-header>
   <div class="wrap site-header__inner">
@@ -30,6 +34,15 @@ const pk = office('pk');
         ))}
       </ul>
     </nav>
+    <a
+      class="btn btn--outline site-header__wa"
+      href={whatsappHref()}
+      target="_blank"
+      rel="noopener"
+      aria-label={ACTIONS.whatsapp}
+      data-track="whatsapp"
+      data-track-place="header"
+    ><WhatsAppGlyph /><span class="site-header__wa-word">WhatsApp</span></a>
     <a
       class="btn btn--quiet site-header__action"
       href="/contact/"
@@ -53,12 +66,15 @@ const pk = office('pk');
           <li><a href="/log/">The log</a></li>
         </ul>
       </nav>
-      <a class="btn btn--action site-menu__action" href="/contact/" data-track="talk" data-track-place="menu">{ACTIONS.talk}</a>
+      <div class="cluster">
+        <a class="btn btn--action" href="/contact/" data-track="talk" data-track-place="menu">{ACTIONS.talk}</a>
+        <WhatsAppButton place="menu" />
+      </div>
       <dl class="pairs site-menu__contact">
-        <dt>United Kingdom</dt>
-        <dd><a href={`mailto:${uk.email}`}>{uk.email}</a><br /><a href={telHref(uk.phone)}>{uk.phone}</a></dd>
-        <dt>Pakistan</dt>
-        <dd><a href={`mailto:${pk.email}`}>{pk.email}</a><br /><a href={telHref(pk.phone)}>{pk.phone}</a></dd>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+        <dt>Phone</dt>
+        <dd><a href={telHref(contact.phone)}>{contact.phone}</a></dd>
       </dl>
     </div>
   </div>
@@ -74,7 +90,7 @@ const pk = office('pk');
   .site-header__inner {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
+    gap: var(--space-2);
     height: var(--header-h);
   }
   .site-header__logo {
@@ -112,8 +128,13 @@ const pk = office('pk');
     text-underline-offset: 8px;
   }
   .site-header__menu[hidden] { display: none; }
+  .site-header__wa { min-width: 48px; padding: 0 12px; }
+  .site-header__wa-word { display: none; }
+  @media (max-width: 359.98px) { .site-header__wa { display: none; } }
+  @media (min-width: 1200px) { .site-header__wa-word { display: inline; } }
 
   @media (min-width: 1024px) {
+    .site-header__inner { gap: var(--space-5); }
     .site-header__logo img { width: 200px; }
     .site-nav { display: block; }
     .site-header__action { display: inline-flex; }
@@ -150,7 +171,6 @@ const pk = office('pk');
     text-decoration: none;
   }
   .site-menu__links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
-  .site-menu__action { justify-self: start; }
   @media (min-width: 1024px) {
     .site-menu { display: none !important; }
   }

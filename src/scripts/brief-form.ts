@@ -1,16 +1,14 @@
 // The brief and capability statement forms, enhanced. Without this script
-// the forms still post and the endpoint answers with a page.
-// Plain JavaScript module shared with the endpoint.
-import { validate } from '../../server/validate.mjs';
+// the forms still post straight to Web3Forms, which redirects back to the
+// thank-you page. With it, the checks run first and the form is sent without
+// leaving the page, so a failure keeps what was typed.
+import { validate } from '../lib/form-checks';
 import { track } from './track';
-
-const FALLBACK_EMAIL = 'services@whitehatdesignstudio.com';
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]')) {
   const kind = form.dataset.kind === 'capability' ? 'capability' : 'brief';
+  const contactEmail = form.dataset.email!;
   form.noValidate = true;
-  const time = form.querySelector<HTMLInputElement>('[data-time]');
-  if (time) time.value = String(Date.now());
   const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
   const list = form.querySelector<HTMLUListElement>('[data-error-list]')!;
   const status = form.querySelector<HTMLElement>('[data-status]')!;
@@ -20,10 +18,10 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
   const params = new URLSearchParams(location.search);
   const inputs = (params.get('inputs') || '').toUpperCase();
   for (const box of form.querySelectorAll<HTMLInputElement>('[data-input-box]')) {
-    if (inputs.includes(box.value)) box.checked = true;
+    if (inputs.includes(box.dataset.inputBox!)) box.checked = true;
   }
   const brief = params.get('brief');
-  const briefField = form.querySelector<HTMLTextAreaElement>('[name="brief"]');
+  const briefField = form.querySelector<HTMLTextAreaElement>('[data-field="brief"] textarea');
   if (brief && briefField && !briefField.value) briefField.value = brief.slice(0, 1000);
 
   const fieldFor = (name: string) => form.querySelector<HTMLElement>(`[data-field="${name}"]`);
@@ -76,21 +74,36 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
     summary.focus();
   }
 
+  /** A failure message that keeps the reader moving: their text stays in the form. */
+  function fail(text: string) {
+    status.replaceChildren(
+      document.createTextNode(text),
+      Object.assign(document.createElement('a'), { href: `mailto:${contactEmail}`, textContent: contactEmail }),
+      document.createTextNode('.'),
+    );
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    const { errors } = validate(kind, { get: (k: string) => data.get(k), all: (k: string) => data.getAll(k) });
+    const errors = validate(kind, (k) => data.get(k));
     if (Object.keys(errors).length) {
-      showErrors(errors as unknown as Record<string, string>);
+      showErrors(errors);
       return;
     }
     clearErrors();
     submit.disabled = true;
-    status.textContent = 'Sending your brief.';
+    status.textContent = kind === 'capability' ? 'Sending your request.' : 'Sending your brief.';
+    data.delete('redirect'); // Only the plain form without JavaScript redirects.
     try {
-      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      // JSON gets a JSON answer. A form-encoded post gets an HTML page back.
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data)),
+      });
       const body = await res.json().catch(() => ({}));
-      if (res.ok && body.ok) {
+      if (res.ok && body.success) {
         const next = kind === 'capability' ? '/capability-statement/sent/' : '/contact/sent/';
         status.textContent = 'Sent.';
         let gone = false;
@@ -104,29 +117,13 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
         setTimeout(go, 400);
         return;
       }
-      if (res.status === 422 && body.errors) {
-        status.textContent = '';
-        showErrors(body.errors);
-      } else {
-        const email = body.email || FALLBACK_EMAIL;
-        status.innerHTML = '';
-        status.append(
-          document.createTextNode(
-            res.status === 429
-              ? 'This was not sent: several forms came from your connection in the last few minutes. Your text is still in the form. Try again in ten minutes, or email '
-              : 'The form could not send this just now. Your text is still in the form. Please try again, or email ',
-          ),
-          Object.assign(document.createElement('a'), { href: `mailto:${email}`, textContent: email }),
-          document.createTextNode('.'),
-        );
-      }
-    } catch {
-      status.innerHTML = '';
-      status.append(
-        document.createTextNode('No connection. Your text is still in the form. Try again when you are back online, or email '),
-        Object.assign(document.createElement('a'), { href: `mailto:${FALLBACK_EMAIL}`, textContent: FALLBACK_EMAIL }),
-        document.createTextNode('.'),
+      fail(
+        res.status === 429
+          ? 'This was not sent: several forms came from your connection in the last few minutes. Your text is still in the form. Try again in a few minutes, or email '
+          : 'The form could not send this just now. Your text is still in the form. Please try again, or email ',
       );
+    } catch {
+      fail('No connection. Your text is still in the form. Try again when you are back online, or email ');
     } finally {
       submit.disabled = false;
     }

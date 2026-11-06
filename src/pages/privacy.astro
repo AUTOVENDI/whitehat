@@ -1,19 +1,16 @@
 ---
-// Privacy notice. A draft for specialist review (content/facts.yaml,
-// reviews.privacy). It describes what this site actually does: two forms,
-// host logs, and optional cookieless analytics. No cookies are set.
+// Privacy notice. It describes what this site actually does: two forms, host
+// logs, and optional cookieless analytics. No cookies are set.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Claim from '../components/Claim.astro';
-import { facts, known, legalLine, office, reviewMode } from '../lib/facts';
+import { facts, known, legalLine, office } from '../lib/facts';
 import { formatDate, BUILD_DATE } from '../lib/site';
 
-const uk = office('uk');
-const pk = office('pk');
+const contact = office();
 const line = legalLine();
 const l = facts.legal;
 const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
-const reviewed = facts.reviews.privacy.reviewed;
 ---
 <BaseLayout
   title="Privacy notice"
@@ -24,17 +21,18 @@ const reviewed = facts.reviews.privacy.reviewed;
 
   <section class="band" data-theme="white">
     <div class="wrap">
-      {reviewMode && !reviewed && <p class="to-confirm-tag">Draft for specialist review</p>}
       <div class="prose">
         <h2>Who we are</h2>
-        <p>This website is run by WhiteHat Design Studio, an engineering design studio with offices in the United Kingdom and Pakistan.{line && <> {line}</>}</p>
-        <p>To ask about your data, email <a href={`mailto:${uk.email}`}>{uk.email}</a> or <a href={`mailto:${pk.email}`}>{pk.email}</a>.</p>
+        <p>This website is run by WhiteHat Design Studio, an engineering design studio based in Pakistan.{line && <> {line}</>}</p>
+        <p>To ask about your data, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
 
         <h2>What we collect, and why</h2>
         <h3>When you send a brief or request the capability statement</h3>
         <p>We receive what you type: your brief or request, your email address, and anything optional you add, such as your name, company, role, country, phone number and the inputs you ticked. We use it to reply to you and, if you want to work with us, to prepare a proposal. The lawful basis is our legitimate interest in answering enquiries about our work, and taking steps at your request before a contract.</p>
-        <p>The form also sends a timestamp and an empty field that people never see. They help us filter automated spam without a captcha. If they suggest a message was automated, it still reaches us, marked as possible spam.</p>
-        <p>To stop floods, the form remembers the network address each form came from, and when, for ten minutes, in memory only. Then it forgets it.</p>
+        <p>The form also holds a box that people never see. It helps filter automated spam without a captcha.</p>
+
+        <h3>When you message us on WhatsApp</h3>
+        <p>We receive your message and your phone number, and we use them to reply. WhatsApp carries the conversation under its own privacy policy.</p>
 
         <h3>When you visit any page</h3>
         <p>Like every website, ours is served by a hosting provider whose servers record each request: the address of the device asking, the browser, the page and the time. These logs are kept by the host for security and to keep the site running. The lawful basis is our legitimate interest in a secure website.</p>
@@ -61,15 +59,14 @@ const reviewed = facts.reviews.privacy.reviewed;
         <p>Only the engineers who reply, and the service providers that carry your message to them and host this website.{known(l.processors) && <> {l.processors}</>} We do not sell personal data, and we do not use it for advertising.</p>
 
         <h2>Where it goes</h2>
-        <p>We have offices in the United Kingdom and Pakistan, so what you send may be read by our engineers in either country.{known(l.transfers) && <> When personal data goes to Pakistan, it is protected by {l.transfers}.</>}</p>
+        <p>We are based in Pakistan, so what you send is read by our engineers there, wherever you write from.</p>
 
         <h2>How long we keep it</h2>
         <Claim id="retention" />
         <p>Host logs are kept for the period the hosting provider sets for security.</p>
 
         <h2>Your rights</h2>
-        <p>You can ask us for a copy of your personal data, to correct it, to delete it, to restrict how we use it, or to stop using it, and you can object to any use based on our legitimate interests. Email either office and we will answer. If you are unhappy with how we handled your data, please tell us first, so we can put it right.</p>
-        <p>You can also complain to the UK's data protection regulator at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+        <p>You can ask us for a copy of your personal data, to correct it, to delete it, to restrict how we use it, or to stop using it, and you can object to any use based on our legitimate interests. Email us and we will answer. If you are unhappy with how we handled your data, please tell us first, so we can put it right.</p>
 
         <h2>Changes</h2>
         <p>We will update this notice when what we collect changes. This version is dated {formatDate(BUILD_DATE)}.</p>

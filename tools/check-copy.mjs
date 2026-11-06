@@ -19,7 +19,7 @@ const BANNED = [
   'target', 'targeting', 'kill', 'lethal', 'tactical', 'battle-tested', 'mission-critical',
 ];
 // Words allowed to start with a capital inside a sentence.
-const PROPER = new Set(`WhiteHat Design Studio HARP Auto Vendi AUTOVENDI II SceneScribe ReFlex Bovine Sense NERC National Engineering Robotics Contest
+const PROPER = new Set(`WhatsApp Instagram Facebook Web3Forms WhiteHat Design Studio HARP Auto Vendi AUTOVENDI II SceneScribe ReFlex Bovine Sense NERC National Engineering Robotics Contest
 Raspberry Pi STM32 ESP32 AI Y A B C D SKYLOCK Ultralytics Kalman TensorRT PySide6 UK United Kingdom Pakistan England Wales Scotland Northern Ireland Excel PDF React TypeScript Tailwind CSS
 Node.js Express PostgreSQL Supabase Recharts Android YOLOv8 YOLO SLAM Gazebo MobileNetV2 TensorFlow Lite EMG TPU QTR-8A PID Wi-Fi NDA ISO PEC
 NTN e-PADS VAT Companies House WCAG Multiverse Security Jr Plausible Analytics Global Privacy Control GPC ICRAI COMPECC September April November
@@ -97,6 +97,9 @@ await withServer(dir, async (base) => {
     if (/!/.test(all.replace(/<!--|!==|!=/g, ''))) add(p, 'exclamation', bang ? bang[0] : 'an exclamation mark');
     if (/\p{Emoji_Presentation}/u.test(all)) add(p, 'emoji', 'an emoji');
     if (/White Hat|Whitehat|\bWHDS\b|\bWH\b/.test(all)) add(p, 'name', (all.match(/White Hat|Whitehat|\bWHDS\b|\bWH\b/) || [])[0]);
+    // The UK entity and domain are off the site for now (owner, 6 Nov 2026).
+    const uk = all.match(/\bUK\b|United Kingdom|\.co\.uk|\+44\b|Companies House/);
+    if (uk) add(p, 'uk entity', uk[0]);
     const bracket = all.match(/\[[^\]\n]{1,80}\]/);
     if (bracket) add(p, 'placeholder', bracket[0]);
     const dur = all.match(/\b\d+\s*(?:business|working)\s+days?\b|\b\d+\s*(?:weeks?|months?|years?)\b/i);

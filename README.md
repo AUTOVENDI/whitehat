@@ -13,16 +13,16 @@ npm install
 npm run dev
 ```
 
-`npm run dev` serves the site at http://localhost:4321 and shows every unconfirmed claim marked "To confirm", so you can see where each one goes. A production build does not show them.
+`npm run dev` serves the site at http://localhost:4321.
 
-To see the production build exactly as a static host serves it, with real 404s, the redirects, the security headers and a working form:
+To see the production build exactly as a static host serves it, with real 404s, the redirects and the security headers:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-In preview, briefs are written to `.outbox/` instead of being emailed.
+The forms post to Web3Forms from anywhere, so a brief sent from here arrives as a real email.
 
 ## Edit the content
 
@@ -34,6 +34,7 @@ Nothing in this list needs a developer.
 | A project or case study | `content/work/<name>.md` |
 | A service page | `content/services/<name>.md` |
 | A test clip in the log | `content/log/<name>.yaml` |
+| The email address, phone, WhatsApp number or social links | `content/facts.yaml` |
 
 ### Fill in a fact
 
@@ -97,32 +98,22 @@ Results are written to `reports/`. Launch readiness is separate:
 npm run check:launch
 ```
 
-It lists every missing fact, confirmation, permission and review, and fails until none remain. `node tools/launch-blockers.mjs` turns that list into `LAUNCH-BLOCKERS.md`.
+It says what launch still needs and fails if something essential is gone, such as the contact details or the form key. Optional details never fail it. `node tools/launch-blockers.mjs` turns the result into `LAUNCH-BLOCKERS.md`.
 
 Other tools: `npm run shots` (screenshots of every page), `npm run build:mono` (the black and white comparison build, into `dist-mono/`), `npm run build:review` (a production build that shows unconfirmed claims, into `dist-review/`).
 
 ## Deploy
 
-The output in `dist/` is static and runs on any host. The form needs one small function at `/api/brief`. Deploying publicly and changing DNS are decisions for the owner: see `LAUNCH-BLOCKERS.md`.
+The output in `dist/` is fully static and runs on any host. Both forms post straight to Web3Forms, so there is no server to run and no secret to set. Deploying publicly and changing DNS are decisions for the owner: see `LAUNCH-BLOCKERS.md`.
 
-Settings for every host:
+Optional settings: `PUBLIC_PLAUSIBLE_DOMAIN` turns on cookieless analytics, and `SITE_URL` sets the canonical address if it is not https://www.whitehatdesignstudio.com. `.env.example` lists them.
 
-| Variable | Needed for |
-|---|---|
-| `BRIEF_TO` | Where briefs are emailed, comma separated |
-| `BRIEF_FROM` | The sender, on a domain your email provider has verified |
-| `RESEND_API_KEY` or `POSTMARK_TOKEN` | Sending the email (or a Cloudflare `SEND_EMAIL` binding) |
-| `PUBLIC_PLAUSIBLE_DOMAIN` | Optional: turns on cookieless analytics |
-| `SITE_URL` | Optional: if the canonical address is not https://www.whitehatdesignstudio.com |
+- **Netlify.** Connect the repository. `netlify.toml` sets the build and the publish folder. Headers and redirects come from `dist/_headers` and `dist/_redirects`.
+- **Cloudflare Pages.** Build command `npm run build`, output `dist`.
+- **Vercel.** Reads `vercel.json` (regenerate it with `node tools/write-vercel.mjs` after changing redirects or headers). The Hobby plan is for non-commercial use only.
+- **Anything else.** Serve `dist/` with `dist/404.html` for unknown paths, copy the redirects from `tools/redirects.mjs` as 301s, and send the headers from `dist/_headers`.
 
-Secrets go in the host's environment settings, never in git. `.env.example` lists them.
-
-- **Netlify.** Connect the repository. `netlify.toml` sets the build, the publish folder and the function in `netlify/functions/`. Headers and redirects come from `dist/_headers` and `dist/_redirects`.
-- **Cloudflare Pages.** Build command `npm run build`, output `dist`. The function is `functions/api/brief.js`. Add a `send_email` binding named `SEND_EMAIL` to send to a verified address without an email provider.
-- **Vercel.** Reads `vercel.json` (regenerate it with `node tools/write-vercel.mjs` after changing redirects or headers) and the function in `api/`. The Hobby plan is for non-commercial use only.
-- **Anything else.** Serve `dist/` with `dist/404.html` for unknown paths, copy the redirects from `tools/redirects.mjs` as 301s, send the headers from `dist/_headers`, and run `server/brief.mjs` as the `/api/brief` handler.
-
-After deploying, send one real brief with and without JavaScript, and submit `/sitemap-index.xml` to Search Console.
+After deploying, send one real brief with and without JavaScript, and submit `/sitemap-index.xml` to Search Console. The return to the thank-you page after a plain form only works on the live domain.
 
 ## How it is put together
 
@@ -134,7 +125,6 @@ After deploying, send one real brief with and without JavaScript, and submit `/s
 | `src/styles/tokens.css` | Every colour token. Lime lives only here. |
 | `src/scripts/` | The gate, the form, the header action, analytics |
 | `src/diagrams/` | The system diagrams, drawn from facts |
-| `server/` | The form endpoint and its validator, shared by every host |
 | `tools/` | Build steps, media pipeline and quality gates |
 | `tests/` | Playwright tests |
 | `docs/` | Research, design plan, decisions and the QA report |

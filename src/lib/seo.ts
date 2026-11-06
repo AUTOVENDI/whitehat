@@ -9,12 +9,12 @@ export interface Crumb {
 }
 
 const ORG_DESCRIPTION =
-  'WhiteHat Design Studio is an engineering design studio with offices in Pakistan and the United Kingdom. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.';
+  'WhiteHat Design Studio is an engineering design studio based in Pakistan. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.';
 
 // The name collides with other companies (brand book, Research). Name
 // categories, not companies (docs/research/03, section 5.6).
 const DISAMBIGUATION =
-  'An engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. Not a cybersecurity firm or a training provider, and not connected to similarly named marketing agencies.';
+  'An engineering design studio for hardware, software, AI and growth, based in Pakistan. Not a cybersecurity firm or a training provider, and not connected to similarly named marketing agencies.';
 
 export function orgId(site: URL) {
   return new URL('/#organization', site).href;
@@ -35,7 +35,7 @@ export function organizationLd(site: URL) {
     name: `${SITE_NAME}, ${o.country}`,
     address: {
       '@type': 'PostalAddress',
-      addressCountry: o.id === 'uk' ? 'GB' : 'PK',
+      addressCountry: 'PK',
       ...(known(o.city) ? { addressLocality: o.city } : {}),
       ...(known(o.address) ? { streetAddress: o.address } : {}),
     },
@@ -72,9 +72,8 @@ export function organizationLd(site: URL) {
       'Search engine optimisation',
       'Digital marketing',
     ],
-    ...(known(c.companyNumber) ? { identifier: { '@type': 'PropertyValue', propertyID: 'Companies House', value: c.companyNumber } } : {}),
-    ...(known(c.vatNumber) ? { vatID: c.vatNumber } : {}),
-    email: facts.offices[1].email,
+    ...(known(c.registration) ? { identifier: c.registration } : {}),
+    email: facts.offices[0].email,
     telephone: facts.offices[0].phone,
     contactPoint,
     location,

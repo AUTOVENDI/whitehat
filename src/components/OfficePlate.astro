@@ -1,6 +1,6 @@
 ---
 // An office as a spec plate. Rows with no fact do not render.
-import { known, telHref, type Facts } from '../lib/facts';
+import { known, telHref, whatsappHref, type Facts } from '../lib/facts';
 
 interface Props {
   office: Facts['offices'][number];
@@ -19,6 +19,8 @@ const Heading = headingLevel;
       <dd><a href={`mailto:${o.email}`}>{o.email}</a></dd>
       <dt>Phone</dt>
       <dd><a href={telHref(o.phone)}>{o.phone}</a></dd>
+      <dt>WhatsApp</dt>
+      <dd><a href={whatsappHref()} target="_blank" rel="noopener" data-track="whatsapp" data-track-place="office">{o.whatsapp}</a></dd>
       {known(o.hours) && (<><dt>Hours</dt><dd>{o.hours}</dd></>)}
     </dl>
   </div>

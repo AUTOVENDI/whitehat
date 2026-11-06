@@ -49,5 +49,5 @@ faqs:
       claim: no-emotion-recognition
 seo:
   title: Computer vision and edge AI
-  description: Real-time computer vision, detection and tracking, onboard language models and edge deployment on robots and wearables. WhiteHat Design Studio, Pakistan and the UK.
+  description: Real-time computer vision, detection and tracking, onboard language models and edge deployment on robots and wearables. WhiteHat Design Studio, Pakistan.
 ---

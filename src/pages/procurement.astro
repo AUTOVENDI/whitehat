@@ -9,19 +9,14 @@ import SpecPlate from '../components/SpecPlate.astro';
 import OfficePlate from '../components/OfficePlate.astro';
 import Faq from '../components/Faq.astro';
 import { ACTIONS } from '../lib/site';
-import { facts, known, office, claim, commitment } from '../lib/facts';
+import { facts, office, claim, commitment } from '../lib/facts';
 
 const c = facts.company;
 const p = facts.procurement;
 const rows = [
   { label: 'Trading name', value: c.tradingName },
   { label: 'Registered name', value: c.legalName },
-  { label: 'Registered in', value: c.registeredIn },
-  { label: 'Company number', value: c.companyNumber },
-  { label: 'Registered office', value: c.registeredOffice },
-  { label: 'VAT number', value: c.vatNumber },
-  { label: 'Pakistan entity', value: c.pakistanLegalName === 'none' ? null : c.pakistanLegalName },
-  { label: 'Pakistan registration', value: c.pakistanRegistration === 'none' ? null : c.pakistanRegistration },
+  { label: 'Registration', value: c.registration },
   { label: 'NTN', value: p.pakistanNTN },
   { label: 'e-PADS', value: p.ePADS },
   { label: 'PEC', value: p.pec },
@@ -35,22 +30,21 @@ const faqs = [
   { q: 'Do you sign our NDA?', s: claim('nda') },
   { q: 'Who owns the work?', s: claim('ip') },
   { q: 'Which certifications do you hold?', s: certs.length ? { text: certs.map((x) => `${x.name}, issued by ${x.issuer}, certificate ${x.number}.`).join(' '), unconfirmed: false } : certText },
-  { q: 'Where is the work done?', s: { text: 'From our offices in Pakistan and the United Kingdom. Ask us who would work on your project and where they are based.', unconfirmed: false } },
+  { q: 'Where is the work done?', s: { text: 'In Pakistan, where the studio is based. Ask us who would work on your project.', unconfirmed: false } },
   { q: 'What do we receive at handover?', s: commitment('files-handover') },
   { q: 'Can we see work that is not on this site?', s: { text: 'Institutional clients can request the capability statement, which covers institutional work we do not publish here.', unconfirmed: false } },
   { q: 'How is personal data handled?', s: { text: 'The privacy notice says what we collect through this site, why, and what you can ask us to do about it.', unconfirmed: false } },
   {
     q: 'Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr, or the marketing agencies with similar names?',
-    s: { text: 'No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom.', unconfirmed: false },
+    s: { text: 'No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan.', unconfirmed: false },
   },
 ]
   .filter((f) => f.s !== null)
   .map((f) => ({ q: f.q, a: f.s!.text, unconfirmed: f.s!.unconfirmed }));
-const companiesHouse = known(c.companyNumber) && c.registeredIn ? `https://find-and-update.company-information.service.gov.uk/company/${c.companyNumber}` : null;
 ---
 <BaseLayout
   title="Company facts for procurement teams"
-  description="Checkable facts about WhiteHat Design Studio for procurement teams, and where to check them. Hardware, software, AI and growth, with offices in Pakistan and the UK."
+  description="Checkable facts about WhiteHat Design Studio for procurement teams, and where to check them. Hardware, software, AI and growth, based in Pakistan."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Procurement', path: '/procurement/' }]}
 >
   <PageHero title="For procurement teams." lead="Checkable facts about WhiteHat Design Studio, and where to check them. A fact we cannot back up is not on this page." />
@@ -60,12 +54,10 @@ const companiesHouse = known(c.companyNumber) && c.registeredIn ? `https://find-
       <div>
         <h2 id="record-title" class="h1">The company record</h2>
         <SpecPlate rows={rows} class="record__plate" />
-        {companiesHouse && <p class="record__check"><a href={companiesHouse}>Check the company number on Companies House</a></p>}
       </div>
       <div class="record__offices">
-        <h2 class="h3">Offices and contacts</h2>
-        <OfficePlate office={office('uk')} />
-        <OfficePlate office={office('pk')} />
+        <h2 class="h3">Contact</h2>
+        <OfficePlate office={office()} />
       </div>
     </div>
   </section>

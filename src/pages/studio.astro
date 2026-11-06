@@ -1,5 +1,5 @@
 ---
-// Studio: what the name means, the three commitments, both offices, named
+// Studio: what the name means, the three commitments, where we are, named
 // people when supplied, and what we do not do.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -14,12 +14,12 @@ const people = facts.people.filter((p) => p.permission);
 ---
 <BaseLayout
   title="About the studio"
-  description="WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the UK. What the name means."
+  description="WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan. What the name means."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }]}
 >
   <PageHero
     title="WhiteHat Design Studio"
-    lead="An engineering design studio with offices in Pakistan and the United Kingdom. We design and build hardware, software and AI systems, then help take them to market, with one team accountable for the whole result."
+    lead="An engineering design studio based in Pakistan. We design and build hardware, software and AI systems, then help take them to market, with one team accountable for the whole result."
   >
     <div class="cluster">
       <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
@@ -70,11 +70,10 @@ const people = facts.people.filter((p) => p.permission);
 
   <section class="band" data-theme="white" aria-labelledby="offices-title">
     <div class="wrap">
-      <h2 id="offices-title" class="h1">Two offices</h2>
-      <p class="lead offices__lead">Offices in Pakistan and the United Kingdom. Write to either.</p>
+      <h2 id="offices-title" class="h1">Where we are</h2>
+      <p class="lead offices__lead">Based in Pakistan. Write, call or message us on WhatsApp.</p>
       <div class="offices">
-        <OfficePlate office={office('uk')} headingLevel="h3" />
-        <OfficePlate office={office('pk')} headingLevel="h3" />
+        <OfficePlate office={office()} headingLevel="h3" />
       </div>
     </div>
   </section>
@@ -101,7 +100,7 @@ const people = facts.people.filter((p) => p.permission);
       <div>
         <h2 id="not-title" class="h1">What we do not do</h2>
         <ul class="notdo__list">
-          <li>We do not publish institutional work on this site. Institutional clients can <a href="/capability-statement/">request the capability statement</a>.</li>
+          <li>We do not publish every institutional project on this site. Institutional clients can <a href="/capability-statement/">request the capability statement</a>.</li>
           <Claim id="no-pen-testing" as="li" />
           <Claim id="no-emotion-recognition" as="li" />
           <Claim id="growth-no-links" as="li" />
@@ -109,7 +108,7 @@ const people = facts.people.filter((p) => p.permission);
       </div>
       <div class="plate notdo__plate"><div class="plate__in notdo__q">
         <h2 class="h3">Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr, or the marketing agencies with similar names?</h2>
-        <p>No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, with offices in Pakistan and the United Kingdom. The name comes from the engineer's hard hat.</p>
+        <p>No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan. The name comes from the engineer's hard hat.</p>
         <p><a class="notdo__link" href="/procurement/">Company facts for procurement teams</a></p>
       </div></div>
     </div>

@@ -51,5 +51,5 @@ faqs:
       claim: software-no-lock-in
 seo:
   title: Dashboards, web apps and automation
-  description: Web and Android apps, dashboards, admin portals and workflow automation for the people who run the work. WhiteHat Design Studio, Pakistan and the UK.
+  description: Web and Android apps, dashboards, admin portals and workflow automation for the people who run the work. WhiteHat Design Studio, Pakistan.
 ---

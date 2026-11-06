@@ -14,6 +14,7 @@ export const ACTIONS = {
   brief: 'Send your brief',
   caseStudy: 'Read the case study',
   capability: 'Request the capability statement',
+  whatsapp: 'WhatsApp an engineer',
 } as const;
 
 export const NAV = [

@@ -1,11 +1,12 @@
 ---
-// Footer: logo, tagline, both offices and the legal line. The legal line
-// renders only once the registered details are in content/facts.yaml.
+// Footer: logo, tagline, social profiles, the office and the legal line. The
+// legal line renders only once the registered details are in content/facts.yaml.
 import OfficePlate from './OfficePlate.astro';
 import { FOOTER_NAV, LEGAL_NAV, TAGLINE, REVISION, BUILD_DATE, formatDate } from '../lib/site';
-import { legalLine, office } from '../lib/facts';
+import { legalLine, office, socialProfiles } from '../lib/facts';
 
 const line = legalLine();
+const socials = socialProfiles();
 const year = BUILD_DATE.getUTCFullYear();
 ---
 <footer class="site-footer" data-theme="black">
@@ -17,6 +18,11 @@ const year = BUILD_DATE.getUTCFullYear();
         </a>
         <p class="site-footer__tagline">{TAGLINE}</p>
         <p class="small soft">Hardware, software, AI and growth, designed as one system.</p>
+        {socials.length > 0 && (
+          <ul class="site-footer__social" role="list" aria-label="Social profiles">
+            {socials.map((s) => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}
+          </ul>
+        )}
       </div>
       <nav class="site-footer__nav" id="footer-nav" aria-label="Site" tabindex="-1">
         <ul role="list">
@@ -24,8 +30,7 @@ const year = BUILD_DATE.getUTCFullYear();
         </ul>
       </nav>
       <div class="site-footer__offices">
-        <OfficePlate office={office('uk')} />
-        <OfficePlate office={office('pk')} />
+        <OfficePlate office={office()} />
       </div>
     </div>
     <div class="site-footer__legal">
@@ -58,6 +63,8 @@ const year = BUILD_DATE.getUTCFullYear();
     line-height: 1.25;
     margin-top: var(--space-3);
   }
+  .site-footer__social { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; }
+  .site-footer__social a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; font-size: 16px; }
   .site-footer__nav:focus { outline: none; }
   .site-footer__nav ul {
     display: grid;
@@ -96,11 +103,11 @@ const year = BUILD_DATE.getUTCFullYear();
 
   @media (min-width: 768px) {
     .site-footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .site-footer__offices { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer__offices { grid-column: 1 / -1; max-width: 480px; }
   }
   @media (min-width: 1200px) {
     .site-footer__top { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); }
-    .site-footer__offices { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+    .site-footer__offices { grid-column: auto; }
     .site-footer__logo img { width: 200px; }
   }
 </style>

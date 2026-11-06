@@ -6,8 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import { office } from '../lib/facts';
 import { formatDate, BUILD_DATE } from '../lib/site';
 
-const uk = office('uk');
-const pk = office('pk');
+const contact = office();
 ---
 <BaseLayout
   title="Accessibility statement"
@@ -39,7 +38,7 @@ const pk = office('pk');
         </ul>
 
         <h2>Tell us about a problem</h2>
-        <p>If something on this site does not work for you, email <a href={`mailto:${uk.email}`}>{uk.email}</a> or <a href={`mailto:${pk.email}`}>{pk.email}</a>, say which page, and we will fix it or send you the information another way.</p>
+        <p>If something on this site does not work for you, email <a href={`mailto:${contact.email}`}>{contact.email}</a>, say which page, and we will fix it or send you the information another way.</p>
         <p class="small soft">This statement was prepared on {formatDate(BUILD_DATE)}.</p>
       </div>
     </div>

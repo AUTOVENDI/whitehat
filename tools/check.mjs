@@ -16,7 +16,6 @@ const steps = [
 ];
 const skipBuild = process.argv.includes('--no-build');
 const results = [];
-fs.rmSync('.outbox/test', { recursive: true, force: true });
 for (const [name, cmd, args] of steps) {
   if (skipBuild && name === 'Build') continue;
   console.log(`\n=== ${name} ===`);

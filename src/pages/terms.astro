@@ -1,15 +1,13 @@
 ---
-// Website terms of use. A draft for specialist review (content/facts.yaml,
-// reviews.terms). Project work is governed by its own contract.
+// Website terms of use. Project work is governed by its own contract.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { facts, known, legalLine, office, reviewMode } from '../lib/facts';
+import { facts, known, legalLine, office } from '../lib/facts';
 import { formatDate, BUILD_DATE } from '../lib/site';
 
 const line = legalLine();
 const law = facts.legal.governingLaw;
-const uk = office('uk');
-const reviewed = facts.reviews.terms.reviewed;
+const contact = office();
 ---
 <BaseLayout
   title="Website terms"
@@ -20,10 +18,9 @@ const reviewed = facts.reviews.terms.reviewed;
 
   <section class="band" data-theme="white">
     <div class="wrap">
-      {reviewMode && !reviewed && <p class="to-confirm-tag">Draft for specialist review</p>}
       <div class="prose">
         <h2>Who runs this site</h2>
-        <p>WhiteHat Design Studio, an engineering design studio with offices in the United Kingdom and Pakistan.{line && <> {line}</>}</p>
+        <p>WhiteHat Design Studio, an engineering design studio based in Pakistan.{line && <> {line}</>}</p>
 
         <h2>Using the content</h2>
         <p>The words, photographs, diagrams, clips, logo and design of this site belong to WhiteHat Design Studio or are used with permission. You may read, print and share pages for your own use, and link to any page. Please do not copy the logo, photographs or clips, or present our work as yours.</p>
@@ -47,7 +44,7 @@ const reviewed = facts.reviews.terms.reviewed;
         )}
 
         <h2>Contact</h2>
-        <p>Questions about these terms: <a href={`mailto:${uk.email}`}>{uk.email}</a>.</p>
+        <p>Questions about these terms: <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
         <p class="small soft">This version is dated {formatDate(BUILD_DATE)}.</p>
       </div>
     </div>

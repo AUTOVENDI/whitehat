@@ -1,15 +1,13 @@
 // npm run preview
 // Serves the production build the way a static host does: real 404s, the
-// redirects from tools/redirects.mjs as 301s, the security headers from
-// public/_headers, and the form endpoint (server/brief.mjs) at /api/brief.
+// redirects from tools/redirects.mjs as 301s, and the security headers from
+// dist/_headers. The forms post to Web3Forms, not to this server.
 //
 // Usage: node tools/serve.mjs [--dir dist] [--port 4321]
-// Without email settings, briefs are written to .outbox/ (see README).
 
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { handleBrief } from '../server/brief.mjs';
 import { redirects } from './redirects.mjs';
 
 const args = process.argv.slice(2);
@@ -72,18 +70,6 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   for (const rule of headerRules) {
     if (matches(rule.pattern, url.pathname)) for (const [k, v] of rule.headers) res.setHeader(k, v);
-  }
-
-  if (url.pathname === '/api/brief') {
-    const chunks = [];
-    for await (const c of req) chunks.push(c);
-    const response = await handleBrief(
-      new Request(url, { method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined }),
-      { ...process.env, BRIEF_OUTBOX: process.env.BRIEF_OUTBOX || path.resolve('.outbox') },
-    );
-    res.writeHead(response.status, Object.fromEntries(response.headers));
-    res.end(Buffer.from(await response.arrayBuffer()));
-    return;
   }
 
   const redirect = redirects.find((r) => r.from === url.pathname);

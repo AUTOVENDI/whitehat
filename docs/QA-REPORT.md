@@ -4,7 +4,7 @@ The evidence for every gate in brief section 9, run against the production build
 
 ## Result
 
-Every automated gate passes on all 30 pages. Launch is blocked only by facts, confirmations, permissions and reviews that WhiteHat has to supply: `npm run check:launch` lists them, and `LAUNCH-BLOCKERS.md` says who supplies each one and where it goes.
+Every automated gate passes on all 30 pages. Launch needs three things outside the code: the mailbox, one test brief from a normal browser, and hosting and DNS. `LAUNCH-BLOCKERS.md` lists them, with the optional details that would add to the site.
 
 | Gate | Pass means (brief section 9) | Result | Evidence |
 |---|---|---|---|
@@ -12,10 +12,10 @@ Every automated gate passes on all 30 pages. Launch is blocked only by facts, co
 | Copy lint | No banned word, em or en dash, exclamation mark, wrong name spelling or bracket placeholder in rendered text | Pass. 30 pages, 0 problems. It also checks emoji, weapons language, durations not in calendar days, the full name on first mention and in every title, titles of at most 70 characters and descriptions of at most 170, and sentence case in headings, buttons, legends and navigation | `reports/copy.json` |
 | Lime share | No page above 10% at 1440 or 390 px | Pass. See the table below | `reports/lime.json` |
 | Accessibility | axe finds 0 violations on every page; a keyboard test of the gate and the form passes | Pass. axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) finds 0 violations on all 30 pages at 1440 and 390 px. Every standalone target is at least 48 px and uncovered. Keyboard tests of the gate (Tab, Space, Enter, accessible names) and the form (error summary, links that move focus) pass | `tests/site.spec.ts`, `tests/gate.spec.ts`, `tests/forms.spec.ts` |
-| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 182 Playwright tests, listed below | `reports/e2e.json` |
+| Behaviour | All 16 switch combinations, the message, reduced motion, JavaScript off, form errors and success, the header action swap | Pass. All 186 Playwright tests, listed below | `reports/e2e.json` |
 | Lighthouse | Mobile and desktop, home, the work index and one case study: Performance 95 or more; Accessibility, Best Practices and SEO 100 | Pass. See the table below; layout shift 0 everywhere | `reports/lighthouse.json` |
 | Layout | No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px | Pass on all 30 pages at all six widths. The big hat's rules also hold on every page at seven widths up to 2560 px | `tests/site.spec.ts` |
-| Links | No broken internal links or anchors | Pass. Every one of 2,233 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
+| Links | No broken internal links or anchors | Pass. Every one of 2,234 internal references resolves, every anchor exists, all 13 redirect targets are real pages | `reports/links.json` |
 | Visual | Every page at 390 and 1440 px, looked at, weak things fixed | Done. Screenshots in `docs/qa/screens/`; what was fixed is listed below | This report |
 | Comparison | The home page beside the five best sites, honest weaknesses, then fixes | Done, below | `docs/qa/comparison-home.jpg` |
 | Independent review | A fresh subagent checks the site against the brief and the brand book | Done, below. Three reviews found 33 gaps between them; each was checked, then fixed or recorded as accepted, and every gate run again | This report |
@@ -26,38 +26,38 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 3.15% | 2.96% |
-| `/404.html` | 0.35% | 0.84% |
-| `/accessibility/` | 0.20% | 0.00% |
-| `/capability-statement/` | 0.61% | 0.89% |
-| `/capability-statement/sent/` | 0.44% | 0.00% |
-| `/contact/` | 0.22% | 0.42% |
+| `/` | 2.96% | 3.16% |
+| `/404.html` | 0.36% | 0.87% |
+| `/accessibility/` | 0.21% | 0.00% |
+| `/capability-statement/` | 0.62% | 0.91% |
+| `/capability-statement/sent/` | 0.45% | 0.00% |
+| `/contact/` | 0.23% | 0.42% |
 | `/contact/sent/` | 0.00% | 0.00% |
-| `/handover-checklist/` | 6.01% | 4.77% |
-| `/how-we-work/` | 6.89% | 6.42% |
-| `/input-check/` | 0.84% | 1.10% |
-| `/log/` | 3.16% | 2.90% |
+| `/handover-checklist/` | 6.03% | 5.64% |
+| `/how-we-work/` | 6.40% | 6.49% |
+| `/input-check/` | 0.86% | 1.13% |
+| `/log/` | 3.16% | 3.43% |
 | `/privacy/` | 0.15% | 0.00% |
-| `/procurement/` | 8.02% | 6.89% |
-| `/services/` | 7.35% | 5.51% |
-| `/services/ai/` | 4.83% | 3.67% |
-| `/services/growth/` | 5.19% | 4.52% |
-| `/services/hardware/` | 4.21% | 3.15% |
-| `/services/software/` | 4.61% | 3.77% |
-| `/studio/` | 7.53% | 6.30% |
-| `/style-guide/` | 7.43% | 5.99% |
+| `/procurement/` | 7.74% | 7.97% |
+| `/services/` | 7.39% | 6.45% |
+| `/services/ai/` | 4.47% | 4.04% |
+| `/services/growth/` | 4.85% | 5.02% |
+| `/services/hardware/` | 3.94% | 3.51% |
+| `/services/software/` | 4.38% | 4.21% |
+| `/studio/` | 6.52% | 6.37% |
+| `/style-guide/` | 7.48% | 6.01% |
 | `/terms/` | 0.20% | 0.00% |
-| `/work/` | 2.84% | 2.27% |
-| `/work/auto-vendi/` | 4.39% | 3.40% |
-| `/work/bovine-sense/` | 6.30% | 5.55% |
-| `/work/harp/` | 4.22% | 2.94% |
-| `/work/quality-inspection-platform/` | 6.33% | 5.44% |
-| `/work/reflex/` | 5.03% | 4.39% |
-| `/work/scenescribe/` | 4.71% | 3.87% |
-| `/work/skylock/` | 4.52% | 4.28% |
-| `/work/tree-planting-robot/` | 4.86% | 4.16% |
+| `/work/` | 2.83% | 2.68% |
+| `/work/auto-vendi/` | 4.39% | 4.01% |
+| `/work/bovine-sense/` | 6.32% | 6.57% |
+| `/work/harp/` | 4.22% | 3.47% |
+| `/work/quality-inspection-platform/` | 6.36% | 6.45% |
+| `/work/reflex/` | 5.04% | 4.98% |
+| `/work/scenescribe/` | 4.71% | 4.57% |
+| `/work/skylock/` | 4.52% | 5.06% |
+| `/work/tree-planting-robot/` | 4.87% | 4.78% |
 
-The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 8.02% (1440 px), because it is short while its facts are missing; it falls as they arrive. Across every page and both widths, weighted by page length, 42.1% of the pixels are black, 45.2% white and 3.9% lime; the rest are greys and photographs. The brief asks for about 90% black and white, split roughly evenly, and treats 10% lime as a ceiling.
+The closing band is the one lime ground. Contact, the capability statement, the thank-you pages, the 404 and the legal pages carry no band, which is why their share is near zero. The highest is `/procurement/` at 7.97% (390 px), because it is short while its facts are missing; it falls as they arrive. Across every page and both widths, weighted by page length, 40.8% of the pixels are black, 46.2% white and 4.1% lime; the rest are greys and photographs. The brief asks for about 90% black and white, split roughly evenly, and treats 10% lime as a ceiling.
 
 ## Lime and the black and white build
 
@@ -76,9 +76,7 @@ What lime adds: the primary action is unmistakable, and only one shows per scree
 
 ## What waits for confirmation
 
-`npm run build:review` is a production build that also shows every unconfirmed commitment, claim and award in place, marked "To confirm", so the owner can read each one where it will sit before deciding. A normal build leaves them out, and nothing unconfirmed can reach a live page.
-
-![How we work in the review build: each step's promise sits in place, marked To confirm](qa/review-build-commitments.png)
+Nothing. The owner confirmed every commitment, claim, attribution and permission on 6 November 2026, and they all show in the production build. A test checks a sample of them on the live pages.
 
 ## Lighthouse
 
@@ -102,8 +100,9 @@ Playwright runs against the production build, served the way a static host serve
 - **Colour:** photographs and clips rest in black and white and show their colour on hover; a work row colours its photograph from anywhere on the row; on a touch screen a photograph shows its colour while it crosses the middle of the screen and goes back to black and white when it leaves.
 - **Brand rules, measured on every page:** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, exactly one big hat, low on a black panel, its brim off the right edge, spanning at least a third of the panel, with no text or control on it. At 1440 and 390 px, scrolled through in 300 px steps, never more than one lime button on screen, and the header action never lime beside the lime band. At 390 px, every standalone target at least 48 px and not covered by anything else.
 - **Service pages:** one switch for the page's own input, the other three as links; switching it off shows that input's consequence.
-- **Without JavaScript:** the hero reads, the gate shows its on state and a note, the truth table's all-on row is lit; the contact form posts and the server redirects to the thank-you page; when the server cannot accept a form it answers with the form again, filled in, and fixing the one field sends the brief with everything else as typed.
-- **Forms:** an empty submit shows each error with how to fix it, and a focused summary whose links move focus; a bad email says what to type; a valid brief is sent and lands on the thank-you page with its inputs; the weak input check carries its answer into the brief; a filled honeypot is dropped, while a fast send or a brief with many links still arrives, marked as possible spam; a sixth form from one address within ten minutes is refused with a message that says to wait; a post from another origin is refused.
+- **Without JavaScript:** the hero reads, the gate shows its on state and a note, the truth table's all-on row is lit; both forms post straight to Web3Forms with the access key and an absolute address to return to, and land on their thank-you page.
+- **WhatsApp and contact:** the WhatsApp action opens a chat with +92 311 2721007 from the header, the closing band, the contact hero and the phone menu; the header keeps it at every width from 360 px; the footer carries the email, the phone and the LinkedIn, Instagram and Facebook links, which also reach the structured data. The copy lint fails on any UK reference on any page.
+- **Forms:** an empty submit shows each error with how to fix it, and a focused summary whose links move focus; a bad email says what to type; a valid brief goes to Web3Forms with the access key, its subject, the inputs ticked and no honeypot, and lands on the thank-you page; the capability statement goes with its own subject; when Web3Forms refuses, or the connection fails, or too many forms have been sent, the text stays in the form and the reader gets the email address; the weak input check carries its answer into the brief. Web3Forms is stubbed in these tests, so the suite sends no email.
 - **Header action swap:** outlined at the top of the home page (the hero's lime button is on screen), lime once the hero has scrolled away, outlined again when the closing band is on screen; at no scroll position is more than one lime button visible.
 - **Site:** axe at 1440 and 390 px and the console on every page, no horizontal scroll at six widths, the phone menu (opens, makes the page inert, closes with Escape and returns focus), 301s from the old URLs, a real 404 with "Output Y = 0.", the security headers and security.txt, and no inline script, inline style or style attribute anywhere, so the strict CSP holds.
 
@@ -115,7 +114,7 @@ Playwright runs against the production build, served the way a static host serve
 | Heads of operations and quality leads | Downtime, paper records, vendors who blame each other | The truth table row "The app does not talk to the machine" to Software (1 click), which names their fear and answers with the approved lead, "Connect the line, the data and the people running it", then what the quality platform does; the quality inspection case study in "Running, not rendered" (1 click) |
 | Product leads and CTOs at software companies meeting hardware | Firmware is unknown territory | Truth table row "The app does not talk to the machine" to Software (1 click), whose answer is "We build both ends of that conversation"; Hardware covers firmware (2 clicks) |
 | Owners and marketing leads | Agencies reporting numbers that do not matter | Truth table row "It works, and nobody knows it exists" to Growth, "How it is measured" (1 click) |
-| Technical and procurement officers in Pakistan | Reliability, confidentiality, local support | Footer, "For procurement teams" (1 click), with the company record, both offices and a band that opens on the approved lead, "Local engineering for systems that cannot fail."; footer, "Capability statement" (1 click) |
+| Technical and procurement officers in Pakistan | Reliability, confidentiality, local support | Footer, "For procurement teams" (1 click), with the company record, the office and a band that opens on the approved lead, "Local engineering for systems that cannot fail."; footer, "Capability statement" (1 click) |
 
 ## Visual review
 
@@ -238,6 +237,6 @@ It confirmed that anchor links land with their heading visible, resizing hides n
 - The hero and photograph drift use CSS scroll-driven animations, which Chrome, Edge and Safari 26 have and Firefox does not yet; Firefox shows everything else, the reveal, the fade away and the colour on hover included.
 - The test browser cannot play H.264, so "a clip stays in colour while it plays, and returns to black and white when paused" was checked once in Microsoft Edge, which can, rather than in the test suite.
 - The page's black and white is a CSS filter over the colour photograph. A browser with CSS turned off shows colour.
-- Real email sending is not exercised: there are no provider credentials yet. The forms are tested end to end against a local outbox, and the endpoint's Resend, Postmark and Cloudflare paths wait for their keys. Send one real brief with and without JavaScript after deploying.
-- The procurement record, the footer legal line and parts of the privacy notice wait on facts and specialist review.
+- No machine has sent a real form: Cloudflare in front of Web3Forms stops automated browsers, so the suite stubs it. A probe with no access key confirmed that Web3Forms allows browser requests from any origin. Send one real brief from a normal browser, and with and without JavaScript after deploying; the return to the thank-you page after a plain form only works on the live domain.
+- The procurement record and the footer legal line fill in as facts arrive. Nobody outside has reviewed the legal pages or the export question: the owner accepted them as they stand.
 - Lighthouse and axe are automated. They catch a large share of problems, not all. The keyboard and visual checks above were done by test and by eye; a pass with a screen reader by a regular screen reader user is recommended before launch.

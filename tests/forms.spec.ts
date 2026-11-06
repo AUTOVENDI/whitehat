@@ -1,23 +1,31 @@
-// The brief form: errors that say how to fix the problem, success, spam
-// handling, prefill, and the fallback without JavaScript.
-import { test, expect } from '@playwright/test';
-import fs from 'node:fs';
-import path from 'node:path';
+// The brief and capability statement forms: errors that say how to fix the
+// problem, what goes to Web3Forms, what happens when it refuses, prefill, and
+// the plain form without JavaScript. Web3Forms is stubbed here, so the suite
+// never sends a real email.
+import { test, expect, type Page } from '@playwright/test';
 
-const outbox = path.resolve('.outbox/test');
-// Tests run in parallel, so each finds its own message by what it sent.
-const sentWith = (text: string) => {
-  if (!fs.existsSync(outbox)) return null;
-  for (const f of fs.readdirSync(outbox).sort().reverse()) {
-    const record = JSON.parse(fs.readFileSync(path.join(outbox, f), 'utf8'));
-    if (JSON.stringify(record.values).includes(text)) return record;
-  }
-  return null;
-};
+const API = 'https://api.web3forms.com/submit';
+const KEY = 'b39f1c96-6889-4169-9215-7789cc0cde8c';
+
+/** Answer Web3Forms' endpoint, and keep what the page sent to it. */
+async function stub(page: Page, status = 200, body: object = { success: true, body: { message: 'Email sent successfully!' } }) {
+  const sent: Record<string, string>[] = [];
+  await page.route(API, async (route) => {
+    sent.push(route.request().postDataJSON());
+    await route.fulfill({
+      status,
+      contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify(body),
+    });
+  });
+  return sent;
+}
 
 test.use({ reducedMotion: 'reduce' });
 
 test('empty submit shows each error with how to fix it, and a summary', async ({ page }) => {
+  const sent = await stub(page);
   await page.goto('/contact/');
   await page.getByRole('button', { name: 'Send your brief' }).click();
   const summary = page.locator('[data-error-summary]');
@@ -30,30 +38,104 @@ test('empty submit shows each error with how to fix it, and a summary', async ({
   // The summary links move focus to the field.
   await summary.getByRole('link', { name: /work email/ }).click();
   await expect(page.locator('#f-email')).toBeFocused();
+  expect(sent).toEqual([]);
 });
 
 test('a bad email gets a message that says what to type', async ({ page }) => {
+  const sent = await stub(page);
   await page.goto('/contact/');
   await page.locator('#f-brief').fill('A line-side camera has to count defects on our bag line.');
   await page.locator('#f-email').fill('name@');
   await page.getByRole('button', { name: 'Send your brief' }).click();
   await expect(page.locator('#f-email-error')).toHaveText(/Enter an email address in the form name@company\.com\./);
+  expect(sent).toEqual([]);
 });
 
-test('a valid brief is sent and lands on the thank-you page', async ({ page }) => {
+test('a valid brief goes to Web3Forms and lands on the thank-you page', async ({ page }) => {
+  const sent = await stub(page);
   await page.goto('/contact/?inputs=AC');
   await expect(page.locator('[data-input-box="A"]')).toBeChecked();
   await expect(page.locator('[data-input-box="C"]')).toBeChecked();
   await page.locator('#f-brief').fill('Our robot arm has to pick parts from a moving conveyor.');
   await page.locator('#f-email').fill('engineer@example.com');
-  await page.waitForTimeout(2600); // a form sent within 2.5 s of loading arrives marked as possible spam
   await page.getByRole('button', { name: 'Send your brief' }).click();
   await expect(page).toHaveURL(/\/contact\/sent\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your brief is with an engineer.');
-  const sent = sentWith('robot arm');
-  expect(sent?.values.brief).toContain('robot arm');
-  expect(sent?.subject).not.toMatch(/^Possible spam/);
-  expect(sent?.values.inputs).toEqual(['A', 'C']);
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toMatchObject({
+    access_key: KEY,
+    subject: 'New brief from the website',
+    from_name: 'WhiteHat Design Studio website',
+    message: 'Our robot arm has to pick parts from a moving conveyor.',
+    email: 'engineer@example.com',
+    'Input A': 'Hardware',
+    'Input C': 'AI',
+  });
+  // The honeypot stays out, and only the plain form asks for a redirect.
+  expect(sent[0]).not.toHaveProperty('botcheck');
+  expect(sent[0]).not.toHaveProperty('redirect');
+  expect(sent[0]).not.toHaveProperty('Input B');
+});
+
+test('a capability statement request goes with its own subject', async ({ page }) => {
+  const sent = await stub(page);
+  await page.goto('/capability-statement/');
+  await page.locator('#f-company').fill('An institution');
+  await page.locator('#f-name').fill('A Buyer');
+  await page.locator('#f-email').fill('buyer@example.com');
+  await page.locator('#f-purpose').fill('For a supplier review.');
+  await page.getByRole('button', { name: 'Request the capability statement' }).click();
+  await expect(page).toHaveURL(/\/capability-statement\/sent\/$/);
+  expect(sent[0]).toMatchObject({
+    access_key: KEY,
+    subject: 'Capability statement request from the website',
+    company: 'An institution',
+    name: 'A Buyer',
+    message: 'For a supplier review.',
+  });
+});
+
+test('when Web3Forms refuses, the text stays in the form and the reader gets the email address', async ({ page }) => {
+  await stub(page, 400, { success: false, body: { message: 'Invalid form' } });
+  await page.goto('/contact/');
+  await page.locator('#f-brief').fill('Keep this text safe.');
+  await page.locator('#f-email').fill('engineer@example.com');
+  await page.getByRole('button', { name: 'Send your brief' }).click();
+  const status = page.locator('[data-status]');
+  await expect(status).toContainText('Your text is still in the form.');
+  await expect(status.getByRole('link', { name: 'contact@whitehatdesignstudio.com' })).toHaveAttribute('href', 'mailto:contact@whitehatdesignstudio.com');
+  await expect(page.locator('#f-brief')).toHaveValue('Keep this text safe.');
+  await expect(page.getByRole('button', { name: 'Send your brief' })).toBeEnabled();
+});
+
+test('too many forms: the message says to wait, and the text stays', async ({ page }) => {
+  await stub(page, 429, { success: false, message: 'Too many requests. Please try later!' });
+  await page.goto('/contact/');
+  await page.locator('#f-brief').fill('Sent once too often.');
+  await page.locator('#f-email').fill('engineer@example.com');
+  await page.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page.locator('[data-status]')).toContainText('several forms came from your connection');
+  await expect(page.locator('#f-brief')).toHaveValue('Sent once too often.');
+});
+
+test('no connection: the text stays and the reader gets the email address', async ({ page }) => {
+  await page.route(API, (route) => route.abort());
+  await page.goto('/contact/');
+  await page.locator('#f-brief').fill('Sent from a tunnel.');
+  await page.locator('#f-email').fill('engineer@example.com');
+  await page.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page.locator('[data-status]')).toContainText('No connection. Your text is still in the form.');
+  await expect(page.locator('#f-brief')).toHaveValue('Sent from a tunnel.');
+});
+
+test('the honeypot is out of sight and out of the tab order', async ({ page }) => {
+  await page.goto('/contact/');
+  const box = page.locator('input[name="botcheck"]');
+  await expect(box).toHaveAttribute('type', 'checkbox');
+  await expect(box).toHaveAttribute('tabindex', '-1');
+  await expect(box).not.toBeChecked();
+  const left = await box.evaluate((el) => el.getBoundingClientRect().right);
+  expect(left).toBeLessThan(0);
 });
 
 test('the input check carries its answer into the brief', async ({ page }) => {
@@ -71,85 +153,37 @@ test('the input check carries its answer into the brief', async ({ page }) => {
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('the form posts, and the server redirects to the thank-you page', async ({ page }) => {
-    await page.goto('/contact/');
-    await page.locator('#f-brief').fill('Sent without JavaScript: the dashboard must read the PLC.');
-    await page.locator('#f-email').fill('nojs@example.com');
-    await page.getByRole('button', { name: 'Send your brief' }).click();
-    await expect(page).toHaveURL(/\/contact\/sent\/$/);
-    expect(sentWith('Sent without JavaScript')).not.toBeNull();
-  });
-
-  test('a server-side error keeps what was typed', async ({ request, baseURL }) => {
-    const res = await request.post('/api/brief', {
-      form: { form: 'brief', brief: 'Keep this text safe.', email: 'not-an-email' },
-      headers: { Origin: new URL(baseURL!).origin },
-      maxRedirects: 0,
+  for (const [path, button, thanks] of [
+    ['/contact/', 'Send your brief', '/contact/sent/'],
+    ['/capability-statement/', 'Request the capability statement', '/capability-statement/sent/'],
+  ]) {
+    test(`the plain form posts to Web3Forms and comes back to the thank-you page: ${path}`, async ({ page, baseURL }) => {
+      let posted = '';
+      await page.route(API, async (route) => {
+        posted = route.request().postData() ?? '';
+        // Web3Forms answers a plain form with a redirect to the \`redirect\` field.
+        await route.fulfill({ status: 303, headers: { Location: `${baseURL}${thanks}` } });
+      });
+      await page.goto(path);
+      const form = page.locator('form[data-brief-form]');
+      await expect(form).toHaveAttribute('action', API);
+      await expect(form).toHaveAttribute('method', 'post');
+      await expect(form.locator('input[name="access_key"]')).toHaveValue(KEY);
+      // Web3Forms only follows an absolute address on the site's own domain.
+      await expect(form.locator('input[name="redirect"]')).toHaveValue(`https://www.whitehatdesignstudio.com${thanks}`);
+      if (path === '/contact/') {
+        await page.locator('#f-brief').fill('Sent without JavaScript: the dashboard must read the PLC.');
+      } else {
+        await page.locator('#f-company').fill('An institution');
+        await page.locator('#f-name').fill('A Buyer');
+      }
+      await page.locator('#f-email').fill('nojs@example.com');
+      await page.getByRole('button', { name: button }).click();
+      await expect(page).toHaveURL(new RegExp(`${thanks}$`));
+      const fields = new URLSearchParams(posted);
+      expect(fields.get('access_key')).toBe(KEY);
+      expect(fields.get('email')).toBe('nojs@example.com');
+      expect(fields.has('botcheck')).toBe(false);
     });
-    expect(res.status()).toBe(422);
-    const html = await res.text();
-    expect(html).toContain('Enter an email address in the form name@company.com.');
-    expect(html).toContain('Keep this text safe.');
-    expect(html).toContain('<form method="post" action="/api/brief">');
-  });
-
-  test('the fallback page sends: fix one field and the brief goes through', async ({ page, baseURL }) => {
-    await page.goto('/form-fallback.css'); // same origin, so the post below is allowed
-    await page.setContent(
-      `<form method="post" action="${baseURL}/api/brief"><input type="hidden" name="form" value="brief"><input name="brief" value="Fix one field."><input name="email" value="not-an-email"><input type="checkbox" name="inputs" value="C" checked><button>go</button></form>`,
-    );
-    await page.locator('button').click();
-    await expect(page.locator('h1')).toHaveText('Some details need fixing');
-    await expect(page.locator('#f-brief')).toHaveValue('Fix one field.');
-    await expect(page.locator('input[name="inputs"][value="C"]')).toBeChecked();
-    await page.locator('#f-email').fill('fixed@example.com');
-    await page.getByRole('button', { name: 'Send your brief' }).click();
-    await expect(page).toHaveURL(/\/contact\/sent\/$/);
-    const fixed = sentWith('Fix one field.');
-    expect(fixed?.values.brief).toBe('Fix one field.');
-    expect(fixed?.values.inputs).toEqual(['C']);
-  });
-});
-
-test('spam without a captcha: a bot is dropped, a brief that only looks like spam still arrives, marked', async ({ request }) => {
-  const hp = await request.post('/api/brief', {
-    form: { form: 'brief', brief: 'Honeypot bot message', email: 'bot@example.com', hp_field: 'http://spam.example' },
-    headers: { Accept: 'application/json' },
-  });
-  expect(hp.status()).toBe(200);
-  expect(sentWith('Honeypot bot message')).toBeNull();
-
-  const fast = await request.post('/api/brief', {
-    form: { form: 'brief', brief: 'A real brief, sent fast from a prefilled form.', email: 'fast@example.com', t: String(Date.now()) },
-    headers: { Accept: 'application/json' },
-  });
-  expect(fast.status()).toBe(200);
-  expect(sentWith('sent fast from a prefilled form')?.subject).toMatch(/^Possible spam: /);
-
-  const links = await request.post('/api/brief', {
-    form: { form: 'brief', brief: 'Datasheet https://a.example, schematic https://b.example, repo https://c.example, logs https://d.example', email: 'links@example.com' },
-    headers: { Accept: 'application/json' },
-  });
-  expect(links.status()).toBe(200);
-  expect(sentWith('logs https://d.example')?.subject).toMatch(/^Possible spam: /);
-});
-
-test('a flood from one address is refused after five forms in ten minutes, with a message that says so', async ({ request }) => {
-  const headers = { Accept: 'application/json', 'X-Forwarded-For': '203.0.113.9' };
-  for (let i = 1; i <= 5; i++) {
-    const r = await request.post('/api/brief', { form: { form: 'brief', brief: `Flood test ${i}`, email: 'flood@example.com' }, headers });
-    expect(r.status()).toBe(200);
   }
-  const sixth = await request.post('/api/brief', { form: { form: 'brief', brief: 'Flood test 6', email: 'flood@example.com' }, headers });
-  expect(sixth.status()).toBe(429);
-  expect((await sixth.json()).error).toContain('wait ten minutes');
-  expect(sentWith('Flood test 6')).toBeNull();
-});
-
-test('a post from another site is refused', async ({ request }) => {
-  const res = await request.post('/api/brief', {
-    form: { form: 'brief', brief: 'Cross-site', email: 'x@example.com' },
-    headers: { Origin: 'https://evil.example' },
-  });
-  expect(res.status()).toBe(403);
 });

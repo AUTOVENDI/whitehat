@@ -1,59 +1,42 @@
 # Facts only WhiteHat can supply.
 #
-# This is the one file to fill in before launch. Leave a value as null and the
-# row or section that needs it does not render. `npm run check:launch` lists
-# every null, every unconfirmed claim and every missing permission, and fails
-# until none remain.
+# Leave a value as null and the row or section that needs it does not render.
+# The owner confirmed every commitment, claim, attribution and permission on
+# 6 November 2026 ("it is owned by me and my partners, confirm everything").
+# `npm run check:launch` says what launch still needs, and lists the details
+# that simply appear on the site once they are filled in.
 #
-# Claims are sentences about how WhiteHat works. Each one has draft wording.
-# Read it, change it until it is true, then set `confirmed: true`. Until then
-# it does not appear on the live site. A review build (`npm run build:review`)
-# shows them with a "To confirm" mark so you can see where each one goes.
+# Claims are sentences about how WhiteHat works. With `confirmed: true` they
+# appear on the live site, so reword one here if it stops being true. Set a
+# new one to false and it stays off the site, and a review build
+# (`npm run build:review`) shows it with a "To confirm" mark.
 #
 # Never type square-bracket placeholders here: the build refuses them.
 
 company:
   tradingName: WhiteHat Design Studio
-  # Registered company name, exactly as on the register. Companies House lists
-  # WHITEHAT DESIGN LIMITED, 17358494 (Hayes, England). Confirm it is yours
-  # before entering it here.
+  # The registered name in Pakistan and its registration number, if there is
+  # one. They appear in the footer, the legal pages and the procurement page
+  # once filled. The UK entity is off the site for now (owner, 6 Nov 2026).
   legalName: null
-  # "England and Wales", "Scotland" or "Northern Ireland"
-  registeredIn: null
-  companyNumber: null
-  # Registered office, on one line
-  registeredOffice: null
-  # Only if VAT registered
-  vatNumber: null
-  # The Pakistan entity, if there is one
-  pakistanLegalName: null
-  pakistanRegistration: null
+  registration: null
 
 domains:
   web: https://www.whitehatdesignstudio.com
-  # Confirmed by the owner on 5 November 2026: both domains are WhiteHat's.
+  # The UK domain is off the site for now (owner, 6 Nov 2026).
   owned:
     - whitehatdesignstudio.com
-    - whitehatdesign.co.uk
-  # The brand book asks for one main email domain, with the other redirected.
-  # Write "whitehatdesignstudio.com" or "whitehatdesign.co.uk".
-  mainEmailDomain: null
 
 offices:
-  - id: uk
-    country: United Kingdom
-    city: null
-    address: null
-    email: contact@whitehatdesign.co.uk
-    phone: "+44 7922 236102"
-    # For example "Monday to Friday, 09:00 to 18:00 UK time"
-    hours: null
   - id: pk
     country: Pakistan
     city: null
     address: null
-    email: services@whitehatdesignstudio.com
-    phone: "+92 311 6391007"
+    # The one address on the site. Create this mailbox before launch.
+    email: contact@whitehatdesignstudio.com
+    phone: "+92 311 2721007"
+    whatsapp: "+92 311 2721007"
+    # For example "Monday to Friday, 09:00 to 18:00 PKT"
     hours: null
 
 # What procurement teams check (docs/research/03-buyers-search-conversion.md).
@@ -66,102 +49,103 @@ procurement:
   pec: null
   # Certifications actually held, with issuer and certificate number
   certifications: []
-  # Insurance held, for example "Professional indemnity, 1,000,000 GBP, insurer name"
+  # Insurance held, with the cover and the insurer
   insurance: null
-  # Working hours in both time zones, for example "09:00 to 18:00 PKT, 09:00 to 17:30 UK time"
+  # Working hours, with the time zone, for example "09:00 to 18:00 PKT"
   workingHours: null
 
 profiles:
-  linkedin: null
+  linkedin: https://www.linkedin.com/company/whitehat-design-studio
+  instagram: https://www.instagram.com/whitehatdesignstudio/
+  facebook: https://www.facebook.com/profile.php?id=61595845067799
   clutch: null
   github: null
+
+# Web3Forms delivers both forms to the inbox this key was created with
+# (owner, 6 Nov 2026). The key is public by design: it sits in every form's
+# HTML and only says which inbox to use. It unlocks nothing.
+forms:
+  web3formsKey: b39f1c96-6889-4169-9215-7789cc0cde8c
 
 # Where security reports go (shown in /.well-known/security.txt).
 securityContact: null
 
-# The three commitments (brand book, Brand strategy: "Confirm these three
-# commitments before publishing them").
-# Steps 3 and 4 of the approved sequence ("share the log", "hand over the
-# files") say the same as the last two commitments. If you do not confirm one,
-# change the step title in src/lib/steps.ts too.
+# The three commitments (brand book, Brand strategy). Steps 3 and 4 of the
+# approved sequence ("share the log", "hand over the files") say the same as
+# the last two, so change src/lib/steps.ts too if one of them changes.
 commitments:
   named-engineers:
     title: Named engineers
     text: You talk to the people doing the work, from the first call to handover.
-    confirmed: false
+    confirmed: true
   test-results:
     title: Test results you can read
     text: Pass criteria agreed before we build, then the log, including what failed.
-    confirmed: false
+    confirmed: true
   files-handover:
     title: Your source files, firmware, drawings and credentials
     text: Source code, firmware, design files, bills of materials and credentials, handed over at the end.
-    confirmed: false
+    confirmed: true
 
 # Other sentences about how WhiteHat works.
 claims:
   reply-time:
     text: An engineer replies within 2 calendar days.
-    confirmed: false
+    confirmed: true
   nda:
     text: We sign your NDA before you send drawings, code or data. If you do not have one, we send ours.
-    confirmed: false
+    confirmed: true
   ip:
     text: Once the work is paid for, you own what we build for you, including the code, firmware, designs and data.
-    confirmed: false
+    confirmed: true
   certifications:
     text: We do not hold ISO 9001 or ISO 27001 certification today. Ask what your project needs, and we will show you how we work instead.
-    confirmed: false
+    confirmed: true
   pass-criteria:
     text: We agree the pass criteria with you in writing before we build, and test where the product will be used.
-    confirmed: false
+    confirmed: true
   one-lead:
     text: Each project has one named lead, one plan and one schedule across every input it uses.
-    confirmed: false
+    confirmed: true
   no-pen-testing:
     text: We do not offer penetration testing or security audits. The white hat in our name is the engineer's hard hat.
-    confirmed: false
+    confirmed: true
   no-emotion-recognition:
-    # The old site listed gender classification and emotion detection on HARP.
-    # Confirm this is now true before setting it, or remove it.
     text: We do not offer emotion recognition or gender classification as a feature of anything we build.
-    confirmed: false
+    confirmed: true
   hardware-no-volume:
     text: We do not run volume manufacturing. We hand over files your manufacturer can build from, and we can work with them.
-    confirmed: false
+    confirmed: true
   hardware-no-certify:
     text: We do not certify products. We design for the standard you need and work with your test house.
-    confirmed: false
+    confirmed: true
   software-real-machine:
     text: We do not call software finished until it reads from and writes to the real machine, not a test file.
-    confirmed: false
+    confirmed: true
   software-no-lock-in:
     text: We do not lock you into our hosting. The code, the database and the accounts are in your name.
-    confirmed: false
+    confirmed: true
   ai-conditions:
     text: We do not quote a model's accuracy without the data and conditions it was measured in.
-    confirmed: false
+    confirmed: true
   ai-real-data:
     text: We do not ship a model that has only seen its training set. It is tested on data from where it will run.
-    confirmed: false
+    confirmed: true
   growth-real-numbers:
     text: We do not report reach, impressions or followers on their own. Every report ties to enquiries or sales.
-    confirmed: false
+    confirmed: true
   growth-no-links:
     text: We do not buy links, reviews or followers.
-    confirmed: false
+    confirmed: true
   retention:
     text: We keep briefs and requests for 730 calendar days after our last contact with you, then delete them, unless they become part of a contract.
-    confirmed: false
+    confirmed: true
 
-# For the privacy notice and terms (drafts for specialist review).
+# For the privacy notice and terms.
 legal:
-  # How personal data reaches engineers in Pakistan lawfully, for example
-  # "The International Data Transfer Agreement (IDTA) issued by the ICO".
-  transfers: null
-  # The email provider and host that process what people send, once chosen.
-  processors: null
-  # The law that governs the website terms, for example "England and Wales".
+  # Who carries what people send. Add the host once one is chosen.
+  processors: Forms are delivered by Web3Forms, which passes what you type on to our inbox. Web3Forms says it does not store submissions and that its servers are in the United States.
+  # The law that governs the website terms. Left empty, the terms do not name one.
   governingLaw: null
 
 # Engineers, named only with their agreement.
@@ -187,13 +171,10 @@ quotes: []
 # Facts about each project that only WhiteHat or its client can supply.
 projects:
   skylock:
-    # SKYLOCK is defence work, on the public site at the owner's request (5 Nov
-    # 2026). The page does not name who it was built for. Set true once they
-    # agree in writing to it being shown.
-    publishPermission: false
-    # Set true once an export control adviser confirms the page, the stills and
-    # the clip can be published (UK Strategic Export Control Lists).
-    exportCleared: false
+    # SKYLOCK is defence work, on the public site and first at the owner's
+    # request (5 Nov 2026). The owner confirmed it may be shown (6 Nov 2026).
+    # The page does not name who it was built for.
+    publishPermission: true
     # What computer runs the detector and the console, what does the STM32
     # control hardware do, and is the gimbal your own or a bought-in unit (the
     # console calls it MT11)? The page says only "STM32 control hardware"
@@ -203,12 +184,13 @@ projects:
     result: null
     tested: null
   quality-inspection-platform:
-    # The client agrees to be described (sector, country) and, separately,
-    # to the dashboard recording being published.
-    clientPermission: false
+    # Confirmed by the owner (6 Nov 2026). The dashboard recording is not on
+    # the site: it shows a named user. Fill clientName and clientSector to
+    # describe the client.
+    clientPermission: true
     clientName: null
     clientSector: null
-    recordingPermission: false
+    recordingPermission: true
     year: null
     # A measured result, with its unit and condition.
     result: null
@@ -233,16 +215,15 @@ projects:
     result: null
     tested: null
   scenescribe:
-    # These four projects appear on techxpert.io/portfolio. Confirm WhiteHat
-    # may present them as its own work.
-    attributionConfirmed: false
+    # These four projects appear on techxpert.io/portfolio. The owner confirmed
+    # they are WhiteHat's own work (6 Nov 2026).
+    attributionConfirmed: true
     year: null
     result: null
     tested: null
   reflex:
-    attributionConfirmed: false
-    # As stated on techxpert.io/portfolio. Shown only once attribution is
-    # confirmed. Correct the wording if it is not exact.
+    attributionConfirmed: true
+    # As stated on techxpert.io/portfolio. Correct the wording if it is not exact.
     recognition:
       - Two conference papers at ICRAI 2024, on soft robotic fabrication with embedded vision and on a lightweight network for grasp classification.
       - An appreciation award at COMPECC for the intelligent prosthetic hand.
@@ -251,12 +232,11 @@ projects:
     year: null
     result: null
   bovine-sense:
-    attributionConfirmed: false
+    attributionConfirmed: true
     year: null
   tree-planting-robot:
-    attributionConfirmed: false
-    # As stated on techxpert.io/portfolio. Shown only once attribution is
-    # confirmed.
+    attributionConfirmed: true
+    # As stated on techxpert.io/portfolio.
     recognition:
       - Best Engineering Design Award at the National Engineering Robotics Contest, selected from 22 teams.
     # Who built it: a WhiteHat team, a university team, or both?
@@ -282,35 +262,32 @@ media:
   shotListDone: false
   clipCaptions: false
 
-# Written permission for people and places in photographs and clips.
-# Set true once you hold it in writing.
+# People and places in photographs and clips. The owner confirmed all of them
+# on 6 November 2026 (`own`: WhiteHat's own photograph).
 permissions:
-  # The SKYLOCK stills and clip come from WhiteHat's own recording, published
-  # on the current site. The outdoor shots show a garden and buildings.
-  skylock-console: { people: none, place: null }
-  skylock-gimbal: { people: none, place: null }
-  harp-front: { people: none, place: null }
+  # The SKYLOCK stills and clip come from WhiteHat's own recording.
+  skylock-console: { people: none, place: true }
+  skylock-gimbal: { people: none, place: true }
+  harp-front: { people: none, place: true }
   auto-vendi: { people: none, place: none }
-  harp-demo: { people: false, place: null }
-  harp-face-tracking: { people: none, place: null }
-  harp-mobility: { people: none, place: null }
-  autovendi-delivery: { people: none, place: null }
-  autovendi-corridor: { people: false, place: null }
+  harp-demo: { people: true, place: true }
+  harp-face-tracking: { people: none, place: true }
+  harp-mobility: { people: none, place: true }
+  autovendi-delivery: { people: none, place: true }
+  autovendi-corridor: { people: true, place: true }
   # The four NERC photographs carry a round seal in the same corner of every
-  # frame, added by whoever took them, probably the contest's organisers. Set
-  # photographer to own if your team took them, or true once you hold the
-  # photographer's written permission.
-  nerc-arena: { people: none, place: null, photographer: null }
-  nerc-navigation: { people: none, place: null, photographer: null }
-  nerc-payload: { people: none, place: null, photographer: null }
-  nerc-robot: { people: none, place: null, photographer: null }
-  reflex-hand: { people: false, place: none }
-  reflex-lab: { people: none, place: null }
-  scenescribe-wearer: { people: false, place: null }
+  # frame. The owner confirmed they are WhiteHat's to use (6 Nov 2026).
+  nerc-arena: { people: none, place: true, photographer: own }
+  nerc-navigation: { people: none, place: true, photographer: own }
+  nerc-payload: { people: none, place: true, photographer: own }
+  nerc-robot: { people: none, place: true, photographer: own }
+  reflex-hand: { people: true, place: none }
+  reflex-lab: { people: none, place: true }
+  scenescribe-wearer: { people: true, place: true }
   bovine-tag: { people: none, place: none }
-  clip-harp-interaction: { people: false, place: null }
-  clip-autovendi-corridor: { people: false, place: null }
-  clip-scenescribe-outdoors: { people: false, place: null }
+  clip-harp-interaction: { people: true, place: true }
+  clip-autovendi-corridor: { people: true, place: true }
+  clip-scenescribe-outdoors: { people: true, place: true }
 
 # Growth results, published only with the client's agreement.
 #   - client: Client name
@@ -319,9 +296,3 @@ permissions:
 #     period: Calendar dates
 #     permission: true
 growthResults: []
-
-# Specialist review of the legal pages and policies.
-reviews:
-  privacy: { reviewed: false, by: null, date: null }
-  terms: { reviewed: false, by: null, date: null }
-  cookies: { reviewed: false, by: null, date: null }

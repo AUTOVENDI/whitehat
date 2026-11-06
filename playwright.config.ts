@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Tests run against the production build, served the way a static host
-// serves it (tools/serve.mjs), with the form endpoint writing to an outbox.
+// serves it (tools/serve.mjs). Web3Forms is stubbed in tests/forms.spec.ts.
 const port = Number(process.env.TEST_PORT || 4455);
 
 export default defineConfig({
@@ -18,7 +18,6 @@ export default defineConfig({
     command: `node tools/serve.mjs --port ${port}`,
     url: `http://localhost:${port}/`,
     reuseExistingServer: false,
-    env: { BRIEF_OUTBOX: '.outbox/test' },
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } }],
 });

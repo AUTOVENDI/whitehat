@@ -1,0 +1,15 @@
+---
+// The WhatsApp action: opens a chat with the studio's number, with a first
+// line already typed. Always outlined: "Talk to an engineer" stays the one
+// lime button on screen (CLAUDE.md, Lime means live).
+import WhatsAppGlyph from './WhatsAppGlyph.astro';
+import { ACTIONS } from '../lib/site';
+import { whatsappHref } from '../lib/facts';
+
+interface Props {
+  /** Where it sits, for click counts. */
+  place: string;
+}
+const { place } = Astro.props;
+---
+<a class="btn btn--outline" href={whatsappHref()} target="_blank" rel="noopener" data-track="whatsapp" data-track-place={place}><WhatsAppGlyph />{ACTIONS.whatsapp}</a>

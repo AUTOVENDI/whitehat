@@ -1,11 +1,13 @@
 ---
 // The brief form. One step, two required fields ("What has to work?" and a
-// work email), the rest optional (docs/research/03). It posts to /api/brief
-// and works without JavaScript: the endpoint answers with a 303 to the
-// thank-you page, or a page that keeps what was typed. With JavaScript, the
-// same checks run in the browser first and the brief is sent without leaving
-// the page.
+// work email), the rest optional (docs/research/03). It posts to Web3Forms
+// (owner, 6 Nov 2026), which emails it to the inbox its key belongs to, and
+// works without JavaScript: Web3Forms redirects back to the thank-you page.
+// With JavaScript, checks run in the browser first and the form is sent
+// without leaving the page, so a failure keeps what was typed. Field names are
+// what the email shows.
 import { ACTIONS, INPUTS } from '../lib/site';
+import { facts, office } from '../lib/facts';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -13,10 +15,13 @@ interface Props {
 }
 const { kind = 'brief' } = Astro.props;
 const capability = kind === 'capability';
+const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/sent/', Astro.site).href;
 ---
-<form class="bform" method="post" action="/api/brief" data-brief-form data-kind={kind}>
-  <input type="hidden" name="form" value={kind} />
-  <input type="hidden" name="t" value="" data-time />
+<form class="bform" method="post" action="https://api.web3forms.com/submit" data-brief-form data-kind={kind} data-email={office().email}>
+  <input type="hidden" name="access_key" value={facts.forms.web3formsKey} />
+  <input type="hidden" name="subject" value={capability ? 'Capability statement request from the website' : 'New brief from the website'} />
+  <input type="hidden" name="from_name" value="WhiteHat Design Studio website" />
+  <input type="hidden" name="redirect" value={thanks} />
   <div class="bform__errors" data-error-summary tabindex="-1" hidden>
     <p class="bform__errors-title">Some details need fixing</p>
     <ul data-error-list></ul>
@@ -26,7 +31,7 @@ const capability = kind === 'capability';
     <div class="field" data-field="brief">
       <label class="field__label" for="f-brief">What has to work?</label>
       <p class="field__hint" id="f-brief-hint">One sentence is enough.</p>
-      <textarea class="textarea bform__brief" id="f-brief" name="brief" rows="5" required maxlength="5000" aria-describedby="f-brief-hint f-brief-error"></textarea>
+      <textarea class="textarea bform__brief" id="f-brief" name="message" rows="5" required maxlength="5000" aria-describedby="f-brief-hint f-brief-error"></textarea>
       <p class="field__error" id="f-brief-error" data-error hidden></p>
     </div>
   )}
@@ -58,7 +63,7 @@ const capability = kind === 'capability';
       <div class="bform__switches">
         {INPUTS.map((i) => (
           <label class="cswitch">
-            <input type="checkbox" name="inputs" value={i.key} data-input-box={i.key} />
+            <input type="checkbox" name={`Input ${i.key}`} value={i.name} data-input-box={i.key} />
             <span class="cswitch__face">
               <span class="cswitch__pad" aria-hidden="true"></span>
               <span class="legend cswitch__pin" aria-hidden="true">{i.key}</span>
@@ -94,7 +99,7 @@ const capability = kind === 'capability';
       {capability && (
         <div class="field" data-field="purpose">
           <label class="field__label" for="f-purpose">What is it for? (optional)</label>
-          <textarea class="textarea" id="f-purpose" name="purpose" rows="3" maxlength="2000" aria-describedby="f-purpose-error"></textarea>
+          <textarea class="textarea" id="f-purpose" name="message" rows="3" maxlength="2000" aria-describedby="f-purpose-error"></textarea>
           <p class="field__error" id="f-purpose-error" data-error hidden></p>
         </div>
       )}
@@ -108,8 +113,8 @@ const capability = kind === 'capability';
   </details>
 
   <div class="bform__hp" aria-hidden="true">
-    <label for="f-hp">Leave this field empty</label>
-    <input id="f-hp" name="hp_field" type="text" tabindex="-1" autocomplete="off" />
+    <label for="f-hp">Leave this box empty</label>
+    <input id="f-hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="bform__submit">

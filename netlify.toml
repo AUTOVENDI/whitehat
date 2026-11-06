@@ -1,15 +1,9 @@
-# Netlify: static build in dist/, the form endpoint as a function at /api/brief.
-# Headers and redirects come from dist/_headers and dist/_redirects, written by
-# tools/postbuild.mjs from one list shared with every host.
-# Secrets (Site settings > Environment variables): BRIEF_TO, BRIEF_FROM, and
-# RESEND_API_KEY or POSTMARK_TOKEN. Optional: PUBLIC_PLAUSIBLE_DOMAIN.
+# Netlify: static build in dist/. Headers and redirects come from dist/_headers
+# and dist/_redirects, written by tools/postbuild.mjs from one list shared with
+# every host. Optional environment variable: PUBLIC_PLAUSIBLE_DOMAIN.
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "24"
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"

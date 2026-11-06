@@ -1,5 +1,7 @@
 // Security headers shared by tools/postbuild.mjs (Netlify, Cloudflare) and
 // tools/write-vercel.mjs (Vercel).
+// Both forms post to Web3Forms: with JavaScript by fetch, without it directly.
+const forms = 'https://api.web3forms.com';
 const analytics = process.env.PUBLIC_PLAUSIBLE_DOMAIN ? new URL(process.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.tagged-events.js').origin : null;
 
 export function csp() {
@@ -10,14 +12,14 @@ export function csp() {
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    `connect-src 'self'${extra}`,
+    `connect-src 'self' ${forms}${extra}`,
     "media-src 'self'",
     "manifest-src 'self'",
     "frame-src 'none'",
     "worker-src 'none'",
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'self'",
+    `form-action 'self' ${forms}`,
     "frame-ancestors 'none'",
     'upgrade-insecure-requests',
   ].join('; ');

@@ -75,7 +75,7 @@ Measures: body under 75 characters (34 em), lead under 60 (27 em). display-xl on
 | Step sequence | Numbered square pins joined by one trace, horizontal on desktop and vertical on phones, ending on one pad at the output on How we work. |
 | Closing band | The one lime ground: "Tell us what has to work.", one line, and a black "Talk to an engineer" button. Not on contact, capability statement or legal pages. |
 | Form field | Square, 48 px tall, B612 label, hint, error with the fault icon and a sentence that says how to fix it. |
-| Footer | Logo, tagline, descriptor, both offices as plates, navigation, the legal line (renders when the registered facts exist), and a silkscreen legend with the site revision and build date. |
+| Footer | Logo, tagline, descriptor, social links, the office as a plate, navigation, the legal line (renders when the registered facts exist), and a silkscreen legend with the site revision and build date. |
 
 ## 6. Pages, wireframes and the one idea on each
 
@@ -228,7 +228,7 @@ Idea: the meaning of the name, said plainly beside the big hat: the white hard h
 ```
 ▓ What the name means (hat)
 ░ The three commitments (when confirmed)
-░ Two offices as plates: country, city, address, email, phone, hours (rows render when known)
+░ The office as a plate: country, city, address, email, phone, WhatsApp, hours (rows render when known)
 ░ People (when supplied)
 ░ What we do not do
 ░ How to check us: procurement page, capability statement
@@ -242,8 +242,8 @@ Idea: the form opens with one large field, "What has to work?", and the hint "On
 ```
 ▓ Talk to an engineer.
 ▓ One sentence is enough. An engineer will reply.
-░ [What has to work?        ]   UK plate: email, phone
-░ [Your name] [Work email]       Pakistan plate: email, phone
+░ [What has to work?        ]   Office plate: email, phone, WhatsApp
+░ [Your name] [Work email]
 ░ Which inputs are involved? [A][B][C][D]   What happens next (when confirmed)
 ░ [Send your brief]
 ```

@@ -4,16 +4,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import BriefForm from '../../components/BriefForm.astro';
 import OfficePlate from '../../components/OfficePlate.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import Claim from '../../components/Claim.astro';
 import { office } from '../../lib/facts';
 ---
 <BaseLayout
   title="Talk to an engineer"
-  description="Tell us what has to work. One sentence is enough, and an engineer will reply. WhiteHat Design Studio, offices in Pakistan and the UK."
+  description="Tell us what has to work. One sentence is enough, and an engineer will reply. Or WhatsApp an engineer. WhiteHat Design Studio, based in Pakistan."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}
   quietHeader
 >
-  <PageHero title="Talk to an engineer." lead="One sentence is enough. An engineer will reply." size="short" />
+  <PageHero title="Talk to an engineer." lead="One sentence is enough. An engineer will reply." size="short">
+    <div class="cluster"><WhatsAppButton place="contact" /></div>
+  </PageHero>
 
   <section class="band" data-theme="white" aria-label="Send your brief">
     <div class="wrap contact">
@@ -22,9 +25,8 @@ import { office } from '../../lib/facts';
       </div>
       <aside class="contact__aside" aria-labelledby="direct-title">
         <h2 id="direct-title" class="h3">Or write to an engineer directly</h2>
-        <p class="small soft">Email is fine. So is a phone call.</p>
-        <OfficePlate office={office('uk')} />
-        <OfficePlate office={office('pk')} />
+        <p class="small soft">Email is fine. So is a phone call or a WhatsApp message.</p>
+        <OfficePlate office={office()} />
         <div class="contact__next">
           <h2 class="h3">What happens next</h2>
           <p>An engineer reads your brief and replies.</p>

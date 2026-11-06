@@ -2,12 +2,12 @@
   {
     "gate": "Build",
     "pass": true,
-    "seconds": 15
+    "seconds": 11
   },
   {
     "gate": "Types",
     "pass": true,
-    "seconds": 13
+    "seconds": 10
   },
   {
     "gate": "Copy lint",
@@ -22,16 +22,16 @@
   {
     "gate": "Lime share",
     "pass": true,
-    "seconds": 101
+    "seconds": 99
   },
   {
     "gate": "Accessibility, behaviour and layout",
     "pass": true,
-    "seconds": 146
+    "seconds": 175
   },
   {
     "gate": "Lighthouse",
     "pass": true,
-    "seconds": 67
+    "seconds": 65
   }
 ]

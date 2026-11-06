@@ -37,7 +37,7 @@ fs.writeFileSync(path.join(out, '_redirects'), redirects.map((r) => `${r.from} $
 
 fs.writeFileSync(
   path.join(out, 'robots.txt'),
-  ['User-agent: *', 'Allow: /', 'Disallow: /style-guide/', 'Disallow: /api/', '', `Sitemap: ${site}/sitemap-index.xml`, ''].join('\n'),
+  ['User-agent: *', 'Allow: /', 'Disallow: /style-guide/', '', `Sitemap: ${site}/sitemap-index.xml`, ''].join('\n'),
 );
 
 // security.txt (RFC 9116): Contact and Expires are required; Expires must be

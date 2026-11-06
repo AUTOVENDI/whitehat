@@ -1,7 +1,8 @@
 ---
 // The one lime ground on the site (brief section 4): the final call to
-// action, black type, a black button with a white label. One per page at
-// most, never on contact or legal pages.
+// action, black type, a black button with a white label, and WhatsApp beside
+// it. One per page at most, never on contact or legal pages.
+import WhatsAppButton from './WhatsAppButton.astro';
 import { ACTIONS } from '../lib/site';
 
 interface Props {
@@ -14,7 +15,10 @@ const { title = 'Tell us what has to work.', text = 'One sentence is enough. An 
   <div class="wrap band-cta__inner">
     <h2 id="band-title" class="h1">{title}</h2>
     <p class="lead">{text}</p>
-    <a class="btn btn--action band-cta__action" href="/contact/" data-track="talk" data-track-place="band">{ACTIONS.talk}</a>
+    <div class="cluster band-cta__actions">
+      <a class="btn btn--action" href="/contact/" data-track="talk" data-track-place="band">{ACTIONS.talk}</a>
+      <WhatsAppButton place="band" />
+    </div>
   </div>
 </section>
 
@@ -25,7 +29,7 @@ const { title = 'Tell us what has to work.', text = 'One sentence is enough. An 
     gap: var(--space-4);
     justify-items: start;
   }
-  .band-cta__action { margin-top: var(--space-3); }
+  .band-cta__actions { margin-top: var(--space-3); }
   @media (min-width: 1024px) {
     .band-cta__inner {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -33,6 +37,6 @@ const { title = 'Tell us what has to work.', text = 'One sentence is enough. An 
       gap: var(--space-4) var(--space-6);
     }
     .band-cta__inner .lead { grid-column: 1; }
-    .band-cta__action { grid-column: 2; grid-row: 1 / span 2; justify-self: start; align-self: end; margin: 0; }
+    .band-cta__actions { grid-column: 2; grid-row: 1 / span 2; justify-self: start; align-self: end; margin: 0; }
   }
 </style>

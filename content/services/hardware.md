@@ -59,5 +59,5 @@ faqs:
       claim: hardware-no-volume
 seo:
   title: Robotics and embedded systems design
-  description: Robotics, embedded systems on STM32 and ESP32, motor control, sensors, IoT devices and mechanical design. WhiteHat Design Studio, Pakistan and the UK.
+  description: Robotics, embedded systems on STM32 and ESP32, motor control, sensors, IoT devices and mechanical design. WhiteHat Design Studio, Pakistan.
 ---

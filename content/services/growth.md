@@ -55,5 +55,5 @@ faqs:
       claim: growth-no-links
 seo:
   title: Marketing for engineering companies
-  description: Brand, websites, search, paid media and content for products that have to work, reported against enquiries and sales. WhiteHat Design Studio, Pakistan and the UK.
+  description: Brand, websites, search, paid media and content for products that have to work, reported against enquiries and sales. WhiteHat Design Studio, Pakistan.
 ---

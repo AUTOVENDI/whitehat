@@ -92,6 +92,8 @@ if (menuLink && menuButton && menu) {
 
 // ---- Tracking ------------------------------------------------------------
 document.addEventListener('click', (e) => {
-  const el = (e.target as Element).closest<HTMLElement>('[data-track="talk"]');
-  if (el) track('Talk to an engineer', { place: el.dataset.trackPlace || 'page', page: location.pathname });
+  const el = (e.target as Element).closest<HTMLElement>('[data-track]');
+  if (!el) return;
+  const name = el.dataset.track === 'whatsapp' ? 'WhatsApp' : 'Talk to an engineer';
+  track(name, { place: el.dataset.trackPlace || 'page', page: location.pathname });
 });

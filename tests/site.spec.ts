@@ -187,6 +187,8 @@ for (const path of pages) {
             const r = b.getBoundingClientRect();
             if (!inView(r)) continue;
             const inHeader = Boolean(b.closest('header'));
+            // Buttons on the lime band are judged with the band, below.
+            if (b.closest('[data-theme="lime"]')) continue;
             // Anything scrolled behind the sticky header is not on screen.
             if (!inHeader && r.bottom <= headerBottom) continue;
             if (getComputedStyle(b, '::before').backgroundColor !== lime) continue;
@@ -395,6 +397,55 @@ test('phone menu opens, traps the page and closes with Escape', async ({ page })
   await expect(button).toBeFocused();
 });
 
+const WHATSAPP = new RegExp('^https://wa\\.me/923112721007\\?text=');
+
+test('WhatsApp: in the header on every width but the narrowest, on the band, on contact and in the phone menu', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const header = page.locator('.site-header__wa');
+  await expect(header).toBeVisible();
+  await expect(header).toHaveAttribute('href', WHATSAPP);
+  await expect(header).toHaveAttribute('aria-label', 'WhatsApp an engineer');
+  await expect(header).toContainText('WhatsApp');
+  await expect(page.locator('.band-cta').getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', WHATSAPP);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(header).toBeVisible();
+  await expect(header.locator('span')).toBeHidden();
+  await page.locator('[data-menu-button]').click();
+  await expect(page.locator('#site-menu').getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', WHATSAPP);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect(header).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/contact/');
+  await expect(page.locator('.phero').getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', WHATSAPP);
+  const message = new URL((await header.getAttribute('href'))!).searchParams.get('text');
+  expect(message).toContain('WhiteHat Design Studio');
+});
+
+test('the footer carries the contact details and the social profiles', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+  await expect(footer.getByRole('link', { name: 'contact@whitehatdesignstudio.com' })).toHaveAttribute('href', 'mailto:contact@whitehatdesignstudio.com');
+  await expect(footer.getByRole('link', { name: '+92 311 2721007' }).first()).toHaveAttribute('href', 'tel:+923112721007');
+  await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/company/whitehat-design-studio');
+  await expect(footer.getByRole('link', { name: 'Instagram' })).toHaveAttribute('href', 'https://www.instagram.com/whitehatdesignstudio/');
+  await expect(footer.getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', 'https://www.facebook.com/profile.php?id=61595845067799');
+  const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const org = JSON.parse(ld!);
+  expect(org.sameAs).toContain('https://www.instagram.com/whitehatdesignstudio/');
+  expect(org.telephone).toBe('+92 311 2721007');
+});
+
+test('what the owner confirmed is on the live site', async ({ page }) => {
+  await page.goto('/contact/');
+  await expect(page.locator('main')).toContainText('An engineer replies within 2 calendar days.');
+  await page.goto('/studio/');
+  await expect(page.locator('main')).toContainText('Named engineers');
+  await page.goto('/work/reflex/');
+  await expect(page.locator('main')).toContainText('Two conference papers at ICRAI 2024');
+  await expect(page.locator('.to-confirm-tag')).toHaveCount(0);
+});
+
 test('old URLs redirect permanently', async ({ request }) => {
   for (const [from, to] of [['/project_details.html', '/work/'], ['/index.html', '/'], ['/assets/SKYLOCK-CN0ACqkM.mp4', '/work/skylock/']]) {
     const res = await request.get(from, { maxRedirects: 0 });
@@ -414,6 +465,8 @@ test('security headers and security.txt', async ({ request }) => {
   const h = res.headers();
   expect(h['content-security-policy']).toContain("script-src 'self'");
   expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(h['content-security-policy']).toContain("form-action 'self' https://api.web3forms.com");
+  expect(h['content-security-policy']).toContain("connect-src 'self' https://api.web3forms.com");
   expect(h['x-content-type-options']).toBe('nosniff');
   const txt = await (await request.get('/.well-known/security.txt')).text();
   expect(txt).toMatch(/^Contact: mailto:/m);

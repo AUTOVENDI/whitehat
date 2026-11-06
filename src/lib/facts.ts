@@ -14,26 +14,21 @@ const schema = z.object({
   company: z.object({
     tradingName: z.string(),
     legalName: text,
-    registeredIn: z.enum(['England and Wales', 'Scotland', 'Northern Ireland']).nullable(),
-    companyNumber: text,
-    registeredOffice: text,
-    vatNumber: text,
-    pakistanLegalName: text,
-    pakistanRegistration: text,
+    registration: text,
   }),
   domains: z.object({
     web: z.url(),
     owned: z.array(z.string()),
-    mainEmailDomain: text,
   }),
   offices: z.array(
     z.object({
-      id: z.enum(['uk', 'pk']),
+      id: z.string(),
       country: z.string(),
       city: text,
       address: text,
       email: z.email(),
       phone: z.string(),
+      whatsapp: z.string(),
       hours: text,
     }),
   ),
@@ -45,8 +40,9 @@ const schema = z.object({
     insurance: text,
     workingHours: text,
   }),
-  legal: z.object({ transfers: text, processors: text, governingLaw: text }),
-  profiles: z.object({ linkedin: text, clutch: text, github: text }),
+  legal: z.object({ processors: text, governingLaw: text }),
+  profiles: z.object({ linkedin: text, instagram: text, facebook: text, clutch: text, github: text }),
+  forms: z.object({ web3formsKey: z.string().min(1) }),
   securityContact: text,
   commitments: z.record(z.string(), confirmable.extend({ title: z.string() })),
   claims: z.record(z.string(), confirmable),
@@ -98,10 +94,6 @@ const schema = z.object({
       period: z.string(),
       permission: z.boolean(),
     }),
-  ),
-  reviews: z.record(
-    z.string(),
-    z.object({ reviewed: z.boolean(), by: text, date: z.union([z.string(), z.date()]).nullable() }),
   ),
 });
 
@@ -166,21 +158,38 @@ export function commitments(): Shown[] {
     .filter((c): c is Shown => c !== null);
 }
 
-export function office(id: 'uk' | 'pk') {
-  const o = facts.offices.find((x) => x.id === id);
-  if (!o) throw new Error(`Missing office ${id}`);
+/** The one office on the site: the UK entity is off it for now (owner, 6 Nov 2026). */
+export function office() {
+  const o = facts.offices[0];
+  if (!o) throw new Error('No office in content/facts.yaml');
   return o;
+}
+
+/** A WhatsApp chat with the studio, with the first line already typed. */
+export function whatsappHref() {
+  const text = 'Hello WhiteHat Design Studio, I would like to talk to an engineer about my project.';
+  return `https://wa.me/${office().whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+}
+
+/** Social profiles that are filled in, for the footer. */
+export function socialProfiles() {
+  const p = facts.profiles;
+  return [
+    { label: 'LinkedIn', href: p.linkedin },
+    { label: 'Instagram', href: p.instagram },
+    { label: 'Facebook', href: p.facebook },
+  ].filter((x): x is { label: string; href: string } => known(x.href));
 }
 
 export function projectFacts(id: string): Record<string, unknown> {
   return facts.projects[id] ?? {};
 }
 
-/** The registered details line, or null until every part is known. */
+/** The registered details line, or null until the registered name is known. */
 export function legalLine(): string | null {
   const c = facts.company;
-  if (!known(c.legalName) || !known(c.registeredIn) || !known(c.companyNumber) || !known(c.registeredOffice)) return null;
-  return `${c.tradingName} is a trading name of ${c.legalName}, registered in ${c.registeredIn}, company number ${c.companyNumber}. Registered office: ${c.registeredOffice}.`;
+  if (!known(c.legalName)) return null;
+  return `${c.tradingName} is a trading name of ${c.legalName}${known(c.registration) ? `, registration ${c.registration}` : ''}.`;
 }
 
 export function telHref(phone: string) {
