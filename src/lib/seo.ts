@@ -6,7 +6,7 @@
 // structured data matches the visible text, and tools/check-seo.mjs fails a
 // build where it does not. The legal name, address, people and profiles appear
 // once content/facts.yaml has them.
-import { facts, known } from './facts';
+import { basedIn, facts, known } from './facts';
 import { FOOTER_GROUPS, SITE_NAME, TAGLINE } from './site';
 import type { PageDates } from './dates';
 
@@ -19,13 +19,11 @@ type Node = Record<string, unknown>;
 
 /** What the name refers to. Every other description of the studio on the web
  *  should say the same (docs/SEO.md, the words to use everywhere). */
-export const ORG_DESCRIPTION =
-  'WhiteHat Design Studio is an engineering design studio based in Pakistan. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.';
+export const ORG_DESCRIPTION = `WhiteHat Design Studio is an engineering design studio based in ${basedIn()}. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.`;
 
 // The name collides with other companies (brand book, Research). Name
 // categories, not companies (docs/research/03, section 5.6).
-export const DISAMBIGUATION =
-  'An engineering design studio for hardware, software, AI and growth, based in Pakistan. Not a cybersecurity firm, a training provider, a graphic design agency or a games studio, and not connected to similarly named marketing agencies.';
+export const DISAMBIGUATION = `An engineering design studio for hardware, software, AI and growth, based in ${basedIn()}. Not a cybersecurity firm, a training provider, a graphic design agency or a games studio, and not connected to similarly named marketing agencies.`;
 
 // Each topic is one the published work shows, linked to the thing it means, so
 // a reader of the graph knows which sense of the word we mean.
@@ -70,7 +68,7 @@ function personNodes() {
       '@type': 'Person',
       name: p.name,
       jobTitle: p.role,
-      description: p.bio,
+      ...(known(p.bio) ? { description: p.bio } : {}),
       ...(known(p.linkedin) ? { sameAs: [p.linkedin] } : {}),
     }));
 }
@@ -116,7 +114,7 @@ export function organizationNode(site: URL): Node {
       },
     ],
     address,
-    location: { '@type': 'Place', name: `${SITE_NAME}, ${o.country}`, address },
+    location: { '@type': 'Place', name: `${SITE_NAME}, ${basedIn()}`, address },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Services',

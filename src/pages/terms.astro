@@ -2,7 +2,7 @@
 // Website terms of use. Project work is governed by its own contract.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { facts, known, legalLine, office } from '../lib/facts';
+import { basedIn, facts, known, legalLine, office } from '../lib/facts';
 import { formatDate, BUILD_DATE } from '../lib/site';
 
 const line = legalLine();
@@ -20,7 +20,7 @@ const contact = office();
     <div class="wrap">
       <div class="prose">
         <h2>Who runs this site</h2>
-        <p>WhiteHat Design Studio, an engineering design studio based in Pakistan.{line && <> {line}</>}</p>
+        <p>WhiteHat Design Studio, an engineering design studio based in {basedIn()}.{line && <> {line}</>}</p>
 
         <h2>Using the content</h2>
         <p>The words, photographs, diagrams, clips, logo and design of this site belong to WhiteHat Design Studio or are used with permission. You may read, print and share pages for your own use, and link to any page. Please do not copy the logo, photographs or clips, or present our work as yours.</p>

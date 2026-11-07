@@ -11,8 +11,13 @@ answer: >-
   FBR's Active Taxpayer List. For engineering or public sector work, ask for
   any Pakistan Engineering Council or EPADS registration. Then ask to see work
   you can check is real.
-inputs: [D]
-services: [hardware, software]
+# The answer comes from public records, not from a project, so the guide
+# names no work, practice or input.
+basis: "Public records, not our own projects: the SECP company register, the FBR's Active Taxpayer List, the Pakistan Engineering Council and the PPRA. The links are under Sources."
+pages:
+  - path: /procurement/
+    label: Company facts for procurement teams
+    line: Our registered details, to check the same way.
 faqs:
   - q: How do I check if a company is registered in Pakistan?
     a: Ask for its registered name and incorporation number, then search for it on the SECP's eServices portal. Partnerships are registered with the provincial Registrar of Firms instead, and a sole proprietor may not be on either register.

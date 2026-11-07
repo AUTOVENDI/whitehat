@@ -6,11 +6,11 @@ import BriefForm from '../../components/BriefForm.astro';
 import OfficePlate from '../../components/OfficePlate.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import Claim from '../../components/Claim.astro';
-import { office } from '../../lib/facts';
+import { basedIn, office } from '../../lib/facts';
 ---
 <BaseLayout
   title="Talk to an engineer"
-  description="Tell us what has to work. One sentence is enough, and an engineer will reply. Or WhatsApp an engineer. WhiteHat Design Studio, based in Pakistan."
+  description={`Tell us what has to work. One sentence is enough, and an engineer will reply. Or WhatsApp an engineer. WhiteHat Design Studio, based in ${basedIn()}.`}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}
   pageType="ContactPage"
   quietHeader

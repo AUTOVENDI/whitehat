@@ -9,7 +9,7 @@ import SpecPlate from '../components/SpecPlate.astro';
 import OfficePlate from '../components/OfficePlate.astro';
 import Faq from '../components/Faq.astro';
 import { ACTIONS } from '../lib/site';
-import { facts, office, claim, commitment } from '../lib/facts';
+import { basedIn, facts, office, claim, commitment } from '../lib/facts';
 import { faqNode } from '../lib/seo';
 
 const c = facts.company;
@@ -37,7 +37,7 @@ const faqs = [
   { q: 'How is personal data handled?', s: { text: 'The privacy notice says what we collect through this site, why, and what you can ask us to do about it.', unconfirmed: false } },
   {
     q: 'Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr, or the marketing agencies with similar names?',
-    s: { text: 'No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan.', unconfirmed: false },
+    s: { text: `No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in ${basedIn()}.`, unconfirmed: false },
   },
 ]
   .filter((f) => f.s !== null)
@@ -45,7 +45,7 @@ const faqs = [
 ---
 <BaseLayout
   title="Company facts for procurement teams"
-  description="Checkable facts about WhiteHat Design Studio for procurement teams, and where to check them. Hardware, software, AI and growth, based in Pakistan."
+  description={`Checkable facts about WhiteHat Design Studio for procurement teams, and where to check them. Hardware, software, AI and growth, based in ${basedIn()}.`}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Procurement', path: '/procurement/' }]}
   jsonLd={[faqNode(Astro.site!, '/procurement/', faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.a })))]}
 >

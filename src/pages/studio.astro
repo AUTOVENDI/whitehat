@@ -8,32 +8,36 @@ import OfficePlate from '../components/OfficePlate.astro';
 import Claim from '../components/Claim.astro';
 import { ACTIONS } from '../lib/site';
 import SpecPlate from '../components/SpecPlate.astro';
-import { commitments, facts, office, known } from '../lib/facts';
+import { basedIn, commitments, facts, office, known } from '../lib/facts';
 import { faqNode, orgId } from '../lib/seo';
 
 const promised = commitments();
 const people = facts.people.filter((p) => p.permission);
 const o = office();
+const where = basedIn();
 const site = Astro.site!;
+// "A, B, C and D", for the one-line version.
+const names = people.map((p) => p.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
 // The short version: the facts an assistant, a journalist or a buyer needs to
 // describe the studio in one line, each one shown elsewhere on the site.
 const glance = [
   { label: 'Name', value: 'WhiteHat Design Studio' },
   { label: 'What it is', value: 'An engineering design studio' },
-  { label: 'Based in', value: known(o.city) ? `${o.city}, Pakistan` : 'Pakistan' },
+  { label: 'Based in', value: where },
   { label: 'Practices', value: 'Hardware, software, mobile and web applications, AI, AI automations and growth' },
+  { label: 'Engineers', value: people.length ? names : null },
   { label: 'Registered name', value: facts.company.legalName },
   { label: 'Email', value: o.email },
   { label: 'Phone and WhatsApp', value: o.phone },
 ];
 const notConnected = {
   q: 'Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr, or the marketing agencies with similar names?',
-  a: "No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan. The name comes from the engineer's hard hat.",
+  a: `No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in ${where}. The name comes from the engineer's hard hat.`,
 };
 ---
 <BaseLayout
   title="About the studio"
-  description="WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan. What the name means."
+  description={`WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in ${where}. What the name means.`}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }]}
   pageType="AboutPage"
   mainEntity={orgId(site)}
@@ -41,7 +45,7 @@ const notConnected = {
 >
   <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }]}
     title="WhiteHat Design Studio"
-    lead="An engineering design studio based in Pakistan. We design and build hardware, software and AI systems, then help take them to market, with one team accountable for the whole result."
+    lead={`An engineering design studio based in ${where}. We design and build hardware, software and AI systems, then help take them to market, with one team accountable for the whole result.`}
   >
     <div class="cluster">
       <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
@@ -100,7 +104,7 @@ const notConnected = {
   <section class="band" data-theme="white" aria-labelledby="offices-title">
     <div class="wrap">
       <h2 id="offices-title" class="h1">Where we are</h2>
-      <p class="lead offices__lead">Based in Pakistan. Write, call or message us on WhatsApp.</p>
+      <p class="lead offices__lead">Based in {where}. Write, call or message us on WhatsApp.</p>
       <div class="offices">
         <OfficePlate office={office()} headingLevel="h3" />
       </div>
@@ -113,10 +117,11 @@ const notConnected = {
         <h2 id="people-title" class="h1">The engineers</h2>
         <ul class="people" role="list">
           {people.map((p) => (
-            <li class="plate"><div class="plate__in">
+            <li class="plate"><div class="plate__in person">
               <h3 class="h3">{p.name}</h3>
               <p class="legend soft">{p.role}</p>
-              <p>{p.bio}</p>
+              {known(p.bio) && <p>{p.bio}</p>}
+              {known(p.linkedin) && <p><a class="person__link" href={p.linkedin}>LinkedIn<span class="vh">: {p.name}</span></a></p>}
             </div></li>
           ))}
         </ul>
@@ -174,7 +179,11 @@ const notConnected = {
   @media (min-width: 768px) { .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .people { display: grid; gap: var(--space-5); margin: var(--space-7) 0 0; padding: 0; }
-  @media (min-width: 768px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 600px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .people { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .person { display: grid; gap: var(--space-2); align-content: start; }
+  .person > * { margin: 0; }
+  .person__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 
   .notdo { display: grid; gap: var(--space-8); }
   @media (min-width: 1024px) { .notdo { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-6); } }

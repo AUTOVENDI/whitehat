@@ -104,6 +104,8 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <link rel="preload" href="/fonts/B612-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Google's search results want an icon a multiple of 48 px square, on its own ground. -->
+    <link rel="icon" href="/android-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content={article ? 'article' : 'website'} />

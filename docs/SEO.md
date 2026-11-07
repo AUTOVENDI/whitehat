@@ -6,13 +6,13 @@ How WhiteHat Design Studio gets found by search engines and described correctly 
 
 These matter more than anything left to build on the site. In order:
 
-1. **Google Search Console.** Add `https://www.whitehatdesignstudio.com` as a property. To verify, either add a DNS record, or paste the code from the HTML tag method into `search.googleVerification` in `content/facts.yaml` and deploy. Then submit `sitemap-index.xml`, and use URL Inspection to request indexing of the home page, `/studio/`, `/pakistan/` and `/guides/`. Search still shows the old site's title, "White Hat Design Studio - Robotics & Automation Solutions", until Google fetches the home page again. Google's guide to its AI features says a site must also be included in "Search generative AI features" in Search Console, so check that setting while you are there.
+1. **Google Search Console.** Add `https://www.whitehatdesignstudio.com` as a property. To verify, either add a DNS record, or paste the code from the HTML tag method into `search.googleVerification` in `content/facts.yaml` and deploy. Then submit `sitemap-index.xml`, and use URL Inspection to request indexing of the home page, `/studio/`, `/pakistan/` and `/guides/`. Search still shows the old site's title, "White Hat Design Studio - Robotics & Automation Solutions", until Google fetches the home page again. The blank white circle beside it is the old site's icon, a cream hat on a transparent ground, still in Google's cache; it becomes the white hat on black at the same fetch. Google's guide to its AI features says a site must also be included in "Search generative AI features" in Search Console, so check that setting while you are there.
 2. **Bing Webmaster Tools.** Sign in, choose to import the site from Google Search Console, and submit the same sitemap. Bing's index feeds Copilot and, by most accounts, ChatGPT search. IndexNow is already wired: after each deploy, `.github/workflows/indexnow.yml` tells Bing which pages changed.
 3. **One redirect setting in Vercel.** `whitehatdesignstudio.com` sends visitors to `www.whitehatdesignstudio.com` with a 307, which means "temporary". In Vercel, open the project, then Settings, Domains, edit `whitehatdesignstudio.com` and choose 308, permanent.
-4. **Fill in four facts** in `content/facts.yaml`. Each appears on the site, in the structured data and in `llms.txt` as soon as it is there:
-   - `offices[0].city`. Without a city, search engines and assistants can only place the studio in "Pakistan", which matters for searches such as "embedded systems companies in Islamabad". Add the street address if visitors can come, and the site switches to the local business markup Google uses for maps.
-   - `company.legalName` and `company.registration`. They also publish the guide on checking a company in Pakistan, which waits for them so the studio never fails its own test.
-   - `people`: at least one engineer by name, with their agreement, and their LinkedIn profile. Assistants describe a company more readily when they can attach it to named people, and "named engineers" is one of your three commitments.
+4. **Finish the facts** in `content/facts.yaml`. Each appears on the site, in the structured data and in `llms.txt` as soon as it is there. On 7 November 2026 you gave the city (Islamabad), the registered name and four engineers, and they are live; the guide on checking a company in Pakistan published itself with the registered name. Still to add:
+   - `company.registration`: the incorporation number from the SECP certificate. While you have the certificate, check `company.legalName` against it letter for letter. You wrote "pvt limited", and the site says "WhiteHat Design Studio (Private) Limited", the full form. A buyer who follows our own guide compares the two.
+   - For each engineer in `people`: their LinkedIn profile (`linkedin`), and a sentence on the work they lead (`bio`). Assistants match a name to a company through profiles that say the same thing, and "named engineers" is one of your three commitments.
+   - `offices[0].address`, only if visitors can come. The site then switches to the local business markup Google uses for maps.
    - `procurement.workingHours`.
 5. **Google Business Profile**, only if the office is staffed during business hours with signage. Name it exactly "WhiteHat Design Studio", with the same phone number and website as the site. Google says Business Profiles help businesses appear in AI answers. Do not register a virtual office.
 6. **The same words everywhere.** Update the LinkedIn, Instagram and Facebook descriptions with the text under "The words to use everywhere" below. Then, where you can, add a YouTube channel for the clips in the log (none shows the automated gun), a GitHub organisation and a Clutch profile, and put each address in `profiles` in `content/facts.yaml`. Assistants trust a company that says the same thing in several places.
@@ -65,8 +65,9 @@ IndexNow: `npm run indexnow` sends the pages changed in the last 3 calendar days
 Use these on every profile, directory listing and press note, so assistants find one consistent description:
 
 - **Name:** WhiteHat Design Studio. Never shortened to WhiteHat Studio, WhiteHat Design or WhiteHat Engineering: each of those is another company's name.
-- **One line:** Engineering design studio for hardware, software, AI and growth, based in Pakistan.
-- **Short description:** WhiteHat Design Studio is an engineering design studio based in Pakistan. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.
+- **One line:** Engineering design studio for hardware, software, AI and growth, based in Islamabad, Pakistan.
+- **Short description:** WhiteHat Design Studio is an engineering design studio based in Islamabad, Pakistan. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.
+- **Registered name:** WhiteHat Design Studio (Private) Limited, once checked against the certificate.
 - **What it is not:** Not a cybersecurity firm, a training provider, a graphic design agency or a games studio, and not connected to similarly named marketing agencies.
 - **Website:** https://www.whitehatdesignstudio.com
 - **Email:** contact@whitehatdesignstudio.com
@@ -77,8 +78,8 @@ Search terms came from Google autocomplete, which shows phrasing and no volumes 
 
 | Page | Terms it is written for |
 |---|---|
-| Home | whitehat design studio; engineering design studio; hardware, software and AI product development |
-| `/pakistan/` | robotics company in Pakistan; embedded systems companies in Pakistan; IoT companies in Pakistan; AI development company in Pakistan; computer vision companies in Pakistan; AI automation company in Pakistan; mobile app development company in Pakistan |
+| Home | whitehat design studio; engineering design studio; engineering design studio in Islamabad; hardware, software and AI product development |
+| `/pakistan/` | robotics company in Pakistan; embedded systems companies in Pakistan; IoT companies in Pakistan; AI development company in Pakistan; computer vision companies in Pakistan; AI automation company in Pakistan; mobile app development company in Pakistan; the same searches for Islamabad |
 | `/services/hardware/` | robotics and embedded systems design; STM32 and ESP32 firmware development; PCB and circuit board design; robotics company |
 | `/services/software/` | custom dashboards; web apps and admin portals; workflow automation |
 | `/services/mobile-and-web-apps/` | mobile and web app development; Android apps |
@@ -98,7 +99,8 @@ Search terms came from Google autocomplete, which shows phrasing and no volumes 
 | `/guides/what-to-automate-with-ai/` | what tasks can be automated with AI; AI workflow automation |
 | `/guides/vision-model-lab-to-field/` | why computer vision models fail in production; distribution shift |
 | `/handover-checklist/` | software handover checklist; project handover checklist |
-| Held back: `/guides/verify-a-company-in-pakistan/` | how to verify a company in Pakistan; SECP company search |
+| `/guides/verify-a-company-in-pakistan/` | how to verify a company in Pakistan; SECP company search |
+| `/studio/` | who runs WhiteHat Design Studio; the engineers' names |
 
 Never write "white hat SEO" anywhere: it is the name of a technique and of two marketing agencies.
 
@@ -117,6 +119,8 @@ Once a quarter, run each prompt at least 10 times in ChatGPT, Gemini, Claude, Pe
 - Is WhiteHat Design Studio the same company as WhiteHat Security?
 - Robotics companies in Pakistan.
 - Embedded systems companies in Pakistan.
+- Robotics and embedded systems companies in Islamabad.
+- Who are the engineers at WhiteHat Design Studio?
 - Who built the SKYLOCK drone tracking system in Pakistan?
 - Who built the HARP assistive humanoid robot?
 - STM32 or ESP32 for a robot?

@@ -2,6 +2,23 @@
 
 Every choice that was not obvious, with the reason. Newest thinking is folded in; nothing here overrides the brand kit's rules or sections 3 and 4 of the brief.
 
+## The owner's facts, 7 November 2026
+
+The owner supplied the city (Islamabad), the registered name ("WhiteHat Design Studio pvt limited") and four engineers ("Ahyan Ahmad, Qasim Tariq, Haider Ali, Abdullah Anwar -> Mechatronics Engineers").
+
+| Decision | Why |
+|---|---|
+| The registered name is written "WhiteHat Design Studio (Private) Limited". | That is the form the Companies Act gives a private limited company's name, and "pvt limited" is its usual shorthand. The SECP register did not answer from here, so the exact letters still need matching to the certificate of incorporation; the comment beside the fact says so. |
+| The footer's legal line keeps its wording: "WhiteHat Design Studio is a trading name of WhiteHat Design Studio (Private) Limited." | It reads twice, but it is the standard way to tie a brand to the company behind it, and it stays right if the two names ever differ. |
+| Each engineer shows name and role only. `bio` became optional in `src/lib/facts.ts`, and the Person markup carries a description only when there is one. | The owner gave names and a role, not what each person leads. Writing a line about each would be inventing it. The launch check now asks for each engineer's LinkedIn profile and a line on their work. |
+| No guide is attributed to a named engineer. | Who wrote what is not known, and a byline is a claim. The guides keep "By the engineers at WhiteHat Design Studio". |
+| "Islamabad, Pakistan" wherever the site says where the studio is, through `basedIn()` in `src/lib/facts.ts`: the descriptions of the home, studio, contact, procurement and Pakistan pages, the studio and Pakistan page leads, the legal pages, the Organization's description and address. Sentences about the country stay about the country: "the work is done in Pakistan", and the privacy notice's "we are based in Pakistan". | Searches such as "embedded systems companies in Islamabad" need the city in the words search engines and assistants read first. The work is not all done in one city, so that sentence does not name one. |
+| The studio's short version lists the engineers by name. | It is the one-line summary an assistant or a journalist copies, and every name in it is on the same page. |
+| The guide on checking a company in Pakistan is published, now that the registered name is in. Its sidebar says its answer comes from public records (`basis` in the guide's front matter) and points to the procurement page (`pages`), and it names no work, practice or input. The guides index and its description say "most" guides come from systems we built. | It never rendered while it waited, and its sidebar would have said its answer came from the Hardware and Software practices, with a Growth tag. It comes from the SECP, the FBR, the PEC and the PPRA. |
+| A test checks the procurement page shows the registered name whenever that guide is live. | The guide ends "apply the test to us", so the name it asks a reader to check must be there to check. |
+| The Markdown versions put a blank line between list items that are sections, and a space between a link and its description. | Every guide's sidebar and the commitments list ran a link into its description, or a line into the next heading. |
+| The head also links the kit's 192 px app icon as a PNG icon, beside the ICO and the SVG. | The owner saw a blank white circle as the favicon in Google. Google's cached icon (`google.com/s2/favicons`) was the old site's cream hat on a transparent ground, which vanishes on Google's white chip. Ours is the kit's white hat on a black panel; Google asks for a multiple of 48 px and takes the sharpest it finds. It changes when Google next crawls the home page. |
+
 ## Search and assistants, 7 November 2026
 
 The owner: "Work on seo geo aeo or whatever, make it as best as possible". `docs/SEO.md` is the playbook: what was built, the keyword map, and what only the owner can do. These replace anything below that disagrees.

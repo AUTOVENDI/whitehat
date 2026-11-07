@@ -70,11 +70,19 @@ test('the files for machines are served, and kept out of the index', async ({ re
   expect(await rss.text()).toContain('<rss version="2.0"');
 });
 
-test('a guide waiting for a fact is not published', async ({ request }) => {
+test('a guide waiting for a fact is published only once the fact is in', async ({ request }) => {
   const facts = fs.readFileSync('content/facts.yaml', 'utf8');
-  if (/^\s*legalName:\s*null/m.test(facts)) {
-    expect((await request.get('/guides/verify-a-company-in-pakistan/')).status()).toBe(404);
-    const llms = await (await request.get('/llms.txt')).text();
+  const waiting = /^\s*legalName:\s*null/m.test(facts);
+  const page = await request.get('/guides/verify-a-company-in-pakistan/');
+  const llms = await (await request.get('/llms.txt')).text();
+  if (waiting) {
+    expect(page.status()).toBe(404);
     expect(llms).not.toContain('verify-a-company-in-pakistan');
+  } else {
+    expect(page.status()).toBe(200);
+    expect(llms).toContain('verify-a-company-in-pakistan');
+    // It sends readers to check us, so the registered name must be there to check.
+    const legal = facts.match(/^\s*legalName:\s*(.+)$/m)![1].trim();
+    expect(await (await request.get('/procurement/')).text()).toContain(legal);
   }
 });

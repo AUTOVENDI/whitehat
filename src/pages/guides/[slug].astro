@@ -93,16 +93,26 @@ const byline = author ? `By ${author.name}, ${author.role}, WhiteHat Design Stud
         <aside class="gbody__aside" aria-labelledby="from-title">
           <div class="plate"><div class="plate__in gfrom">
             <h2 id="from-title" class="legend soft">Where the answer comes from</h2>
+            {d.basis && <p>{d.basis}</p>}
             {work.length > 0 && (
               <ul class="gfrom__list" role="list">
                 {work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.name}</a><span class="small soft">{w.data.does}</span></li>)}
               </ul>
             )}
-            <p class="legend soft">Practices</p>
-            <ul class="gfrom__list" role="list">
-              {services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.name}</a><span class="small soft">{s.data.line}</span></li>)}
-            </ul>
-            <InputTag inputs={d.inputs} />
+            {d.pages.length > 0 && (
+              <ul class="gfrom__list" role="list">
+                {d.pages.map((p) => <li><a href={p.path}>{p.label}</a><span class="small soft">{p.line}</span></li>)}
+              </ul>
+            )}
+            {services.length > 0 && (
+              <>
+                <p class="legend soft">Practices</p>
+                <ul class="gfrom__list" role="list">
+                  {services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.name}</a><span class="small soft">{s.data.line}</span></li>)}
+                </ul>
+              </>
+            )}
+            {d.inputs.length > 0 && <InputTag inputs={d.inputs} />}
           </div></div>
           {d.diagram && <div class="gbody__pin"><Board id={d.diagram} class="gbody__board" /></div>}
         </aside>

@@ -4,7 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Claim from '../components/Claim.astro';
-import { facts, known, legalLine, office } from '../lib/facts';
+import { basedIn, facts, known, legalLine, office } from '../lib/facts';
 import { formatDate, BUILD_DATE } from '../lib/site';
 
 const contact = office();
@@ -23,7 +23,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
     <div class="wrap">
       <div class="prose">
         <h2>Who we are</h2>
-        <p>This website is run by WhiteHat Design Studio, an engineering design studio based in Pakistan.{line && <> {line}</>}</p>
+        <p>This website is run by WhiteHat Design Studio, an engineering design studio based in {basedIn()}.{line && <> {line}</>}</p>
         <p>To ask about your data, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
 
         <h2>What we collect, and why</h2>

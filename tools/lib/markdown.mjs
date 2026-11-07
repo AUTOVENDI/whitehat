@@ -41,8 +41,12 @@ export function pageToMarkdown(html, { site }) {
       if (isText(n)) out += decode(n.value).replace(/\s+/g, ' ');
       else if (isEl(n) && !hidden(n)) {
         const piece = inlineEl(n, ctx);
-        // Two links side by side in the markup still need a space between them.
-        if (piece && /[\])]$/.test(out) && /^[[!]/.test(piece)) out += ' ';
+        // Two links side by side in the markup still need a space between them,
+        // and so does a link set straight against its description (a list of
+        // work or pages, where the layout puts them on separate lines).
+        const links = /[\])]$/.test(out) && /^[[!]/.test(piece);
+        const described = /\]\([^)\s]*\)$/.test(out) && /^[\p{L}\p{N}]/u.test(piece);
+        if (piece && (links || described)) out += ' ';
         out += piece;
       }
     }
@@ -105,6 +109,8 @@ export function pageToMarkdown(html, { site }) {
 
   function list(el, ctx, ordered) {
     const items = (el.children || []).filter((c) => isEl(c) && c.name === 'li' && !hidden(c));
+    // Items that hold a heading become sections, with a blank line between them.
+    const sections = items.some((li) => hasHeading(li));
     return items
       .map((li, i) => {
         if (hasHeading(li)) return blocks(li.children, ctx).join('\n\n');
@@ -113,7 +119,7 @@ export function pageToMarkdown(html, { site }) {
         return `${ordered ? `${i + 1}.` : '-'} ${text.replace(/\n/g, '\n  ')}`;
       })
       .filter((s) => s.trim() && s.trim() !== '-')
-      .join('\n');
+      .join(sections ? '\n\n' : '\n');
   }
   function definitions(el, ctx) {
     const lines = [];

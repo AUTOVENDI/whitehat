@@ -1,6 +1,7 @@
 ---
-// The guides: straight answers to questions buyers ask, each from work we
-// have built. A list to read down, not a grid of cards.
+// The guides: straight answers to questions buyers ask, most from work we
+// have built, one from the public registers. A list to read down, not a grid
+// of cards.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InputTag from '../../components/InputTag.astro';
@@ -17,7 +18,7 @@ const listId = `${new URL(path, site).href}#list`;
 ---
 <BaseLayout
   title="Engineering guides"
-  description="Straight answers to the questions buyers ask about drones, chips, robots, AI and factory software, each one from a system WhiteHat Design Studio built."
+  description="Straight answers to the questions buyers ask about drones, chips, robots, AI and factory software, most of them from a system WhiteHat Design Studio built."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path }]}
   pageType="CollectionPage"
   mainEntity={listId}
@@ -27,7 +28,7 @@ const listId = `${new URL(path, site).href}#list`;
     hat="wide"
     size="short"
     title="Engineering guides."
-    lead="Straight answers to the questions buyers ask us, each one worked out on a system we built. With the sources, and with what we do not claim."
+    lead="Straight answers to the questions buyers ask us. Most are worked out on a system we built, and each one gives its sources."
     crumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path }]}
   />
 
@@ -40,10 +41,12 @@ const listId = `${new URL(path, site).href}#list`;
             <div class="glist__body">
               <h2 class="h3 glist__title"><a href={`/guides/${g.id}/`}>{g.data.title}</a></h2>
               <p class="measure">{g.data.answer}</p>
-              <p class="glist__meta">
-                <InputTag inputs={g.data.inputs} />
-                {g.data.work.length > 0 && <span class="small soft">From {g.data.work.map(nameOf).join(', ').replace(/, ([^,]*)$/, ' and $1')}</span>}
-              </p>
+              {(g.data.inputs.length > 0 || g.data.work.length > 0) && (
+                <p class="glist__meta">
+                  {g.data.inputs.length > 0 && <InputTag inputs={g.data.inputs} />}
+                  {g.data.work.length > 0 && <span class="small soft">From {g.data.work.map(nameOf).join(', ').replace(/, ([^,]*)$/, ' and $1')}</span>}
+                </p>
+              )}
             </div>
           </li>
         ))}

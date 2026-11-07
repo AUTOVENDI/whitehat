@@ -52,7 +52,7 @@ const schema = z.object({
       name: z.string(),
       role: z.string(),
       inputs: z.array(z.enum(['A', 'B', 'C', 'D'])).default([]),
-      bio: z.string(),
+      bio: text.optional(),
       photo: text.optional(),
       linkedin: text.optional(),
       permission: z.boolean(),
@@ -165,6 +165,13 @@ export function office() {
   const o = facts.offices[0];
   if (!o) throw new Error('No office in content/facts.yaml');
   return o;
+}
+
+/** Where the studio is, as the site says it: the city and the country once
+ *  the city is known, the country alone until then. */
+export function basedIn() {
+  const o = office();
+  return known(o.city) ? `${o.city}, ${o.country}` : o.country;
 }
 
 /** A WhatsApp chat with the studio, with the first line already typed. */

@@ -7,6 +7,7 @@
 // including alt text, labels and the head's title and descriptions.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { parse } from 'yaml';
 import { listPages, withServer } from './lib/pages.mjs';
 import { findBanned, DASH, WRONG_NAME, UK_ENTITY } from './lib/copy-rules.mjs';
 
@@ -18,6 +19,11 @@ Node.js Express PostgreSQL Supabase Recharts Android YOLOv8 YOLO SLAM Gazebo Mob
 NTN e-PADS VAT Companies House WCAG Multiverse Security Jr Plausible Analytics Global Privacy Control GPC ICRAI COMPECC September April November
 I LinkedIn Clutch FBR SECP IDTA API IoT Fusion SolidWorks Prusa Slicer Python C++ AA ICO Gerber STEP CAD JavaScript Kinect Linux NoIR OK
 Hardware Software Growth Step Input Output Rev Inputs Type Sector Built Does Result Year Email Phone City Address Hours Tested Conditions Project Papers Sources Next`.split(/\s+/));
+// The facts file names people and places, and their names are proper nouns too.
+const facts = parse(fs.readFileSync('content/facts.yaml', 'utf8'));
+for (const name of [...(facts.people ?? []).map((p) => p.name), ...(facts.offices ?? []).map((o) => o.city)]) {
+  if (name) for (const w of words(name)) PROPER.add(w);
+}
 
 function words(s) {
   return s.split(/\s+/).filter(Boolean);

@@ -19,7 +19,7 @@ import Icon from '../components/Icon.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import { ACTIONS } from '../lib/site';
 import { allWork, specRows, anyTested } from '../lib/content';
-import { commitments, claim } from '../lib/facts';
+import { basedIn, commitments, claim } from '../lib/facts';
 import { clipSrc } from '../lib/media';
 import { faqNode, orgId, ORG_DESCRIPTION } from '../lib/seo';
 
@@ -59,7 +59,7 @@ const icons = ['person', 'test-log', 'handover'] as const;
 <BaseLayout
   title="Hardware, software, AI and growth"
   fullTitle="WhiteHat Design Studio | Hardware, software, AI and growth"
-  description="Engineering design studio in Pakistan. Robots, embedded systems, apps, AI automations and growth designed as one system, so nothing falls between suppliers."
+  description={`Engineering design studio in ${basedIn()}. Robots, embedded systems, apps, AI automations and growth as one system, so nothing falls between suppliers.`}
   og="home"
   ogAlt="For when it all has to work. The WhiteHat Design Studio logo and the white hat on black."
   mainEntity={orgId(site)}
@@ -91,7 +91,7 @@ const icons = ['person', 'test-log', 'handover'] as const;
       <div class="stack">
         <h2 id="idea-title" class="display-l">Every input has to be true.</h2>
         <p class="lead">An AND gate switches on only when all its inputs are on. Products are the same. Switch them in the hero and see.</p>
-        <p class="measure soft">WhiteHat Design Studio is <a href="/studio/">one engineering studio</a> for hardware, software, AI and digital marketing, <a href="/pakistan/">based in Pakistan</a>. Most products fail in the gaps between suppliers. We close those gaps.</p>
+        <p class="measure soft">WhiteHat Design Studio is <a href="/studio/">one engineering studio</a> for hardware, software, AI and digital marketing, <a href="/pakistan/">based in {basedIn()}</a>. Most products fail in the gaps between suppliers. We close those gaps.</p>
       </div>
       <div class="idea__table">
         <TruthTable />

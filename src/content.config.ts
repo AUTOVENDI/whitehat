@@ -116,7 +116,9 @@ const log = defineCollection({
 
 /** A guide answers one question a buyer really asks, from work we have done.
  *  Not a blog: each one exists because a search or an assistant needs the answer,
- *  and it says which project the answer came from. */
+ *  and it says which project the answer came from. A guide whose answer comes
+ *  from public records instead, such as checking a supplier, has no work, no
+ *  practices and no inputs, and says where its answer comes from in `basis`. */
 const guides = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/guides' }),
   schema: z.object({
@@ -127,9 +129,13 @@ const guides = defineCollection({
     order: z.number(),
     /** The answer in two or three sentences. It opens the page. */
     answer: z.string(),
-    inputs: z.array(input).min(1),
+    inputs: z.array(input).default([]),
     /** Service ids this guide supports. */
-    services: z.array(z.string()).min(1),
+    services: z.array(z.string()).default([]),
+    /** Where the answer comes from, in a sentence, when it is not our work. */
+    basis: z.string().optional(),
+    /** Pages on this site the reader needs next, shown beside the answer. */
+    pages: z.array(z.object({ path: z.string().startsWith('/'), label: z.string(), line: z.string() })).default([]),
     /** Work ids the answer draws on. */
     work: z.array(z.string()).default([]),
     /** A photograph from that work, shown whole. */

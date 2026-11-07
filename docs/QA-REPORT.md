@@ -2,6 +2,10 @@
 
 The evidence for every gate in brief section 9, run against the production build on 6 November 2026, after version 2. To reproduce: `npm run check` (all automated gates, eight to thirteen minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
 
+## The owner's facts, 7 November 2026
+
+Islamabad, the registered name and four engineers went in (`docs/DECISIONS.md`), which also published the guide on checking a company in Pakistan: 42 pages, 38 indexable. Every gate in `npm run check` passed: types, copy lint, links, the search gate, lime share, 375 of 375 browser tests (fit at 1536 by 730 and on phones, axe, behaviour), and Lighthouse 96 to 100 for performance and 100 for accessibility, best practices and SEO. The new guide's short answer is on the first screen at both sizes, the studio's engineers fit from 320 px up, and no page scrolls sideways. The favicon link was added after that run; the build, copy lint, links, the search gate and the 234 tests in `tests/seo.spec.ts` and `tests/site.spec.ts` passed again with it.
+
 ## Search and assistants, 7 November 2026
 
 The owner asked for the best search and AI assistant visibility the site can have (`docs/SEO.md`, `docs/DECISIONS.md`). Every gate was run again on the 41 pages that resulted.

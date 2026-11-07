@@ -10,10 +10,10 @@ Everything is confirmed. The mailbox `contact@whitehatdesignstudio.com` exists a
 
 Each of these simply appears on the site once it is added to `content/facts.yaml`. Until then the row or section does not show.
 
-- The office's city, address, hours
-- The registered company name and number, if there is one
+- The office's address, hours
+- The incorporation number from the SECP certificate, beside the registered name
 - For procurement teams: NTN, e-PADS, PEC, insurance, certifications, working hours
-- Engineers' names and roles
+- Each engineer's LinkedIn profile, and a line on the work they lead
 - Customer quotes
 - Growth results
 - Year, measured result and what was tested, for 6 projects

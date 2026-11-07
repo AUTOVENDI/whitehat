@@ -61,7 +61,7 @@ Copy `content/work/harp.md` to a new file, change every field, and add its photo
 
 ### Add a guide
 
-Copy `content/guides/stm32-vs-esp32.md`. A guide answers one question buyers really search for, from work on this site: the short answer first, then the working, the questions people ask next and the sources. It claims nothing the case studies do not already say. Run `npm run build`; it dates the page from git, and `npm run check:seo` tells you if anything is missing. `docs/SEO.md` has the rules and the keyword map.
+Copy `content/guides/stm32-vs-esp32.md`. A guide answers one question buyers really search for, from work on this site: the short answer first, then the working, the questions people ask next and the sources. It claims nothing the case studies do not already say. A guide whose answer comes from public records rather than our work, like `verify-a-company-in-pakistan.md`, names no work, practice or input and says where its answer comes from in `basis`. Run `npm run build`; it dates the page from git, and `npm run check:seo` tells you if anything is missing. `docs/SEO.md` has the rules and the keyword map.
 
 ### Add photographs or clips
 

@@ -2,11 +2,11 @@
   "needed": [],
   "detail": [
     {
-      "what": "The office's city, address, hours",
+      "what": "The office's address, hours",
       "where": "offices"
     },
     {
-      "what": "The registered company name and number, if there is one",
+      "what": "The incorporation number from the SECP certificate, beside the registered name",
       "where": "company"
     },
     {
@@ -14,7 +14,7 @@
       "where": "procurement"
     },
     {
-      "what": "Engineers' names and roles",
+      "what": "Each engineer's LinkedIn profile, and a line on the work they lead",
       "where": "people"
     },
     {

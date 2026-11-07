@@ -33,10 +33,12 @@ const missing = (test) => Object.entries(f.projects).filter(([, p]) => test(p)).
 const offices = ['city', 'address', 'hours'].filter((k) => o && empty(o[k]));
 if (offices.length) add(`The office's ${offices.join(', ')}`, 'offices');
 if (empty(f.company.legalName)) add('The registered company name and number, if there is one', 'company');
+else if (empty(f.company.registration)) add('The incorporation number from the SECP certificate, beside the registered name', 'company');
 const pr = f.procurement;
 const papers = ['pakistanNTN', 'ePADS', 'pec', 'insurance', 'workingHours'].filter((k) => empty(pr[k]));
 if (papers.length || empty(pr.certifications)) add('For procurement teams: NTN, e-PADS, PEC, insurance, certifications, working hours', 'procurement');
 if (empty(f.people)) add("Engineers' names and roles", 'people');
+else if (f.people.some((p) => empty(p.linkedin) || empty(p.bio))) add("Each engineer's LinkedIn profile, and a line on the work they lead", 'people');
 if (empty(f.quotes)) add('Customer quotes', 'quotes');
 if (empty(f.growthResults)) add('Growth results', 'growthResults');
 const measured = missing((p) => ('result' in p && empty(p.result)) || ('tested' in p && empty(p.tested)) || ('year' in p && empty(p.year)));

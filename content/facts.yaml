@@ -18,7 +18,10 @@ company:
   # The registered name in Pakistan and its registration number, if there is
   # one. They appear in the footer, the legal pages and the procurement page
   # once filled. The UK entity is off the site for now (owner, 6 Nov 2026).
-  legalName: null
+  # The owner gave "WhiteHat Design Studio pvt limited" (7 Nov 2026), written
+  # here in the full form the Companies Act uses. Match it to the certificate
+  # of incorporation, letter for letter, if that reads differently.
+  legalName: WhiteHat Design Studio (Private) Limited
   registration: null
 
 domains:
@@ -30,7 +33,7 @@ domains:
 offices:
   - id: pk
     country: Pakistan
-    city: null
+    city: Islamabad
     address: null
     # The one address on the site. The owner created the mailbox on 6 Nov 2026.
     email: contact@whitehatdesignstudio.com
@@ -163,15 +166,28 @@ legal:
   # The law that governs the website terms. Left empty, the terms do not name one.
   governingLaw: null
 
-# Engineers, named only with their agreement.
+# Engineers, named only with their agreement. The owner named these four on
+# 7 Nov 2026. Until a bio is added, the studio page shows name and role only.
 #   - name: Full name
 #     role: Role
 #     inputs: [A, C]
-#     bio: One or two sentences about the work they lead.
+#     bio: One or two sentences about the work they lead.   # optional
 #     photo: null        # file in media-src/photos, with written permission
 #     linkedin: null     # their LinkedIn profile, so assistants can match the name
 #     permission: true   # written permission to publish name and photo
-people: []
+people:
+  - name: Ahyan Ahmad
+    role: Mechatronics engineer
+    permission: true
+  - name: Qasim Tariq
+    role: Mechatronics engineer
+    permission: true
+  - name: Haider Ali
+    role: Mechatronics engineer
+    permission: true
+  - name: Abdullah Anwar
+    role: Mechatronics engineer
+    permission: true
 
 # Named customer quotes, with written permission.
 #   - text: The customer's own words.

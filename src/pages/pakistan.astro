@@ -9,13 +9,12 @@ import Faq from '../components/Faq.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import { ACTIONS } from '../lib/site';
 import { allWork } from '../lib/content';
-import { claim, known, office } from '../lib/facts';
+import { basedIn, claim } from '../lib/facts';
 import { faqNode } from '../lib/seo';
 
 const work = await allWork();
 const pick = (ids: string[]) => ids.map((id) => work.find((w) => w.id === id)!);
-const o = office();
-const where = known(o.city) ? `${o.city}, Pakistan` : 'Pakistan';
+const where = basedIn();
 
 const rows = [
   { looking: 'A robotics company', build: 'Robots and autonomous platforms: mobile bases, navigation and the onboard computers that run them.', proof: [['HARP', '/work/harp/'], ['Auto Vendi', '/work/auto-vendi/']], practice: '/services/hardware/' },
@@ -44,13 +43,13 @@ const site = Astro.site!;
 ---
 <BaseLayout
   title="Robotics and AI company in Pakistan"
-  description="WhiteHat Design Studio is a robotics, embedded systems and AI company in Pakistan. What each of those means here, the work that shows it, and how to check us."
+  description={`WhiteHat Design Studio is a robotics, embedded systems and AI company in ${where}. What that means, the work that shows it and how to check us.`}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Engineering in Pakistan', path: '/pakistan/' }]}
   jsonLd={[faqNode(site, '/pakistan/', faqs)]}
 >
   <PageHero
     title="Robotics and AI, built in Pakistan."
-    lead="WhiteHat Design Studio is an engineering design studio based in Pakistan. We design and build robots, embedded systems, software and AI, and help take them to market, with one team accountable for the whole result."
+    lead={`WhiteHat Design Studio is an engineering design studio based in ${where}. We design and build robots, embedded systems, software and AI, and help take them to market, with one team accountable for the whole result.`}
     crumbs={[{ name: 'Home', path: '/' }, { name: 'Engineering in Pakistan', path: '/pakistan/' }]}
   >
     <div class="cluster">
