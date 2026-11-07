@@ -2,10 +2,10 @@
   {
     "page": "/",
     "width": 1440,
-    "height": 14246,
-    "share": 2.23,
-    "black": 11.88,
-    "white": 81.01
+    "height": 14057,
+    "share": 2.26,
+    "black": 12.02,
+    "white": 80.84
   },
   {
     "page": "/404.html",
@@ -13,7 +13,7 @@
     "height": 1611,
     "share": 0.31,
     "black": 1.86,
-    "white": 92.45
+    "white": 92.46
   },
   {
     "page": "/accessibility/",
@@ -250,10 +250,10 @@
   {
     "page": "/",
     "width": 390,
-    "height": 18158,
-    "share": 2.79,
-    "black": 10.69,
-    "white": 76.57
+    "height": 17802,
+    "share": 2.85,
+    "black": 10.83,
+    "white": 76.34
   },
   {
     "page": "/404.html",
@@ -309,7 +309,7 @@
     "height": 6145,
     "share": 5.36,
     "black": 2.52,
-    "white": 86.61
+    "white": 86.62
   },
   {
     "page": "/how-we-work/",
@@ -349,7 +349,7 @@
     "height": 4717,
     "share": 7.01,
     "black": 4.6,
-    "white": 84
+    "white": 84.01
   },
   {
     "page": "/services/",
@@ -461,7 +461,7 @@
     "height": 5337,
     "share": 6.19,
     "black": 3.26,
-    "white": 85.52
+    "white": 85.53
   },
   {
     "page": "/work/reflex/",
@@ -469,7 +469,7 @@
     "height": 7032,
     "share": 4.7,
     "black": 4.24,
-    "white": 80.78
+    "white": 80.79
   },
   {
     "page": "/work/scenescribe/",

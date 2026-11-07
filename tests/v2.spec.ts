@@ -740,8 +740,8 @@ test('HARP and the award say no more than the sources', async ({ page }) => {
   await expect(page.locator('main')).toContainText('HARP: the language model runs on the robot itself.');
   // The sources say "built around" a Raspberry Pi 5, and the clips show a laptop too.
   await expect(page.locator('main')).not.toContainText("robot's own Raspberry Pi 5");
-  await page.goto('/');
-  await expect(page.locator('.proof')).toContainText('where our robot won the Best Engineering Design Award');
+  await page.goto('/work/tree-planting-robot/');
+  await expect(page.locator('main')).toContainText('Best Engineering Design Award at the National Engineering Robotics Contest, selected from 22 teams.');
 });
 
 test('with reduced motion the stack stays beside the words on a wide screen', async ({ browser }) => {

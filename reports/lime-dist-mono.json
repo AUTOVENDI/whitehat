@@ -2,10 +2,10 @@
   {
     "page": "/",
     "width": 1440,
-    "height": 14246,
+    "height": 14057,
     "share": 0.1,
-    "black": 12.02,
-    "white": 82.98
+    "black": 12.16,
+    "white": 82.84
   },
   {
     "page": "/404.html",
@@ -189,7 +189,7 @@
     "height": 5383,
     "share": 0,
     "black": 6.17,
-    "white": 79.74
+    "white": 79.73
   },
   {
     "page": "/work/auto-vendi/",
@@ -197,7 +197,7 @@
     "height": 5570,
     "share": 0,
     "black": 5.99,
-    "white": 82.28
+    "white": 82.27
   },
   {
     "page": "/work/harp/",
@@ -250,10 +250,10 @@
   {
     "page": "/",
     "width": 390,
-    "height": 18158,
+    "height": 17802,
     "share": 0.13,
-    "black": 11.1,
-    "white": 78.77
+    "black": 11.25,
+    "white": 78.58
   },
   {
     "page": "/404.html",

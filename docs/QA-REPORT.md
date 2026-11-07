@@ -46,6 +46,7 @@ The owner asked for the site to be "improved greatly" on 6 November 2026: the li
 - **The code editor on a phone (owner, 6 November 2026):** one screen, one pane at a time, with switches for the code, the preview and the terminal. It was 926 px tall on an 844 px phone and is now 680 px. The code wraps, a file opens on its code, a run walks through it and then shows the result, and the file row follows the tour. Tablets show the code and the preview side by side. Tests cover the panes, the wrap, a run from start to finish, and the stacked fallback without JavaScript.
 - **The rest of the phone version:** the contact form and the first project start on the first screen, the email stays on one line, spec plates give their values the width, and the tools list runs in two columns. Eight pages, one of each kind, were read by eye at 390 by 844 on contact sheets; the fit and photograph tests cover the rest.
 - **Found on the way:** the lit step on the home page was black on black, from moving that band to white in light mode. Axe skips `aria-hidden` text, so it passed. A test holds it now. A scan of all such text on every page, in both modes, at laptop and phone sizes, then a look under the lens, found nothing else. The terminal had lost its padding to the global list reset, on every screen size, and has it back.
+- **The row of numbers (owner, 7 November 2026):** off the home page, which now goes from the hero straight to the idea. The hero and the idea share one ground, so the join was looked at in both modes at 1536 by 730, and in light mode on a phone. Each fact stays with its work: the award on the tree-planting robot's case study, the ICRAI papers on Reflex's, and the reply time in the home page's questions and on the contact page.
 - **Live, 6 November 2026:** the site deploys to Vercel from github.com/AUTOVENDI/whitehat. `vercel.json` had fallen behind the build and would have blocked the theme script there; a test now holds the two together.
 - **Real Edge, 6 November 2026, against the local build:** the AI scene's clip plays when it comes on screen, a project card's clip and SKYLOCK's on the home page play on hover, and the card's stops on leaving. The lens holds 60 frames a second on an Intel Iris Xe (worst frame 17 ms, the same as an idle page). On software rendering, with no GPU, it runs at 30.
 
@@ -55,7 +56,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 
 | Page | 1440 px | 390 px |
 |---|---|---|
-| `/` | 2.23% | 2.79% |
+| `/` | 2.26% | 2.85% |
 | `/404.html` | 0.31% | 0.67% |
 | `/accessibility/` | 0.16% | 0.00% |
 | `/capability-statement/` | 0.54% | 0.85% |
@@ -79,7 +80,7 @@ Lime and lime-hover pixels, counting anti-aliased edges close to either, in full
 | `/style-guide/` | 7.11% | 5.68% |
 | `/terms/` | 0.18% | 0.00% |
 | `/work/` | 4.58% | 4.14% |
-| `/work/auto-vendi/` | 4.42% | 3.71% |
+| `/work/auto-vendi/` | 4.41% | 3.71% |
 | `/work/harp/` | 4.27% | 3.18% |
 | `/work/quality-inspection-platform/` | 6.42% | 6.19% |
 | `/work/reflex/` | 4.86% | 4.70% |
@@ -112,13 +113,13 @@ Nothing. The owner confirmed every commitment, claim, attribution and permission
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 60 ms | 0 |
+| `/` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 ms | 0 |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
-| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.3 s | 20 ms | 0 |
-| `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
-| `/work/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 40 ms | 0 |
-| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0.004 |
-| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 0 ms | 0 |
+| `/services/ai-automations/` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 ms | 0 |
+| `/services/ai-automations/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
+| `/work/` | mobile | 96 | 100 | 100 | 100 | 2.7 s | 100 ms | 0 |
+| `/work/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
+| `/work/harp/` | mobile | 96 | 100 | 100 | 100 | 2.8 s | 0 ms | 0 |
 | `/work/harp/` | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 ms | 0.004 |
 
 Best of three runs per page and device, as Lighthouse recommends, against the build served compressed, as every host in the README serves it.

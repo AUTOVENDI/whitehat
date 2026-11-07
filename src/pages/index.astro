@@ -1,7 +1,8 @@
 ---
 // Home. The approved order (brand book, Messaging) with the owner's additions of
-// 6 November 2026: hero, proof, the idea, services running, the workbench, the
-// work, one system, how we work, commitments, tools, questions, contact.
+// 6 November 2026: hero, the idea, services running, the workbench, the work,
+// one system, how we work, commitments, tools, questions, contact. The owner took
+// the row of numbers out from under the hero on 7 November 2026.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroGate from '../components/HeroGate.astro';
 import TruthTable from '../components/TruthTable.astro';
@@ -73,17 +74,6 @@ const icons = ['person', 'test-log', 'handover'] as const;
   <script>
     import '../scripts/hero-lens';
   </script>
-
-  <section class="proof" data-theme="white" aria-label="The record">
-    <div class="wrap">
-    <ul class="proof__row" role="list">
-      <li><b>{work.length}</b><span>real systems on this site, with what each one does</span></li>
-      <li><b>22</b><span>teams at the National Engineering Robotics Contest, where our robot won the Best Engineering Design Award</span></li>
-      <li><b>2</b><span>conference papers at ICRAI 2024, on soft robotics and grasp classification</span></li>
-      <li><b>2</b><span>calendar days for an engineer to reply to your brief</span></li>
-    </ul>
-    </div>
-  </section>
 
   <section class="band" data-theme="white" id="about" aria-labelledby="idea-title">
     <div class="wrap idea">
@@ -223,13 +213,6 @@ const icons = ['person', 'test-log', 'handover'] as const;
 </BaseLayout>
 
 <style>
-  .proof { border-bottom: 1px solid var(--line); }
-  .proof__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding-block: var(--space-6); }
-  .proof__row li { display: grid; gap: var(--space-1); align-content: start; }
-  .proof__row b { font-family: var(--font-display); font-weight: 650; font-size: clamp(38px, 2vw + 30px, 60px); line-height: 1; letter-spacing: -0.03em; }
-  .proof__row span { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
-  @media (min-width: 900px) { .proof__row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); } }
-
   .idea { display: grid; gap: var(--space-7); }
   .idea .stack { --stack: var(--space-5); }
   .idea__check a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; margin-top: var(--space-3); }
