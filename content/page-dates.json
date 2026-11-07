@@ -1,0 +1,182 @@
+{
+  "pages": {
+    "/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/404/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-05"
+    },
+    "/accessibility/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/capability-statement/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/capability-statement/sent/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-05"
+    },
+    "/contact/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/contact/sent/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-05"
+    },
+    "/guides/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/digital-quality-inspection/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/edge-ai-vs-cloud-ai/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/how-drone-detection-works/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/prototype-to-product/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/stm32-vs-esp32/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/verify-a-company-in-pakistan/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/vision-model-lab-to-field/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/visual-slam-vs-lidar-slam/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/guides/what-to-automate-with-ai/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/handover-checklist/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/how-we-work/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/input-check/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/log/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/pakistan/": {
+      "published": "2026-11-07",
+      "modified": "2026-11-07"
+    },
+    "/privacy/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/procurement/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/services/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/services/ai-automations/": {
+      "published": "2026-11-06",
+      "modified": "2026-11-07"
+    },
+    "/services/ai/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/services/growth/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/services/hardware/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/services/mobile-and-web-apps/": {
+      "published": "2026-11-06",
+      "modified": "2026-11-07"
+    },
+    "/services/software/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/studio/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/style-guide/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-06"
+    },
+    "/terms/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/auto-vendi/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/harp/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/quality-inspection-platform/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/reflex/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/scenescribe/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/skylock/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    },
+    "/work/tree-planting-robot/": {
+      "published": "2026-11-05",
+      "modified": "2026-11-07"
+    }
+  },
+  "clips": {
+    "autovendi-corridor": "2026-11-05T12:06:07+05:00",
+    "autovendi-delivery": "2026-11-05T12:06:07+05:00",
+    "harp-face-tracking": "2026-11-05T12:06:07+05:00",
+    "harp-interaction": "2026-11-05T12:06:07+05:00",
+    "harp-mobility": "2026-11-05T12:06:07+05:00",
+    "nerc-arena": "2026-11-05T12:06:07+05:00",
+    "scenescribe-outdoors": "2026-11-05T12:06:07+05:00",
+    "skylock-tracking": "2026-11-05T20:59:20+05:00"
+  }
+}

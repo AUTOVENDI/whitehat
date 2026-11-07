@@ -34,6 +34,13 @@ how:
 notClaimed:
   - SceneScribe is a prototype. No user trial results are published.
   - It describes what the camera sees. It does not replace a guide dog or a person.
+questions:
+  - q: What is SceneScribe?
+    a: SceneScribe is a prototype wearable assistant for people with visual impairments, designed and built by WhiteHat Design Studio. A headset and a cane answer a spoken question about what is in front of the wearer.
+  - q: How does SceneScribe answer a question?
+    a: The wearer holds a button and asks. The headset camera takes an image, the question becomes text, a chain of language model agents reads the image through the question, and the answer is spoken through the earphones.
+  - q: Is SceneScribe a finished product?
+    a: No. SceneScribe is a prototype, and no user trial results are published. It describes what the camera sees and does not replace a guide dog or a person.
 sources:
   - label: TechXpert engineering portfolio, SceneScribe
     url: https://www.techxpert.io/portfolio
@@ -42,6 +49,6 @@ seo:
   description: A headset and cane prototype that answers a spoken question about what is in front of the wearer, using a camera, vision-language models and a chain of agents.
 ---
 
-A description is only useful if it answers the question that was asked. Someone at a shelf wants to know which chocolates are there, not a paragraph about the shop. SceneScribe keeps its answers short by putting the wearer's question first: the agents read the image through that question, and only what matters comes back.
+SceneScribe is a wearable assistant for people with visual impairments, built by WhiteHat Design Studio as a prototype. A description is only useful if it answers the question that was asked. Someone at a shelf wants to know which chocolates are there, not a paragraph about the shop. SceneScribe keeps its answers short by putting the wearer's question first: the agents read the image through that question, and only what matters comes back.
 
 The hardware is small: a Raspberry Pi, a camera and a microphone inside a headset shell. The cane carries its own ESP32 and connects to a Wi-Fi access point that the headset creates itself, so the two pieces find each other without any other equipment.

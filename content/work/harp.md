@@ -41,6 +41,13 @@ how:
     text: Two screens, an expressive face and a display on the body, show people what the robot is doing.
 notClaimed:
   - No measured result is published yet. Navigation accuracy, response time and running time will appear here once measured, with their conditions.
+questions:
+  - q: What is HARP?
+    a: HARP is an assistive humanoid robot designed and built by WhiteHat Design Studio, for reception, guidance and research into how people and robots work together.
+  - q: What computer does HARP use?
+    a: HARP is built around a Raspberry Pi 5, and its language model runs on the robot itself.
+  - q: Can HARP find its own way around a building?
+    a: Yes. It drives itself on a predefined map, using visual odometry and SLAM, and a gamepad takes over when an operator needs it.
 sources:
   - label: WhiteHat Design Studio, project page, 2026
     url: https://www.whitehatdesignstudio.com/project_details.html
@@ -51,6 +58,6 @@ seo:
   description: A humanoid robot built around a Raspberry Pi 5 that navigates a mapped building, tracks faces and holds a conversation with an onboard language model.
 ---
 
-HARP is a platform for reception, guidance and research into how people and robots work together. It is modular, built to be set up for different settings.
+HARP is an assistive humanoid robot designed and built by WhiteHat Design Studio. It is a platform for reception, guidance and research into how people and robots work together. It is modular, built to be set up for different settings.
 
 It joins two inputs. A is the robot itself: the base, the head, the screens and the computing on board, built around a Raspberry Pi 5. C is what lets it behave like a host rather than a kiosk: navigation on a predefined map, a camera that finds the person in front of it, and a language model that answers without leaving the robot.

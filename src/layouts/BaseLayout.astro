@@ -8,8 +8,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { SITE_NAME, accent } from '../lib/site';
-import { reviewMode } from '../lib/facts';
-import { organizationLd, websiteLd, breadcrumbLd, type Crumb } from '../lib/seo';
+import { facts, known, reviewMode } from '../lib/facts';
+import { organizationNode, websiteNode, webPageNode, breadcrumbNode, serialiseGraph, type Crumb, type PageType } from '../lib/seo';
+import { pageDates } from '../lib/dates';
 
 interface Props {
   /** Page name; the full company name is added to every title. */
@@ -22,7 +23,14 @@ interface Props {
   ogAlt?: string;
   noindex?: boolean;
   breadcrumbs?: Crumb[];
-  jsonLd?: object[];
+  /** More nodes for the page's one structured data graph (src/lib/seo.ts). */
+  jsonLd?: Record<string, unknown>[];
+  /** What kind of page this is, for the structured data. */
+  pageType?: PageType;
+  /** The @id of the thing the page is mainly about. */
+  mainEntity?: string;
+  /** A case study or a guide: shared as an article, with its dates. */
+  article?: { section: string; tags?: string[] };
   /** Header action stays outlined on this page (contact). */
   quietHeader?: boolean;
 }
@@ -36,17 +44,33 @@ const {
   noindex = false,
   breadcrumbs,
   jsonLd = [],
+  pageType,
+  mainEntity,
+  article,
   quietHeader = false,
 } = Astro.props;
 
 const site = Astro.site!;
-const canonical = new URL(Astro.url.pathname, site).href;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site).href;
 const pageTitle = fullTitle ?? `${title} | ${SITE_NAME}`;
-const slug = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
+const slug = path.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
 const ogPath = `/og/${og ?? slug}.png`;
 const ogImage = new URL(ogPath, site).href;
+const imageAlt = ogAlt ?? `${title}. ${SITE_NAME}.`;
+const dates = pageDates(path);
 
-const ld = [organizationLd(site), websiteLd(site), ...(breadcrumbs ? [breadcrumbLd(site, breadcrumbs)] : []), ...jsonLd];
+// A page we keep out of search says nothing about itself to search.
+const graph = noindex
+  ? null
+  : serialiseGraph([
+      organizationNode(site),
+      websiteNode(site),
+      webPageNode(site, { path, title: pageTitle, description, type: pageType, dates, image: ogImage, crumbs: Boolean(breadcrumbs), mainEntity }),
+      ...(breadcrumbs ? [breadcrumbNode(site, path, breadcrumbs)] : []),
+      ...jsonLd,
+    ]);
+const verify = path === '/' ? facts.search : null;
 
 const analyticsDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.tagged-events.js';
@@ -65,8 +89,13 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" type="text/markdown" href={`${path}index.md`} title="This page as Markdown" />}
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${SITE_NAME} guides and case studies`} />
+    <meta name="application-name" content={SITE_NAME} />
+    {verify && known(verify.googleVerification) && <meta name="google-site-verification" content={verify.googleVerification} />}
+    {verify && known(verify.bingVerification) && <meta name="msvalidate.01" content={verify.bingVerification} />}
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="color-scheme" content="light dark" />
     <script is:inline set:html={boot.trim()}></script>
@@ -77,7 +106,7 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={pageTitle} />
@@ -86,9 +115,17 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogAlt ?? `${title}. ${SITE_NAME}.`} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {article && dates && <meta property="article:published_time" content={dates.published} />}
+    {article && dates && <meta property="article:modified_time" content={dates.modified} />}
+    {article && <meta property="article:section" content={article.section} />}
+    {article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta name="twitter:card" content="summary_large_image" />
-    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {graph && <script type="application/ld+json" set:html={graph} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

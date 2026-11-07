@@ -70,14 +70,14 @@ const groups = [
 ];
 ---
 <BaseLayout
-  title="Handover checklist"
-  description="What to demand when any supplier finishes a product: native design files, firmware source, bills of materials, accounts and test results. A printable checklist."
+  title="Software and hardware handover checklist"
+  description="What to demand when any supplier finishes: native design files, firmware and source code, bills of materials, accounts and test results. Printable and free."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Handover checklist', path: '/handover-checklist/' }]}
 >
-  <PageHero
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Handover checklist', path: '/handover-checklist/' }]}
     hat="wide"
     title="What to ask for at handover."
-    lead="A checklist for the day any supplier finishes any product. Print it, tick it off, and do not sign the last invoice until every line that applies is done."
+    lead="Everything you need to build, run and change the product without the supplier: native files, source code with its history, accounts in your name and the test results. Print it, tick it off, and do not sign the last invoice until every line that applies is done."
     size="short"
   >
     <p><button type="button" class="btn btn--outline" data-print hidden>Print the checklist</button></p>

@@ -7,7 +7,7 @@ order: 1
 line: Machines that survive the real world.
 includes: Robotics and autonomous platforms, embedded systems on STM32 and ESP32, motor control, sensors and communications, IoT devices, mechanical design and industrial automation.
 without: The board fails in the field.
-intro: We design the boards, the firmware and the mechanics for the day they leave the lab. Prototypes are easy. Deployments are the job.
+intro: WhiteHat Design Studio designs and builds robots and embedded systems in Pakistan, the boards, the firmware and the mechanics, for the day they leave the lab. Prototypes are easy. Deployments are the job.
 audiences:
   - who: Founders and CTOs at robotics and device companies
     fear: The prototype never becomes a product.
@@ -44,12 +44,21 @@ connections:
     text: A device that works and nobody knows about has still failed. When the hardware is ready, growth is how buyers hear about it, in claims the engineers who built it would sign.
 limits: [hardware-no-volume, hardware-no-certify]
 faqs:
+  - q: Are you a robotics company?
+    a:
+      text: Yes. We design and build robots and the systems around them. HARP is an assistive humanoid robot, Auto Vendi is a delivery robot, and SKYLOCK keeps a camera gimbal on a moving drone.
+  - q: Do you do STM32 and ESP32 firmware development?
+    a:
+      text: Yes. SKYLOCK uses STM32 control hardware, and the SceneScribe cane carries an ESP32 that joins the headset's own Wi-Fi access point. Our guide on choosing between the two explains when each one fits.
   - q: Which microcontrollers and boards do you work with?
     a:
       text: STM32 and ESP32 for embedded control and communications, and Raspberry Pi 5 where a system needs Linux and onboard AI. HARP is built around a Raspberry Pi 5, and ReFlex runs its grip model on one.
   - q: Can you take our prototype and make it reliable?
     a:
       text: You have a demo. We make it survive the real world. We define what working means, prototype the riskiest part first, and test it where it will live.
+  - q: Do you design circuit boards?
+    a:
+      text: Yes. The boards, the firmware and the mechanics are all input A, and the design files and bills of materials are yours at handover.
   - q: Do you do mechanical design as well as electronics?
     a:
       text: Yes. Mechanical design is part of input A. The ReFlex fingers were designed in Fusion 360 and SolidWorks and printed in TPU 95A, and the tree-planting robot carried its own payload mechanism.

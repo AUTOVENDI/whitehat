@@ -27,6 +27,7 @@ const types = {
   '.json': 'application/json',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -75,6 +76,11 @@ const server = http.createServer(async (req, res) => {
 
   const redirect = redirects.find((r) => r.from === url.pathname);
   if (redirect) return send(res, 301, '', { Location: redirect.to });
+
+  // As on Vercel: a client that asks for Markdown gets the Markdown version.
+  if ((req.headers.accept || '').includes('text/markdown') && url.pathname.endsWith('/') && !url.pathname.includes('.')) {
+    return send(res, 307, '', { Location: `${url.pathname}index.md` });
+  }
 
   let file = path.join(root, decodeURIComponent(url.pathname));
   if (!file.startsWith(root)) return send(res, 400, 'Bad request');

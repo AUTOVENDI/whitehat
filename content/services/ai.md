@@ -7,7 +7,7 @@ order: 4
 line: Intelligence that runs where the work is.
 includes: Real-time computer vision, detection and tracking, onboard language models and edge deployment.
 without: The model works in the lab and not on the floor.
-intro: We put models on the device that needs them. HARP runs its language model on the robot itself, and ReFlex runs its grip model on a Raspberry Pi 5. A model only counts when it works on data from where it will run.
+intro: WhiteHat Design Studio builds computer vision and edge AI that run on the device that needs them. HARP runs its language model on the robot itself, and ReFlex runs its grip model on a Raspberry Pi 5. A model only counts when it works on data from where it will run.
 audiences:
   - who: Founders and CTOs at robotics and device companies
     fear: The prototype never becomes a product.
@@ -40,6 +40,12 @@ faqs:
   - q: Does the model run on the device or in the cloud?
     a:
       text: Where the work needs it. HARP runs its language model on the robot itself, and ReFlex runs its grip model through TensorFlow Lite on a Raspberry Pi 5.
+  - q: Do you build custom computer vision systems?
+    a:
+      text: Yes. SKYLOCK finds drones in live video with YOLO26, Auto Vendi runs YOLOv8 detection alongside its mapping, and HARP finds faces and turns to follow them.
+  - q: Can a model run on a Raspberry Pi?
+    a:
+      text: Yes, if it is sized for it. ReFlex runs a custom-trained MobileNetV2 through TensorFlow Lite on a Raspberry Pi 5 to choose a grip.
   - q: What does detection and tracking mean in practice?
     a:
       text: Detection finds objects in each camera frame. Tracking follows each one from frame to frame, so a system can count them, follow them or keep clear of them.

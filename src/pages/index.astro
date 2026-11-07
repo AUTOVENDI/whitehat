@@ -21,6 +21,7 @@ import { ACTIONS } from '../lib/site';
 import { allWork, specRows, anyTested } from '../lib/content';
 import { commitments, claim } from '../lib/facts';
 import { clipSrc } from '../lib/media';
+import { faqNode, orgId, ORG_DESCRIPTION } from '../lib/seo';
 
 const work = await allWork();
 const lead = work.find((w) => w.id === 'skylock')!;
@@ -29,8 +30,14 @@ const rest = order.map((id) => work.find((w) => w.id === id)!);
 const promised = commitments();
 const tested = await anyTested();
 
-// Questions answered from the confirmed claims, so they cannot drift.
-const questions = [
+// Questions answered from the confirmed claims, so they cannot drift. The
+// first two answer what assistants are asked most about a studio they have not
+// met: what it is, and whether "design" means graphics.
+const about = [
+  { q: 'What is WhiteHat Design Studio?', a: ORG_DESCRIPTION, unconfirmed: false },
+  { q: 'Is WhiteHat Design Studio a graphic design studio?', a: 'No. Design here means engineering design: circuit design, system design, product design. We design hardware, software, AI and growth as one system.', unconfirmed: false },
+];
+const fromClaims = [
   { q: 'Do you sign an NDA?', id: 'nda' },
   { q: 'Who owns the work?', id: 'ip' },
   { q: 'How soon will an engineer reply?', id: 'reply-time' },
@@ -44,6 +51,8 @@ const questions = [
     return c ? { q: q.q, a: c.text, unconfirmed: c.unconfirmed } : null;
   })
   .filter((q) => q !== null);
+const questions = [...about, ...fromClaims];
+const site = Astro.site!;
 
 const icons = ['person', 'test-log', 'handover'] as const;
 ---
@@ -53,6 +62,8 @@ const icons = ['person', 'test-log', 'handover'] as const;
   description="Engineering design studio in Pakistan. Robots, embedded systems, apps, AI automations and growth designed as one system, so nothing falls between suppliers."
   og="home"
   ogAlt="For when it all has to work. The WhiteHat Design Studio logo and the white hat on black."
+  mainEntity={orgId(site)}
+  jsonLd={[faqNode(site, '/', questions.filter((q) => !q.unconfirmed).map((q) => ({ q: q.q, a: q.a })))]}
 >
   <HeroGate
     labelledby="hero-title"
@@ -80,7 +91,7 @@ const icons = ['person', 'test-log', 'handover'] as const;
       <div class="stack">
         <h2 id="idea-title" class="display-l">Every input has to be true.</h2>
         <p class="lead">An AND gate switches on only when all its inputs are on. Products are the same. Switch them in the hero and see.</p>
-        <p class="measure soft">WhiteHat Design Studio is one engineering studio for hardware, software, AI and digital marketing, based in Pakistan. Most products fail in the gaps between suppliers. We close those gaps.</p>
+        <p class="measure soft">WhiteHat Design Studio is <a href="/studio/">one engineering studio</a> for hardware, software, AI and digital marketing, <a href="/pakistan/">based in Pakistan</a>. Most products fail in the gaps between suppliers. We close those gaps.</p>
       </div>
       <div class="idea__table">
         <TruthTable />
@@ -200,7 +211,7 @@ const icons = ['person', 'test-log', 'handover'] as const;
       <div class="wrap faqwrap">
         <div class="stack">
           <h2 id="faq-title" class="display-l">Questions buyers ask.</h2>
-          <p class="lead">Straight answers, in the words we would sign.</p>
+          <p class="lead">Straight answers, in the words we would sign. Longer ones are in the <a href="/guides/">guides</a>.</p>
         </div>
         <Faq items={questions} />
       </div>

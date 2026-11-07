@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import { allServices, allWork } from '../../lib/content';
+import { allGuides, allServices, allWork } from '../../lib/content';
 import { HAT_PATH } from '../../lib/hat';
 
 const root = process.cwd();
@@ -32,11 +32,15 @@ interface Card {
 export const getStaticPaths = (async () => {
   const services = await allServices();
   const work = await allWork();
+  const guides = await allGuides();
   const cards: Card[] = [
     { slug: 'services', title: 'One studio, four inputs.', legend: 'Hardware, software, AI and growth' },
     ...services.map((s) => ({ slug: `services-${s.id}`, title: `${s.data.name}. ${s.data.line}`, legend: `Input ${s.data.letter}, ${s.data.name.toLowerCase() === 'ai' ? 'AI' : s.data.name.toLowerCase()}` })),
     { slug: 'work', title: 'Running, not rendered.', legend: 'Engineering case studies' },
     ...work.map((w) => ({ slug: `work-${w.id}`, title: w.data.title, legend: `Inputs: ${w.data.inputs.join(', ')}. ${w.data.sector}` })),
+    { slug: 'guides', title: 'Engineering guides.', legend: 'From our own builds' },
+    ...guides.map((g) => ({ slug: `guides-${g.id}`, title: g.data.title, legend: `Guide. Inputs: ${g.data.inputs.join(', ')}` })),
+    { slug: 'pakistan', title: 'Robotics and AI, built in Pakistan.', legend: 'Engineering in Pakistan' },
     { slug: 'how-we-work', title: 'Built to leave the lab.', legend: 'How we work' },
     { slug: 'studio', title: 'The person accountable, acting straight.', legend: 'The studio' },
     { slug: 'contact', title: 'Talk to an engineer.', legend: 'One sentence is enough' },

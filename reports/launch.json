@@ -74,8 +74,12 @@
       "where": "media"
     },
     {
-      "what": "Clutch and GitHub profile links",
+      "what": "Clutch, GitHub and YouTube profile links",
       "where": "profiles"
+    },
+    {
+      "what": "Google Search Console and Bing Webmaster Tools verification (docs/SEO.md), unless you verify by DNS",
+      "where": "search"
     }
   ]
 }

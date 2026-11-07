@@ -8,18 +8,27 @@ import Clip from '../components/Clip.astro';
 import Icon from '../components/Icon.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import { allLog, allWork, logFacts, inputsText } from '../lib/content';
+import { itemListNode } from '../lib/seo';
+import { clipNodes } from '../lib/video';
 
 const log = await allLog();
 const work = await allWork();
 const byId = Object.fromEntries(work.map((w) => [w.id, w]));
 const entries = log.map((c) => ({ clip: c, f: logFacts(c.id), project: byId[c.data.project] }));
+const site = Astro.site!;
 ---
 <BaseLayout
-  title="The log: test clips"
-  description="Short clips of real robot, wearable and competition tests by WhiteHat Design Studio, each with what it shows. Dated entries and results are added as they are confirmed."
+  title="The log: robot and AI test clips"
+  description="Short clips of real robot, drone tracking, wearable and competition tests by WhiteHat Design Studio, each with what it shows and what it tested."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'The log', path: '/log/' }]}
+  pageType="CollectionPage"
+  mainEntity={`${new URL('/log/', site).href}#list`}
+  jsonLd={[
+    itemListNode(site, '/log/', 'The log', log.map((c) => ({ name: c.data.title, path: `/log/#${c.id}`, description: c.data.tested }))),
+    ...(await clipNodes(site, log)),
+  ]}
 >
-  <PageHero
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'The log', path: '/log/' }]}
     hat="wide"
     title="The log."
     lead="Short clips of the work running, with what each one shows. Including, as they come, the tests that failed the first time. Each entry gains its date, its conditions and its result as they are confirmed."

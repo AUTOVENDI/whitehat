@@ -2,6 +2,22 @@
 
 The evidence for every gate in brief section 9, run against the production build on 6 November 2026, after version 2. To reproduce: `npm run check` (all automated gates, eight to thirteen minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
 
+## Search and assistants, 7 November 2026
+
+The owner asked for the best search and AI assistant visibility the site can have (`docs/SEO.md`, `docs/DECISIONS.md`). Every gate was run again on the 41 pages that resulted.
+
+| Gate | Result |
+|---|---|
+| Search (`npm run check:seo`, new) | Pass. 37 indexable pages, each with a unique title and description, one h1, a canonical, full preview rules, cards, a dated structured data graph that resolves and matches the page, and a Markdown twin. Deepest page 2 clicks from home, none linked only from navigation. Sitemap with 52 images and 20 videos, robots.txt naming 20 crawlers, llms.txt, llms-full.txt, a feed of 15 items and the IndexNow key. On the build that was live that morning, the same gate found 362 problems. |
+| Copy lint | Pass on all 41 pages, and on llms.txt, llms-full.txt, the feed and every Markdown page, which the search gate checks with the same word list. |
+| Links | Pass. 6,750 internal references resolve, and all 13 redirect targets are real pages. |
+| Lime share | Pass. No page above 10%; the highest is the style guide at 7.11%. The new pages add no lime beyond one closing band. |
+| Accessibility, behaviour and layout | Pass. The full Playwright suite, now 370 tests, including axe on every page, 48 px targets, no sideways scroll at six widths and nothing taller than the screen at ten sizes. `tests/seo.spec.ts` adds that every guide's short answer is on the first screen at 1536 by 730 and on a phone, that the graph parses in the page, that a client asking for Markdown gets it, and that the machine files carry `noindex`. |
+| Lighthouse | Pass. Home, AI automations, the work index and HARP: Performance 96 to 100 on mobile and 100 on desktop; Accessibility, Best Practices and SEO 100. |
+| Lighthouse agentic browsing (13.6, measured, not a gate) | 100 on the home page, a guide and the contact page: the accessibility tree agents read, llms.txt, layout shift, and WebMCP form coverage and schema validity on the contact page. |
+
+Found and fixed on the way: comparison tables with an empty corner cell (axe), links under 48 px in the new side columns, a sticky side column taller than a laptop's screen, a studio plate 85 px too wide on a 320 px phone, a home page lead that pushed the hero's buttons into its wiring at 1536 by 730 (the approved lead is back, and the studio's name leads the next section instead), and a scene that a press made in the first moment of its reveal could miss (the test now waits for the reveal to settle, as a reader does).
+
 ## Result
 
 Every automated gate passes on all 31 pages. The mailbox exists and the site deploys to Vercel from GitHub (owner, 6 November 2026). Launch needs one thing outside the code: a test brief from a normal browser. `LAUNCH-BLOCKERS.md` lists them, with the optional details that would add to the site.

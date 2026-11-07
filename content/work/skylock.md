@@ -38,15 +38,24 @@ how:
 notClaimed:
   - No detection range, accuracy or response time is published yet. They will appear here once measured, with their conditions.
   - The readings on screen in the photograph and the clip are moments from one run, not measured results.
+questions:
+  - q: What is SKYLOCK?
+    a: SKYLOCK is a drone detection and tracking system designed and built by WhiteHat Design Studio. It is a ground control station that finds drones in live camera feeds and turns a camera gimbal to keep them in view.
+  - q: Can SKYLOCK follow a drone on its own?
+    a: Yes. The first phase was remote operation, with the operator steering from the console. The second was full autonomy. In auto track the gimbal follows the drone with no operator needed.
+  - q: Which AI model does SKYLOCK use?
+    a: A YOLO26 detection model from Ultralytics, run through TensorRT, finds drones in each frame, and a Kalman filter predicts where each one is going.
+  - q: Is this SKYLOCK connected to other drone products with the same name?
+    a: No. This SKYLOCK is WhiteHat Design Studio's own system. It has no connection with any other company or product that uses the name.
 sources:
   - label: WhiteHat Design Studio, the SKYLOCK project description and tracking recording, 2026
   - label: TechXpert engineering portfolio, SKYLOCK, 2026
 seo:
-  title: SKYLOCK drone detection and tracking system
-  description: A ground control station that finds drones in live camera feeds with YOLO26 and TensorRT, predicts their path with a Kalman filter and keeps a gimbal camera on them.
+  title: SKYLOCK drone detection and tracking
+  description: A ground control station that finds drones in live video with YOLO26 and TensorRT, predicts their path with a Kalman filter and keeps a gimbal camera on them.
 ---
 
-SKYLOCK keeps a camera on a drone. Video from the camera on the gimbal reaches the ground control station, a detection model finds the drone in each frame, and the gimbal turns to keep it in view while the operator watches the console.
+SKYLOCK is a drone detection and tracking system designed and built by WhiteHat Design Studio. It keeps a camera on a drone. Video from the camera on the gimbal reaches the ground control station, a detection model finds the drone in each frame, and the gimbal turns to keep it in view while the operator watches the console.
 
 We built it in two phases. The first was remote operation: the operator steers from the console, at a distance from the equipment. The second was full autonomy: SKYLOCK picks up a drone and moves by itself to follow it, with no operator needed.
 

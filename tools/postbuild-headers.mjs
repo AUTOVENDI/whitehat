@@ -1,4 +1,4 @@
-// Security headers shared by tools/postbuild.mjs (Netlify, Cloudflare) and
+// Headers shared by tools/postbuild.mjs (Netlify, Cloudflare) and
 // tools/write-vercel.mjs (Vercel).
 // Both forms post to Web3Forms: with JavaScript by fetch, without it directly.
 import crypto from 'node:crypto';
@@ -41,3 +41,10 @@ export const securityHeaders = {
   'Cross-Origin-Opener-Policy': 'same-origin',
 };
 
+// Where a machine can find the plain version of this site (RFC 8288).
+export const discoveryHeaders = {
+  Link: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap-index.xml>; rel="sitemap"; type="application/xml"',
+};
+
+// Served for machines, not as search results.
+export const noindexPaths = ['/llms.txt', '/llms-full.txt', '/search.json'];

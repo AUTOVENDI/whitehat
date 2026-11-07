@@ -1,0 +1,219 @@
+---
+// A guide: one question a buyer asks, answered in the first screen, then the
+// working, from a system we built. The answer, the questions and the sources
+// are all on the page, because an assistant that quotes it should be able to
+// show where each sentence came from.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Photo from '../../components/Photo.astro';
+import Board from '../../components/Board.astro';
+import Clip from '../../components/Clip.astro';
+import Faq from '../../components/Faq.astro';
+import InputTag from '../../components/InputTag.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import { allGuides, allLog, allServices, allWork, type Guide } from '../../lib/content';
+import { articleNode, faqNode } from '../../lib/seo';
+import { pageDates, longDate } from '../../lib/dates';
+import { clipNodes } from '../../lib/video';
+import { photo } from '../../lib/media';
+import { facts } from '../../lib/facts';
+
+export async function getStaticPaths() {
+  const guides = await allGuides();
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide, others: guides.filter((g) => g.id !== guide.id) } }));
+}
+interface Props {
+  guide: Guide;
+  others: Guide[];
+}
+const { guide, others } = Astro.props;
+const d = guide.data;
+const { Content } = await render(guide);
+const site = Astro.site!;
+const path = `/guides/${guide.id}/`;
+const dates = pageDates(path);
+if (!dates) throw new Error(`No dates for ${path}: run node tools/page-dates.mjs`);
+const services = (await allServices()).filter((s) => d.services.includes(s.id));
+const work = (await allWork()).filter((w) => d.work.includes(w.id));
+const clip = d.clip ? (await allLog()).find((c) => c.id === d.clip) : undefined;
+const author = d.author ? facts.people.find((p) => p.permission && p.name === d.author) : undefined;
+// Guides that share a practice first, then the rest, three at most.
+const related = [...others.filter((o) => o.data.services.some((s) => d.services.includes(s))), ...others].filter((g, i, all) => all.indexOf(g) === i).slice(0, 3);
+const images = [...(d.photo ? [photo(d.photo.id).src] : []), `/og/guides-${guide.id}.png`];
+const byline = author ? `By ${author.name}, ${author.role}, WhiteHat Design Studio.` : 'By the engineers at WhiteHat Design Studio.';
+---
+<BaseLayout
+  title={d.seo.title}
+  description={d.seo.description}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: d.name, path }]}
+  article={{ section: 'Guides', tags: services.map((s) => s.data.name) }}
+  mainEntity={`${new URL(path, site).href}#article`}
+  jsonLd={[
+    articleNode(site, {
+      path,
+      headline: d.title,
+      description: d.seo.description,
+      dates,
+      images,
+      section: 'Guides',
+      keywords: [...services.map((s) => s.data.name), ...work.map((w) => w.data.name)],
+      author: author ? { name: author.name, role: author.role } : null,
+      video: clip ? [clip.id] : [],
+    }),
+    ...(d.faqs.length ? [faqNode(site, path, d.faqs)] : []),
+    ...(await clipNodes(site, clip ? [clip] : [])),
+  ]}
+>
+  <article aria-labelledby="page-title">
+    <section class="ghero">
+      <div class:list={['wrap', 'ghero__grid', { 'ghero__grid--media': d.photo }]}>
+        <div class="ghero__copy">
+          <Breadcrumbs crumbs={[{ name: 'Guides', path: '/guides/' }, { name: d.name, path }]} />
+          <h1 id="page-title" class="display-l ghero__title">{d.title}</h1>
+          <div class="answer">
+            <p class="legend soft">The short answer</p>
+            <p class="lead answer__text">{d.answer}</p>
+          </div>
+          <p class="legend soft">
+            {byline} Published <time datetime={dates.published}>{longDate(dates.published)}</time>{dates.modified !== dates.published && <>, updated <time datetime={dates.modified}>{longDate(dates.modified)}</time></>}.
+          </p>
+        </div>
+        {d.photo && (
+          <div class="ghero__media">
+            <Photo id={d.photo.id} alt={d.photo.alt} caption={d.photo.caption} sizes="(min-width: 1100px) min(40vw, 560px), 100vw" priority />
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="band gband" data-theme="white" aria-label="The full answer">
+      <div class="wrap gbody">
+        <div class="prose gbody__text"><Content /></div>
+        <aside class="gbody__aside" aria-labelledby="from-title">
+          <div class="plate"><div class="plate__in gfrom">
+            <h2 id="from-title" class="legend soft">Where the answer comes from</h2>
+            {work.length > 0 && (
+              <ul class="gfrom__list" role="list">
+                {work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.name}</a><span class="small soft">{w.data.does}</span></li>)}
+              </ul>
+            )}
+            <p class="legend soft">Practices</p>
+            <ul class="gfrom__list" role="list">
+              {services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.name}</a><span class="small soft">{s.data.line}</span></li>)}
+            </ul>
+            <InputTag inputs={d.inputs} />
+          </div></div>
+          {d.diagram && <div class="gbody__pin"><Board id={d.diagram} class="gbody__board" /></div>}
+        </aside>
+      </div>
+    </section>
+
+    {clip && (
+      <section class="band band--sunk" data-theme="white" aria-labelledby="clip-title">
+        <div class="wrap gclip">
+          <div>
+            <h2 id="clip-title" class="h2">On film</h2>
+            <p class="measure">{clip.data.tested} A clip from <a href="/log/">the log</a>, without sound.</p>
+          </div>
+          <Clip id={clip.id} title={clip.data.title} shows={clip.data.shows} duration={clip.data.duration} />
+        </div>
+      </section>
+    )}
+
+    {d.faqs.length > 0 && (
+      <section class="band" data-theme="white" aria-labelledby="faq-title">
+        <div class="wrap faqwrap">
+          <h2 id="faq-title" class="h1">Questions people ask next</h2>
+          <Faq items={d.faqs} />
+        </div>
+      </section>
+    )}
+
+    <section class="band band--tight" data-theme="white" aria-labelledby="sources-title">
+      <div class="wrap gsources">
+        <div>
+          <h2 id="sources-title" class="h2">Sources</h2>
+          <ul class="facts__list legend gsources__list">
+            {d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+          </ul>
+        </div>
+        {related.length > 0 && (
+          <div>
+            <h2 class="h2">More guides</h2>
+            <ul class="gsources__more" role="list">
+              {related.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+            </ul>
+            <p><a class="gsources__all" href="/guides/">All the guides</a></p>
+          </div>
+        )}
+      </div>
+    </section>
+  </article>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .ghero { padding-block: clamp(24px, 3vw + 12px, 56px) var(--space-7); }
+  .ghero__grid { display: grid; gap: var(--space-6); }
+  .ghero__copy { display: grid; gap: var(--space-4); justify-items: start; align-content: start; min-width: 0; }
+  .ghero__title { margin: 0; max-width: 18em; }
+  .answer { display: grid; gap: var(--space-2); padding-left: var(--space-4); border-left: 4px solid var(--ink); }
+  .answer__text { max-width: 34em; }
+  .ghero__media { min-width: 0; }
+  @media (min-width: 1100px) {
+    .ghero__grid--media { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--space-7); }
+  }
+
+  .gband { padding-top: var(--space-6); }
+  .gbody { display: grid; gap: var(--space-7); align-items: start; }
+  .gbody__text { min-width: 0; }
+  .gbody__aside { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+  @media (min-width: 1100px) {
+    .gbody { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-8); }
+    .gbody__aside { align-self: stretch; }
+    .gbody__pin { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+  }
+  .gfrom { display: grid; gap: var(--space-3); align-content: start; }
+  .gfrom h2 { margin: 0; }
+  .gfrom__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; }
+  .gfrom__list li { display: grid; gap: 2px; }
+  .gfrom__list a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .gbody__aside :global(.board__svg) { max-height: calc(var(--fit-h) - 140px); }
+
+  /* The written answer: tables a phone can read, links a thumb can hit. */
+  .gbody__text :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  .gbody__text :global(th), .gbody__text :global(td) { padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  .gbody__text :global(thead th) { border-bottom: 2px solid var(--ink); font-weight: 600; }
+  .gbody__text :global(td:first-child) { font-weight: 600; min-width: 6.5em; }
+  .gbody__text :global(ol) { padding-left: 1.4em; }
+  /* A phone breaks a long word rather than the page; the row labels keep
+     room for a whole word. */
+  @media (max-width: 479.98px) {
+    .gbody__text :global(table) { font-size: 14px; }
+    .gbody__text :global(th), .gbody__text :global(td) { padding-right: var(--space-2); overflow-wrap: anywhere; }
+    .gbody__text :global(td:first-child) { min-width: 5.5em; }
+  }
+
+  .gclip { display: grid; gap: var(--space-6); align-items: start; }
+  @media (min-width: 900px) { .gclip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+  .gclip .h2 { margin: 0 0 var(--space-3); }
+
+  .faqwrap { display: grid; gap: var(--space-6); }
+  @media (min-width: 1100px) { .faqwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
+
+  .gsources { display: grid; gap: var(--space-7); }
+  @media (min-width: 1100px) { .gsources { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); } }
+  .gsources .h2 { margin-bottom: var(--space-4); }
+  .gsources__list { display: grid; gap: 0; margin: 0; padding: 0; max-width: 40em; list-style: none; }
+  .gsources__list li { border-top: 1px solid var(--line); }
+  .gsources__list li:last-child { border-bottom: 1px solid var(--line); }
+  .gsources__list a { display: flex; align-items: center; min-height: 48px; padding-block: var(--space-2); }
+  .gsources__more { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; }
+  .gsources__more a, .gsources__all { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+  @media print {
+    .gclip, .gsources__more, .gsources__all { display: none; }
+  }
+</style>

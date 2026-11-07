@@ -8,6 +8,8 @@ import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { INPUTS } from '../../lib/site';
 import { allWork, allLog, anyTested } from '../../lib/content';
+import { itemListNode } from '../../lib/seo';
+import { clipNodes } from '../../lib/video';
 
 const work = await allWork();
 const tested = await anyTested();
@@ -16,13 +18,21 @@ const clips = (await allLog()).slice(0, 2);
 const order = ['harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot'];
 const lead = work.find((w) => w.id === 'skylock')!;
 const ordered = order.map((id) => work.find((w) => w.id === id)!);
+const site = Astro.site!;
+const listed = [lead, ...ordered];
 ---
 <BaseLayout
   title="Engineering case studies"
   description="Drone tracking, robots, factory software and AI systems we designed and built: what each one does, which inputs it joined, and clips of the work running."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]}
+  pageType="CollectionPage"
+  mainEntity={`${new URL('/work/', site).href}#list`}
+  jsonLd={[
+    itemListNode(site, '/work/', 'Engineering case studies', listed.map((w) => ({ name: w.data.title, path: `/work/${w.id}/`, description: w.data.summary }))),
+    ...(await clipNodes(site, clips)),
+  ]}
 >
-  <PageHero
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]}
     hat="wide"
     title="Running, not rendered."
     lead={`Real systems, with what they do${tested ? ' and how they were tested' : ', and clips of them running'}. ${work.length} projects across drone tracking, robotics, wearables and factory software.`}

@@ -1,0 +1,84 @@
+---
+// The guides: straight answers to questions buyers ask, each from work we
+// have built. A list to read down, not a grid of cards.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import InputTag from '../../components/InputTag.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import { allGuides, allWork } from '../../lib/content';
+import { itemListNode } from '../../lib/seo';
+
+const guides = await allGuides();
+const work = await allWork();
+const nameOf = (id: string) => work.find((w) => w.id === id)?.data.name ?? id;
+const site = Astro.site!;
+const path = '/guides/';
+const listId = `${new URL(path, site).href}#list`;
+---
+<BaseLayout
+  title="Engineering guides"
+  description="Straight answers to the questions buyers ask about drones, chips, robots, AI and factory software, each one from a system WhiteHat Design Studio built."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path }]}
+  pageType="CollectionPage"
+  mainEntity={listId}
+  jsonLd={[itemListNode(site, path, 'Engineering guides', guides.map((g) => ({ name: g.data.title, path: `/guides/${g.id}/`, description: g.data.answer })))]}
+>
+  <PageHero
+    hat="wide"
+    size="short"
+    title="Engineering guides."
+    lead="Straight answers to the questions buyers ask us, each one worked out on a system we built. With the sources, and with what we do not claim."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path }]}
+  />
+
+  <section class="band" data-theme="white" aria-label="The guides">
+    <div class="wrap">
+      <ol class="glist" role="list">
+        {guides.map((g, i) => (
+          <li class="glist__item">
+            <span class="glist__no legend" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="glist__body">
+              <h2 class="h3 glist__title"><a href={`/guides/${g.id}/`}>{g.data.title}</a></h2>
+              <p class="measure">{g.data.answer}</p>
+              <p class="glist__meta">
+                <InputTag inputs={g.data.inputs} />
+                {g.data.work.length > 0 && <span class="small soft">From {g.data.work.map(nameOf).join(', ').replace(/, ([^,]*)$/, ' and $1')}</span>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--sunk" data-theme="white" aria-labelledby="tools-title">
+    <div class="wrap gtools">
+      <h2 id="tools-title" class="h1">Also worth keeping</h2>
+      <ul class="gtools__list" role="list">
+        <li><a href="/handover-checklist/">The handover checklist</a><span class="small soft">What to ask any supplier for when the work is done.</span></li>
+        <li><a href="/input-check/">The weak input check</a><span class="small soft">Four plain questions on which input puts your product at risk.</span></li>
+        <li><a href="/log/">The log</a><span class="small soft">Short clips of the work running, with what each one shows.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .glist { display: grid; margin: 0; padding: 0; }
+  .glist__item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-5); border-top: 1px solid var(--line); }
+  .glist__item:first-child { border-top: 2px solid var(--ink); }
+  .glist__no { padding-top: 6px; color: var(--ink-soft); }
+  .glist__body { display: grid; gap: var(--space-3); }
+  .glist__title { margin: 0; max-width: 30em; }
+  .glist__title a { display: inline-block; padding-block: 4px; text-underline-offset: 0.18em; }
+  .glist__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+  @media (min-width: 900px) { .glist__item { grid-template-columns: 64px minmax(0, 1fr); } }
+
+  .gtools { display: grid; gap: var(--space-6); }
+  @media (min-width: 1100px) { .gtools { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
+  .gtools__list { display: grid; gap: var(--space-4); margin: 0; padding: 0; }
+  .gtools__list li { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .gtools__list a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; font-size: 19px; }
+</style>

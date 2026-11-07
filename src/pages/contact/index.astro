@@ -12,9 +12,10 @@ import { office } from '../../lib/facts';
   title="Talk to an engineer"
   description="Tell us what has to work. One sentence is enough, and an engineer will reply. Or WhatsApp an engineer. WhiteHat Design Studio, based in Pakistan."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}
+  pageType="ContactPage"
   quietHeader
 >
-  <PageHero hat="wide" title="Talk to an engineer." lead="One sentence is enough. An engineer will reply." size="short">
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]} hat="wide" title="Talk to an engineer." lead="One sentence is enough. An engineer will reply." size="short">
     <div class="cluster"><WhatsAppButton place="contact" /></div>
   </PageHero>
 

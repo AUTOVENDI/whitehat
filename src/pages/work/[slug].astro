@@ -12,9 +12,12 @@ import Photo from '../../components/Photo.astro';
 import Board from '../../components/Board.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
+import Faq from '../../components/Faq.astro';
 import { ACTIONS } from '../../lib/site';
-import { allWork, allLog, specRows, workFacts, kindLine, type Work } from '../../lib/content';
-import { caseStudyLd } from '../../lib/seo';
+import { allWork, allLog, allGuides, allServices, specRows, workFacts, kindLine, type Work } from '../../lib/content';
+import { articleNode, faqNode } from '../../lib/seo';
+import { pageDates, longDate } from '../../lib/dates';
+import { clipNodes } from '../../lib/video';
 import { photo } from '../../lib/media';
 
 export async function getStaticPaths() {
@@ -34,14 +37,34 @@ const clips = d.clips.map((id) => log.find((c) => c.id === id)).filter((c) => c 
 const [lead, ...more] = d.photos;
 const path = `/work/${work.id}/`;
 const site = Astro.site!;
-const leadImage = lead ? photo(lead.id).src : undefined;
 const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
+const dates = pageDates(path);
+if (!dates) throw new Error(`No dates for ${path}: run node tools/page-dates.mjs`);
+// The name inside a sentence: "What is the quality inspection platform?"
+const ask = d.ask ?? d.name;
+const guides = (await allGuides()).filter((g) => g.data.work.includes(work.id));
+const practices = (await allServices()).filter((s) => s.data.evidence.includes(work.id));
+const pageUrl = new URL(path, site).href;
+const system = {
+  '@type': 'Thing',
+  '@id': `${pageUrl}#system`,
+  name: d.name,
+  description: d.does,
+  ...(lead ? { image: new URL(photo(lead.id).src, site).href } : {}),
+};
+const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.png`];
 ---
 <BaseLayout
   title={d.seo.title}
   description={d.seo.description}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: d.name, path }]}
-  jsonLd={[caseStudyLd(site, { name: d.title, description: d.summary, path, keywords: d.builtWith, image: leadImage })]}
+  article={{ section: 'Case studies', tags: [d.sector, ...d.builtWith] }}
+  mainEntity={`${pageUrl}#article`}
+  jsonLd={[
+    articleNode(site, { path, headline: d.title, description: d.summary, dates, images, keywords: d.builtWith, section: 'Case studies', about: system, award: f.recognition, video: clips.map((c) => c.id) }),
+    ...(d.questions.length ? [faqNode(site, path, d.questions)] : []),
+    ...(await clipNodes(site, clips)),
+  ]}
 >
   <section class="chero" aria-labelledby="page-title">
     <div class="wrap chero__grid">
@@ -65,7 +88,7 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
   <section class="band" data-theme="white" aria-labelledby="story-title">
     <div class="wrap story">
       <div class="story__text">
-        <h2 id="story-title" class="h1">What it is</h2>
+        <h2 id="story-title" class="h1">What is {ask}?</h2>
         <div class="prose"><Content /></div>
       </div>
       <aside class="story__spec">
@@ -78,7 +101,7 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
     <section class="band" data-theme="white" aria-labelledby="how-title">
       <div class="wrap how">
         <div class="how__text">
-          <h2 id="how-title" class="display-l">How it works.</h2>
+          <h2 id="how-title" class="display-l">How {ask} works.</h2>
           <ol class="how__steps" role="list">
             {d.how.map((h, i) => (
               <li>
@@ -122,6 +145,15 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
     </section>
   )}
 
+  {d.questions.length > 0 && (
+    <section class="band" data-theme="white" aria-labelledby="questions-title">
+      <div class="wrap faqwrap">
+        <h2 id="questions-title" class="h1">Questions about {ask}</h2>
+        <Faq items={d.questions} />
+      </div>
+    </section>
+  )}
+
   <section class="band" data-theme="white" aria-labelledby="tested-title">
     <div class="wrap facts">
       {(f.tested || f.result) && (
@@ -158,7 +190,19 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
         <ul class="facts__list legend">
           {d.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}
         </ul>
+        <p class="legend soft facts__dates">
+          Published <time datetime={dates.published}>{longDate(dates.published)}</time>{dates.modified !== dates.published && <>, updated <time datetime={dates.modified}>{longDate(dates.modified)}</time></>}.
+        </p>
       </div>
+      {(practices.length > 0 || guides.length > 0) && (
+        <div>
+          <h2 class="h2">Read further</h2>
+          <ul class="facts__list facts__further">
+            {practices.map((p) => <li><a href={`/services/${p.id}/`}>{p.data.name}: {p.data.seo.title.charAt(0).toLowerCase() + p.data.seo.title.slice(1)}</a></li>)}
+            {guides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 
@@ -245,6 +289,10 @@ const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
   .facts__sub { margin: var(--space-6) 0 var(--space-3); }
   .facts__list { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; max-width: 34em; }
   .facts__list a { display: inline-block; padding-block: 15px; }
+  .facts__dates { margin-top: var(--space-4); }
+  .facts__further a { font-weight: 600; }
+  .faqwrap { display: grid; gap: var(--space-6); }
+  @media (min-width: 1100px) { .faqwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
 
   .next { border-top: 1px solid var(--line); }
   .next__inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5); }

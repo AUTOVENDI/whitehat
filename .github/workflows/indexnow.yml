@@ -1,0 +1,28 @@
+name: IndexNow
+
+# After Vercel finishes a production deploy, tell the search engines that use
+# IndexNow which pages changed (tools/indexnow.mjs). Run it by hand from the
+# Actions tab to send every page.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page, not only those changed in the last 3 calendar days
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/indexnow.mjs ${{ inputs.all && '--all' || '' }}

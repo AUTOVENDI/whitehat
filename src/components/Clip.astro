@@ -5,8 +5,8 @@
 // colour on hover, on focus and while it plays (owner's request, 5 Nov 2026;
 // src/styles/motion.css). The text description beside it says what happens,
 // for anyone who cannot watch. Landscape screen recordings get a wide frame.
-import { getImage } from 'astro:assets';
 import { poster, clipSrc } from '../lib/media';
+import { clipPoster } from '../lib/video';
 
 interface Props {
   id: string;
@@ -18,7 +18,7 @@ interface Props {
 const { id, title, shows, duration, class: className } = Astro.props;
 const p = poster(id);
 const wide = p.width > p.height;
-const posterImg = await getImage({ src: p, width: Math.min(p.width, wide ? 960 : 720), format: 'webp', quality: 70 });
+const posterImg = await clipPoster(id);
 const descId = `clip-${id}-desc`;
 const mins = Math.floor(duration / 60);
 const secs = String(duration % 60).padStart(2, '0');

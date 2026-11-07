@@ -248,6 +248,24 @@ test.describe('the scenes', () => {
       const scene = page.locator('[data-scene]').first();
       await expect(scene.locator('figcaption')).toContainText(id === 'ai' ? 'A real recording from SKYLOCK' : 'Sample data');
       await scene.scrollIntoViewIfNeeded();
+      // A block below the fold rises in once it is on screen. Wait until it has
+      // stopped moving, or the click lands where the caption is about to be.
+      await scene.evaluate(
+        (el) =>
+          new Promise<void>((done) => {
+            let last = '';
+            let same = 0;
+            const step = () => {
+              const b = el.getBoundingClientRect();
+              const now = `${Math.round(b.top)},${Math.round(b.left)}`;
+              same = now === last ? same + 1 : 0;
+              last = now;
+              if (same >= 10) done();
+              else requestAnimationFrame(step);
+            };
+            step();
+          }),
+      );
       const stage = scene.locator('[data-scene-stage]');
       await expect(stage).toHaveClass(/\bs1\b/);
       const steps = scene.locator('[data-scene-step]');

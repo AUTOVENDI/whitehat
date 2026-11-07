@@ -41,7 +41,8 @@ const schema = z.object({
     workingHours: text,
   }),
   legal: z.object({ processors: text, governingLaw: text }),
-  profiles: z.object({ linkedin: text, instagram: text, facebook: text, clutch: text, github: text }),
+  profiles: z.object({ linkedin: text, instagram: text, facebook: text, clutch: text, github: text, youtube: text }),
+  search: z.object({ googleVerification: text, bingVerification: text, indexNowKey: z.string().min(8) }),
   forms: z.object({ web3formsKey: z.string().min(1) }),
   securityContact: text,
   commitments: z.record(z.string(), confirmable.extend({ title: z.string() })),
@@ -53,6 +54,7 @@ const schema = z.object({
       inputs: z.array(z.enum(['A', 'B', 'C', 'D'])).default([]),
       bio: z.string(),
       photo: text.optional(),
+      linkedin: text.optional(),
       permission: z.boolean(),
     }),
   ),
@@ -181,6 +183,9 @@ export function socialProfiles() {
     { label: 'LinkedIn', href: p.linkedin },
     { label: 'Instagram', href: p.instagram },
     { label: 'Facebook', href: p.facebook },
+    { label: 'YouTube', href: p.youtube },
+    { label: 'GitHub', href: p.github },
+    { label: 'Clutch', href: p.clutch },
   ].filter((x): x is { label: string; href: string } => known(x.href));
 }
 

@@ -7,7 +7,7 @@ order: 2
 line: Software that runs the operation.
 includes: Web and Android apps, dashboards, admin portals, workflow automation, IT and cloud.
 without: The app does not talk to the machine.
-intro: We build the software people use to run the work, from the inspector's tablet to the manager's dashboard and the app that calls a robot. It is built to talk to real machines and real records.
+intro: WhiteHat Design Studio builds the software people use to run the work, from the inspector's tablet to the manager's dashboard and the app that calls a robot. It is built to talk to real machines and real records.
 audiences:
   - who: Heads of operations and quality leads
     fear: Downtime, paper records, vendors who blame each other.
@@ -45,6 +45,9 @@ faqs:
   - q: Which stack do you use?
     a:
       text: On the web, React and TypeScript with Node.js and Express behind them and PostgreSQL for data, as in the quality platform. Android for phone apps. We choose per project and say why.
+  - q: Do you build custom dashboards?
+    a:
+      text: Yes. The quality platform's dashboards track production quality as inspectors record it, built with Recharts on a React and TypeScript front end.
   - q: Can it export to Excel and PDF?
     a:
       text: Yes. The quality platform exports both, and keeps audit logs.

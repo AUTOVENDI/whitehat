@@ -1,6 +1,7 @@
 ---
 title: A tree-planting robot for the National Engineering Robotics Contest
 name: Tree-planting robot
+ask: the tree-planting robot
 kind: competition
 order: 7
 summary: A competition robot that follows a grid of lines, works out where to plant and places tree-marked blocks, built for NERC between September 2023 and April 2024.
@@ -37,6 +38,11 @@ how:
     text: A purpose-built mechanism carries the tree-marked blocks and places them in the arena.
 notClaimed:
   - This is a competition prototype, built for the contest arena and its rules.
+questions:
+  - q: What does the tree-planting robot do?
+    a: It follows a grid of lines on the contest arena, works out where to plant and places tree-marked blocks with its own mechanism.
+  - q: How does it follow the course?
+    a: A QTR-8A sensor array reads the black lines, and PID control keeps the robot on them.
 sources:
   - label: TechXpert engineering portfolio, tree-planting robot
     url: https://www.techxpert.io/portfolio
@@ -45,4 +51,4 @@ seo:
   description: A competition robot that follows a line grid with a QTR-8A array and PID control, and places tree-marked blocks with its own mechanism.
 ---
 
-The National Engineering Robotics Contest set a planting course: a walled arena, a grid of black lines and blocks marked as trees. The robot had to find its way around the grid and put each block where it belonged.
+The tree-planting robot is a competition robot WhiteHat Design Studio built for the National Engineering Robotics Contest. The contest set a planting course: a walled arena, a grid of black lines and blocks marked as trees. The robot had to find its way around the grid and put each block where it belonged.

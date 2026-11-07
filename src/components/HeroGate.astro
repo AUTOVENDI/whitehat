@@ -96,7 +96,7 @@ const ghostActions = actions
       <p class="lead hero__lead">{lead}</p>
       {actions && <div class="cluster hero__actions" set:html={actions} />}
     </div>
-    <div class="hero__gate">
+    <div class="hero__gate" data-md-skip>
       <p class="legend hero__help">{help}</p>
       {switchable.length > 0 && <noscript><p class="legend hero__help">{noscriptNote}</p></noscript>}
       <div class="gate__inputs" role="group" aria-label={single ? 'The input on this page' : 'The four inputs'}>

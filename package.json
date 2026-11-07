@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node tools/postbuild.mjs",
+    "build": "node tools/page-dates.mjs && astro build && node tools/postbuild.mjs",
     "build:mono": "node tools/with-env.mjs PUBLIC_ACCENT=mono OUT_DIR=dist-mono -- npm run build",
     "build:review": "node tools/with-env.mjs PUBLIC_REVIEW=1 OUT_DIR=dist-review -- npm run build",
     "preview": "node tools/serve.mjs",
@@ -19,14 +19,15 @@
     "check": "node tools/check.mjs",
     "check:copy": "node tools/check-copy.mjs",
     "check:links": "node tools/check-links.mjs",
+    "check:seo": "node tools/check-seo.mjs",
     "check:lime": "node tools/check-lime.mjs",
     "check:e2e": "playwright test",
     "check:lighthouse": "node tools/check-lighthouse.mjs",
     "check:launch": "node tools/check-launch.mjs",
-    "shots": "node tools/shots.mjs"
+    "shots": "node tools/shots.mjs",
+    "indexnow": "node tools/indexnow.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
     "astro": "7.4.5",
     "sharp": "0.35.5"
   },
@@ -41,6 +42,7 @@
     "playwright": "1.63.0",
     "satori": "0.63.2",
     "typescript": "6.0.3",
+    "ultrahtml": "1.7.0",
     "yaml": "2.9.1"
   }
 }

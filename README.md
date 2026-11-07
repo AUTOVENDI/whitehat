@@ -59,6 +59,10 @@ Sentences about how WhiteHat works (the three commitments, "What we do not do", 
 
 Copy `content/work/harp.md` to a new file, change every field, and add its photographs (below). The build tells you if a field is missing or wrong. Add a system diagram in `src/diagrams/index.ts` if there is no photograph, drawn only from facts.
 
+### Add a guide
+
+Copy `content/guides/stm32-vs-esp32.md`. A guide answers one question buyers really search for, from work on this site: the short answer first, then the working, the questions people ask next and the sources. It claims nothing the case studies do not already say. Run `npm run build`; it dates the page from git, and `npm run check:seo` tells you if anything is missing. `docs/SEO.md` has the rules and the keyword map.
+
 ### Add photographs or clips
 
 1. Put the original in `media-src/photos/` (or `media-src/video/`).
@@ -97,6 +101,7 @@ Runs every automated gate against the production build:
 | Build and types | `npm run build`, `npm run typecheck` |
 | Copy lint: banned words, dashes, exclamation marks, name spelling, placeholders, sentence case | `npm run check:copy` |
 | Internal links and anchors | `npm run check:links` |
+| Search: titles, descriptions, one h1, canonicals, structured data that matches the page, dates, sitemap, robots.txt, llms.txt, the Markdown pages, the feed, the link graph | `npm run check:seo` |
 | Lime share under 10% on every page, at 1440 and 390 px | `npm run check:lime` |
 | axe on every page in both modes, the gate (all 16 combinations), keyboard, reduced motion, no JavaScript, forms, header action swap, one lime button per screen, the big hat's rules, 48 px targets, layout at six widths, redirects, CSP and its one hash, the scroll motion, colour on hover and on touch screens, the menus, the lens, the scenes, the workbench (a bad gain fails, the tracker beats its raw detections, Y only goes to 1 when all four pass), search | `npm run check:e2e` |
 | Lighthouse, mobile and desktop | `npm run check:lighthouse` |
@@ -122,7 +127,7 @@ Optional settings: `PUBLIC_PLAUSIBLE_DOMAIN` turns on cookieless analytics, and 
 - **Vercel.** Reads `vercel.json` (regenerate it with `node tools/write-vercel.mjs` after changing redirects or headers). The Hobby plan is for non-commercial use only.
 - **Anything else.** Serve `dist/` with `dist/404.html` for unknown paths, copy the redirects from `tools/redirects.mjs` as 301s, and send the headers from `dist/_headers`.
 
-After deploying, send one real brief with and without JavaScript, and submit `/sitemap-index.xml` to Search Console. The return to the thank-you page after a plain form only works on the live domain.
+After deploying, send one real brief with and without JavaScript. For search, follow "What only you can do" in `docs/SEO.md`: Search Console, Bing Webmaster Tools and the redirect setting. Each production deploy on Vercel then tells Bing what changed, through `.github/workflows/indexnow.yml`. The return to the thank-you page after a plain form only works on the live domain.
 
 ## How it is put together
 
@@ -136,6 +141,6 @@ After deploying, send one real brief with and without JavaScript, and submit `/s
 | `src/diagrams/` | The system diagrams, drawn from facts |
 | `tools/` | Build steps, media pipeline and quality gates |
 | `tests/` | Playwright tests |
-| `docs/` | Research, design plan, decisions and the QA report |
+| `docs/` | Research, design plan, decisions, the QA report and `SEO.md`, the search and assistants playbook |
 
 The design rules, the lime rule and the commands are summarised in `CLAUDE.md`.

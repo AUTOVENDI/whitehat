@@ -38,14 +38,21 @@ how:
 notClaimed:
   - ReFlex is a laboratory research prototype. It is not a medical device.
   - Grip accuracy is not quoted here.
+questions:
+  - q: What is ReFlex?
+    a: ReFlex is a research prototype of a prosthetic hand, designed and built by WhiteHat Design Studio. It starts moving on the wearer's muscle signal and uses a camera in the palm to choose the grip.
+  - q: How does ReFlex choose a grip?
+    a: The camera in the palm looks at the object, and a custom-trained MobileNetV2 model, running through TensorFlow Lite on a Raspberry Pi 5, chooses a grip such as pinch or tripod.
+  - q: Is ReFlex a medical device?
+    a: No. ReFlex is a laboratory research prototype. It is not a medical device.
 sources:
   - label: TechXpert engineering portfolio, ReFlex
     url: https://www.techxpert.io/portfolio
 seo:
   title: ReFlex prosthetic hand prototype
-  description: A prosthetic hand prototype that moves on EMG muscle signals, chooses a grip with a palm camera and a model on a Raspberry Pi 5, and stops fingers on encoder feedback.
+  description: A prosthetic hand prototype that moves on EMG muscle signals, picks a grip with a palm camera and a model on a Raspberry Pi 5, and stops on encoder feedback.
 ---
 
-The hard part of a hand is not any one input. It is coordinating three: what the wearer intends, what the object in front of them is, and where each finger actually is. ReFlex connects the mechanical design, the electronics and the control software into one working loop on the bench.
+ReFlex is a research prototype of a prosthetic hand, designed and built by WhiteHat Design Studio. The hard part of a hand is not any one input. It is coordinating three: what the wearer intends, what the object in front of them is, and where each finger actually is. ReFlex connects the mechanical design, the electronics and the control software into one working loop on the bench.
 
 The fingers are 3D-printed in TPU 95A, a flexible material, and pulled closed by strings, much as tendons close a hand. A custom sleeve holds the assembly on the forearm.

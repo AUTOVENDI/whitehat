@@ -8,16 +8,21 @@ import Icon from '../components/Icon.astro';
 import { STEPS } from '../lib/steps';
 import { ACTIONS } from '../lib/site';
 import { commitment, commitments, claim } from '../lib/facts';
+import { howToNode } from '../lib/seo';
 
 const promised = commitments();
 const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.commitment) : s.claim ? claim(s.claim) : null);
+const site = Astro.site!;
+const howId = `${new URL('/how-we-work/', site).href}#howto`;
 ---
 <BaseLayout
   title="How we take products to deployment"
-  description="Five steps to a product working in the market: define what working means, prototype the riskiest part first, test where it will live, hand over, launch and measure."
+  description="Five steps to a product working in the market: define what working means, build the riskiest part first, test where it will live, hand over, then launch."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'How we work', path: '/how-we-work/' }]}
+  mainEntity={howId}
+  jsonLd={[howToNode(site, '/how-we-work/', 'How WhiteHat Design Studio takes a product to deployment', 'Five steps, in this order, with one team across every input the product needs.', STEPS.map((s) => ({ title: s.title, text: s.happens })))]}
 >
-  <PageHero title="Built to leave the lab." lead="Prototypes are easy. Deployments are the job. Five steps, in this order, with one team across every input the product needs.">
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'How we work', path: '/how-we-work/' }]} title="Built to leave the lab." lead="Prototypes are easy. Deployments are the job. Five steps, in this order, with one team across every input the product needs.">
     <div class="cluster">
       <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
       <a class="btn btn--outline" href="/input-check/">Check your inputs</a>
@@ -29,7 +34,7 @@ const promiseFor = (s: (typeof STEPS)[number]) => (s.commitment ? commitment(s.c
       <h2 id="seq-title" class="vh">The five steps</h2>
       <ol class="seq" role="list" data-seq>
         {STEPS.map((s, i) => (
-          <li class="seq__step">
+          <li class="seq__step" id={`step-${i + 1}`}>
             <span class="seq__pin" aria-hidden="true">{i + 1}</span>
             <p class="legend seq__no">Step {i + 1} of 5</p>
             <h3 class="h2 seq__title">{s.title}</h3>

@@ -7,7 +7,7 @@ order: 5
 line: Routine work that runs itself, and asks a person when it should.
 includes: Enquiry handling, document reading, data entry between systems, reports and approvals, built on language models and joined to the tools you already use.
 without: Your team still copies the same data by hand.
-intro: We build automations that read what comes in, work out what it is, do the routine part and hand the rest to a person. SceneScribe already chains language model agents to turn a spoken question and an image into a spoken answer. The same engineering can handle an enquiry, an invoice or a daily report.
+intro: WhiteHat Design Studio builds automations that read what comes in, work out what it is, do the routine part and hand the rest to a person. SceneScribe already chains language model agents to turn a spoken question and an image into a spoken answer. The same engineering can handle an enquiry, an invoice or a daily report.
 audiences:
   - who: Owners and operations leads
     fear: Hours lost copying between inboxes, sheets and systems.
@@ -62,5 +62,5 @@ faqs:
       claim: software-no-lock-in
 seo:
   title: AI automation for business workflows
-  description: Enquiry handling, document reading, reports and approvals built on language models and joined to your own tools, with a person where it counts. WhiteHat Design Studio.
+  description: Enquiry handling, document reading, reports and approvals built on language models and joined to your own tools, with a person where it counts.
 ---

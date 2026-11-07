@@ -10,6 +10,7 @@ import OfficePlate from '../components/OfficePlate.astro';
 import Faq from '../components/Faq.astro';
 import { ACTIONS } from '../lib/site';
 import { facts, office, claim, commitment } from '../lib/facts';
+import { faqNode } from '../lib/seo';
 
 const c = facts.company;
 const p = facts.procurement;
@@ -46,8 +47,9 @@ const faqs = [
   title="Company facts for procurement teams"
   description="Checkable facts about WhiteHat Design Studio for procurement teams, and where to check them. Hardware, software, AI and growth, based in Pakistan."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Procurement', path: '/procurement/' }]}
+  jsonLd={[faqNode(Astro.site!, '/procurement/', faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.a })))]}
 >
-  <PageHero title="For procurement teams." lead="Checkable facts about WhiteHat Design Studio, and where to check them. A fact we cannot back up is not on this page." />
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Procurement', path: '/procurement/' }]} title="For procurement teams." lead="Checkable facts about WhiteHat Design Studio, and where to check them. A fact we cannot back up is not on this page." />
 
   <section class="band" data-theme="white" aria-labelledby="record-title">
     <div class="wrap record">

@@ -57,8 +57,9 @@ for (const q of questions.filter(Boolean)) add(q, 'projects');
 if (empty(f.legal.governingLaw)) add('The law that governs the website terms', 'legal');
 if (!f.media.clipCaptions) add('Captions for the clips, so their sound can come back', 'media');
 if (!f.media.shotListDone) add("New photographs from the brand book's shot list", 'media');
-const other = ['clutch', 'github'].filter((k) => empty(f.profiles[k]));
-if (other.length) add('Clutch and GitHub profile links', 'profiles');
+const other = ['clutch', 'github', 'youtube'].filter((k) => empty(f.profiles[k]));
+if (other.length) add('Clutch, GitHub and YouTube profile links', 'profiles');
+if (empty(f.search?.googleVerification) && empty(f.search?.bingVerification)) add('Google Search Console and Bing Webmaster Tools verification (docs/SEO.md), unless you verify by DNS', 'search');
 
 fs.mkdirSync('reports', { recursive: true });
 fs.writeFileSync('reports/launch.json', JSON.stringify({ needed, detail }, null, 2));

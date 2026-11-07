@@ -5,6 +5,7 @@ import { facts, known, projectFacts, reviewMode } from './facts';
 export type Work = CollectionEntry<'work'>;
 export type Service = CollectionEntry<'services'>;
 export type LogClip = CollectionEntry<'log'>;
+export type Guide = CollectionEntry<'guides'>;
 
 export const KIND_LABEL: Record<Work['data']['kind'], string> = {
   'case-study': 'Case study',
@@ -22,6 +23,17 @@ export async function allWork() {
 }
 export async function allServices() {
   return (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+}
+/** Guides that may show. One that names a fact in `requires` stays off the site
+ *  until content/facts.yaml has it: see the guide on checking a company, which
+ *  a studio should only publish once it passes its own test. */
+export async function allGuides() {
+  const present = (at: string) => {
+    let v: unknown = facts;
+    for (const key of at.split('.')) v = (v as Record<string, unknown> | null)?.[key];
+    return known(v as string | null);
+  };
+  return (await getCollection('guides')).filter((g) => !g.data.requires || present(g.data.requires)).sort((a, b) => a.data.order - b.data.order);
 }
 export async function allLog() {
   return (await getCollection('log')).sort((a, b) => a.data.order - b.data.order);
@@ -64,6 +76,7 @@ export function specRows(w: Work) {
   const f = workFacts(w);
   return [
     { label: 'Type', value: KIND_LABEL[w.data.kind] },
+    { label: 'Built by', value: 'WhiteHat Design Studio' },
     { label: 'Sector', value: w.data.sector },
     { label: 'Inputs', value: inputsText(w.data.inputs) },
     { label: 'Built with', value: sentence(w.data.builtWith.join(', ')) },

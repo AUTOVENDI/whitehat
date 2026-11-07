@@ -21,6 +21,8 @@ const work = defineCollection({
     title: z.string(),
     /** Short name used in lists: "HARP". */
     name: z.string(),
+    /** The name inside a sentence, where it differs: "the quality inspection platform". */
+    ask: z.string().optional(),
     /** case-study: client or studio work in depth. The others are labelled as what they are. */
     kind: z.enum(['case-study', 'prototype', 'research', 'competition']),
     order: z.number(),
@@ -48,6 +50,9 @@ const work = defineCollection({
     how: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     /** Things a reader might assume that we do not claim. */
     notClaimed: z.array(z.string()).default([]),
+    /** Questions a reader or an assistant asks about this project, each answered
+     *  from what the page already says. */
+    questions: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     /** Where each fact on the page comes from. A source without a url is
      *  named but not linked (SKYLOCK: the pages it comes from also show the
      *  automated gun, which the site never shows or links to). */
@@ -109,4 +114,41 @@ const log = defineCollection({
   }),
 });
 
-export const collections = { work, services, log };
+/** A guide answers one question a buyer really asks, from work we have done.
+ *  Not a blog: each one exists because a search or an assistant needs the answer,
+ *  and it says which project the answer came from. */
+const guides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './content/guides' }),
+  schema: z.object({
+    /** The page's h1, usually the question itself. */
+    title: z.string(),
+    /** A few words for lists. */
+    name: z.string(),
+    order: z.number(),
+    /** The answer in two or three sentences. It opens the page. */
+    answer: z.string(),
+    inputs: z.array(input).min(1),
+    /** Service ids this guide supports. */
+    services: z.array(z.string()).min(1),
+    /** Work ids the answer draws on. */
+    work: z.array(z.string()).default([]),
+    /** A photograph from that work, shown whole. */
+    photo: z.object({ id: z.string(), alt: z.string(), caption: z.string() }).optional(),
+    /** A system diagram (src/diagrams), where one explains the answer. */
+    diagram: z.string().optional(),
+    /** A clip from the log. */
+    clip: z.string().optional(),
+    /** Name of an engineer in content/facts.yaml who wrote it. Without one, the
+     *  studio is the author. */
+    author: z.string().optional(),
+    /** A fact from content/facts.yaml this guide needs, such as
+     *  company.legalName. Until it is filled in, the guide stays off the site. */
+    requires: z.string().optional(),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /** Where its facts come from. */
+    sources: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
+    seo: z.object({ title: z.string(), description: z.string() }),
+  }),
+});
+
+export const collections = { work, services, log, guides };

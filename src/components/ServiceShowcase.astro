@@ -8,7 +8,7 @@ import { allServices } from '../lib/content';
 
 const services = await allServices();
 ---
-<div class="show" data-tabs>
+<div class="show" data-tabs data-md-skip>
   <div class="show__tabs" role="tablist" aria-label="Services">
     {services.map((s, i) => (
       <button

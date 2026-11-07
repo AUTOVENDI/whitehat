@@ -8,16 +8,9 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { listPages, withServer } from './lib/pages.mjs';
+import { findBanned, DASH, WRONG_NAME, UK_ENTITY } from './lib/copy-rules.mjs';
 
 const dir = process.env.OUT_DIR || 'dist';
-const BANNED = [
-  'cutting-edge', 'cutting edge', 'innovative', 'innovation', 'next-gen', 'next generation', 'revolutionary', 'revolutionise',
-  'seamless', 'seamlessly', 'world-class', 'world class', 'leading', 'industry-leading', 'synergy', 'synergies', 'unlock',
-  'unlocks', 'unlocked', 'unlocking', 'empower', 'empowers', 'empowering', 'transform', 'transforms', 'transformation',
-  'transformative', 'zero downtime', 'flawless', 'flawlessly', 'solution', 'solutions',
-  // Weapons language (brand book, Voice)
-  'target', 'targeting', 'kill', 'lethal', 'tactical', 'battle-tested', 'mission-critical',
-];
 // Words allowed to start with a capital inside a sentence.
 const PROPER = new Set(`WhatsApp Instagram Facebook Web3Forms WhiteHat Design Studio HARP Auto Vendi AUTOVENDI II SceneScribe ReFlex NERC National Engineering Robotics Contest
 Raspberry Pi STM32 ESP32 AI Y A B C D SKYLOCK Ultralytics Kalman TensorRT PySide6 UK United Kingdom Pakistan England Wales Scotland Northern Ireland Excel PDF React TypeScript Tailwind CSS
@@ -93,18 +86,13 @@ await withServer(dir, async (base) => {
     const all = [data.title, data.description, data.ogTitle, data.ogDesc, data.body, ...data.attrs, ...data.svgText].join('\n');
 
     const withCode = `${all}\n${data.code}`;
-    for (const w of BANNED) {
-      const re = new RegExp(`(^|[^a-z-])${w.replace(/[-]/g, '[- ]?')}(?![a-z])`, 'i');
-      const m = withCode.match(re);
-      if (m) add(p, 'banned word', `"${w}" in "...${withCode.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, ' ')}..."`);
-    }
-    if (/[—–]/.test(all)) add(p, 'dash', 'em or en dash in the text');
+    for (const b of findBanned(withCode)) add(p, 'banned word', `"${b.word}" in "...${b.context}..."`);
+    if (DASH.test(all)) add(p, 'dash', 'em or en dash in the text');
     const bang = all.match(/[^\s]*!\s/);
     if (/!/.test(all.replace(/<!--|!==|!=/g, ''))) add(p, 'exclamation', bang ? bang[0] : 'an exclamation mark');
     if (/\p{Emoji_Presentation}/u.test(all)) add(p, 'emoji', 'an emoji');
     if (/White Hat|Whitehat|\bWHDS\b|\bWH\b/.test(all)) add(p, 'name', (all.match(/White Hat|Whitehat|\bWHDS\b|\bWH\b/) || [])[0]);
-    // The UK entity and domain are off the site for now (owner, 6 Nov 2026).
-    const uk = all.match(/\bUK\b|United Kingdom|\.co\.uk|\+44\b|Companies House/);
+    const uk = all.match(UK_ENTITY);
     if (uk) add(p, 'uk entity', uk[0]);
     const bracket = all.match(/\[[^\]\n]{1,80}\]/);
     if (bracket) add(p, 'placeholder', bracket[0]);

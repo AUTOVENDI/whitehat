@@ -1,11 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE_URL || 'https://www.whitehatdesignstudio.com';
-
-// Pages that exist but must not be indexed or listed.
-const unlisted = ['/style-guide/', '/contact/sent/', '/capability-statement/sent/', '/404/'];
 
 export default defineConfig({
   site,
@@ -23,9 +19,4 @@ export default defineConfig({
     },
   },
   devToolbar: { enabled: false },
-  integrations: [
-    sitemap({
-      filter: (page) => !unlisted.some((path) => page.endsWith(path)),
-    }),
-  ],
 });

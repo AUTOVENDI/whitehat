@@ -1,0 +1,145 @@
+---
+// Engineering in Pakistan: for the buyer who searched for a robotics, embedded
+// systems, AI or app company in Pakistan. One page, because the studio is here:
+// what each of those searches means at WhiteHat, with the work that shows it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Faq from '../components/Faq.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import { ACTIONS } from '../lib/site';
+import { allWork } from '../lib/content';
+import { claim, known, office } from '../lib/facts';
+import { faqNode } from '../lib/seo';
+
+const work = await allWork();
+const pick = (ids: string[]) => ids.map((id) => work.find((w) => w.id === id)!);
+const o = office();
+const where = known(o.city) ? `${o.city}, Pakistan` : 'Pakistan';
+
+const rows = [
+  { looking: 'A robotics company', build: 'Robots and autonomous platforms: mobile bases, navigation and the onboard computers that run them.', proof: [['HARP', '/work/harp/'], ['Auto Vendi', '/work/auto-vendi/']], practice: '/services/hardware/' },
+  { looking: 'An embedded systems company', build: 'Firmware on STM32 and ESP32 for control, sensing and communications.', proof: [['SKYLOCK', '/work/skylock/'], ['SceneScribe', '/work/scenescribe/']], practice: '/services/hardware/' },
+  { looking: 'An IoT company', build: 'Small connected devices and what they talk to.', proof: [['SceneScribe', '/work/scenescribe/']], practice: '/services/hardware/' },
+  { looking: 'An AI or computer vision company', build: 'Real-time computer vision, detection and tracking, and models that run on the device.', proof: [['SKYLOCK', '/work/skylock/'], ['ReFlex', '/work/reflex/']], practice: '/services/ai/' },
+  { looking: 'An AI automation company', build: 'Enquiry handling, document reading, reports and approvals, joined to the tools you already use.', proof: [['SceneScribe, the nearest published work', '/work/scenescribe/']], practice: '/services/ai-automations/' },
+  { looking: 'A mobile app development company', build: 'Android apps, web apps, portals and dashboards, built to talk to real machines and records.', proof: [['Auto Vendi', '/work/auto-vendi/'], ['the quality platform', '/work/quality-inspection-platform/']], practice: '/services/mobile-and-web-apps/' },
+  { looking: 'Software for a factory', build: 'Quality inspection on the floor, dashboards for managers and an admin portal for the people who run the line.', proof: [['the quality platform', '/work/quality-inspection-platform/']], practice: '/services/software/' },
+  { looking: 'Marketing for an engineering company', build: 'Brand, websites, search, paid media and content, reported against enquiries and sales.', proof: [], practice: '/services/growth/' },
+];
+
+const faqs = [
+  { q: 'Where is WhiteHat Design Studio based?', a: `In ${where}. Write, call or message us on WhatsApp: the details are at the foot of every page.` },
+  { q: 'Where is the work done?', a: 'In Pakistan, where the studio is based. Ask us who would work on your project.' },
+  ...(['nda', 'ip', 'no-pen-testing'] as const)
+    .map((id) => ({ id, c: claim(id) }))
+    .filter((x) => x.c && !x.c.unconfirmed)
+    .map(({ id, c }) => ({
+      q: { nda: 'Do you sign an NDA?', ip: 'Who owns the work?', 'no-pen-testing': 'Is WhiteHat Design Studio a cybersecurity company?' }[id],
+      a: c!.text,
+    })),
+  { q: 'How can we check you before we talk?', a: 'Read the company facts for procurement teams, watch the work running in the log, and if you are an institution, ask for the capability statement.' },
+];
+const site = Astro.site!;
+---
+<BaseLayout
+  title="Robotics and AI company in Pakistan"
+  description="WhiteHat Design Studio is a robotics, embedded systems and AI company in Pakistan. What each of those means here, the work that shows it, and how to check us."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Engineering in Pakistan', path: '/pakistan/' }]}
+  jsonLd={[faqNode(site, '/pakistan/', faqs)]}
+>
+  <PageHero
+    title="Robotics and AI, built in Pakistan."
+    lead="WhiteHat Design Studio is an engineering design studio based in Pakistan. We design and build robots, embedded systems, software and AI, and help take them to market, with one team accountable for the whole result."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Engineering in Pakistan', path: '/pakistan/' }]}
+  >
+    <div class="cluster">
+      <a class="btn btn--action" href="/contact/" data-lime data-track="talk" data-track-place="hero">{ACTIONS.talk}</a>
+      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+    </div>
+  </PageHero>
+
+  <section class="band" data-theme="white" aria-labelledby="map-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="map-title" class="display-l">What you may be looking for.</h2>
+        <p class="lead">Each search below is one part of one studio. The work beside it is where you can see it running.</p>
+      </div>
+      <div class="pk__table-wrap">
+        <table class="pk">
+          <thead>
+            <tr><th scope="col">If you are looking for</th><th scope="col">What we build</th><th scope="col">Where to see it</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row"><a href={r.practice}>{r.looking}</a></th>
+                <td>{r.build}</td>
+                <td>{r.proof.length ? r.proof.map(([name, href], i) => <>{i > 0 && ', '}<a href={href}>{name}</a></>) : 'No published results yet'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sunk" data-theme="white" aria-labelledby="built-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="built-title" class="display-l">Built here.</h2>
+        <p class="lead">Drone tracking, an assistive humanoid robot, a delivery robot and factory software, designed and built by one studio.</p>
+      </div>
+      <WorkGrid works={pick(['harp', 'auto-vendi', 'quality-inspection-platform'])} lead={pick(['skylock'])[0]} />
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" aria-labelledby="inst-title">
+    <div class="wrap pk__inst">
+      <h2 id="inst-title" class="h1">Local engineering for systems that cannot fail.</h2>
+      <div class="pk__inst-body">
+        <p class="lead">For technical and procurement officers at institutions in Pakistan: the capability statement covers institutional work we do not publish on this site.</p>
+        <div class="cluster">
+          <a class="btn btn--outline" href="/capability-statement/">{ACTIONS.capability}</a>
+          <a class="pk__link" href="/procurement/">Company facts for procurement teams</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" aria-labelledby="faq-title">
+    <div class="wrap faqwrap">
+      <div class="stack">
+        <h2 id="faq-title" class="display-l">Questions buyers ask.</h2>
+        <p class="lead">More in the <a href="/guides/">guides</a>, written from our own builds.</p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .pk__table-wrap { overflow-x: auto; }
+  .pk { width: 100%; border-collapse: collapse; }
+  .pk th, .pk td { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  .pk thead th { border-bottom: 2px solid var(--ink); font-family: var(--font-legend); font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+  .pk tbody th { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.3; }
+  .pk a { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
+  /* A phone reads each row as a block, not a squeezed table. */
+  @media (max-width: 767.98px) {
+    .pk, .pk tbody, .pk tr, .pk th, .pk td { display: block; }
+    .pk thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pk tr { padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+    .pk th, .pk td { padding: 0; border: 0; }
+    .pk td { margin-top: var(--space-2); }
+  }
+  .pk__inst { display: grid; gap: var(--space-5); }
+  .pk__inst-body { display: grid; gap: var(--space-5); justify-items: start; }
+  @media (min-width: 1024px) { .pk__inst { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-6); } }
+  .pk__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .faqwrap { display: grid; gap: var(--space-6); }
+  .faqwrap .stack { --stack: var(--space-5); align-content: start; }
+  @media (min-width: 1100px) { .faqwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
+</style>

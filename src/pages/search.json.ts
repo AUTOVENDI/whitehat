@@ -1,13 +1,13 @@
 // What the command palette searches, written once at build time: every page,
 // service, project, clip, tool and question. Actions are added by the script.
 import type { APIRoute } from 'astro';
-import { allLog, allServices, allWork, KIND_LABEL } from '../lib/content';
+import { allGuides, allLog, allServices, allWork, KIND_LABEL } from '../lib/content';
 import { claim, commitment } from '../lib/facts';
 import { STUDIO_NAV } from '../lib/site';
 import { TOOLS } from '../lib/tools';
 
 export interface SearchItem {
-  group: 'Services' | 'Work' | 'Pages' | 'The log' | 'Tools' | 'Questions';
+  group: 'Services' | 'Work' | 'Guides' | 'Pages' | 'The log' | 'Tools' | 'Questions';
   title: string;
   text: string;
   href: string;
@@ -15,7 +15,7 @@ export interface SearchItem {
 }
 
 export const GET: APIRoute = async () => {
-  const [services, work, log] = await Promise.all([allServices(), allWork(), allLog()]);
+  const [services, work, log, guides] = await Promise.all([allServices(), allWork(), allLog(), allGuides()]);
   const items: SearchItem[] = [];
 
   for (const s of services) {
@@ -39,6 +39,13 @@ export const GET: APIRoute = async () => {
       href: `/work/${w.id}/`,
       keys: `${KIND_LABEL[w.data.kind]} ${w.data.sector} ${w.data.builtWith.join(' ')} ${w.data.title}`,
     });
+  }
+  for (const g of guides) {
+    items.push({ group: 'Guides', title: g.data.title, text: g.data.answer, href: `/guides/${g.id}/`, keys: `${g.data.name} ${g.data.seo.description}` });
+    for (const f of g.data.faqs) items.push({ group: 'Questions', title: f.q, text: f.a, href: `/guides/${g.id}/#faq-title`, keys: g.data.name });
+  }
+  for (const w of work) {
+    for (const q of w.data.questions) items.push({ group: 'Questions', title: q.q, text: q.a, href: `/work/${w.id}/#questions-title`, keys: w.data.name });
   }
   for (const c of log) {
     items.push({ group: 'The log', title: c.data.title, text: c.data.shows, href: `/log/#${c.id}`, keys: c.data.tested });

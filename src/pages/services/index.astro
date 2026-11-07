@@ -8,7 +8,7 @@ import MiniDemo from '../../components/MiniDemo.astro';
 import ServiceShowcase from '../../components/ServiceShowcase.astro';
 import { ACTIONS } from '../../lib/site';
 import { allServices, allWork } from '../../lib/content';
-import { serviceLd } from '../../lib/seo';
+import { itemListNode } from '../../lib/seo';
 
 const services = await allServices();
 const work = await allWork();
@@ -27,8 +27,9 @@ const site = Astro.site!;
 <BaseLayout
   title="Engineering design services"
   description="Hardware, software, mobile and web apps, AI and AI automations and growth from one studio: what each practice covers and where products fail between them."
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }]}
-  jsonLd={services.map((s) => serviceLd(site, { name: `${s.data.name}: ${s.data.line.replace(/\.$/, '')}`, description: s.data.includes, path: `/services/${s.id}/`, serviceType: s.data.name }))}
+  pageType="CollectionPage"
+  mainEntity={`${new URL('/services/', site).href}#list`}
+  jsonLd={[itemListNode(site, '/services/', 'Engineering design services', services.map((s) => ({ name: `${s.data.name}: ${s.data.seo.title}`, path: `/services/${s.id}/`, description: s.data.includes })))]}
 >
   <HeroGate
     labelledby="services-title"

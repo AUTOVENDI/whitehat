@@ -38,6 +38,13 @@ how:
 notClaimed:
   - The published tests are indoors, in corridors and a lobby. The chassis is built for smooth and rough ground, but no outdoor test is published yet.
   - No measured result is published yet.
+questions:
+  - q: What is Auto Vendi?
+    a: Auto Vendi is an autonomous delivery robot designed and built by WhiteHat Design Studio. It takes an order from a phone app, drives itself through the building and brings a locked compartment to the person who ordered.
+  - q: How does the person get their delivery?
+    a: The compartment stays locked on the way. When the robot arrives, the phone app releases the lock and the person lifts the lid.
+  - q: Has Auto Vendi been tested outdoors?
+    a: Not in a published test. The published tests are indoors, in corridors and a lobby. The chassis is built for smooth and rough ground.
 sources:
   - label: WhiteHat Design Studio, project page, 2026
     url: https://www.whitehatdesignstudio.com/project_details.html
@@ -45,9 +52,9 @@ sources:
     url: https://www.techxpert.io/portfolio
 seo:
   title: Auto Vendi autonomous delivery robot
-  description: A delivery robot that takes an order from a phone app, maps its route with visual SLAM, avoids obstacles and brings a locked compartment to the person who ordered.
+  description: A delivery robot that takes orders from a phone app, maps its route with visual SLAM, avoids obstacles and brings a locked compartment to the person.
 ---
 
-A delivery robot fails in the gaps. The robot can drive perfectly and still be useless if the app cannot tell it where to go, or if the compartment will not release for the right person. Auto Vendi joins three inputs in one prototype: A, the robot and its lock; B, the app that takes the order and releases the lock; C, the mapping and detection that get it there.
+Auto Vendi is an autonomous delivery robot designed and built by WhiteHat Design Studio. A delivery robot fails in the gaps. The robot can drive perfectly and still be useless if the app cannot tell it where to go, or if the compartment will not release for the right person. Auto Vendi joins three inputs in one prototype: A, the robot and its lock; B, the app that takes the order and releases the lock; C, the mapping and detection that get it there.
 
 The full sequence is on film: an order on the phone, the robot crossing a lobby and a corridor, and at the end the lock released from the phone and the lid lifted by hand.

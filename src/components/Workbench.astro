@@ -22,7 +22,7 @@ const { start = 'readme' } = Astro.props;
 const first = FILES.find((f) => f.id === start)!;
 const previews = [...new Map(FILES.map((f) => [f.preview, f])).values()];
 ---
-<div class="wb" data-theme="black" data-wb data-wb-start={start} role="group" aria-label="A code editor with one repository across hardware, software, AI and growth">
+<div class="wb" data-md-skip data-theme="black" data-wb data-wb-start={start} role="group" aria-label="A code editor with one repository across hardware, software, AI and growth">
   <div class="wb__title">
     <span class="wb__pads" aria-hidden="true"><i></i><i></i><i></i></span>
     <p class="wb__path">whitehat-studio <span>one system</span></p>

@@ -17,12 +17,19 @@ interface Props {
 const { kind = 'brief' } = Astro.props;
 const capability = kind === 'capability';
 const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/sent/', Astro.site).href;
+// WebMCP's declarative attributes (developer.chrome.com/docs/ai/webmcp): an AI
+// agent in the browser can fill the form for the person using it. There is no
+// toolautosubmit, so the person still presses the button. Browsers without
+// WebMCP ignore them.
+const agentTool = capability
+  ? { toolname: 'request_capability_statement', tooldescription: 'Ask WhiteHat Design Studio for its capability statement. For institutional and procurement teams: give the organisation, a name and a work email, and the statement is sent by email.' }
+  : { toolname: 'send_brief', tooldescription: 'Send a brief to an engineer at WhiteHat Design Studio, an engineering design studio for hardware, software, AI and growth. Say what has to work, in a sentence or more, and give a work email. An engineer replies.' };
 const services = await allServices();
 // The first practice under each input takes that input's prefill.
 const firstOf = new Map<string, string>();
 for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.letter, s.id);
 ---
-<form class="bform" method="post" action="https://api.web3forms.com/submit" data-brief-form data-kind={kind} data-email={office().email}>
+<form class="bform" method="post" action="https://api.web3forms.com/submit" data-brief-form data-kind={kind} data-email={office().email} {...agentTool}>
   <input type="hidden" name="access_key" value={facts.forms.web3formsKey} />
   <input type="hidden" name="subject" value={capability ? 'Capability statement request from the website' : 'New brief from the website'} />
   <input type="hidden" name="from_name" value="WhiteHat Design Studio website" />

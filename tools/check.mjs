@@ -9,6 +9,7 @@ const steps = [
   ['Types', 'npx', ['astro', 'check']],
   ['Copy lint', 'node', ['tools/check-copy.mjs']],
   ['Links', 'node', ['tools/check-links.mjs']],
+  ['Search', 'node', ['tools/check-seo.mjs']],
   ['Lime share', 'node', ['tools/check-lime.mjs']],
   // Line output for the console, and the JSON record in reports/e2e.json.
   ['Accessibility, behaviour and layout', 'npx', ['playwright', 'test', '--reporter=line,json']],

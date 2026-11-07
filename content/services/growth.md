@@ -7,7 +7,7 @@ order: 6
 line: Customers who know it exists.
 includes: Brand, websites, search, paid media and content, reported against results that matter.
 without: It works, and nobody knows it exists.
-intro: Growth is the fourth input. A product can pass every test and still fail because the people who would buy it never hear of it. We report the work against the number your business counts, not reach on its own.
+intro: WhiteHat Design Studio treats growth as the fourth input. A product can pass every test and still fail because the people who would buy it never hear of it. We report the work against the number your business counts, not reach on its own.
 audiences:
   - who: Owners and marketing leads at growing businesses
     fear: Agencies reporting numbers that do not matter.
@@ -52,6 +52,9 @@ faqs:
   - q: Why does an engineering studio do marketing?
     a:
       text: Because a product nobody knows about has failed too. The people who built it can say what it does in claims an engineer would sign.
+  - q: Do you do SEO for engineering companies?
+    a:
+      text: Yes. We write pages that answer the searches your buyers make, with the facts search engines and AI assistants need to describe you correctly.
   - q: Do you buy links or followers?
     a:
       claim: growth-no-links

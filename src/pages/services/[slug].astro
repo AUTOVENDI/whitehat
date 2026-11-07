@@ -14,9 +14,10 @@ import Board from '../../components/Board.astro';
 import MiniDemo from '../../components/MiniDemo.astro';
 import ServiceScene from '../../components/scenes/ServiceScene.astro';
 import { ACTIONS, INPUTS } from '../../lib/site';
-import { allServices, allWork, type Service } from '../../lib/content';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { allServices, allWork, allGuides, type Service } from '../../lib/content';
 import { claim, commitment } from '../../lib/facts';
-import { serviceLd, faqLd } from '../../lib/seo';
+import { serviceNode, faqNode, serviceId } from '../../lib/seo';
 import type { IconName } from '../../lib/icons';
 
 export async function getStaticPaths() {
@@ -57,21 +58,25 @@ const others = INPUTS.filter((i) => i.key !== s.letter);
 const site = Astro.site!;
 const path = `/services/${service.id}/`;
 const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.charAt(0).toLowerCase() + s.name.slice(1);
+const guides = (await allGuides()).filter((g) => g.data.services.includes(service.id));
+const shownFaqs = faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.a }));
 ---
 <BaseLayout
   title={s.seo.title}
   description={s.seo.description}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.name, path }]}
+  mainEntity={serviceId(site, path)}
   jsonLd={[
-    serviceLd(site, { name: `${s.name}: ${s.line.replace(/\.$/, '')}`, description: s.includes, path, serviceType: s.name }),
-    ...(faqs.length ? [faqLd(faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.a })))] : []),
+    serviceNode(site, { path, name: s.seo.title, practice: s.name, description: `${s.intro} ${s.includes}`, audiences: s.audiences.map((a) => a.who), offers: s.build.map((b) => ({ name: b.title, description: b.text })) }),
+    ...(shownFaqs.length ? [faqNode(site, path, shownFaqs)] : []),
   ]}
 >
   <section class="shero" aria-labelledby="svc-title">
     <div class="wrap shero__grid">
       <div class="shero__copy">
+        <Breadcrumbs crumbs={[{ name: 'Services', path: '/services/' }, { name: s.name, path }]} />
         <p class="legend soft">Input {s.letter}, {input.lower}</p>
-        <h1 id="svc-title" class="display-xl">{s.name}</h1>
+        <h1 id="svc-title" class="shero__title"><span class="display-xl">{s.name}</span><span class="vh">: </span> <span class="shero__what">{s.seo.title}</span></h1>
         <p class="shero__line">{s.line}</p>
         <p class="measure soft">{s.intro}</p>
         <div class="cluster">
@@ -86,7 +91,7 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
     </div>
   </section>
 
-  <section class="band scene-band" data-theme="white" aria-labelledby="scene-title">
+  <section class="band scene-band" data-theme="white" data-md-skip aria-labelledby="scene-title">
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 id="scene-title" class="display-l">What it will look like.</h2>
@@ -204,6 +209,22 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
     </section>
   )}
 
+  {guides.length > 0 && (
+    <section class="band band--sunk band--tight" data-theme="white" aria-labelledby="guides-title">
+      <div class="wrap faqwrap">
+        <h2 id="guides-title" class="h1">Guides from this work</h2>
+        <ul class="sguides" role="list">
+          {guides.map((g) => (
+            <li>
+              <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+              <p class="small soft">{g.data.answer}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
   <section class="band" data-theme="white" aria-labelledby="faq-title">
     <div class="wrap faqwrap">
       <h2 id="faq-title" class="display-l">Questions buyers ask.</h2>
@@ -227,6 +248,12 @@ const lower = s.name === 'AI' || s.name.startsWith('AI ') ? s.name : s.name.char
   .shero__grid { display: grid; gap: var(--space-6); padding-block: clamp(32px, 4vw + 16px, 72px) var(--space-7); }
   .shero__copy { display: grid; gap: var(--space-4); justify-items: start; align-content: start; min-width: 0; }
   .shero__copy h1 { margin: 0; }
+  .shero__title { display: grid; gap: var(--space-2); }
+  .shero__what { font-family: var(--font-display); font-weight: 500; font-size: clamp(18px, 0.4vw + 15.5px, 22px); line-height: 1.25; letter-spacing: -0.005em; color: var(--ink-soft); }
+  .sguides { display: grid; gap: var(--space-4); margin: 0; padding: 0; }
+  .sguides li { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .sguides a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; font-size: 19px; }
+  .sguides p { max-width: 40em; }
   .shero__line { font-size: clamp(21px, 0.6vw + 18px, 26px); line-height: 1.3; font-weight: 600; max-width: 26em; }
   .shero__copy .measure { font-size: 17px; }
   .shero__mini { --loops: 4; display: grid; gap: var(--space-3); align-content: center; padding: var(--space-5); clip-path: polygon(var(--chamfer-l) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer-l)); }

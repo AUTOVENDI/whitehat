@@ -7,17 +7,39 @@ import ClosingBand from '../components/ClosingBand.astro';
 import OfficePlate from '../components/OfficePlate.astro';
 import Claim from '../components/Claim.astro';
 import { ACTIONS } from '../lib/site';
-import { commitments, facts, office } from '../lib/facts';
+import SpecPlate from '../components/SpecPlate.astro';
+import { commitments, facts, office, known } from '../lib/facts';
+import { faqNode, orgId } from '../lib/seo';
 
 const promised = commitments();
 const people = facts.people.filter((p) => p.permission);
+const o = office();
+const site = Astro.site!;
+// The short version: the facts an assistant, a journalist or a buyer needs to
+// describe the studio in one line, each one shown elsewhere on the site.
+const glance = [
+  { label: 'Name', value: 'WhiteHat Design Studio' },
+  { label: 'What it is', value: 'An engineering design studio' },
+  { label: 'Based in', value: known(o.city) ? `${o.city}, Pakistan` : 'Pakistan' },
+  { label: 'Practices', value: 'Hardware, software, mobile and web applications, AI, AI automations and growth' },
+  { label: 'Registered name', value: facts.company.legalName },
+  { label: 'Email', value: o.email },
+  { label: 'Phone and WhatsApp', value: o.phone },
+];
+const notConnected = {
+  q: 'Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr, or the marketing agencies with similar names?',
+  a: "No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan. The name comes from the engineer's hard hat.",
+};
 ---
 <BaseLayout
   title="About the studio"
   description="WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan. What the name means."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }]}
+  pageType="AboutPage"
+  mainEntity={orgId(site)}
+  jsonLd={[faqNode(site, '/studio/', [notConnected])]}
 >
-  <PageHero
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }]}
     title="WhiteHat Design Studio"
     lead="An engineering design studio based in Pakistan. We design and build hardware, software and AI systems, then help take them to market, with one team accountable for the whole result."
   >
@@ -26,6 +48,13 @@ const people = facts.people.filter((p) => p.permission);
       <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
     </div>
   </PageHero>
+
+  <section class="band band--tight" data-theme="white" aria-labelledby="glance-title">
+    <div class="wrap glance">
+      <h2 id="glance-title" class="h1">The short version</h2>
+      <div class="glance__plate"><SpecPlate rows={glance} /></div>
+    </div>
+  </section>
 
   <section class="band" data-theme="white" aria-labelledby="name-title">
     <div class="wrap name">
@@ -107,8 +136,8 @@ const people = facts.people.filter((p) => p.permission);
         </ul>
       </div>
       <div class="plate notdo__plate"><div class="plate__in notdo__q">
-        <h2 class="h3">Is WhiteHat Design Studio connected to WhiteHat Security, Multiverse (formerly WhiteHat), WhiteHat Jr, or the marketing agencies with similar names?</h2>
-        <p>No. WhiteHat Design Studio is an engineering design studio for hardware, software, AI and growth, based in Pakistan. The name comes from the engineer's hard hat.</p>
+        <h2 class="h3">{notConnected.q}</h2>
+        <p>{notConnected.a}</p>
         <p><a class="notdo__link" href="/procurement/">Company facts for procurement teams</a></p>
       </div></div>
     </div>
@@ -118,6 +147,15 @@ const people = facts.people.filter((p) => p.permission);
 </BaseLayout>
 
 <style>
+  .glance { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) { .glance { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: start; } }
+  .glance__plate { max-width: 680px; min-width: 0; }
+  .glance__plate :global(dd) { overflow-wrap: anywhere; }
+  @media (max-width: 479.98px) {
+    .glance__plate :global(.pairs) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .glance__plate :global(.pairs dt) { margin-top: var(--space-2); }
+    .glance__plate :global(.pairs dt:first-of-type) { margin-top: 0; }
+  }
   .name { display: grid; gap: var(--space-7); }
   .name__parts { display: grid; gap: var(--space-6); }
   @media (min-width: 900px) { .name__parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

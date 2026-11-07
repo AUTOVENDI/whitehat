@@ -7,7 +7,7 @@ order: 3
 line: The apps your team and your customers open every day.
 includes: Phone apps, web apps, customer portals, dashboards and the back end behind them, designed, built, tested and handed over.
 without: The system works, and nobody can use it.
-intro: We design and build the apps people use to do the job, from the screen on the floor to the portal your customers sign in to and the dashboard your manager opens first. Auto Vendi's phone app orders a delivery and releases the robot's compartment. The quality platform records inspections as they happen.
+intro: WhiteHat Design Studio designs and builds the apps people use to do the job, from the screen on the floor to the portal your customers sign in to and the dashboard your manager opens first. Auto Vendi's phone app orders a delivery and releases the robot's compartment. The quality platform records inspections as they happen.
 audiences:
   - who: Founders putting a product in people's hands
     fear: The demo looks right and falls apart in real use.
@@ -58,5 +58,5 @@ faqs:
       claim: software-no-lock-in
 seo:
   title: Mobile and web application development
-  description: Phone apps, web apps, customer portals and dashboards, designed, built and handed over by the team that also builds the machines. WhiteHat Design Studio, Pakistan.
+  description: Phone apps, web apps, portals and dashboards, designed, built and handed over by the team that also builds the machines. WhiteHat Design Studio, Pakistan.
 ---

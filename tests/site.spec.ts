@@ -440,7 +440,7 @@ test('the footer carries the contact details and the social profiles', async ({ 
   await expect(footer.getByRole('link', { name: 'Instagram' })).toHaveAttribute('href', 'https://www.instagram.com/whitehatdesignstudio/');
   await expect(footer.getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', 'https://www.facebook.com/profile.php?id=61595845067799');
   const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
-  const org = JSON.parse(ld!);
+  const org = JSON.parse(ld!)['@graph'].find((n: { '@type': string }) => n['@type'] === 'Organization');
   expect(org.sameAs).toContain('https://www.instagram.com/whitehatdesignstudio/');
   expect(org.telephone).toBe('+92 311 2721007');
 });

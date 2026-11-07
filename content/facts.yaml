@@ -54,12 +54,27 @@ procurement:
   # Working hours, with the time zone, for example "09:00 to 18:00 PKT"
   workingHours: null
 
+# Every live profile joins the company's identity in the structured data. Add
+# one only once it is live and says the same as the site (docs/SEO.md).
 profiles:
   linkedin: https://www.linkedin.com/company/whitehat-design-studio
   instagram: https://www.instagram.com/whitehatdesignstudio/
   facebook: https://www.facebook.com/profile.php?id=61595845067799
   clutch: null
   github: null
+  youtube: null
+
+# Search and assistants (docs/SEO.md).
+search:
+  # From Google Search Console: Settings, Ownership verification, HTML tag.
+  # Only the value inside content="...".
+  googleVerification: null
+  # From Bing Webmaster Tools: the same, from the msvalidate.01 tag.
+  bingVerification: null
+  # IndexNow tells Bing and the others when a page changes. The key is public
+  # by design: the file of the same name in public/ proves it belongs to this
+  # site, and it unlocks nothing. tools/indexnow.mjs uses it after each deploy.
+  indexNowKey: 7b4e925d0242810207ad7efd64527832
 
 # Web3Forms delivers both forms to the inbox this key was created with
 # (owner, 6 Nov 2026). The key is public by design: it sits in every form's
@@ -154,6 +169,7 @@ legal:
 #     inputs: [A, C]
 #     bio: One or two sentences about the work they lead.
 #     photo: null        # file in media-src/photos, with written permission
+#     linkedin: null     # their LinkedIn profile, so assistants can match the name
 #     permission: true   # written permission to publish name and photo
 people: []
 
