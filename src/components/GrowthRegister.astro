@@ -1,0 +1,52 @@
+---
+// Growth files whose first page says nothing, a deck's title slide or a
+// spreadsheet, listed as a register: what each file holds, its format, and for
+// a keyword sheet its busiest keywords with their monthly searches, as the
+// sheet lists them. The name opens the file on Google Drive. The ads
+// themselves are not quoted: they are the clients' words, not ours.
+import type { GrowthPiece } from '../lib/content';
+
+interface Props {
+  pieces: GrowthPiece[];
+}
+const { pieces } = Astro.props;
+const n = (v: number) => v.toLocaleString('en-GB');
+---
+<ol class="greg" role="list">
+  {pieces.map((p, i) => (
+    <li class="greg__row" id={p.id}>
+      <p class="legend soft greg__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+      <div class="greg__main">
+        <p class="greg__name"><a href={p.file}>{p.name}<span class="vh">. Opens the file on Google Drive.</span></a></p>
+        <p class="legend soft">{p.kind}</p>
+        {p.what && <p class="small">{p.what}</p>}
+        {p.keywords && (
+          <table class="greg__kw">
+            <caption class="vh">Its busiest keywords, by average monthly searches</caption>
+            <thead><tr><th scope="col">Keyword</th><th scope="col">Searches a month</th></tr></thead>
+            <tbody>
+              {p.keywords.map((k) => <tr><td>{k.keyword}</td><td>{n(k.searches)}</td></tr>)}
+            </tbody>
+          </table>
+        )}
+        <p class="legend-small soft">{p.format}{p.credit && `. ${p.credit}`}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .greg { display: grid; gap: var(--space-5) var(--space-6); margin: 0; padding: 0; }
+  @media (min-width: 760px) { .greg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .greg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .greg__row { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-3); align-content: start; padding-top: var(--space-3); border-top: 2px solid var(--ink); }
+  .greg__no { margin: 0; padding-top: 14px; }
+  .greg__main { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+  .greg__main p { margin: 0; }
+  .greg__name a { display: inline-flex; align-items: center; min-height: 48px; font-family: var(--font-display); font-weight: 650; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; text-decoration-thickness: 1px; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+  .greg__name a:hover { text-decoration-thickness: 2px; }
+  .greg__kw { width: 100%; border-collapse: collapse; font-family: var(--font-legend); font-size: 13px; line-height: 1.35; margin-block: var(--space-1); }
+  .greg__kw th { text-align: left; font-weight: 400; color: var(--ink-soft); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line-strong); }
+  .greg__kw td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .greg__kw th:last-child, .greg__kw td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+</style>

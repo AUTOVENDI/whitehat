@@ -59,6 +59,11 @@ await withServer(dir, async (base) => {
   for (const p of pages) {
     await page.goto(base + p, { waitUntil: 'load' });
     const data = await page.evaluate(() => {
+      // innerText leaves out what the browser skips until it nears the screen
+      // (content-visibility: auto), so show it all first: copy far down a long
+      // page is copy too. Set through the object model, which the content
+      // policy allows, not a style attribute.
+      document.querySelectorAll('*').forEach((el) => { if (getComputedStyle(el).contentVisibility === 'auto') el.style.contentVisibility = 'visible'; });
       const meta = (sel) => document.querySelector(sel)?.getAttribute('content') || '';
       const attrs = [];
       for (const el of document.querySelectorAll('[alt], [aria-label], [title], [placeholder]')) {

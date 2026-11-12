@@ -20,7 +20,7 @@ const gaps = [
   { pair: 'A and C', fails: 'The model does not fit the board it has to run on.', joined: 'HARP: the language model runs on the robot itself.', work: 'harp' },
   { pair: 'B and C', fails: "The model's answer never reaches the person who needs it.", joined: 'SceneScribe: a spoken question and an image become a spoken answer.', work: 'scenescribe' },
   { pair: 'A, B and C', fails: 'Each part passes its own test and the product still fails.', joined: 'SKYLOCK: the gimbal, the console and the detector work as one loop.', work: 'skylock' },
-  { pair: 'D and the rest', fails: 'It works, and nobody knows it exists.', joined: 'No published example yet. Growth results appear here once a client agrees.', work: null },
+  { pair: 'D and the rest', fails: 'It works, and nobody knows it exists.', joined: 'No published project joins growth to the others yet.', work: null, more: { text: 'The growth work', after: 'has its own page.', href: '/work/growth/' } },
 ];
 const site = Astro.site!;
 ---
@@ -93,7 +93,7 @@ const site = Astro.site!;
               <tr>
                 <th scope="row">{g.pair}</th>
                 <td>{g.fails}</td>
-                <td>{g.work && byId[g.work] ? <a href={`/work/${g.work}/`}>{g.joined}</a> : g.joined}</td>
+                <td>{g.work && byId[g.work] ? <a href={`/work/${g.work}/`}>{g.joined}</a> : g.joined}{'more' in g && g.more && <> <a href={g.more.href}>{g.more.text}</a> {g.more.after}</>}</td>
               </tr>
             ))}
           </tbody>

@@ -63,6 +63,14 @@ Copy `content/work/harp.md` to a new file, change every field, and add its photo
 
 Copy `content/guides/stm32-vs-esp32.md`. A guide answers one question buyers really search for, from work on this site: the short answer first, then the working, the questions people ask next and the sources. It claims nothing the case studies do not already say. A guide whose answer comes from public records rather than our work, like `verify-a-company-in-pakistan.md`, names no work, practice or input and says where its answer comes from in `basis`. Run `npm run build`; it dates the page from git, and `npm run check:seo` tells you if anything is missing. `docs/SEO.md` has the rules and the keyword map.
 
+### Add growth work
+
+Growth work is on `/work/growth/`, one section per service. Each service is a file in `content/growth/`, and each file of work is one entry in it: its name, where it ran, the result as the file states it (with the money spent and the period, and only if the file's own figures agree), whose name it carries if another agency's, and its Google Drive link. The file must be shared with anyone who has the link.
+
+1. Add the entry. A slide deck or a spreadsheet gets `page: false` and is listed in words; anything else shows its first page.
+2. Run `npm run media:growth`. It fetches the first page of every new file from Google Drive into `src/assets/growth/`.
+3. A service with no entries does not show. The marketing plans and the proposals and funnels folders wait there until they are shared.
+
 ### Add photographs or clips
 
 1. Put the original in `media-src/photos/` (or `media-src/video/`).

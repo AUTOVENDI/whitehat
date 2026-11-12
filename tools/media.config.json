@@ -16,7 +16,11 @@
     { "id": "nerc-robot", "src": "photos/nerc-robot.webp", "origin": "https://www.techxpert.io/assets/portfolio/nerc-robot.webp" },
     { "id": "reflex-hand", "src": "photos/prosthetic-hand.webp", "origin": "https://www.techxpert.io/assets/portfolio/prosthetic-hand.webp" },
     { "id": "reflex-lab", "src": "photos/reflex-lab-prototype.webp", "origin": "https://www.techxpert.io/assets/portfolio/reflex-lab-prototype.webp" },
-    { "id": "scenescribe-wearer", "src": "photos/scenescribe-poster.webp", "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-poster.webp" }
+    { "id": "scenescribe-wearer", "src": "photos/scenescribe-poster.webp", "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-poster.webp" },
+    { "id": "quality-plant-display", "frameOf": { "src": "video/quality-dashboard.mp4", "at": 15.8 }, "origin": "The owner's screen recording of the platform, 5 Sep 2026 (supplied 12 Nov 2026 as hobdashboard.mp4)" },
+    { "id": "quality-select-process", "frameOf": { "src": "video/quality-dashboard.mp4", "at": 0.2 }, "origin": "The same recording" },
+    { "id": "quality-inline-dashboard", "frameOf": { "src": "video/quality-dashboard.mp4", "at": 12 }, "origin": "The same recording" },
+    { "id": "quality-fault-categories", "frameOf": { "src": "video/quality-dashboard.mp4", "at": 37 }, "origin": "The same recording" }
   ],
   "clips": [
     { "id": "skylock-tracking", "src": "video/skylock-tracking.mp4", "start": 26, "duration": 21, "posterAt": 4.5, "crop": "1728:932:96:52", "width": 960, "origin": "https://www.whitehatdesignstudio.com/assets/SKYLOCK-CN0ACqkM.mp4" },
@@ -26,6 +30,7 @@
     { "id": "harp-face-tracking", "src": "video/harp-face-tracking.mp4", "posterAt": 4, "origin": "https://www.techxpert.io/assets/portfolio/harp-face-tracking.mp4" },
     { "id": "harp-mobility", "src": "video/harp-mobility.mp4", "duration": 30, "posterAt": 20, "origin": "https://www.techxpert.io/assets/portfolio/harp-mobility.mp4" },
     { "id": "nerc-arena", "src": "video/nerc-demo.mp4", "duration": 30, "posterAt": 9, "origin": "https://www.techxpert.io/assets/portfolio/nerc-demo.mp4" },
-    { "id": "scenescribe-outdoors", "src": "video/scenescribe-demo.mp4", "start": 58, "duration": 28, "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-demo.mp4" }
+    { "id": "scenescribe-outdoors", "src": "video/scenescribe-demo.mp4", "start": 58, "duration": 28, "posterAt": 12, "origin": "https://www.techxpert.io/assets/portfolio/scenescribe-demo.mp4" },
+    { "id": "quality-dashboard", "src": "video/quality-dashboard.mp4", "posterAt": 15.8, "width": 1280, "origin": "The owner's screen recording of the platform, 5 Sep 2026 (supplied 12 Nov 2026 as hobdashboard.mp4)" }
   ]
 }

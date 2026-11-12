@@ -6,8 +6,9 @@ import PageHero from '../../components/PageHero.astro';
 import WorkGrid from '../../components/WorkGrid.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
+import GrowthSummary from '../../components/GrowthSummary.astro';
 import { INPUTS } from '../../lib/site';
-import { allWork, allLog, anyTested } from '../../lib/content';
+import { allWork, allLog, anyTested, allGrowth, growthCount } from '../../lib/content';
 import { itemListNode } from '../../lib/seo';
 import { clipNodes } from '../../lib/video';
 
@@ -20,6 +21,8 @@ const lead = work.find((w) => w.id === 'skylock')!;
 const ordered = order.map((id) => work.find((w) => w.id === id)!);
 const site = Astro.site!;
 const listed = [lead, ...ordered];
+// Growth work is its own page (owner, 12 Nov 2026): many small files, not projects.
+const growth = await allGrowth();
 ---
 <BaseLayout
   title="Engineering case studies"
@@ -57,9 +60,22 @@ const listed = [lead, ...ordered];
     <div class="wrap">
       <h2 id="cases-title" class="vh">The projects</h2>
       <WorkGrid works={ordered} lead={lead} />
-      <p class="none" data-filter-none hidden>No published project uses every input you switched on yet. Growth results appear here once a client agrees to publish them.</p>
+      <p class="none" data-filter-none hidden>No published project uses every input you switched on yet.{growth.length > 0 && <> Growth work, input D, has <a href="#growth-title">its own section below</a>.</>}</p>
     </div>
   </section>
+
+  {growth.length > 0 && (
+    <section class="band band--sunk" data-theme="white" aria-labelledby="growth-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <h2 id="growth-title" class="display-l">Growth work.</h2>
+          <p class="lead">{growthCount(growth)} files from our growth team: social media ads with what each cost and brought in, SEO case studies, ad copy and keyword research. Each opens on Google Drive.</p>
+        </div>
+        <GrowthSummary services={growth} />
+        <p><a class="loglink" href="/work/growth/">All the growth work</a></p>
+      </div>
+    </section>
+  )}
 
   <section class="band" data-theme="white" aria-labelledby="log-title">
     <div class="wrap">

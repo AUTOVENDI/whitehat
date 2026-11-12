@@ -1,0 +1,10 @@
+title: The quality inspection platform, from the dashboards to the admin portal
+project: quality-inspection-platform
+inputs: [B]
+kind: demonstration
+tested: Moving through the platform's dashboards, its plant display and its admin portal.
+shows: A screen recording. The management dashboard opens on a choice of the in-line or the end-line process. The in-line dashboard scrolls through the day's floor inspections, a breakdown by shift, the QC inspector leaderboard and fault analytics. The plant performance display shows today's production with its accepted, rework and rejection rates. The end-line dashboard shows production trends, with buttons to export them to Excel and PDF. The admin portal then lists inspectors with their QR codes, stitchers, the bag library, contractor areas, shifts and fault categories. No inspections were logged in the periods shown, so the counters read zero.
+duration: 40
+order: 8
+# The owner's own recording, supplied directly (12 Nov 2026): it was never
+# published anywhere else, so it has no source address.

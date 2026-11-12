@@ -16,6 +16,7 @@
     "astro": "astro",
     "typecheck": "astro check",
     "media": "node tools/media.mjs",
+    "media:growth": "node tools/growth-media.mjs",
     "check": "node tools/check.mjs",
     "check:copy": "node tools/check-copy.mjs",
     "check:links": "node tools/check-links.mjs",

@@ -10,7 +10,12 @@ answer: >-
 inputs: [B]
 services: [software, mobile-and-web-apps]
 work: [quality-inspection-platform]
+photo:
+  id: quality-plant-display
+  alt: The plant performance display of the quality inspection platform. Across the top, today's production, the accepted rate, the rework rate and the rejection rate, all at zero. Below, seven-day production and the top ten stitchers of the day, both waiting for their first records.
+  caption: The quality inspection platform's plant display, made for a screen on the factory floor.
 diagram: quality-platform
+clip: quality-dashboard
 faqs:
   - q: Should we buy quality software or have it built?
     a: Buy first if your process fits a product as it stands. Have it built when your items, your defect types or your reports do not fit, or when the records have to join machines and systems a product cannot reach.

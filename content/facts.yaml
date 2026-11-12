@@ -150,7 +150,9 @@ claims:
     text: We do not ship a model that has only seen its training set. It is tested on data from where it will run.
     confirmed: true
   growth-real-numbers:
-    text: We do not report reach, impressions or followers on their own. Every report ties to enquiries or sales.
+    # Reworded 12 Nov 2026 to stay true beside the growth work: one published
+    # TikTok campaign reports followers, because followers were its client's aim.
+    text: We do not report reach or impressions on their own. Every report leads with the number you set at the start, usually enquiries or sales.
     confirmed: true
   growth-no-links:
     text: We do not buy links, reviews or followers.
@@ -216,9 +218,10 @@ projects:
     result: null
     tested: null
   quality-inspection-platform:
-    # Confirmed by the owner (6 Nov 2026). The dashboard recording is not on
-    # the site: it shows a named user. Fill clientName and clientSector to
-    # describe the client.
+    # Confirmed by the owner (6 Nov 2026). On 12 Nov 2026 the owner supplied a
+    # screen recording of the platform (5 Sep 2026) for the site; it shows the
+    # screens, Ahyan Ahmed signed in as admin, and no production records. Fill
+    # clientName and clientSector to describe the client.
     clientPermission: true
     clientName: null
     clientSector: null
@@ -284,6 +287,9 @@ log:
   harp-mobility: { date: null, conditions: null, result: null }
   nerc-arena: { date: null, conditions: null, result: null }
   scenescribe-outdoors: { date: null, conditions: null, result: null }
+  # The date is on screen in the recording (the plant display's clock) and in
+  # the file itself.
+  quality-dashboard: { date: 2026-09-05, conditions: null, result: null }
 
 # New photography (brand book, Imagery: the 12-shot list) and captions for
 # the clips, so their sound can be restored. Set true when done.
@@ -316,8 +322,18 @@ permissions:
   clip-harp-interaction: { people: true, place: true }
   clip-autovendi-corridor: { people: true, place: true }
   clip-scenescribe-outdoors: { people: true, place: true }
+  # Stills and the clip of the quality platform: the owner's own screen
+  # recording, supplied for the site on 12 Nov 2026. Screens only, no people
+  # or places; the names on the admin screens are in the recording as supplied.
+  quality-plant-display: { people: none, place: none, photographer: own }
+  quality-select-process: { people: none, place: none, photographer: own }
+  quality-inline-dashboard: { people: none, place: none, photographer: own }
+  quality-fault-categories: { people: none, place: none, photographer: own }
+  clip-quality-dashboard: { people: none, place: none, photographer: own }
 
-# Growth results, published only with the client's agreement.
+# Growth results, published only with the client's agreement. The growth
+# team's portfolio (12 Nov 2026) lives in content/growth/, one file per
+# service, and shows on /work/growth/.
 #   - client: Client name
 #     what: What was done
 #     result: Number, with unit and condition

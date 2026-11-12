@@ -1,0 +1,11 @@
+# Marketing plans for agencies (owner, 12 Nov 2026). The folder that holds
+# them, https://drive.google.com/drive/folders/1YCP1zV6qBmmGICDcu9OIK3XDA9FK8jal,
+# is private: neither Google Drive nor a visitor can open it. With no pieces
+# this section does not render. To publish it, share the folder with anyone
+# who has the link, add each file below as the other growth files do, set
+# `folder`, and run `npm run media:growth`.
+name: Marketing plans for agencies
+order: 5
+line: Plans written to an agency's brief, for the agency to deliver under its own name.
+files: Plans for agencies' clients, each with its goals, budget, audiences and content.
+pieces: []

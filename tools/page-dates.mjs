@@ -79,6 +79,16 @@ fromContent('content/services', 'services');
 fromContent('content/work', 'work');
 fromContent('content/guides', 'guides');
 
+// Pages whose words also live in a content folder: a change there changes them.
+const alsoFrom = { '/work/growth/': 'content/growth' };
+for (const [route, folder] of Object.entries(alsoFrom)) {
+  if (!pages[route] || !fs.existsSync(folder)) continue;
+  for (const name of fs.readdirSync(folder)) {
+    const { modified } = dates(path.join(folder, name));
+    if (modified > pages[route].modified) pages[route].modified = modified;
+  }
+}
+
 // Clips: first published here, with the time, because a video's upload date
 // wants one. The file never moves, so neither does the date.
 const clips = {};

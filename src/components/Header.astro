@@ -19,7 +19,7 @@ import WhatsAppGlyph from './WhatsAppGlyph.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { ACTIONS, STUDIO_NAV } from '../lib/site';
 import { office, telHref, whatsappHref } from '../lib/facts';
-import { allServices, allWork, kindLine } from '../lib/content';
+import { allServices, allWork, allGrowth, growthCount, kindLine } from '../lib/content';
 import { photoColour } from '../lib/media';
 
 interface Props {
@@ -30,7 +30,9 @@ const path = Astro.url.pathname;
 const contact = office();
 const services = await allServices();
 const work = await allWork();
-const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+// Growth work closes the Work menu: its own page, not a project (owner, 12 Nov 2026).
+const growthTotal = growthCount(await allGrowth());
+const current =(href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 
 // Previews for the Work menu: a small version of each project's lead photograph.
 const previews = await Promise.all(
@@ -110,6 +112,16 @@ const previews = await Promise.all(
                       </a>
                     </li>
                   ))}
+                  {growthTotal > 0 && (
+                    <li>
+                      <a class="mega__row" href="/work/growth/" data-mega-row="growth-work">
+                        <span class="mega__text">
+                          <span class="mega__name">Growth work</span>
+                          <span class="mega__sub">{growthTotal} files: social media, ads and SEO</span>
+                        </span>
+                      </a>
+                    </li>
+                  )}
                 </ul>
                 <p class="mega__foot">
                   <a href="/work/">{ACTIONS.work}</a>
@@ -132,6 +144,14 @@ const previews = await Promise.all(
                     </div>
                   );
                 })}
+                {growthTotal > 0 && (
+                  <div class="mega__pane" data-mega-pane="growth-work" hidden>
+                    <MiniDemo kind="growth" class="mega__photo" />
+                    <p class="mega__panetitle">Growth work</p>
+                    <p class="mega__panetext">Social media ads with what each cost and brought in, SEO case studies, ad copy and keyword research.</p>
+                    <a class="mega__go" href="/work/growth/">All the growth work</a>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -217,6 +237,7 @@ const previews = await Promise.all(
               <ul role="list">
                 <li><a href="/work/">All the work</a></li>
                 {work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.name}</a></li>)}
+                {growthTotal > 0 && <li><a href="/work/growth/">Growth work</a></li>}
                 <li><a href="/log/">The log</a></li>
               </ul>
             </details>

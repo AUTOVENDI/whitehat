@@ -110,7 +110,9 @@ const log = defineCollection({
     /** Seconds, as published. */
     duration: z.number(),
     order: z.number(),
-    source: z.url(),
+    /** Where the clip was first published. A recording the owner supplied
+     *  directly, never published before, has none. */
+    source: z.url().optional(),
   }),
 });
 
@@ -157,4 +159,50 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { work, services, log, guides };
+/** Growth work: the growth team's portfolio, one file per service, each piece
+ *  a file shared on Google Drive (owner, 12 Nov 2026). A result is quoted as its
+ *  file states it, with its period and its spend, and only when the file's own
+ *  figures agree with each other. `credit` names another agency the file
+ *  carries, in its own words. A service with no pieces does not render. */
+const growth = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './content/growth' }),
+  schema: z.object({
+    name: z.string(),
+    order: z.number(),
+    /** What the service is, in a sentence. */
+    line: z.string(),
+    /** What the files in this section hold, in a sentence. */
+    files: z.string(),
+    /** The shared folder with every file, once anyone with the link can open it. */
+    folder: z.url().optional(),
+    pieces: z
+      .array(
+        z.object({
+          /** Its anchor on /work/growth/, and its page image in src/assets/growth. */
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          /** The client or the sector, as the file names it. */
+          name: z.string(),
+          /** Where it ran and for what: "Facebook and Instagram ads, South Africa". */
+          kind: z.string(),
+          /** What the file holds, when the section line does not say enough. */
+          what: z.string().optional(),
+          /** The result as the file states it, with its period and its spend. */
+          result: z.string().optional(),
+          /** Another agency's name the file carries: "A Globital case study". */
+          credit: z.string().optional(),
+          /** The file, shared on Google Drive. */
+          file: z.url(),
+          /** "PDF, 1 page". */
+          format: z.string(),
+          /** Page one is shown as a picture (tools/growth-media.mjs). A slide deck
+           *  or a spreadsheet, whose first page says nothing, is listed instead. */
+          page: z.boolean().default(true),
+          /** A keyword sheet's busiest keywords, as the file lists them. */
+          keywords: z.array(z.object({ keyword: z.string(), searches: z.number() })).optional(),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { work, services, log, guides, growth };

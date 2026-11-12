@@ -19,6 +19,14 @@ export const photoColour = (id: string) => byId(colours, 'photos-colour', id);
 export const poster = (id: string) => byId(posters, 'posters', id);
 export const clipSrc = (id: string) => `/media/clips/${id}.mp4`;
 
+const growthPages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/growth/*.jpg', { eager: true });
+/** Page one of a growth file (tools/growth-media.mjs), in colour. */
+export function growthPage(id: string): ImageMetadata {
+  const hit = growthPages[`/src/assets/growth/${id}.jpg`];
+  if (!hit) throw new Error(`No page image for growth piece "${id}" in src/assets/growth. Run npm run media:growth.`);
+  return hit.default;
+}
+
 /** Widest a photo should be shown on a 2x screen without upscaling. */
 export function maxDisplayWidth(img: ImageMetadata) {
   return Math.round(img.width / 1.75);

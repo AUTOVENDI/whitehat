@@ -1,0 +1,78 @@
+---
+// One piece of growth work with a page to show (owner, 12 Nov 2026). Page one
+// of its file shows whole inside a frame of its section's shape, on the sunken
+// ground, never cut to fit (owner, 6 Nov 2026). Like the photographs it rests
+// in black and white and takes its colour on hover, on focus and, on a phone,
+// as it crosses the middle of the screen. The whole card opens the file on
+// Google Drive. The words carry what the page reports, so the picture's alt
+// text only says what it is.
+import { Picture } from 'astro:assets';
+import { growthPage } from '../lib/media';
+import type { GrowthPiece } from '../lib/content';
+
+interface Props {
+  piece: GrowthPiece;
+}
+const { piece: p } = Astro.props;
+const img = growthPage(p.id);
+const widths = [180, 240, 360, 480, 720].filter((w) => w < img.width).concat(img.width);
+---
+<li class="gpiece" id={p.id}>
+  <a class="gpiece__link" href={p.file} data-tone-group>
+    <span class="gpiece__frame" data-tone="photo">
+      <Picture
+        src={img}
+        alt={`${p.name}: page one of the file`}
+        widths={widths}
+        sizes="(min-width: 1300px) 230px, (min-width: 1100px) 19vw, (min-width: 700px) 30vw, 46vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        quality={68}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+    <span class="gpiece__body">
+      <span class="gpiece__name">{p.name}</span>
+      <span class="legend soft">{p.kind}</span>
+      {p.result && <span class="small gpiece__result">{p.result}</span>}
+      {p.what && <span class="small soft">{p.what}</span>}
+      <span class="legend-small soft gpiece__file">{p.format}{p.credit && `. ${p.credit}`}<span class="vh">. Opens the file on Google Drive.</span></span>
+    </span>
+  </a>
+</li>
+
+<style>
+  .gpiece { display: flex; min-width: 0; }
+  .gpiece__link {
+    --cut: var(--chamfer-m);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--line);
+    padding: 1px;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+    transition: background-color var(--state-time) var(--state-ease);
+  }
+  .gpiece__link:hover, .gpiece__link:focus-visible { background: var(--ink); outline: none; }
+  /* The section sets the frame's shape (--ar, src/styles/ratios.css); the
+     page sits whole inside it. */
+  .gpiece__frame {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--ar, 0.7);
+    max-height: calc(var(--fit-h) - 160px);
+    background: var(--surface-sunken);
+    clip-path: polygon(calc(var(--cut) - 0.5px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.5px));
+  }
+  .gpiece__frame :global(picture) { display: block; width: 100%; height: 100%; }
+  .gpiece__frame :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .gpiece__body { flex: 1; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-4); background: var(--surface); }
+  .gpiece__name { font-family: var(--font-display); font-weight: 650; font-size: 17px; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  .gpiece__link:hover .gpiece__name, .gpiece__link:focus-visible .gpiece__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+  .gpiece__result { font-size: 15px; line-height: 1.45; }
+  .gpiece__file { margin-top: var(--space-1); }
+</style>

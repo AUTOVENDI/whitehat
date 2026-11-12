@@ -13,6 +13,7 @@ const force = process.argv.includes('--force');
 
 let fetched = 0;
 let failed = 0;
+let offline = 0;
 // Stills taken from a clip (frameOf) come with the clip.
 for (const item of [...config.photos.filter((p) => !p.frameOf), ...config.clips]) {
   const file = path.join(root, 'media-src', item.src);
@@ -20,6 +21,13 @@ for (const item of [...config.photos.filter((p) => !p.frameOf), ...config.clips]
   if (!item.origin) {
     console.warn(`no origin recorded for ${item.src}`);
     failed++;
+    continue;
+  }
+  // A file the owner supplied directly (the quality platform's recording) was
+  // never online: its origin says where it came from instead of an address.
+  if (!/^https?:\/\//.test(item.origin)) {
+    console.warn(`${item.src} is not online (${item.origin}): copy it into media-src/ by hand`);
+    offline++;
     continue;
   }
   try {
@@ -34,5 +42,5 @@ for (const item of [...config.photos.filter((p) => !p.frameOf), ...config.clips]
     failed++;
   }
 }
-console.log(`${fetched} fetched, ${failed} failed. Now run: npm run media`);
+console.log(`${fetched} fetched, ${failed} failed, ${offline} to copy by hand. Now run: npm run media`);
 if (failed) process.exit(1);

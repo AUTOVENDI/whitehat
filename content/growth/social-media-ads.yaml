@@ -1,0 +1,143 @@
+# Social media ads from the growth team's portfolio (owner, 12 Nov 2026:
+# "include all these for growth"). Every piece is a file in the shared folder.
+#
+# A result is quoted as its file states it, with its spend and its period, and
+# only where the file's own figures agree: results times cost per result come
+# to the budget. The diet meal plans file says 37 sales in its text and 67 in
+# its figures, and its return on ad spend does not follow from them, so no
+# result of it is quoted. Three files in the folder were byte-for-byte copies
+# of others (Portable Buildings (1), NGO(Charity) (1), Real Estate (1)) and are
+# listed once. Page images: `npm run media:growth`.
+name: Social media ads
+order: 1
+line: Paid campaigns on Facebook, Instagram, TikTok and LinkedIn, each reported with what it cost and what it brought in.
+files: One-page case studies. Each gives the client's aim, the plan, the budget, what came in and the ads that ran.
+folder: https://drive.google.com/drive/folders/1ktUiSb7fuuZ6Jc44f9JiV-3msMCMTMH4
+pieces:
+  - id: ads-industrial-tools
+    name: Industrial tools
+    kind: Facebook and Instagram ads, South Africa
+    result: 91 sales over three months at R109 each, from R10,039.01 of ads.
+    file: https://drive.google.com/file/d/1agZTZmS7auv6Q3Bcu50DHoFq0WSKJtDY/view
+    format: PDF, 1 page
+  - id: ads-cash-loans-three-months
+    name: Cash loans, three months
+    kind: Facebook ads and remarketing
+    result: 1,807 leads over three months at $1.28 each, from $2,305 of ads.
+    what: The page is headed portable buildings by mistake. Its figures and its ads are the loans campaign's.
+    file: https://drive.google.com/file/d/19ouNWq5B9-i18UNoLwEa9uwu19iQ3SZv/view
+    format: PDF, 1 page
+  - id: ads-cash-loans
+    name: Cash loans, one month
+    kind: Facebook and Instagram ads
+    result: 591 leads in a month at $1.27 each, from $750 of ads. The client's earlier campaigns had cost $57 to $130 a result.
+    file: https://drive.google.com/file/d/19kHYThGFa-wuvRZ3HYRloohftujLkEeS/view
+    format: PNG, 1 page
+  - id: ads-portable-buildings
+    name: Portable buildings
+    kind: Facebook ads and remarketing
+    result: 224 leads in a month at $3.43 each, from $767.77 of ads.
+    file: https://drive.google.com/file/d/1XiGoQyyG2SLDcqeXTZW437_vLBeCfKkU/view
+    format: PNG, 1 page
+  - id: ads-watch-resellers
+    name: Watch resellers
+    kind: Facebook and Instagram ads, South Africa
+    result: 28 sales in a month and R51,458 of revenue, from R2,021.88 of ads.
+    file: https://drive.google.com/file/d/10ToCBFv6IX7n2BvhGowsa7dsbv4ab7Nd/view
+    format: PNG, 1 page
+  - id: ads-housing
+    name: Housing
+    kind: Facebook lead ads, United States
+    result: 144 leads in a month at $4.86 each, from $700 of ads.
+    file: https://drive.google.com/file/d/10MKhY_76tA6sgQ8al0PqD5s5ZtqLGvHR/view
+    format: PDF, 1 page
+  - id: ads-pet-products
+    name: Pet products
+    kind: Facebook and Instagram ads
+    result: 105 sales worth $9,489.88 in 20 days, from $3,168.14 of ads.
+    file: https://drive.google.com/file/d/1DS07OZh0GDVzpMlBu0i42cDSpcLSSeDR/view
+    format: PDF, 1 page
+  - id: ads-optician
+    name: Optician
+    kind: Facebook and Instagram ads, South Africa
+    result: 435 website leads at R31.72 each, from R13,797.56 of ads, held under R40 a lead for more than three months.
+    file: https://drive.google.com/file/d/13BBW4rm4W-HRwvnYLxg86oaEaVu-0a1m/view
+    format: PNG, 1 page
+  - id: ads-recruitment
+    name: Recruitment for an accounting firm
+    kind: Facebook and Instagram ads, South Africa
+    result: 444 job applications at R11.93 each, from R5,297.92 of ads.
+    file: https://drive.google.com/file/d/1syJlu1wN4Zeuy1_ucMtCRAOn4zHk6GXh/view
+    format: PNG, 1 page
+  - id: ads-charity
+    name: Charity
+    kind: Facebook and Instagram ads
+    result: 180 leads in a month at $8.60 each, from $1,548.55 of ads, against a goal of under $10 a lead.
+    file: https://drive.google.com/file/d/1-VOODXX9xv5T0zSOCroW2nAhFE9Ap1oP/view
+    format: PNG, 1 page
+  - id: ads-real-estate
+    name: Real estate
+    kind: Facebook lead ads
+    result: 93 leads at $6.99 each, from $650.28 of ads.
+    file: https://drive.google.com/file/d/16PJLVJNwUSJgovl8tHoUr3acD1C3IvYU/view
+    format: PNG, 1 page
+  - id: ads-property-for-sale
+    name: Property for sale
+    kind: Facebook and Instagram lead ads
+    result: 31 leads at $10 each, from $317 of ads. The client's earlier campaigns had averaged $70 a lead.
+    file: https://drive.google.com/file/d/1fHrkHKWHAeLKTC3rvc2p_2eFkc6PKr-l/view
+    format: PNG, 1 page
+  - id: ads-juices
+    name: Juices
+    kind: Facebook and Instagram ads
+    result: 32 sales in a week at $15.09 each, from $482.12 of ads.
+    file: https://drive.google.com/file/d/1kCIqRe2gGX_GAZeGN_EN_-IlvKSZDkhg/view
+    format: PNG, 1 page
+  - id: ads-spa-products
+    name: Spa services and products
+    kind: Facebook ads and remarketing, South Africa
+    result: 67 sales worth $2,789.34 over a four-day Black Friday sale, at $0.49 each.
+    file: https://drive.google.com/file/d/1iNIfPLSFCTvLCK3LDucqv_WD1gE7GZro/view
+    format: PDF, 1 page
+  - id: ads-meal-plans
+    name: Diet meal plans
+    kind: Facebook ads and remarketing, London
+    what: A month of sales ads, with two kinds of remarketing. The file's figures disagree with each other, so we quote none of them.
+    file: https://drive.google.com/file/d/1n5M50rXP1OgGwb1mN7HDfcf088vA8m6U/view
+    format: PDF, 1 page
+  - id: ads-online-learning
+    name: Online learning
+    kind: Facebook and Instagram lead ads and remarketing
+    result: 52 leads in a month at $4.77 each, from $248.26 of ads.
+    file: https://drive.google.com/file/d/1RZuyienVwthK49-HYNAXmMBoTtEERgIZ/view
+    format: JPEG, 1 page
+  - id: ads-floor-polishing
+    name: Floor polishing
+    kind: Facebook and Instagram ads
+    result: 90 website leads at $4.60 each, from $414.15 of ads.
+    file: https://drive.google.com/file/d/10hdOEW02JNscmzZUcPQmlMXrRGpYJXVv/view
+    format: PNG, 1 page
+  - id: ads-beauty-spa
+    name: Nail and beauty spa
+    kind: Facebook and Instagram ads, South Africa
+    result: 192 website leads at R13.18 each, from R2,529.77 of ads.
+    file: https://drive.google.com/file/d/1SztlERKsLziUFaHwvpYDZkuhojozcOe6/view
+    format: PNG, 1 page
+  - id: ads-fitness-club
+    name: Fitness club
+    kind: Facebook and Instagram ads
+    result: 129 leads at $32 each, from $4,244 of ads. The club wanted members over 50 who live within 10 km.
+    file: https://drive.google.com/file/d/1Sl14jkzACfYA86kNzXz-DoAVBBfAA_FH/view
+    format: PNG, 1 page
+  - id: ads-labour-law
+    name: Labour law
+    kind: LinkedIn lead ads
+    result: 4 leads in 15 days at $35 each, from $140 of ads.
+    file: https://drive.google.com/file/d/1D8artERtUKMMaC60o66hx-3CCBXLZVzF/view
+    format: PNG, 1 page
+  - id: ads-visa-services
+    name: Visa and migration services
+    kind: TikTok ads
+    result: 375 followers in a week at $0.48 each, from $180 of ads. Followers were the client's aim.
+    file: https://drive.google.com/file/d/12111ktS6dkA5IwUw4vffNVJfma9Ylv-7/view
+    format: PNG, 1 page

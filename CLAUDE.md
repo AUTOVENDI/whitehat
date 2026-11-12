@@ -8,6 +8,7 @@ The full brief is `WEBSITE-BRIEF.md`. Re-read it at the start of each phase. The
 - Hat: lit, it takes the ink of its panel, and the panel follows the mode (owner, 6 Nov 2026: no dark card in light mode): black on white in light mode, white on black in dark mode. `grey-600` (#595959) when off. At most one big hat per page, low on its panel, brim off the right edge.
 - Truth: invent nothing. No results, clients, quotes, people, part numbers, certifications, logos, statistics or headcount. No stock or generated images. Photos are real. They rest in high-contrast black and white and show their real colour on hover, focus or play (owner, 5 Nov 2026). A photograph always shows whole, at its own shape, never cut off to fit a frame (owner, 6 Nov 2026). Where no photo exists, draw a true system diagram with traces.
 - Scenes and the workbench: a screen made up to show what we build says "Sample data" where it is shown. A number the workbench prints is computed from the code it shows, and a bad setting fails. A tool appears in "What we build with" only if a published project used it.
+- Growth work (`content/growth/`, `/work/growth/`, owner 12 Nov 2026) is the growth team's portfolio, linked on Google Drive. A file that carries another agency's name (Globital, Midland Digital, BirdDog) says so beside it. A figure is quoted only as its file states it, with the money spent and the period, and only when the file's own figures agree. The ads in the decks are the clients' words: list what a deck holds, never quote it.
 - Every fact only WhiteHat can supply lives in `content/facts.yaml`. An empty fact means the row or section does not render. Square-bracket placeholders never reach a build.
 - Voice: chief engineer explaining the job to the person paying. We and you. Sentence case. No exclamation marks, emoji, em dashes or en dashes.
 - Banned words: cutting-edge, innovative, next-gen, revolutionary, seamless, world-class, leading, synergy, unlock, empower, transform, zero downtime, flawless, "solutions" as a noun on its own. No weapons language (target, kill, lethal, tactical, battle-tested).
@@ -40,6 +41,7 @@ White by default whatever the system prefers; dark mode one click away and remem
 - `npm run check:launch`: says what launch still needs, and lists optional details that never block it.
 - `npm run check:seo`: the search gate, also inside `npm run check`. `npm run indexnow`: tells Bing and the other IndexNow engines what changed (a GitHub workflow runs it after each deploy).
 - `npm run media`: rebuild the black and white photos and clips from `media-src/`.
+- `npm run media:growth`: fetch page one of each new growth file from Google Drive into `src/assets/growth/`.
 
 ## Working rules
 

@@ -1,0 +1,131 @@
+---
+// Growth work: the growth team's portfolio, by service (owner, 12 Nov 2026:
+// "include all these for growth"). Every piece opens its file on Google Drive.
+// Case studies show page one whole, in black and white until hover; decks and
+// keyword sheets, whose first pages say nothing, are listed in words. Results
+// are quoted as their files state them, with the money spent and the period,
+// and a file that names another agency says so beside it. A service whose
+// files are not shared yet has no pieces and does not render.
+import '../../styles/ratios.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import GrowthPiece from '../../components/GrowthPiece.astro';
+import GrowthRegister from '../../components/GrowthRegister.astro';
+import { allGrowth, growthCount } from '../../lib/content';
+import { itemListNode } from '../../lib/seo';
+import { ratioClass } from '../../lib/rows';
+import { growthPage } from '../../lib/media';
+
+const services = await allGrowth();
+const total = growthCount(services);
+const site = Astro.site!;
+const path = '/work/growth/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Growth work', path }];
+
+// Each section's frames take the middle shape of its pages, so most pages fill
+// their frame and none is cut to fit it.
+const frameClass = (ids: string[]) => {
+  const r = ids.map((id) => growthPage(id)).map((i) => i.width / i.height).sort((a, b) => a - b);
+  return ratioClass(r[Math.floor(r.length / 2)] ?? 0.7);
+};
+const sections = services.map((s, i) => {
+  const pages = s.data.pieces.filter((p) => p.page !== false);
+  const listed = s.data.pieces.filter((p) => p.page === false);
+  return { s, pages, listed, sunk: i % 2 === 1, frame: pages.length ? frameClass(pages.map((p) => p.id)) : '', results: pages.some((p) => p.result) };
+});
+---
+<BaseLayout
+  title="Growth work: ads, SEO and social media"
+  description={`Social media ads with what each cost and brought in, SEO case studies, ad copy and keyword research: ${total} files from WhiteHat Design Studio's growth team.`}
+  breadcrumbs={crumbs}
+  pageType="CollectionPage"
+  mainEntity={`${new URL(path, site).href}#list`}
+  jsonLd={[itemListNode(site, path, 'Growth work', services.map((s) => ({ name: s.data.name, path: `${path}#${s.id}`, description: s.data.line })))]}
+>
+  <PageHero crumbs={crumbs}
+    hat="wide"
+    title="Growth work."
+    lead={`The growth team's portfolio at WhiteHat Design Studio, where hardware, software, AI and growth are designed as one system. ${total} files, each opening on Google Drive.`}
+  >
+    <nav class="gjump" aria-label="Growth services on this page">
+      <ul role="list">
+        {services.map((s) => (
+          <li><a href={`#${s.id}`}><span>{s.data.name}</span> <span class="legend soft">{s.data.pieces.length}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  </PageHero>
+
+  <section class="band band--sunk band--tight" data-theme="white" aria-labelledby="read-title">
+    <div class="wrap gread">
+      <h2 id="read-title" class="h2">Reading these files</h2>
+      <ul class="gread__list">
+        <li>Every piece opens its file on Google Drive, as the file was made.</li>
+        <li>Figures are as each file states them, with the money spent and the period. Where a file's own figures disagree with each other, we quote none of them.</li>
+        <li>Some files carry the name of another agency they were made at or for. Where one does, the note beside it says whose.</li>
+      </ul>
+    </div>
+  </section>
+
+  {sections.map(({ s, pages, listed, sunk, frame, results }) => (
+    <section class:list={['band', 'gsec', { 'band--sunk': sunk }]} data-theme="white" id={s.id} aria-labelledby={`${s.id}-title`}>
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <h2 id={`${s.id}-title`} class="display-l">{s.data.name}.</h2>
+          <div class="gsec__head">
+            <p class="lead">{s.data.line}</p>
+            <p class="small soft">
+              {s.data.files} {s.data.pieces.length} files.
+              {s.data.folder && <> <a href={s.data.folder}>Open the folder<span class="vh">: {s.data.name}, on Google Drive</span></a>.</>}
+            </p>
+          </div>
+        </div>
+        {pages.length > 0 && (
+          <ol class:list={['gpieces', frame, { 'gpieces--wide': results }]} role="list">
+            {pages.map((p) => <GrowthPiece piece={p} />)}
+          </ol>
+        )}
+        {listed.length > 0 && <GrowthRegister pieces={listed} />}
+      </div>
+    </section>
+  ))}
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .gjump ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; }
+  .gjump a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .gjump a:hover { border-color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; }
+  .gjump a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .gread { display: grid; gap: var(--space-5); }
+  @media (min-width: 1100px) { .gread { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
+  .gread .h2 { margin: 0; }
+  .gread__list { display: grid; gap: var(--space-3); margin: 0; padding-left: 1.2em; max-width: 40em; }
+
+  .gsec__head { display: grid; gap: var(--space-3); }
+  .gsec__head p { margin: 0; }
+  /* A link inside the sentence, so it is exempt from the 48 px rule (WCAG 2.5.8). */
+  .gsec__head a { font-weight: 600; }
+
+  .gpieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-4) var(--space-3); margin: 0 0 var(--space-7); padding: 0; }
+  .gpieces:last-child { margin-bottom: 0; }
+  @media (min-width: 700px) { .gpieces { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-5) var(--space-4); } }
+  @media (min-width: 1100px) {
+    .gpieces { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .gpieces--wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  }
+</style>

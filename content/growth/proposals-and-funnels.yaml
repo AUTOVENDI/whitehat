@@ -1,0 +1,11 @@
+# Marketing proposals and funnels (owner, 12 Nov 2026). The folder that holds
+# them, https://drive.google.com/drive/folders/1T2FK14KomItG8JyS8bXCDpgU4e78J-jD,
+# is private: neither Google Drive nor a visitor can open it. With no pieces
+# this section does not render. To publish it, share the folder with anyone
+# who has the link, add each file below as the other growth files do, set
+# `folder`, and run `npm run media:growth`.
+name: Marketing proposals and funnels
+order: 6
+line: Proposals that set out the work and its cost, and funnels that take a visitor from the first click to an enquiry.
+files: Proposals and funnel plans, each with its stages and what each stage is for.
+pieces: []

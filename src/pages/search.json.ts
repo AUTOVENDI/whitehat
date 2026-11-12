@@ -1,7 +1,7 @@
 // What the command palette searches, written once at build time: every page,
 // service, project, clip, tool and question. Actions are added by the script.
 import type { APIRoute } from 'astro';
-import { allGuides, allLog, allServices, allWork, KIND_LABEL } from '../lib/content';
+import { allGrowth, allGuides, allLog, allServices, allWork, KIND_LABEL } from '../lib/content';
 import { claim, commitment } from '../lib/facts';
 import { STUDIO_NAV } from '../lib/site';
 import { TOOLS } from '../lib/tools';
@@ -15,7 +15,7 @@ export interface SearchItem {
 }
 
 export const GET: APIRoute = async () => {
-  const [services, work, log, guides] = await Promise.all([allServices(), allWork(), allLog(), allGuides()]);
+  const [services, work, log, guides, growth] = await Promise.all([allServices(), allWork(), allLog(), allGuides(), allGrowth()]);
   const items: SearchItem[] = [];
 
   for (const s of services) {
@@ -40,6 +40,16 @@ export const GET: APIRoute = async () => {
       keys: `${KIND_LABEL[w.data.kind]} ${w.data.sector} ${w.data.builtWith.join(' ')} ${w.data.title}`,
     });
   }
+  // Growth work: each service, and each file by its client or sector, so a
+  // search for "dentist" or "real estate" finds the piece.
+  // Lower-case the first letter of a plain word, never of an acronym (SEO).
+  const lc = (t: string) => (/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
+  for (const s of growth) {
+    items.push({ group: 'Work', title: `Growth work: ${lc(s.data.name)}`, text: s.data.line, href: `/work/growth/#${s.id}`, keys: `growth marketing ${s.data.files}` });
+    for (const p of s.data.pieces) {
+      items.push({ group: 'Work', title: p.name, text: p.result ?? p.what ?? p.kind, href: `/work/growth/#${p.id}`, keys: `${s.data.name} ${p.kind} ${p.credit ?? ''}` });
+    }
+  }
   for (const g of guides) {
     items.push({ group: 'Guides', title: g.data.title, text: g.data.answer, href: `/guides/${g.id}/`, keys: `${g.data.name} ${g.data.seo.description}` });
     for (const f of g.data.faqs) items.push({ group: 'Questions', title: f.q, text: f.a, href: `/guides/${g.id}/#faq-title`, keys: g.data.name });
@@ -62,6 +72,7 @@ export const GET: APIRoute = async () => {
   items.push(
     { group: 'Pages', title: 'All services', text: 'Six practices behind four inputs.', href: '/services/' },
     { group: 'Pages', title: 'All the work', text: 'Every project, with an input filter.', href: '/work/' },
+    { group: 'Pages', title: 'Growth work', text: 'Social media ads, SEO, ad copy and social media management, each with its file.', href: '/work/growth/', keys: 'portfolio marketing digital marketing case studies' },
     { group: 'Pages', title: 'The workbench', text: 'A code editor you can run, on the home page.', href: '/#workbench', keys: 'ide vs code editor code run simulation' },
     { group: 'Pages', title: 'Privacy notice', text: 'What we collect and why.', href: '/privacy/' },
     { group: 'Pages', title: 'Website terms', text: 'The terms for using this site.', href: '/terms/' },

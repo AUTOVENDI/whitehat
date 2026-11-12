@@ -15,7 +15,7 @@ Each of these simply appears on the site once it is added to `content/facts.yaml
 - For procurement teams: NTN, e-PADS, PEC, insurance, certifications, working hours
 - Each engineer's LinkedIn profile, and a line on the work they lead
 - Customer quotes
-- Growth results
+- Growth work: share the folders for marketing plans for agencies and marketing proposals and funnels with anyone who has the link, so their files can be listed
 - Year, measured result and what was tested, for 6 projects
 - Dates and conditions for 8 clips in the log
 - What HARP stands for (the two old sites disagree)

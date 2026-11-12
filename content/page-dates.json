@@ -34,7 +34,7 @@
     },
     "/guides/digital-quality-inspection/": {
       "published": "2026-11-07",
-      "modified": "2026-11-07"
+      "modified": "2026-11-12"
     },
     "/guides/edge-ai-vs-cloud-ai/": {
       "published": "2026-11-07",
@@ -86,7 +86,7 @@
     },
     "/pakistan/": {
       "published": "2026-11-07",
-      "modified": "2026-11-07"
+      "modified": "2026-11-12"
     },
     "/privacy/": {
       "published": "2026-11-05",
@@ -98,7 +98,7 @@
     },
     "/services/": {
       "published": "2026-11-05",
-      "modified": "2026-11-07"
+      "modified": "2026-11-12"
     },
     "/services/ai-automations/": {
       "published": "2026-11-06",
@@ -110,7 +110,7 @@
     },
     "/services/growth/": {
       "published": "2026-11-05",
-      "modified": "2026-11-07"
+      "modified": "2026-11-12"
     },
     "/services/hardware/": {
       "published": "2026-11-05",
@@ -138,11 +138,15 @@
     },
     "/work/": {
       "published": "2026-11-05",
-      "modified": "2026-11-07"
+      "modified": "2026-11-12"
     },
     "/work/auto-vendi/": {
       "published": "2026-11-05",
       "modified": "2026-11-07"
+    },
+    "/work/growth/": {
+      "published": "2026-11-12",
+      "modified": "2026-11-12"
     },
     "/work/harp/": {
       "published": "2026-11-05",
@@ -150,7 +154,7 @@
     },
     "/work/quality-inspection-platform/": {
       "published": "2026-11-05",
-      "modified": "2026-11-07"
+      "modified": "2026-11-12"
     },
     "/work/reflex/": {
       "published": "2026-11-05",
@@ -176,6 +180,7 @@
     "harp-interaction": "2026-11-05T12:06:07+05:00",
     "harp-mobility": "2026-11-05T12:06:07+05:00",
     "nerc-arena": "2026-11-05T12:06:07+05:00",
+    "quality-dashboard": "2026-11-12T12:00:00+05:00",
     "scenescribe-outdoors": "2026-11-05T12:06:07+05:00",
     "skylock-tracking": "2026-11-05T20:59:20+05:00"
   }

@@ -6,6 +6,8 @@ export type Work = CollectionEntry<'work'>;
 export type Service = CollectionEntry<'services'>;
 export type LogClip = CollectionEntry<'log'>;
 export type Guide = CollectionEntry<'guides'>;
+export type GrowthService = CollectionEntry<'growth'>;
+export type GrowthPiece = GrowthService['data']['pieces'][number];
 
 export const KIND_LABEL: Record<Work['data']['kind'], string> = {
   'case-study': 'Case study',
@@ -38,6 +40,13 @@ export async function allGuides() {
 export async function allLog() {
   return (await getCollection('log')).sort((a, b) => a.data.order - b.data.order);
 }
+/** Growth work by service, in order. A service with no pieces yet (its files
+ *  not shared) is left out, so its section, its tile and its count never show. */
+export async function allGrowth() {
+  return (await getCollection('growth')).filter((g) => g.data.pieces.length > 0).sort((a, b) => a.data.order - b.data.order);
+}
+/** How many pieces of growth work are published. */
+export const growthCount = (services: GrowthService[]) => services.reduce((n, s) => n + s.data.pieces.length, 0);
 
 /** Facts for a project that render only when known. */
 export function workFacts(w: Work) {

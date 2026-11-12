@@ -1,0 +1,216 @@
+# Ad copywriting from the growth team's portfolio (owner, 12 Nov 2026):
+# eighteen slide decks of ads and six keyword sheets for Google search ads.
+# Their first pages are title slides and spreadsheets, so the page lists them
+# rather than showing a picture. The ads themselves are not quoted on the site:
+# they are the clients' voices, full of exclamation marks and words this site
+# does not use. Names are as the files give them, except that the site never
+# prints the word "solutions", so Negawatt Energy Solutions is Negawatt and
+# Midland Digital Solutions is Midland Digital. A sheet's keywords are its
+# busiest four by average monthly searches, as the sheet lists them.
+name: Ad copywriting and search ads
+order: 3
+line: Ads written for each platform in several versions, so the campaign can find the one that works, and search ads written from real keyword volumes.
+files: Slide decks of ads, each with its headline, caption, image text and call to action, and keyword sheets with the search ads written from them.
+folder: https://drive.google.com/drive/folders/1YnWw4RWQhl_X5KV0l_UQhP9cNbD_gwNu
+pieces:
+  - id: copy-negawatt-a
+    name: Negawatt, strategy A
+    kind: LinkedIn ads, Australia
+    what: A month's plan for an energy efficiency company. The goals, a budget of $20 a day, a traffic campaign for business owners, its landing pages and four ads.
+    file: https://drive.google.com/file/d/1clVKsZED5CJMToe3o6p3WX3wLnedlr0T/view
+    format: PowerPoint, 16 slides
+    page: false
+  - id: copy-negawatt-b
+    name: Negawatt, strategy B
+    kind: LinkedIn ads, Australia
+    what: The same plan with three ads.
+    file: https://drive.google.com/file/d/1O8ENLGq0hN56nDQ7CPAnRC8muT-SEJ8m/view
+    format: PowerPoint, 15 slides
+    page: false
+  - id: copy-lady-bird
+    name: Lady Bird Restaurant and Bar
+    kind: Facebook ads and remarketing, Gold Coast
+    what: A month's plan for a waterfront restaurant. Traffic and booking campaigns at $50 a day, the audience within 25 km, placements and two ads with previews.
+    credit: Made under BirdDog's name
+    file: https://drive.google.com/file/d/1Le341su56MD2-dCxkVlhjBHASF0mNsou/view
+    format: PowerPoint, 15 slides
+    page: false
+  - id: copy-trackimo
+    name: Trackimo
+    kind: Social media ads, Australia
+    what: Five ads for GPS trackers, one each for fleets, vehicles, pets, children and parents.
+    file: https://drive.google.com/file/d/1gPhMRHYE7-5DmS_Koq4lpSWwgpaofvU-/view
+    format: PowerPoint, 6 slides
+    page: false
+  - id: copy-strata-g
+    name: Strata-G
+    kind: LinkedIn ads, South Africa
+    what: Six ads for a labour law firm, one general and one for each service, each offering a free consultation.
+    file: https://drive.google.com/file/d/18xMhryw_Q8cD6S7MBlnrRYT4z8NskjuU/view
+    format: PowerPoint, 7 slides
+    page: false
+  - id: copy-foreshore-school
+    name: The Foreshore School, Ikoyi
+    kind: Instagram ads, Nigeria
+    what: Four ads for a school teaching the British curriculum, each with its caption, image text and call to action.
+    credit: Made under Midland Digital's name
+    file: https://drive.google.com/file/d/1vcA84arKTP7R59kt9MG5FjqdLRAS0Dop/view
+    format: PowerPoint, 5 slides
+    page: false
+  - id: copy-oriki
+    name: Oriki Group
+    kind: Instagram ads, Mother's Day
+    what: Six ads for a spa's Mother's Day gift boxes and packages.
+    credit: Made under Midland Digital's name
+    file: https://drive.google.com/file/d/1qh3NxSdYKIbxWyjVyinS212bIZhh6TTQ/view
+    format: PowerPoint, 7 slides
+    page: false
+  - id: copy-marriott-pacific
+    name: Marriott Pacific Electrical
+    kind: Social media ads, Sydney
+    what: Two ads for solar panels and batteries, each offering a free quote.
+    file: https://drive.google.com/file/d/107axgSWhKAb2mGkwGU-pbB28sbLpxP3v/view
+    format: PowerPoint, 3 slides
+    page: false
+  - id: copy-cib-partners
+    name: CIB Partners
+    kind: Social media ads
+    what: Three ads for a holiday giveaway of power tools, each sending people to the sign-up page.
+    file: https://drive.google.com/file/d/1j8RV2-DwCODXy_pgAW-d02ddZeeJxRhr/view
+    format: PowerPoint, 4 slides
+    page: false
+  - id: copy-family-dental
+    name: Family Dental Care, Ottawa
+    kind: Facebook ads, Canada
+    what: Three ads for a family dental practice, each with its caption and image text.
+    file: https://drive.google.com/file/d/1Ut6HMTmMdeAHmqnRfnY8wTHOJ7930xcP/view
+    format: PowerPoint, 4 slides
+    page: false
+  - id: copy-eva
+    name: EVA, Express Virtual Assistant
+    kind: Social media ads, South Africa
+    what: Three ads for a virtual assistant service, each with its headline and main text.
+    file: https://drive.google.com/file/d/1MGBf7gV_vZwNv52uoX9tS7ajusYCduKQ/view
+    format: PowerPoint, 4 slides
+    page: false
+  - id: copy-route404
+    name: Route404
+    kind: Social media ads, South Africa
+    what: Three ads for a web design and hosting company, one for design, one for hosting and one for both.
+    file: https://drive.google.com/file/d/1BhlZx9jqFy9H1E9mgPkvkuYyZc86L3Tf/view
+    format: PowerPoint, 4 slides
+    page: false
+  - id: copy-lista
+    name: Lista
+    kind: Social media lead ads
+    what: Three ads for process documentation software, each offering a free trial.
+    file: https://drive.google.com/file/d/16iNxDZ6euZIfwq0rMBct84Ku5UCfjnCe/view
+    format: PowerPoint, 4 slides
+    page: false
+  - id: copy-bwg
+    name: BWG
+    kind: Facebook ads
+    what: Ads and creatives for a web design agency, for page likes, a free ebook and a free website audit.
+    file: https://drive.google.com/file/d/1LRhGZwq1IGSYmpBqVXBcmWr8dxVolrQV/view
+    format: PowerPoint, 9 slides
+    page: false
+  - id: copy-easy-review
+    name: Easy Review
+    kind: Social media ads
+    what: Two ads for a review collection service, one offering a free trial and one a free consultation.
+    file: https://drive.google.com/file/d/1MQ9fFYvTs0RrimuCBwNEK5aH_UDwo_kN/view
+    format: PowerPoint, 3 slides
+    page: false
+  - id: copy-trainme
+    name: TrainMe Academy
+    kind: Social media ads
+    what: Two ads for a course that takes personal trainers online.
+    file: https://drive.google.com/file/d/1-nmwE3pA4Fh9KMEhM4W2eOIwRvd1GwR-/view
+    format: PowerPoint, 3 slides
+    page: false
+  - id: copy-seo-on-a-budget
+    name: SEO On A Budget
+    kind: Social media ads, Australia
+    what: Two ads offering a free SEO audit.
+    file: https://drive.google.com/file/d/1Y0Qr4w_2vA6ZDRraW1PgomEjrAme9edi/view
+    format: PowerPoint, 3 slides
+    page: false
+  - id: copy-madcat
+    name: MadCat Marketing
+    kind: Social media ads, Australia
+    what: Two ads for a marketing agency, each offering a free consultation.
+    file: https://drive.google.com/file/d/1hsfEdTI89bRjLIRx8tuKjuoMaaLOvoRy/view
+    format: PowerPoint, 3 slides
+    page: false
+  - id: search-dehoyos-injury
+    name: DeHoyos Law Firm, injury law
+    kind: Google Performance Max, Houston
+    what: 85 keywords with their monthly searches, competition and bids in US dollars, and the search and display ads written from them.
+    keywords:
+      - { keyword: car accident lawyer, searches: 246000 }
+      - { keyword: personal injury lawyer, searches: 201000 }
+      - { keyword: truck accident lawyer, searches: 74000 }
+      - { keyword: car accident lawyer houston, searches: 74000 }
+    file: https://drive.google.com/file/d/1ppO6DlC1vUY1RZoHTeS9FEQY5OjHLoRL/view
+    format: Excel, 3 sheets
+    page: false
+  - id: search-bfp-injury
+    name: BFP, injury law
+    kind: Google search and display ads, Nashville
+    what: 28 keywords with their monthly searches, competition and bids in US dollars, and the search and display ads written from them.
+    keywords:
+      - { keyword: car accident attorneys, searches: 165000 }
+      - { keyword: injury lawyers, searches: 165000 }
+      - { keyword: motor vehicle accident lawyers, searches: 110000 }
+      - { keyword: vehicle accident attorneys, searches: 110000 }
+    file: https://drive.google.com/file/d/1hOGDHkMDIGo5iYoITy9G1yBU0YKhWfCG/view
+    format: Excel, 3 sheets
+    page: false
+  - id: search-bfp
+    name: BFP, family and criminal law
+    kind: Google search ads, Nashville and Knoxville
+    what: 35 keywords with their monthly searches, competition and bids in US dollars, and the ads written from them.
+    keywords:
+      - { keyword: family lawyers, searches: 74000 }
+      - { keyword: law firm, searches: 60500 }
+      - { keyword: divorce attorneys, searches: 49500 }
+      - { keyword: dui attorneys, searches: 14800 }
+    file: https://drive.google.com/file/d/1L9tZ9bdgDqvoFD3IFYvck4lhU1ZIPfAx/view
+    format: Excel, 2 sheets
+    page: false
+  - id: search-bickerstaff-parham
+    name: Bickerstaff Parham Property Management
+    kind: Google search ads
+    what: 73 keywords with their monthly searches, competition and bids, and the ads written from them.
+    keywords:
+      - { keyword: property management, searches: 201000 }
+      - { keyword: real estate agents, searches: 201000 }
+      - { keyword: home inspections, searches: 90500 }
+      - { keyword: rental property management, searches: 74000 }
+    file: https://drive.google.com/file/d/19S0rbdf3FRCXFNzibG8xn3eH21nSY4Oe/view
+    format: Excel, 2 sheets
+    page: false
+  - id: search-diversecity-condos
+    name: DiverseCity, condos
+    kind: Google search ads, Houston
+    what: 41 keywords with their monthly searches, competition and bids, and the ads written from them.
+    keywords:
+      - { keyword: home buying, searches: 14800 }
+      - { keyword: buy property, searches: 8100 }
+      - { keyword: houston condo for sale, searches: 6600 }
+      - { keyword: property investment, searches: 5400 }
+    file: https://drive.google.com/file/d/1UVsOWxy94pcEcqJiCMjppU3NEST7jVTf/view
+    format: Excel, 2 sheets
+    page: false
+  - id: search-diversecity
+    name: DiverseCity, buying and selling homes
+    kind: Google search ads, Houston
+    what: 23 keywords with their monthly searches, competition and bids, and the ads written from them.
+    keywords:
+      - { keyword: properties investment, searches: 5400 }
+      - { keyword: home sales houston, searches: 4400 }
+      - { keyword: sell property, searches: 3600 }
+      - { keyword: commercial property buying, searches: 2900 }
+    file: https://drive.google.com/file/d/1C2OevqPLHMpRQeueB23D0EjJZN9NOSwd/view
+    format: Excel, 2 sheets
+    page: false

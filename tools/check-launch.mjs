@@ -40,7 +40,13 @@ if (papers.length || empty(pr.certifications)) add('For procurement teams: NTN, 
 if (empty(f.people)) add("Engineers' names and roles", 'people');
 else if (f.people.some((p) => empty(p.linkedin) || empty(p.bio))) add("Each engineer's LinkedIn profile, and a line on the work they lead", 'people');
 if (empty(f.quotes)) add('Customer quotes', 'quotes');
-if (empty(f.growthResults)) add('Growth results', 'growthResults');
+// Growth work (content/growth/): a service whose folder is not shared yet has
+// no files listed, so its section does not show.
+const growthDir = 'content/growth';
+const unshared = fs.existsSync(growthDir)
+  ? fs.readdirSync(growthDir).filter((g) => g.endsWith('.yaml')).map((g) => parse(fs.readFileSync(`${growthDir}/${g}`, 'utf8'))).filter((g) => empty(g.pieces)).map((g) => g.name)
+  : [];
+if (unshared.length) add(`Growth work: share the folders for ${unshared.join(' and ').toLowerCase()} with anyone who has the link, so their files can be listed`, 'content/growth');
 const measured = missing((p) => ('result' in p && empty(p.result)) || ('tested' in p && empty(p.tested)) || ('year' in p && empty(p.year)));
 if (measured.length) add(`Year, measured result and what was tested, for ${measured.length} projects`, 'projects');
 const undated = Object.values(f.log).filter((l) => empty(l.date)).length;

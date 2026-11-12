@@ -7,7 +7,9 @@ import { test, expect, type Page } from '@playwright/test';
 import { listPages } from '../tools/lib/pages.mjs';
 
 const pages: string[] = listPages(process.env.OUT_DIR || 'dist').filter((p: string) => p.endsWith('/'));
-const cases = pages.filter((p) => /^\/work\/.+/.test(p));
+// Case studies. The growth work page lives under /work/ too, but it is a
+// portfolio of files, not one machine on a first screen.
+const cases = pages.filter((p) => /^\/work\/.+/.test(p) && p !== '/work/growth/');
 const services = pages.filter((p) => /^\/services\/.+/.test(p));
 
 const OWNER = { width: 1536, height: 730 };

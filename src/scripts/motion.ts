@@ -91,7 +91,7 @@ const LIME = '[data-lime], .btn--action, table, [aria-pressed], .fswitch, .wb, .
 
 function variant(el: HTMLElement) {
   if (el.matches('.board')) return 'rv--draw';
-  if (el.matches('.photo, .clip')) return 'rv--scan';
+  if (el.matches('.photo, .clip, .gpiece')) return 'rv--scan';
   if (el.matches(LIME) || el.querySelector(LIME)) return 'rv--lift';
   return '';
 }

@@ -90,6 +90,7 @@ export const FOOTER_GROUPS = [
     items: [
       { label: 'All the work', href: '/work/' },
       { label: 'SKYLOCK', href: '/work/skylock/' },
+      { label: 'Growth work', href: '/work/growth/' },
       { label: 'The log', href: '/log/' },
       { label: 'Guides', href: '/guides/' },
       { label: 'Handover checklist', href: '/handover-checklist/' },

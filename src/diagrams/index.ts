@@ -76,7 +76,7 @@ export const diagrams: Record<string, Diagram> = {
       { points: down(220, 270, 330) },
       { points: [[240, 270], [240, 300], [372, 300], [372, 330]] },
     ],
-    caption: 'Drawn from the project description. The client and its screens are not shown.',
+    caption: 'Drawn from the project description and the recording of its screens. The client is not named.',
   },
 
   harp: {

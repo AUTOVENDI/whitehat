@@ -37,6 +37,7 @@ export const getStaticPaths = (async () => {
     { slug: 'services', title: 'One studio, four inputs.', legend: 'Hardware, software, AI and growth' },
     ...services.map((s) => ({ slug: `services-${s.id}`, title: `${s.data.name}. ${s.data.line}`, legend: `Input ${s.data.letter}, ${s.data.name.toLowerCase() === 'ai' ? 'AI' : s.data.name.toLowerCase()}` })),
     { slug: 'work', title: 'Running, not rendered.', legend: 'Engineering case studies' },
+    { slug: 'work-growth', title: 'Growth work.', legend: 'Social media ads, SEO and ad copy' },
     ...work.map((w) => ({ slug: `work-${w.id}`, title: w.data.title, legend: `Inputs: ${w.data.inputs.join(', ')}. ${w.data.sector}` })),
     { slug: 'guides', title: 'Engineering guides.', legend: 'Straight answers, with their sources' },
     ...guides.map((g) => ({ slug: `guides-${g.id}`, title: g.data.title, legend: g.data.inputs.length ? `Guide. Inputs: ${g.data.inputs.join(', ')}` : 'Guide' })),

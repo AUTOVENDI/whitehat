@@ -1,0 +1,97 @@
+# Social media management from the growth team's portfolio (owner, 12 Nov
+# 2026). Twelve of these files are Globital's own case studies and say so on
+# their pages: Globital is a separate agency in Australia and Pakistan
+# (themanifest.com/company/globital). Each of those carries the credit in its
+# own words. The plumbing file uses the same layout but does not name an
+# agency, so it carries none. All thirteen in that layout show the same two
+# "key metrics" (70% and 200M hours) whatever the client, so the site quotes
+# no figure from them.
+name: Social media management
+order: 4
+line: Pages that post to a plan, starting from an audit of the brand, its profiles and the people it wants to reach.
+files: Case studies of the brand, the plan and the posts.
+folder: https://drive.google.com/drive/folders/126OpbN3srbUk2ZGiAvq7e9V6dqxSPw0R
+pieces:
+  - id: smm-tool-hub
+    name: Tool Hub
+    kind: Industrial tools distributor, Australia
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1G1wWVqcsLvUBoyWcltAXUvsSsOp_0Y19/view
+    format: PDF, 3 pages
+  - id: smm-midland-digital
+    name: Midland Digital
+    kind: Software and web development firm
+    what: Its own Facebook, Instagram and LinkedIn, with the plan for each and what came of it.
+    file: https://drive.google.com/file/d/1QC85kdxQzQkFEp9tPrNTh1TjVTXwNl4E/view
+    format: PDF, 11 pages
+  - id: smm-smartundies
+    name: SmartUndies
+    kind: Incontinence underwear, South Africa
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1VOn5Nps-dawfr-u1W5B_Zk2p33uG5Gq9/view
+    format: PDF, 5 pages
+  - id: smm-cargo-and-shipping
+    name: Cargo and Shipping Services
+    kind: Freight forwarder, Australia
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1MukjnOTH1sLNiaJhzrJURLHvfYibPSce/view
+    format: PDF, 1 page
+  - id: smm-car-services
+    name: Car Services Centre
+    kind: Car servicing, South Africa
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1x5OxDwJlVyGW65WQR9mI3Vl3pmx-1VSA/view
+    format: PDF, 4 pages
+  - id: smm-rosemary
+    name: Rosemary Restaurant
+    kind: Thai restaurant, Singapore
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1RP4vlAL8GYI4wCQHPuRgOUPJg2vp93yM/view
+    format: PDF, 3 pages
+  - id: smm-dental-care
+    name: Dental Care Center
+    kind: Dental clinic
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/14PQceQKQb6flz54UpMxrxip3SgqKEZyN/view
+    format: PDF, 4 pages
+  - id: smm-classical-treatment
+    name: The Classical Treatment Center
+    kind: Hair restoration and body sculpting clinic for men
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1JVDkl0-RlQ8G6EieFp8kL9PeprANGCoq/view
+    format: PDF, 3 pages
+  - id: smm-medical-consultation
+    name: Medical Consultation Center
+    kind: Careers coaching for the medical field
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1SecmEXqP1GaDpZG5L_rpM2vAzV05hMCi/view
+    format: PDF, 3 pages
+  - id: smm-hair-salon
+    name: International Hair Salon
+    kind: Hair salon, Norwood
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1POpoHkPidLPSPpEnTkfAamK2221L_WzU/view
+    format: PDF, 3 pages
+  - id: smm-vpc
+    name: VPC
+    kind: Not-for-profit council for parents, Victoria, Australia
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/11UiY8cgTFrcEbR0cZYg2oeu7hJDyFsvK/view
+    format: PDF, 3 pages
+  - id: smm-sleepy
+    name: Sleepy
+    kind: Sleep products
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1QWGtsHD_3ZnSLRr0tPOeE4tOCC0J4stq/view
+    format: PDF, 4 pages
+  - id: smm-trending-cloths
+    name: Trending Cloths Center
+    kind: Men's clothing, Pakistan
+    credit: A Globital case study
+    file: https://drive.google.com/file/d/1w-QCdVtQFQT_7izKD3cXeB2nlIJdLohJ/view
+    format: PDF, 4 pages
+  - id: smm-plumbing
+    name: Drainage and Pipes
+    kind: Plumbing and heating services
+    file: https://drive.google.com/file/d/1jt57YXf84COWzGKo-zzc9_qyxecfVTSG/view
+    format: PDF, 1 page

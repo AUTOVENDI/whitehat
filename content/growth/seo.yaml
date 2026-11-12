@@ -1,0 +1,163 @@
+# SEO from the growth team's portfolio (owner, 12 Nov 2026). Thirty one-page
+# case studies by sector. Their results are words ("organic traffic
+# improved"), and the same opening figure ("lost almost 20% of organic
+# searches in September 2020") recurs across many clients, so the site quotes
+# none of their figures: it says what each file is. Files 21 and 22 are the
+# same Canberra case study in two layouts.
+name: SEO
+order: 2
+line: Search work that recovers lost rankings and lifts the pages your buyers search for.
+files: One-page case studies by sector. Each gives where the site stood, the goals and what improved.
+folder: https://drive.google.com/drive/folders/13UQkCzk8BVmgigXfccmQmhup8mnENiTr
+pieces:
+  - id: seo-protective-products
+    name: Personal protective products
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1E6gNmaIcwzDYuqWpjwfWT7bdwI9sBh-w/view
+    format: PDF, 1 page
+  - id: seo-ear-cleaning-clinic
+    name: Ear cleaning clinic
+    kind: SEO case study, Gold Coast
+    file: https://drive.google.com/file/d/1Xm6sD9JXwz0DTLrY3lKlV6mYehCfwIgD/view
+    format: PDF, 1 page
+  - id: seo-balustrades
+    name: Aluminium balustrades
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1ht8oMQ1abUBhq2ckAE7nGMzZF_lSQkYq/view
+    format: PDF, 1 page
+  - id: seo-arborists
+    name: Arboricultural services
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1rpy6PNJsNaBkapbBrm9TBx_Z5QbbARLL/view
+    format: PDF, 3 pages
+  - id: seo-art-gallery
+    name: Art gallery
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1oYQu8ZkzuQbs6VdBK1Zqeo2MpiP3sMWk/view
+    format: PDF, 1 page
+  - id: seo-brake-and-clutch
+    name: Brake and clutch fitment centre
+    kind: SEO case study
+    file: https://drive.google.com/file/d/14BCB3HrKQ3GCrpkNqHyEoEoqKUHLm0K6/view
+    format: PDF, 1 page
+  - id: seo-building-consultants
+    name: Building consultants
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1gbOt3Tanf8GUlFmS54mvLGvlxS61zm-Q/view
+    format: PDF, 2 pages
+  - id: seo-business-loans
+    name: Business and financial loans
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1-RSE-1tZ_Z_e5RULLEnhu619tOldJ319/view
+    format: PDF, 1 page
+  - id: seo-coaching
+    name: Business and individual coaching
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1SM8JzdyA3y-bIm85tJI67mt_xRmizdSt/view
+    format: PDF, 1 page
+  - id: seo-carpet-specialist
+    name: Carpet specialist
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1YO6Yt9VGv7pVQhQ9RbWntSWhtpPkFqno/view
+    format: PDF, 1 page
+  - id: seo-shutter-kits
+    name: Cedar shutter kits
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1X5uMfmhn7rdqBkrdulZw_Ezda3QpymRK/view
+    format: PDF, 1 page
+  - id: seo-construction
+    name: Construction company
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1SkSLf5OoJu78OMeTs-0_WYNuPDRcz7e4/view
+    format: PDF, 1 page
+  - id: seo-cosmetic-dentists
+    name: Cosmetic dentists
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1yorKHNSOj_jAFQ-G554HQsvazsbRFTQ4/view
+    format: PDF, 1 page
+  - id: seo-crowd-control
+    name: Crowd control systems
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1KvBiBVKWJ-4bt6U8f_C-aI3wij4EuWGw/view
+    format: PDF, 1 page
+  - id: seo-custom-homes
+    name: Custom home builders
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1nYydE0JiMPGBGXtDJiz9b2KknNKtyOrX/view
+    format: PDF, 1 page
+  - id: seo-dictation-equipment
+    name: Digital dictation equipment
+    kind: SEO case study
+    file: https://drive.google.com/file/d/18xA-xuLUJhDl7z1slZ7PEsqGEFLRHmAW/view
+    format: PDF, 1 page
+  - id: seo-marketing-agency
+    name: Digital marketing agency
+    kind: SEO case study, Adelaide
+    file: https://drive.google.com/file/d/10GEbQFfD38J1Kx-fOY7p8HLRThvDWy3W/view
+    format: PDF, 1 page
+  - id: seo-direct-mail
+    name: Direct mail services
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1YYrNI5n8Ft5GI4ZMpayUAB-WyNG-bccd/view
+    format: PDF, 1 page
+  - id: seo-driving-school
+    name: Driving school
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1aELPmLm5TSI6cJKxr0KDlNzjS1MF-005/view
+    format: PDF, 1 page
+  - id: seo-electrical-controls
+    name: Electrical controls and HVAC
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1wgg4WdotbgFOWD1tcWvFfdFMf-ojIlle/view
+    format: PDF, 1 page
+  - id: seo-electrician-canberra
+    name: Electrician
+    kind: SEO case study, Canberra
+    file: https://drive.google.com/file/d/1i3YL6e0DD259metQKTXlpNG11nW1SQb5/view
+    format: PDF, 1 page
+  - id: seo-electrician-canberra-2
+    name: Electrician, second layout
+    kind: SEO case study, Canberra
+    what: The same case study as the one before it, laid out again.
+    file: https://drive.google.com/file/d/1Gr-zTqShfACU6ntak23j49X7K3JDtCq_/view
+    format: PDF, 1 page
+  - id: seo-entertainment-bands
+    name: Entertainment bands
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1Vb_SI3vR-IIggg2I0yszXuZx3gtIIjaH/view
+    format: PDF, 1 page
+  - id: seo-events
+    name: Events and hospitality
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1-5bKcbnR0PAY_QZg3S7nDhQkVLp8xpR7/view
+    format: PDF, 1 page
+  - id: seo-family-lawyers
+    name: Family lawyers
+    kind: SEO case study
+    file: https://drive.google.com/file/d/14HMaxETbUSdKZijTwdIRtNyZ7VZ2bqiG/view
+    format: PDF, 1 page
+  - id: seo-free-diving
+    name: Free diving instructor
+    kind: SEO case study, Australia
+    file: https://drive.google.com/file/d/1cqoDvc1LZ7zsKhcUOXBnF6XvgemKqgsN/view
+    format: PDF, 1 page
+  - id: seo-garage-doors
+    name: Garage doors
+    kind: SEO case study, Lismore and Ballina
+    file: https://drive.google.com/file/d/1-nT6n42AFCIHZv-6ZRiIUVqmziMkftcy/view
+    format: PDF, 1 page
+  - id: seo-earwax-clinic
+    name: Earwax removal clinic
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1T6GcZzOvcdP9sh49amB19x7b1xkK79Pq/view
+    format: PDF, 1 page
+  - id: seo-industrial-storage
+    name: Industrial storage
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1GxBdr0DmQPKOBj27Wyzhhj3nfniA5lwl/view
+    format: PDF, 1 page
+  - id: seo-investment-loans
+    name: Investment loans
+    kind: SEO case study
+    file: https://drive.google.com/file/d/1x1XeUo_maA4sWfhkN-5RsnnRnDV0bfD9/view
+    format: PDF, 1 page

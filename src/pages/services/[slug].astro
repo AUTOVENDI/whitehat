@@ -13,9 +13,10 @@ import WorkGrid from '../../components/WorkGrid.astro';
 import Board from '../../components/Board.astro';
 import MiniDemo from '../../components/MiniDemo.astro';
 import ServiceScene from '../../components/scenes/ServiceScene.astro';
+import GrowthSummary from '../../components/GrowthSummary.astro';
 import { ACTIONS, INPUTS } from '../../lib/site';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { allServices, allWork, allGuides, type Service } from '../../lib/content';
+import { allServices, allWork, allGuides, allGrowth, growthCount, type Service } from '../../lib/content';
 import { claim, commitment } from '../../lib/facts';
 import { serviceNode, faqNode, serviceId } from '../../lib/seo';
 import type { IconName } from '../../lib/icons';
@@ -35,6 +36,11 @@ const work = await allWork();
 const evidence = s.evidence.map((id) => work.find((w) => w.id === id)).filter((w) => w !== undefined);
 // One project gets its system drawn beside it, so the row shows how it works.
 const loneDiagram = evidence.length === 1 ? evidence[0].data.diagram : undefined;
+// Growth's evidence is its own portfolio (owner, 12 Nov 2026), on /work/growth/.
+const growth = s.letter === 'D' ? await allGrowth() : [];
+const evidenceLead = growth.length
+  ? `Our growth team's portfolio: ${growthCount(growth)} files, each opening on Google Drive. Results are quoted as each file states them.`
+  : (s.evidenceNote ?? 'Published work that used this practice, with what each one does.');
 
 const icons: Record<string, IconName[]> = {
   hardware: ['robot-arm', 'chip', 'motor', 'sensor', 'board', 'design'],
@@ -152,8 +158,14 @@ const shownFaqs = faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 id="evidence-title" class="display-l">Evidence.</h2>
-        <p class="lead">{s.evidenceNote ?? 'Published work that used this practice, with what each one does.'}</p>
+        <p class="lead">{evidenceLead}</p>
       </div>
+      {growth.length > 0 && (
+        <>
+          <GrowthSummary services={growth} />
+          <p class="evlink"><a href="/work/growth/">All the growth work</a></p>
+        </>
+      )}
       {evidence.length > 1 && <WorkGrid works={evidence} />}
       {evidence.length === 1 && (
         <div class="ev ev--one">
@@ -287,6 +299,8 @@ const shownFaqs = faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.
     .ev--one > :global(.wcard) { width: calc(var(--ar) * clamp(220px, calc(var(--fit-h) - 205px), 560px) + 2px); }
   }
   .measured { margin-top: var(--space-7); display: grid; gap: var(--space-3); }
+  .evlink { margin-top: var(--space-4); }
+  .evlink a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; font-size: 19px; }
 
   .conn { display: grid; gap: var(--space-5); margin: 0; padding: 0; }
   @media (min-width: 900px) { .conn { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

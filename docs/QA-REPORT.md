@@ -2,6 +2,21 @@
 
 The evidence for every gate in brief section 9, run against the production build on 6 November 2026, after version 2. To reproduce: `npm run check` (all automated gates, eight to thirteen minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
 
+## Growth work and the quality platform recording, 12 November 2026
+
+The growth team's portfolio went in as `/work/growth/` (89 files from four of the six folders the owner sent; the other two are private) and the owner's screen recording of the quality platform went onto its case study, the log and the guide on moving inspection off paper (`docs/DECISIONS.md`): 43 pages, 39 indexable. Every gate in `npm run check` passed: types, copy lint on all 43 pages, 8,792 internal links, the search gate (145 images and 23 videos in the sitemap), lime share (the growth work page is 1.96% at 1440 px and 1.27% at 390 px), 388 of 388 browser tests, including the new `tests/growth.spec.ts` and the fit tests at 1536 by 730 and on phones, and Lighthouse 95 to 100 for performance and 100 for accessibility, best practices and SEO.
+
+Checked by hand: every quoted result against its file (20 of the 21 ad one-pagers add up; the one that does not is listed without figures), every agency name the files carry (12 Globital case studies, 2 decks under Midland Digital's name, 1 under BirdDog's), each file's platform and place as the file states them, and the new page at 1536 by 730, on a phone and in dark mode.
+
+Found and fixed on the way:
+
+- The copy lint read `document.body.innerText`, which leaves out text the browser skips (`content-visibility: auto`) until it nears the screen. It now lays everything out first, so copy far down a long page is checked too. All 43 pages pass with it, including the home page's workbench and scenes, which had been read only in part.
+- "each leading to a free consultation" tripped the banned word "leading". The search gate found it in the Markdown twin, which is how the gap above came to light.
+- The new sections had `content-visibility: auto`, which also made axe measure their links as too small to tap. Removed: the page lays out fast enough without it.
+- The "Open the folder" links were 45 px tall. They are now plain links inside their sentence, which WCAG 2.5.8 exempts.
+- Astro drops an empty `alt`, which the search gate rightly reads as missing, so each first page says whose file it is.
+- The new page's title and two descriptions ran over their limits.
+
 ## The owner's facts, 7 November 2026
 
 Islamabad, the registered name and four engineers went in (`docs/DECISIONS.md`), which also published the guide on checking a company in Pakistan: 42 pages, 38 indexable. Every gate in `npm run check` passed: types, copy lint, links, the search gate, lime share, 375 of 375 browser tests (fit at 1536 by 730 and on phones, axe, behaviour), and Lighthouse 96 to 100 for performance and 100 for accessibility, best practices and SEO. The new guide's short answer is on the first screen at both sizes, the studio's engineers fit from 320 px up, and no page scrolls sideways. The favicon link was added after that run; the build, copy lint, links, the search gate and the 234 tests in `tests/seo.spec.ts` and `tests/site.spec.ts` passed again with it.

@@ -86,6 +86,7 @@ Search terms came from Google autocomplete, which shows phrasing and no volumes 
 | `/services/ai/` | computer vision development; edge AI; object detection and tracking; on-device models |
 | `/services/ai-automations/` | AI automation for business workflows; AI automation for small business |
 | `/services/growth/` | marketing for engineering companies; SEO for engineering companies |
+| `/work/growth/` | social media ads case studies; Facebook ads results; SEO case studies; ad copywriting portfolio; Google search ads keyword research; digital marketing agency in Pakistan (with `/pakistan/`) |
 | `/work/skylock/` | drone detection and tracking system; YOLO drone detection |
 | `/work/harp/` | assistive humanoid robot; humanoid robot in Pakistan; humanoid robot on Raspberry Pi 5 |
 | `/work/auto-vendi/` | autonomous delivery robot; indoor delivery robot |
