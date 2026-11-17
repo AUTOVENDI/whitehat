@@ -2,10 +2,33 @@
 // schemas below say what every file must contain, and the build stops with a
 // readable error if something is missing or misspelt.
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const input = z.enum(['A', 'B', 'C', 'D']);
+
+/** An App Store id, the number in apps.apple.com/.../id<number>. */
+const appStoreId = z.string().regex(/^\d+$/);
+/** A Google Play package, as in play.google.com/store/apps/details?id=<package>. */
+const playPackage = z.string().regex(/^[A-Za-z0-9_.]+$/);
+
+/** Where an app is live (owner, 17 Nov 2026: "especially the ones live across
+ *  the stores"). Only a listing that answers today goes here: `npm run
+ *  check:stores` checks every one, and `checked` is the day it last passed. */
+const store = z
+  .object({
+    ios: appStoreId.optional(),
+    play: playPackage.optional(),
+    /** Runs on iPad too, as its App Store listing says. */
+    ipad: z.boolean().default(false),
+    /** Who publishes it, as the store names them, when that is a company. A
+     *  person's name stays off the page. */
+    publisher: z.string().optional(),
+    /** The product's own website. A source, not a claim that we built it. */
+    site: z.url().optional(),
+    checked: z.coerce.date(),
+  })
+  .refine((s) => s.ios || s.play, 'an app needs a live listing on at least one store');
 
 /** A sentence a buyer reads as fact. `claim` points at a claim in
  *  content/facts.yaml instead, so it only shows once confirmed. */
@@ -23,8 +46,11 @@ const work = defineCollection({
     name: z.string(),
     /** The name inside a sentence, where it differs: "the quality inspection platform". */
     ask: z.string().optional(),
-    /** case-study: client or studio work in depth. The others are labelled as what they are. */
-    kind: z.enum(['case-study', 'prototype', 'research', 'competition']),
+    /** case-study: client or studio work in depth. The others are labelled as
+     *  what they are. app: a phone app live in the stores, with its `store`. */
+    kind: z.enum(['case-study', 'prototype', 'research', 'competition', 'app']),
+    /** An app's live store listings. Required for kind app, and only for it. */
+    store: store.optional(),
     order: z.number(),
     /** One sentence: what it does. Used in lists and the meta description. */
     summary: z.string(),
@@ -58,7 +84,31 @@ const work = defineCollection({
      *  automated gun, which the site never shows or links to). */
     sources: z.array(z.object({ label: z.string(), url: z.url().optional() })).min(1),
     seo: z.object({ title: z.string(), description: z.string() }),
+  }).refine((w) => (w.kind === 'app') === Boolean(w.store), {
+    message: 'an app needs its store listings, and only an app has them',
+    path: ['store'],
   }),
+});
+
+/** Live apps we built that have no case study of their own, listed on
+ *  /work/apps/ with their store link. Like an app's case study, an entry stays
+ *  only while its listing answers (`npm run check:stores`). */
+const apps = defineCollection({
+  loader: file('content/apps.yaml'),
+  schema: z
+    .object({
+      name: z.string(),
+      order: z.number(),
+      sector: z.string(),
+      /** What it does, in a sentence. */
+      what: z.string(),
+      ios: appStoreId.optional(),
+      play: playPackage.optional(),
+      /** A web app's address. */
+      web: z.url().optional(),
+      checked: z.coerce.date(),
+    })
+    .refine((a) => a.ios || a.play || a.web, 'an app needs a live listing or address'),
 });
 
 const services = defineCollection({
@@ -205,4 +255,4 @@ const growth = defineCollection({
   }),
 });
 
-export const collections = { work, services, log, guides, growth };
+export const collections = { work, apps, services, log, guides, growth };

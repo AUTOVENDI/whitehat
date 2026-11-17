@@ -1,0 +1,134 @@
+---
+// Apps in the stores (owner, 17 Nov 2026: "use these projects as well for
+// complete case studies especially the ones live across the stores"). Every
+// app here answers on its store today: each case study's listings and each
+// listed app are checked by `npm run check:stores`, and an app that has left
+// the stores comes off the site. Downloads, ratings and revenue are the
+// clients' and are never shown.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import AppRow from '../../components/AppRow.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import { allApps, allListedApps, storeLinks, dayText } from '../../lib/content';
+import { itemListNode } from '../../lib/seo';
+
+const apps = await allApps();
+const listed = await allListedApps();
+// Phone apps are on a store; a web app on the register is counted on its own.
+const inStores = apps.length + listed.filter((l) => l.data.ios || l.data.play).length;
+const onWeb = listed.filter((l) => l.data.web).length;
+const both = apps.filter((a) => a.data.store!.ios && a.data.store!.play).length;
+const webLine = onWeb === 0 ? '' : onWeb === 1 ? ', and one more runs on the web' : `, and ${onWeb} more run on the web`;
+// The page says when the oldest of its checks was made, so it never claims more.
+const checked = [...apps.map((a) => a.data.store!.checked), ...listed.map((l) => l.data.checked)].sort((a, b) => a.getTime() - b.getTime())[0];
+const site = Astro.site!;
+const path = '/work/apps/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Apps', path }];
+const where = (l: { ios?: string; play?: string; web?: string }) => (l.web ? 'Web app' : l.ios ? 'App Store' : 'Google Play');
+---
+<BaseLayout
+  title="Phone apps, live in the stores"
+  description={`${inStores} apps WhiteHat Design Studio designed and built, live on the App Store and Google Play: sports training, trading cards, car rental, learning and more.`}
+  breadcrumbs={crumbs}
+  pageType="CollectionPage"
+  mainEntity={`${new URL(path, site).href}#list`}
+  jsonLd={[itemListNode(site, path, 'Phone apps, live in the stores', apps.map((a) => ({ name: a.data.title, path: `/work/${a.id}/`, description: a.data.summary })))]}
+>
+  <PageHero crumbs={crumbs}
+    hat="wide"
+    title="Apps in the stores."
+    lead={`Apps WhiteHat Design Studio designed and built for founders and companies, where hardware, software, AI and growth are designed as one system. ${inStores} are live on the App Store and Google Play today, ${both} of them on both${webLine}. We checked every listing on ${dayText(checked)}.`}
+  >
+    <nav class="ajump" aria-label="Apps on this page">
+      <ul role="list">
+        {apps.map((a) => <li><a href={`#${a.id}`}>{a.data.name}</a></li>)}
+        <li><a href="#also-title">Also live <span class="legend soft">{listed.length}</span></a></li>
+      </ul>
+    </nav>
+  </PageHero>
+
+  <section class="band band--sunk band--tight" data-theme="white" aria-labelledby="read-title">
+    <div class="wrap aread">
+      <h2 id="read-title" class="h2">Reading this page</h2>
+      <ul class="aread__list">
+        <li>Each app is shown as its store listing shows it today, with a link to the listing, so you can check it yourself.</li>
+        <li>Downloads, ratings and revenue are our clients' figures, and we do not publish them.</li>
+        <li>The names and figures on the screenshots are each listing's own examples.</li>
+        <li>We have built apps that are no longer in the stores. They are not listed here.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" data-theme="white" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="cases-title" class="display-l">Case studies.</h2>
+        <p class="lead">What each app does, who it is for, where it runs and how it works, with its own screens from the store.</p>
+      </div>
+      <div class="arows">
+        {apps.map((a) => <AppRow app={a} />)}
+      </div>
+    </div>
+  </section>
+
+  {listed.length > 0 && (
+    <section class="band band--sunk" data-theme="white" aria-labelledby="also-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <h2 id="also-title" class="display-l">Also live.</h2>
+          <p class="lead">More apps we built that are live today, each in a line, with where to find it.</p>
+        </div>
+        <ul class="also" role="list">
+          {listed.map((l) => (
+            <li class="also__item" id={l.id}>
+              <h3 class="also__name">{l.data.name}</h3>
+              <p class="legend soft">{l.data.sector}. {where(l.data)}.</p>
+              <p class="also__what">{l.data.what}</p>
+              <StoreLinks links={storeLinks(l.data)} name={l.data.name} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <ClosingBand />
+</BaseLayout>
+
+<style>
+  .ajump ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; }
+  .ajump a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 48px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .ajump a:hover { border-color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; }
+  .ajump a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .aread { display: grid; gap: var(--space-5); }
+  @media (min-width: 1100px) { .aread { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); } }
+  .aread .h2 { margin: 0; }
+  .aread__list { display: grid; gap: var(--space-3); margin: 0; padding-left: 1.2em; max-width: 40em; }
+
+  .arows { display: grid; gap: var(--space-5); }
+  @media (min-width: 1100px) { .arows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .also { display: grid; gap: var(--space-5); margin: 0; padding: 0; }
+  @media (min-width: 700px) { .also { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .also { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .also__item { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--line-strong); }
+  .also__item > * { margin: 0; }
+  .also__name { font-family: var(--font-display); font-weight: 650; font-size: 20px; line-height: 1.2; }
+  .also__what { max-width: 34em; }
+  .also__item :global(.stores) { margin-top: var(--space-2); }
+</style>

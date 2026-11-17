@@ -1,7 +1,7 @@
 // What the command palette searches, written once at build time: every page,
 // service, project, clip, tool and question. Actions are added by the script.
 import type { APIRoute } from 'astro';
-import { allGrowth, allGuides, allLog, allServices, allWork, KIND_LABEL } from '../lib/content';
+import { allGrowth, allGuides, allListedApps, allLog, allServices, allWork, KIND_LABEL } from '../lib/content';
 import { claim, commitment } from '../lib/facts';
 import { STUDIO_NAV } from '../lib/site';
 import { TOOLS } from '../lib/tools';
@@ -15,8 +15,9 @@ export interface SearchItem {
 }
 
 export const GET: APIRoute = async () => {
-  const [services, work, log, guides, growth] = await Promise.all([allServices(), allWork(), allLog(), allGuides(), allGrowth()]);
+  const [services, work, log, guides, growth, listedApps] = await Promise.all([allServices(), allWork(), allLog(), allGuides(), allGrowth(), allListedApps()]);
   const items: SearchItem[] = [];
+  const and = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]);
 
   for (const s of services) {
     items.push({
@@ -37,8 +38,12 @@ export const GET: APIRoute = async () => {
       title: w.data.name,
       text: w.data.does,
       href: `/work/${w.id}/`,
-      keys: `${KIND_LABEL[w.data.kind]} ${w.data.sector} ${w.data.builtWith.join(' ')} ${w.data.title}`,
+      keys: `${KIND_LABEL[w.data.kind]} ${w.data.sector} ${w.data.builtWith.join(' ')} ${w.data.title}${w.data.store ? ' app store google play ios android iphone mobile app' : ''}`,
     });
+  }
+  // Live apps without a case study, by name, so a search for one finds it.
+  for (const a of listedApps) {
+    items.push({ group: 'Work', title: a.data.name, text: a.data.what, href: `/work/apps/#${a.id}`, keys: `app ${a.data.sector} ${a.data.web ? 'web app' : a.data.ios ? 'app store iphone' : 'google play android'}` });
   }
   // Growth work: each service, and each file by its client or sector, so a
   // search for "dentist" or "real estate" finds the piece.
@@ -62,8 +67,8 @@ export const GET: APIRoute = async () => {
   }
   for (const group of TOOLS) {
     for (const t of group.tools) {
-      const names = t.work.map((id) => work.find((w) => w.id === id)?.data.name).filter(Boolean);
-      items.push({ group: 'Tools', title: t.name, text: `Used on ${names.join(' and ')}.`, href: `/work/${t.work[0]}/`, keys: group.title });
+      const names = t.work.map((id) => work.find((w) => w.id === id)?.data.name).filter((n): n is string => Boolean(n));
+      items.push({ group: 'Tools', title: t.name, text: `Used on ${and(names)}.`, href: names.length > 3 ? '/work/apps/' : `/work/${t.work[0]}/`, keys: group.title });
     }
   }
   for (const p of STUDIO_NAV) {
@@ -72,6 +77,7 @@ export const GET: APIRoute = async () => {
   items.push(
     { group: 'Pages', title: 'All services', text: 'Six practices behind four inputs.', href: '/services/' },
     { group: 'Pages', title: 'All the work', text: 'Every project, with an input filter.', href: '/work/' },
+    { group: 'Pages', title: 'Apps in the stores', text: 'Phone apps we designed and built, live on the App Store and Google Play, each with its store link.', href: '/work/apps/', keys: 'mobile app development ios android iphone portfolio app store google play' },
     { group: 'Pages', title: 'Growth work', text: 'Social media ads, SEO, ad copy and social media management, each with its file.', href: '/work/growth/', keys: 'portfolio marketing digital marketing case studies' },
     { group: 'Pages', title: 'The workbench', text: 'A code editor you can run, on the home page.', href: '/#workbench', keys: 'ide vs code editor code run simulation' },
     { group: 'Pages', title: 'Privacy notice', text: 'What we collect and why.', href: '/privacy/' },

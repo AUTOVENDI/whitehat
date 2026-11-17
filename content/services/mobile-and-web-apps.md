@@ -7,7 +7,7 @@ order: 3
 line: The apps your team and your customers open every day.
 includes: Phone apps, web apps, customer portals, dashboards and the back end behind them, designed, built, tested and handed over.
 without: The system works, and nobody can use it.
-intro: WhiteHat Design Studio designs and builds the apps people use to do the job, from the screen on the floor to the portal your customers sign in to and the dashboard your manager opens first. Auto Vendi's phone app orders a delivery and releases the robot's compartment. The quality platform records inspections as they happen.
+intro: WhiteHat Design Studio designs and builds the apps people use to do the job, from the screen on the floor to the portal your customers sign in to and the dashboard your manager opens first. Our phone apps are live on the App Store and Google Play, from Prymo Sports, a training journal for athletes and their clubs, to Belius, a booking app for sports and luxury cars. Auto Vendi's phone app orders a delivery and releases the robot's compartment, and the quality platform records inspections as they happen.
 audiences:
   - who: Founders putting a product in people's hands
     fear: The demo looks right and falls apart in real use.
@@ -20,7 +20,7 @@ audiences:
     answer: The same team writes both ends, so the button on the screen and the machine agree.
 build:
   - title: Phone apps
-    text: Apps that reach the machine. Auto Vendi's app takes the order and releases the lock on the robot's compartment when it arrives.
+    text: For iPhone and Android, published to the App Store and Google Play. Prymo Sports, U-Grade, Belius, ELS, EarlyBird Finds and My Inner Circle are live on both, and Auto Vendi's app reaches the robot itself.
   - title: Web apps
     text: Sign-in, roles and the screens people work in all day, built with React and TypeScript.
   - title: Customer portals
@@ -30,15 +30,15 @@ build:
   - title: The back end
     text: APIs, databases and authentication, with Node.js, Express and PostgreSQL where they fit.
   - title: Design and testing
-    text: Screens drawn with the people who will use them, then tested on their devices and their data.
-evidence: [auto-vendi, quality-inspection-platform]
+    text: Screens drawn in Figma with the people who will use them, then tested on their devices and their data.
+evidence: [auto-vendi, quality-inspection-platform, prymo-sports, u-grade, belius, els, earlybird-finds, my-inner-circle, sociepro-ai, arezio, snapestate, seek]
 connections:
   - to: A
     title: Apps and hardware
     text: Auto Vendi's app releases the lock on the robot's compartment. A button in an app only counts when the machine does what it says.
   - to: C
     title: Apps and AI
-    text: SceneScribe's interface is a voice. The wearer asks a question, and the software returns a spoken answer about what the camera sees.
+    text: The model's answer only counts once it reaches the person. U-Grade puts its grade estimate beside the card's market prices, Prymo Sports turns a spoken training log into a structured entry, and SceneScribe answers the wearer's spoken question out loud.
   - to: D
     title: Apps and growth
     text: The sign-up, the first screen and the analytics are part of the product. Built by the same team, an enquiry reaches someone who can answer it.
@@ -46,7 +46,10 @@ limits: [software-real-machine, software-no-lock-in]
 faqs:
   - q: Which phones do you build for?
     a:
-      text: We build Android apps. Tell us which phones your users carry and we will say what we would build and why.
+      text: iPhone and Android. Prymo Sports, U-Grade, Belius, ELS, EarlyBird Finds and My Inner Circle are live on both the App Store and Google Play. Tell us which phones your users carry and we will say what we would build and why.
+  - q: Can we see apps you have built?
+    a:
+      text: Yes. Our apps page lists the ones live today, each with a link to its store listing, so you can install one and judge it yourself.
   - q: Which web stack do you use?
     a:
       text: React and TypeScript with Node.js and Express behind them and PostgreSQL for data, as in the quality platform. We choose per project and say why.
@@ -58,5 +61,5 @@ faqs:
       claim: software-no-lock-in
 seo:
   title: Mobile and web application development
-  description: Phone apps, web apps, portals and dashboards, designed, built and handed over by the team that also builds the machines. WhiteHat Design Studio, Pakistan.
+  description: iPhone and Android apps live in the stores, web apps, portals and dashboards, built by the team that also builds the machines. WhiteHat Design Studio, Pakistan.
 ---

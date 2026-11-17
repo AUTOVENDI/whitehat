@@ -24,7 +24,7 @@ build:
     text: Conversation that happens on the machine. HARP's language model runs on the robot itself.
   - title: Edge deployment
     text: Models sized for the hardware they run on. ReFlex runs a custom-trained MobileNetV2 through TensorFlow Lite on a Raspberry Pi 5 to choose a grip.
-evidence: [skylock, harp, auto-vendi, reflex, scenescribe]
+evidence: [skylock, harp, auto-vendi, reflex, scenescribe, u-grade]
 connections:
   - to: A
     title: AI and hardware

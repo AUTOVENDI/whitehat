@@ -7,7 +7,7 @@ order: 5
 line: Routine work that runs itself, and asks a person when it should.
 includes: Enquiry handling, document reading, data entry between systems, reports and approvals, built on language models and joined to the tools you already use.
 without: Your team still copies the same data by hand.
-intro: WhiteHat Design Studio builds automations that read what comes in, work out what it is, do the routine part and hand the rest to a person. SceneScribe already chains language model agents to turn a spoken question and an image into a spoken answer. The same engineering can handle an enquiry, an invoice or a daily report.
+intro: WhiteHat Design Studio builds automations that read what comes in, work out what it is, do the routine part and hand the rest to a person. SociePRO AI drafts a professional's social media posts in their own voice and holds the risky ones for review, and SceneScribe chains language model agents to turn a spoken question and an image into a spoken answer. The same engineering can handle an enquiry, an invoice or a daily report.
 audiences:
   - who: Owners and operations leads
     fear: Hours lost copying between inboxes, sheets and systems.
@@ -30,9 +30,9 @@ build:
   - title: Reports
     text: Daily or weekly reports written from your own records, in the format you already read.
   - title: Approvals and logs
-    text: A person signs off the steps that need one, and every run leaves a record you can check.
-evidence: [scenescribe]
-evidenceNote: SceneScribe is the nearest published work, with language model agents in a chain. We have no business automation to publish yet. One will appear here once a client agrees.
+    text: A person signs off the steps that need one, and every run leaves a record you can check. SociePRO AI holds drafts with risky wording in regulated fields until the professional has reviewed them.
+evidence: [scenescribe, sociepro-ai, prymo-sports]
+evidenceNote: Published work with language models doing the routine step. SociePRO AI writes a professional's posts and holds the risky ones for review, Prymo Sports sorts a spoken training log into a structured entry, and SceneScribe chains agents to answer a spoken question.
 connections:
   - to: A
     title: Automations and hardware

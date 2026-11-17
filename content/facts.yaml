@@ -273,6 +273,21 @@ projects:
       - Best Engineering Design Award at the National Engineering Robotics Contest, selected from 22 teams.
     # Who built it: a WhiteHat team, a university team, or both?
     team: null
+  # Apps live in the stores (owner, 17 Nov 2026: "use these projects as well
+  # for complete case studies especially the ones live across the stores").
+  # The stores say what each app does and where it runs; they do not say what
+  # it is built with. `stack` (frameworks, back end, AI service, in a line)
+  # appears in the spec plate once filled, and `year` is when we delivered it.
+  prymo-sports: { stack: null, year: null, result: null, tested: null }
+  u-grade: { stack: null, year: null, result: null, tested: null }
+  belius: { stack: null, year: null, result: null, tested: null }
+  els: { stack: null, year: null, result: null, tested: null }
+  earlybird-finds: { stack: null, year: null, result: null, tested: null }
+  my-inner-circle: { stack: null, year: null, result: null, tested: null }
+  sociepro-ai: { stack: null, year: null, result: null, tested: null }
+  arezio: { stack: null, year: null, result: null, tested: null }
+  snapestate: { stack: null, year: null, result: null, tested: null }
+  seek: { stack: null, year: null, result: null, tested: null }
 
 # The log: when each clip was recorded and what it showed.
 #   result: pass or fault, only against pass criteria agreed beforehand.

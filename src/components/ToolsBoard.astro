@@ -1,11 +1,16 @@
 ---
 // What we build with, by input. Each tool is a link to a project that used it,
 // so the list can only contain what is real.
-import { TOOLS } from '../lib/tools';
-import { allWork } from '../lib/content';
+import { TOOLS, type Tool } from '../lib/tools';
+import { allWork, isApp } from '../lib/content';
 
 const work = await allWork();
 const nameOf = (id: string) => work.find((w) => w.id === id)?.data.name ?? id;
+// A tool used on many apps says how many and opens the apps page, rather than
+// running a line of names.
+const many = (t: Tool) => t.work.length > 3 && t.work.every((id) => work.some((w) => w.id === id && isApp(w)));
+const where = (t: Tool) => (many(t) ? `${t.work.length} apps` : t.work.map(nameOf).join(', '));
+const href = (t: Tool) => (many(t) ? '/work/apps/' : `/work/${t.work[0]}/`);
 ---
 <div class="tools">
   {TOOLS.map((group) => (
@@ -14,9 +19,9 @@ const nameOf = (id: string) => work.find((w) => w.id === id)?.data.name ?? id;
       <ul role="list" class="tools__list">
         {group.tools.map((t) => (
           <li>
-            <a href={`/work/${t.work[0]}/`} class="tools__chip">
+            <a href={href(t)} class="tools__chip">
               <span>{t.name}</span>
-              <span class="tools__where">{t.work.map(nameOf).join(', ')}</span>
+              <span class="tools__where">{where(t)}</span>
             </a>
           </li>
         ))}

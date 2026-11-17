@@ -26,7 +26,11 @@
       "where": "content/growth"
     },
     {
-      "what": "Year, measured result and what was tested, for 6 projects",
+      "what": "Year, measured result and what was tested, for 16 projects",
+      "where": "projects"
+    },
+    {
+      "what": "What each of the 10 apps in the stores is built with (frameworks, back end, AI service), for its spec plate",
       "where": "projects"
     },
     {

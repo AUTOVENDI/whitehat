@@ -7,12 +7,16 @@ import WorkGrid from '../../components/WorkGrid.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import GrowthSummary from '../../components/GrowthSummary.astro';
+import AppGrid from '../../components/AppGrid.astro';
 import { INPUTS } from '../../lib/site';
-import { allWork, allLog, anyTested, allGrowth, growthCount } from '../../lib/content';
+import { allProjects, allApps, allListedApps, allLog, anyTested, allGrowth, growthCount } from '../../lib/content';
 import { itemListNode } from '../../lib/seo';
 import { clipNodes } from '../../lib/video';
 
-const work = await allWork();
+const work = await allProjects();
+// Apps live in the stores (owner, 17 Nov 2026), after the machines, with their own page.
+const apps = await allApps();
+const listedApps = await allListedApps();
 const tested = await anyTested();
 const clips = (await allLog()).slice(0, 2);
 // SKYLOCK opens the grid on a row of its own (owner, 5 Nov 2026: the lead project).
@@ -26,7 +30,7 @@ const growth = await allGrowth();
 ---
 <BaseLayout
   title="Engineering case studies"
-  description="Drone tracking, robots, factory software and AI systems we designed and built: what each one does, which inputs it joined, and clips of the work running."
+  description="Drone tracking, robots, factory software, AI systems and phone apps we designed and built: what each one does, which inputs it joined, and the work running."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]}
   pageType="CollectionPage"
   mainEntity={`${new URL('/work/', site).href}#list`}
@@ -38,7 +42,7 @@ const growth = await allGrowth();
   <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }]}
     hat="wide"
     title="Running, not rendered."
-    lead={`Real systems, with what they do${tested ? ' and how they were tested' : ', and clips of them running'}. ${work.length} projects across drone tracking, robotics, wearables and factory software.`}
+    lead={`Real systems, with what they do${tested ? ' and how they were tested' : ', and clips of them running'}: drone tracking, robots, wearables, factory software and apps in the stores.`}
   >
     <div class="filter" data-filter data-pending>
       <p class="legend soft" id="filter-help">Switch inputs on to see the work that used every one of them.</p>
@@ -52,7 +56,7 @@ const growth = await allGrowth();
           </button>
         ))}
       </div>
-      <p class="filter__out" aria-live="polite" data-filter-out>All {work.length} projects.</p>
+      <p class="filter__out" aria-live="polite" data-filter-out>All {work.length + apps.length} projects.</p>
     </div>
   </PageHero>
 
@@ -64,8 +68,21 @@ const growth = await allGrowth();
     </div>
   </section>
 
+  {apps.length > 0 && (
+    <section class="band band--sunk appsec" data-theme="white" aria-labelledby="apps-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <h2 id="apps-title" class="display-l">Apps in the stores.</h2>
+          <p class="lead">{apps.length} phone apps we designed and built, each with its case study, live on the App Store and Google Play today. {listedApps.length > 0 && `${listedApps.length} more are listed on the apps page.`}</p>
+        </div>
+        <AppGrid apps={apps} />
+        <p><a class="loglink" href="/work/apps/">All the apps, with their store links</a></p>
+      </div>
+    </section>
+  )}
+
   {growth.length > 0 && (
-    <section class="band band--sunk" data-theme="white" aria-labelledby="growth-title">
+    <section class="band" data-theme="white" aria-labelledby="growth-title">
       <div class="wrap">
         <div class="section-head section-head--split">
           <h2 id="growth-title" class="display-l">Growth work.</h2>
@@ -77,7 +94,7 @@ const growth = await allGrowth();
     </section>
   )}
 
-  <section class="band" data-theme="white" aria-labelledby="log-title">
+  <section class="band band--sunk" data-theme="white" aria-labelledby="log-title">
     <div class="wrap">
       <div class="loghead">
         <h2 id="log-title" class="h1">From the log</h2>
@@ -99,7 +116,8 @@ const growth = await allGrowth();
   if (root) {
     delete root.dataset.pending;
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-input]'));
-    const rows = Array.from(document.querySelectorAll<HTMLElement>('.wcard[data-inputs]'));
+    // The machines and the apps alike: an app carries its inputs too.
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.wcard[data-inputs], .acard[data-inputs]'));
     const out = root.querySelector<HTMLElement>('[data-filter-out]')!;
     const none = document.querySelector<HTMLElement>('[data-filter-none]')!;
     const names: Record<string, string> = { A: 'A hardware', B: 'B software', C: 'C AI', D: 'D growth' };
@@ -172,6 +190,8 @@ const growth = await allGrowth();
   .filter__out { font-family: var(--font-legend); font-size: 15px; }
 
   .none { font-size: 19px; max-width: 32em; padding-block: var(--space-6); }
+  /* When the filter leaves no app, the apps section steps aside. */
+  .appsec:not(:has(.acard:not([hidden]))) { display: none; }
 
   .loghead { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
   .logclips { display: grid; gap: var(--space-6); }

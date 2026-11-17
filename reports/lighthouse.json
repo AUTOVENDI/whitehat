@@ -9,13 +9,13 @@
       "seo": 100
     },
     "metrics": {
-      "lcp": "1.4 s",
+      "lcp": "1.5 s",
       "tbt": "0 ms",
       "cls": "0",
-      "fcp": "1.4 s"
+      "fcp": "1.5 s"
     },
     "failing": [
-      "first-contentful-paint (0.97)",
+      "first-contentful-paint (0.95)",
       "mainthread-work-breakdown (0.5)",
       "cache-insight (0.5)",
       "network-dependency-tree-insight (0)",
@@ -111,7 +111,7 @@
       "largest-contentful-paint (0.86)",
       "interactive (0.97)",
       "cache-insight (0.5)",
-      "image-delivery-insight (0)",
+      "image-delivery-insight (0.5)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"
     ],
@@ -144,22 +144,22 @@
     "path": "/work/harp/",
     "form": "mobile",
     "scores": {
-      "performance": 95,
+      "performance": 96,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
     },
     "metrics": {
-      "lcp": "2.9 s",
+      "lcp": "2.7 s",
       "tbt": "0 ms",
       "cls": "0",
       "fcp": "1.1 s"
     },
     "failing": [
       "first-contentful-paint (0.99)",
-      "largest-contentful-paint (0.8)",
-      "interactive (0.96)",
-      "cache-insight (0)",
+      "largest-contentful-paint (0.85)",
+      "interactive (0.97)",
+      "cache-insight (0.5)",
       "image-delivery-insight (0)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"

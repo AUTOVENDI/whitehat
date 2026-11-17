@@ -82,10 +82,12 @@ Search terms came from Google autocomplete, which shows phrasing and no volumes 
 | `/pakistan/` | robotics company in Pakistan; embedded systems companies in Pakistan; IoT companies in Pakistan; AI development company in Pakistan; computer vision companies in Pakistan; AI automation company in Pakistan; mobile app development company in Pakistan; the same searches for Islamabad |
 | `/services/hardware/` | robotics and embedded systems design; STM32 and ESP32 firmware development; PCB and circuit board design; robotics company |
 | `/services/software/` | custom dashboards; web apps and admin portals; workflow automation |
-| `/services/mobile-and-web-apps/` | mobile and web app development; Android apps |
+| `/services/mobile-and-web-apps/` | mobile and web app development; iPhone and Android apps |
 | `/services/ai/` | computer vision development; edge AI; object detection and tracking; on-device models |
 | `/services/ai-automations/` | AI automation for business workflows; AI automation for small business |
 | `/services/growth/` | marketing for engineering companies; SEO for engineering companies |
+| `/work/apps/` | mobile app development portfolio; iOS and Android app case studies; app developers with apps on the App Store and Google Play; mobile app development company in Pakistan (with `/pakistan/`) |
+| `/work/<app>/` | the app's own name, and what it is: "AI training journal app", "trading card grading app", "luxury car rental app", "eBay alerts app". Each page names the studio in its first sentence. |
 | `/work/growth/` | social media ads case studies; Facebook ads results; SEO case studies; ad copywriting portfolio; Google search ads keyword research; digital marketing agency in Pakistan (with `/pakistan/`) |
 | `/work/skylock/` | drone detection and tracking system; YOLO drone detection |
 | `/work/harp/` | assistive humanoid robot; humanoid robot in Pakistan; humanoid robot on Raspberry Pi 5 |

@@ -5,7 +5,7 @@ short: Systems that run the operation
 demo: software
 order: 2
 line: Software that runs the operation.
-includes: Web and Android apps, dashboards, admin portals, workflow automation, IT and cloud.
+includes: Web, iPhone and Android apps, dashboards, admin portals, workflow automation, IT and cloud.
 without: The app does not talk to the machine.
 intro: WhiteHat Design Studio builds the software people use to run the work, from the inspector's tablet to the manager's dashboard and the app that calls a robot. It is built to talk to real machines and real records.
 audiences:

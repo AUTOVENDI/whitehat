@@ -9,6 +9,7 @@ import TruthTable from '../components/TruthTable.astro';
 import ServiceShowcase from '../components/ServiceShowcase.astro';
 import Workbench from '../components/Workbench.astro';
 import WorkGrid from '../components/WorkGrid.astro';
+import AppGrid from '../components/AppGrid.astro';
 import Photo from '../components/Photo.astro';
 import SpecPlate from '../components/SpecPlate.astro';
 import StackStory from '../components/StackStory.astro';
@@ -18,7 +19,7 @@ import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import { ACTIONS } from '../lib/site';
-import { allWork, specRows, anyTested } from '../lib/content';
+import { allWork, allApps, specRows, anyTested } from '../lib/content';
 import { basedIn, commitments, claim } from '../lib/facts';
 import { clipSrc } from '../lib/media';
 import { faqNode, orgId, ORG_DESCRIPTION } from '../lib/seo';
@@ -27,6 +28,8 @@ const work = await allWork();
 const lead = work.find((w) => w.id === 'skylock')!;
 const order = ['harp', 'auto-vendi', 'quality-inspection-platform', 'scenescribe', 'reflex', 'tree-planting-robot'];
 const rest = order.map((id) => work.find((w) => w.id === id)!);
+// The apps live on both stores, under the machines (owner, 17 Nov 2026).
+const bothStores = (await allApps()).filter((a) => a.data.store!.ios && a.data.store!.play);
 const promised = commitments();
 const tested = await anyTested();
 
@@ -144,8 +147,20 @@ const icons = ['person', 'test-log', 'handover'] as const;
       </article>
 
       <WorkGrid works={rest} />
+
+      {bothStores.length > 0 && (
+        <div class="homeapps">
+          <div class="homeapps__head">
+            <h3 class="h1">Apps in the stores.</h3>
+            <p class="lead">Phone apps we designed and built, live on both the App Store and Google Play today. Install one and judge it yourself.</p>
+          </div>
+          <AppGrid apps={bothStores} />
+        </div>
+      )}
+
       <div class="cluster wgrid__more">
         <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
+        <a class="more" href="/work/apps/">All the apps, with their store links</a>
         <a class="more" href="/log/">Watch the test clips in the log</a>
       </div>
     </div>
@@ -259,6 +274,10 @@ const icons = ['person', 'test-log', 'handover'] as const;
   }
 
   .wgrid__more { margin-top: var(--space-6); gap: var(--space-5); }
+  .homeapps { display: grid; gap: var(--space-5); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+  .homeapps__head { display: grid; gap: var(--space-3); }
+  @media (min-width: 1100px) { .homeapps__head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: var(--space-8); } }
+  .homeapps__head > * { margin: 0; }
   .more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
   .how__more { margin-top: var(--space-5); }
 

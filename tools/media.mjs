@@ -52,16 +52,19 @@ async function levels(input) {
   return { lo, stretch: 255 / Math.max(1, hi - lo) };
 }
 
+/** At most `width` pixels wide, when the photo sets one: a phone screenshot
+ *  never shows wider than about 330 px, so its masters need no more than 800. */
+const fit = (img, width) => (width ? img.resize({ width, withoutEnlargement: true }) : img);
+
 /** High-contrast black and white, with no tint: stretch, contrast around the
  *  midpoint, a light sharpen. */
-async function blackAndWhite(input, file) {
+async function blackAndWhite(input, file, width) {
   const { lo, stretch } = await levels(input);
   const contrast = 1.18;
   // y = contrast * (stretch * (x - lo) - 128) + 128
   const a = contrast * stretch;
   const b = contrast * (-stretch * lo - 128) + 128;
-  await sharp(input)
-    .rotate()
+  await fit(sharp(input).rotate(), width)
     .grayscale()
     .linear(a, b)
     .sharpen({ sigma: 0.6 })
@@ -75,10 +78,9 @@ async function blackAndWhite(input, file) {
 /** The same photograph in colour: the same stretch on every channel, so a
  *  grey filter with the same contrast (tokens.css, --tone-photo) gives back
  *  the black and white version, and removing the filter shows real colour. */
-async function colour(input, file) {
+async function colour(input, file, width) {
   const { lo, stretch } = await levels(input);
-  await sharp(input)
-    .rotate()
+  await fit(sharp(input).rotate(), width)
     .flatten({ background: '#000000' })
     .linear(stretch, -stretch * lo)
     .sharpen({ sigma: 0.6 })
@@ -109,8 +111,8 @@ for (const photo of config.photos) {
     ffmpeg(['-ss', String(photo.frameOf.at), '-i', clip, '-frames:v', '1', ...vf, input]);
   }
   if (!fs.existsSync(input)) { console.warn(`missing ${photo.src}`); continue; }
-  const size = await blackAndWhite(input, path.join(out.photos, `${photo.id}.jpg`));
-  await colour(input, path.join(out.colour, `${photo.id}.jpg`));
+  const size = await blackAndWhite(input, path.join(out.photos, `${photo.id}.jpg`), photo.width);
+  await colour(input, path.join(out.colour, `${photo.id}.jpg`), photo.width);
   console.log(`photo ${photo.id} ${size}`);
 }
 

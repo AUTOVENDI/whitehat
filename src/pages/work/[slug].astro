@@ -13,8 +13,9 @@ import Board from '../../components/Board.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import Faq from '../../components/Faq.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
 import { ACTIONS } from '../../lib/site';
-import { allWork, allLog, allGuides, allServices, specRows, workFacts, kindLine, type Work } from '../../lib/content';
+import { allWork, allLog, allGuides, allServices, specRows, workFacts, kindLine, storeLinks, storesText, type Work } from '../../lib/content';
 import { articleNode, faqNode } from '../../lib/seo';
 import { pageDates, longDate } from '../../lib/dates';
 import { clipNodes } from '../../lib/video';
@@ -34,7 +35,14 @@ const f = workFacts(work);
 const { Content } = await render(work);
 const log = await allLog();
 const clips = d.clips.map((id) => log.find((c) => c.id === id)).filter((c) => c !== undefined);
-const [lead, ...more] = d.photos;
+// An app (owner, 17 Nov 2026) is shown by its own screens from the store. With
+// no system diagram to draw, one screen stands beside its steps instead.
+const app = d.store;
+const [lead, ...rest] = d.photos;
+const howShot = app && !d.diagram ? rest[0] : undefined;
+const more = howShot ? rest.slice(1) : rest;
+const links = app ? storeLinks(app) : [];
+const shapeOf = (id: string) => photo(id).width / photo(id).height;
 const path = `/work/${work.id}/`;
 const site = Astro.site!;
 const crumbs = [{ name: 'Work', path: '/work/' }, { name: d.name, path }];
@@ -45,13 +53,26 @@ const ask = d.ask ?? d.name;
 const guides = (await allGuides()).filter((g) => g.data.work.includes(work.id));
 const practices = (await allServices()).filter((s) => s.data.evidence.includes(work.id));
 const pageUrl = new URL(path, site).href;
-const system = {
-  '@type': 'Thing',
-  '@id': `${pageUrl}#system`,
-  name: d.name,
-  description: d.does,
-  ...(lead ? { image: new URL(photo(lead.id).src, site).href } : {}),
-};
+const system = app
+  ? {
+      // Only what the page shows: where it runs, who publishes it, its listings and its screens.
+      '@type': 'MobileApplication',
+      '@id': `${pageUrl}#app`,
+      name: d.name,
+      description: d.does,
+      operatingSystem: [app.ios && 'iOS', app.ios && app.ipad && 'iPadOS', app.play && 'Android'].filter(Boolean).join(', '),
+      ...(lead ? { image: new URL(photo(lead.id).src, site).href } : {}),
+      screenshot: d.photos.map((p) => new URL(photo(p.id).src, site).href),
+      sameAs: links.map((l) => l.url),
+      ...(app.publisher ? { publisher: { '@type': 'Organization', name: app.publisher } } : {}),
+    }
+  : {
+      '@type': 'Thing',
+      '@id': `${pageUrl}#system`,
+      name: d.name,
+      description: d.does,
+      ...(lead ? { image: new URL(photo(lead.id).src, site).href } : {}),
+    };
 const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.png`];
 ---
 <BaseLayout
@@ -66,7 +87,7 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
     ...(await clipNodes(site, clips)),
   ]}
 >
-  <section class="chero" aria-labelledby="page-title">
+  <section class:list={['chero', { 'chero--app': app }]} aria-labelledby="page-title">
     <div class="wrap chero__grid">
       <div class="chero__copy">
         <Breadcrumbs crumbs={crumbs} />
@@ -74,10 +95,16 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
         <h1 id="page-title" class="display-xl">{d.title}</h1>
         <p class="lead">{d.summary}</p>
         <p class="itagline"><InputTag inputs={d.inputs} /></p>
+        {app && (
+          <div class="chero__stores">
+            <p class="legend soft">Live on {storesText(app)}</p>
+            <StoreLinks links={links} name={d.name} />
+          </div>
+        )}
       </div>
       <div class="chero__media">
         {lead ? (
-          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes="(min-width: 900px) min(46vw, 640px), 100vw" priority />
+          <Photo id={lead.id} alt={lead.alt} caption={lead.caption} sizes={shapeOf(lead.id) < 0.7 ? '(min-width: 900px) 320px, 66vw' : '(min-width: 900px) min(46vw, 640px), 100vw'} priority />
         ) : d.diagram ? (
           <Board id={d.diagram} class="board--lead" />
         ) : null}
@@ -119,11 +146,30 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
             <Board id={d.diagram} />
           </div>
         )}
+        {howShot && (
+          <div class="how__shot">
+            <Photo id={howShot.id} alt={howShot.alt} caption={howShot.caption} cut="m" sizes={shapeOf(howShot.id) < 0.7 ? '(min-width: 1100px) 300px, 60vw' : '(min-width: 1100px) 560px, 100vw'} />
+          </div>
+        )}
       </div>
     </section>
   )}
 
-  {more.length > 0 && (
+  {app && more.length > 0 && (
+    <section class="band band--sunk" data-theme="white" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <h2 id="screens-title" class="display-l">Screens from the store.</h2>
+          <p class="lead">The listing's own screenshots, whole. Point at one to see it in colour. The names and figures on them are the listing's examples.</p>
+        </div>
+        <div class:list={['screens', { 'screens--wide': shapeOf(more[0].id) >= 1 }]}>
+          {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" sizes={shapeOf(p.id) < 1 ? '(min-width: 1100px) 240px, (min-width: 600px) 30vw, 46vw' : '(min-width: 1100px) 420px, (min-width: 600px) 46vw, 100vw'} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {!app && more.length > 0 && (
     <section class="band band--tight" data-theme="white" aria-label="More photographs">
       <div class:list={['wrap', 'gallery', { 'gallery--one': more.length === 1 }]}>
         {more.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" sizes={more.length === 1 ? (photo(p.id).height > photo(p.id).width ? '(min-width: 600px) 480px, 100vw' : '(min-width: 1100px) 760px, 100vw') : '(min-width: 1100px) 400px, (min-width: 600px) 50vw, 100vw'} />)}
@@ -234,6 +280,7 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
   .chero__media :global(.board--lead) { padding: var(--space-5); background: var(--surface-raised); }
   .chero__media :global(.board--lead .board__svg) { max-width: 100%; max-height: calc(var(--fit-h) - 56px); margin-inline: auto; }
   .itagline { margin-top: var(--space-1); }
+  .chero__stores { display: grid; gap: var(--space-2); margin-top: var(--space-1); }
   @media (min-width: 900px) {
     .chero {
       --fit-h: max(240px, min(calc(100svh - var(--header-h) - 96px), 720px));
@@ -246,6 +293,9 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
     .chero__copy h1 { font-size: clamp(34px, min(9.5cqw, 11.5svh), 80px); line-height: 1; }
     .chero__media :global(.photo) { width: min(var(--hero-w), calc(var(--fit-h) * var(--r))); }
     .chero__media :global(.board--lead) { width: var(--hero-w); }
+    /* An app's words carry its store links too, and can stand taller than a
+       short laptop's screen: the phone's screen stays at the top, in view. */
+    .chero--app .chero__grid { align-items: start; }
   }
 
   .story { display: grid; gap: var(--space-7); align-items: start; }
@@ -271,6 +321,19 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
     .how { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-8); }
     .how__board { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
   }
+  /* An app's screen beside its steps, where a machine has its diagram. It
+     stays on screen while the steps pass, so it fits whole with its caption. */
+  .how__shot { --fit-h: calc(100svh - var(--header-h) - 120px); }
+  @media (min-width: 1100px) {
+    .how__shot { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+  }
+
+  /* The store's screens, whole, in a row: phone screens side by side, a
+     tablet's in wider columns. Flush left, each at its own shape. */
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
+  @media (min-width: 600px) { .screens { grid-template-columns: repeat(auto-fill, minmax(170px, 240px)); gap: var(--space-6) var(--space-5); } }
+  .screens--wide { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 600px) { .screens--wide { grid-template-columns: repeat(auto-fill, minmax(280px, 420px)); } }
 
   .gallery { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -301,6 +364,6 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
   .next__link:hover .display-l { text-decoration-thickness: 5px; }
 
   @media print {
-    .film, .next, .gallery, .chero__media { display: none; }
+    .film, .next, .gallery, .screens, .how__shot, .chero__media { display: none; }
   }
 </style>

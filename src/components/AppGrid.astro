@@ -1,0 +1,31 @@
+---
+// Apps in a grid of equal cards (owner, 17 Nov 2026). Every frame takes the
+// middle shape of the apps' lead screens, so a phone's screen fills its frame
+// and a tablet's sits whole inside it, never cut to fit. Five across on a wide
+// screen, three on a tablet, two on a phone.
+import '../styles/ratios.css';
+import AppCard from './AppCard.astro';
+import { ratioClass } from '../lib/rows';
+import { photoColour } from '../lib/media';
+import type { Work } from '../lib/content';
+
+interface Props {
+  apps: Work[];
+  class?: string;
+}
+const { apps, class: className } = Astro.props;
+const shapes = apps.map((a) => photoColour(a.data.photos[0].id)).map((i) => i.width / i.height).sort((a, b) => a - b);
+const frame = ratioClass(shapes[Math.floor(shapes.length / 2)] ?? 0.46);
+// Six fill one row of six on a wide screen rather than five and one.
+const six = apps.length === 6;
+---
+<div class:list={['agrid', frame, { 'agrid--six': six }, className]}>
+  {apps.map((a) => <AppCard app={a} />)}
+</div>
+
+<style>
+  .agrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+  @media (min-width: 600px) { .agrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); } }
+  @media (min-width: 1000px) { .agrid:not(.agrid--six) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .agrid--six { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style>

@@ -783,13 +783,17 @@ test('each story layer names a project that shows what the layer says', async ({
   await expect(story).not.toContainText('asks a person');
 });
 
-test('AI automations shows only work that used AI, and says what is not published', async ({ page }) => {
+test('AI automations shows only work that used AI, led by its business automation', async ({ page }) => {
   await page.goto('/services/ai-automations/');
   const evidence = page.locator('section', { has: page.locator('#evidence-title') });
-  await expect(evidence.locator('a[href^="/work/"]')).not.toHaveCount(0);
-  const hrefs = await evidence.locator('a[href^="/work/"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href')))]);
-  expect(hrefs).toEqual(['/work/scenescribe/']);
-  await expect(evidence).toContainText('We have no business automation to publish yet.');
+  // Every piece of evidence carries input C. SociePRO AI (owner, 17 Nov 2026)
+  // replaced "We have no business automation to publish yet".
+  const inputs = await evidence.locator('[data-inputs]').evaluateAll((els) => els.map((e) => e.getAttribute('data-inputs') ?? ''));
+  expect(inputs.length).toBeGreaterThan(1);
+  for (const i of inputs) expect(i).toContain('C');
+  const hrefs = await evidence.locator('[data-inputs]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  expect(hrefs).toEqual(['/work/scenescribe/', '/work/sociepro-ai/', '/work/prymo-sports/']);
+  await expect(evidence).not.toContainText('We have no business automation');
 });
 
 test('the small demos are drawings: no readings to mistake for results', async ({ page }) => {
@@ -837,13 +841,20 @@ test('the work filter still keeps only what used every input', async ({ page }) 
   await page.locator('[data-filter-input="C"]').click();
   const shown = page.locator('.wgrid .wcard:not([hidden])');
   await expect(shown).toHaveCount(3);
-  await expect(page.locator('[data-filter-out]')).toContainText('3 projects use');
+  // The apps carry their inputs too: Prymo Sports, U-Grade and SociePRO AI join B and C.
+  const apps = page.locator('.agrid .acard:not([hidden])');
+  await expect(apps).toHaveCount(3);
+  await expect(page.locator('[data-filter-out]')).toContainText('6 projects use');
   await page.locator('[data-filter-input="D"]').click();
   await expect(shown).toHaveCount(0);
+  await expect(apps).toHaveCount(0);
+  await expect(page.locator('.appsec')).toBeHidden();
   await expect(page.locator('[data-filter-none]')).toBeVisible();
 });
 
 test('a dark page passes the same accessibility rules', async ({ browser }) => {
+  // Six full pages through axe; the work page now carries the apps as well.
+  test.setTimeout(150_000);
   const { default: AxeBuilder } = await import('@axe-core/playwright');
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem('wh-mode', 'dark'));

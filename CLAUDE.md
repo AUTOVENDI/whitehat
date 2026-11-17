@@ -9,6 +9,7 @@ The full brief is `WEBSITE-BRIEF.md`. Re-read it at the start of each phase. The
 - Truth: invent nothing. No results, clients, quotes, people, part numbers, certifications, logos, statistics or headcount. No stock or generated images. Photos are real. They rest in high-contrast black and white and show their real colour on hover, focus or play (owner, 5 Nov 2026). A photograph always shows whole, at its own shape, never cut off to fit a frame (owner, 6 Nov 2026). Where no photo exists, draw a true system diagram with traces.
 - Scenes and the workbench: a screen made up to show what we build says "Sample data" where it is shown. A number the workbench prints is computed from the code it shows, and a bad setting fails. A tool appears in "What we build with" only if a published project used it.
 - Growth work (`content/growth/`, `/work/growth/`, owner 12 Nov 2026) is the growth team's portfolio, linked on Google Drive. A file that carries another agency's name (Globital, Midland Digital, BirdDog) says so beside it. A figure is quoted only as its file states it, with the money spent and the period, and only when the file's own figures agree. The ads in the decks are the clients' words: list what a deck holds, never quote it.
+- Apps in the stores (owner, 17 Nov 2026): a case study is `kind: app` in `content/work/` with its `store` listings, and smaller live apps are on the register in `content/apps.yaml`. An app is on the site only while its listing answers (`npm run check:stores`), shows the store's own screenshots, and never prints a store figure (downloads, ratings, reviews, revenue). A publisher who is a person is not named. Product websites are sources, not our work.
 - Every fact only WhiteHat can supply lives in `content/facts.yaml`. An empty fact means the row or section does not render. Square-bracket placeholders never reach a build.
 - Voice: chief engineer explaining the job to the person paying. We and you. Sentence case. No exclamation marks, emoji, em dashes or en dashes.
 - Banned words: cutting-edge, innovative, next-gen, revolutionary, seamless, world-class, leading, synergy, unlock, empower, transform, zero downtime, flawless, "solutions" as a noun on its own. No weapons language (target, kill, lethal, tactical, battle-tested).
@@ -42,6 +43,8 @@ White by default whatever the system prefers; dark mode one click away and remem
 - `npm run check:seo`: the search gate, also inside `npm run check`. `npm run indexnow`: tells Bing and the other IndexNow engines what changed (a GitHub workflow runs it after each deploy).
 - `npm run media`: rebuild the black and white photos and clips from `media-src/`.
 - `npm run media:growth`: fetch page one of each new growth file from Google Drive into `src/assets/growth/`.
+- `npm run media:apps -- <work id> [--ipad] <screenshot numbers>`: fetch an app's store screenshots into `media-src/apps/` and make their masters.
+- `npm run check:stores`: ask the App Store and Google Play whether every app on the site is still live (needs the network; run it before a deploy that touches the apps).
 
 ## Working rules
 

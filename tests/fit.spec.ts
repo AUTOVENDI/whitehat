@@ -7,9 +7,9 @@ import { test, expect, type Page } from '@playwright/test';
 import { listPages } from '../tools/lib/pages.mjs';
 
 const pages: string[] = listPages(process.env.OUT_DIR || 'dist').filter((p: string) => p.endsWith('/'));
-// Case studies. The growth work page lives under /work/ too, but it is a
-// portfolio of files, not one machine on a first screen.
-const cases = pages.filter((p) => /^\/work\/.+/.test(p) && p !== '/work/growth/');
+// Case studies. The growth work and apps pages live under /work/ too, but they
+// are portfolios, not one machine or one app on a first screen.
+const cases = pages.filter((p) => /^\/work\/.+/.test(p) && p !== '/work/growth/' && p !== '/work/apps/');
 const services = pages.filter((p) => /^\/services\/.+/.test(p));
 
 const OWNER = { width: 1536, height: 730 };
@@ -342,7 +342,10 @@ test.describe('Bovine Sense', () => {
     }
     await page.goto('/work/');
     await expect(page.locator('.wgrid .wcard')).toHaveCount(7);
-    await expect(page.locator('[data-filter-out]')).toContainText('All 7 projects');
+    // The filter counts the apps in the stores too (owner, 17 Nov 2026).
+    const all = await page.locator('.wcard[data-inputs], .acard[data-inputs]').count();
+    expect(all).toBeGreaterThan(7);
+    await expect(page.locator('[data-filter-out]')).toContainText(`All ${all} projects`);
   });
 
   test('takes nothing from the IoT offer but its old example', async ({ page }) => {

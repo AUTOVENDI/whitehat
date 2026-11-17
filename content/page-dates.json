@@ -2,7 +2,7 @@
   "pages": {
     "/": {
       "published": "2026-11-05",
-      "modified": "2026-11-07"
+      "modified": "2026-11-17"
     },
     "/404/": {
       "published": "2026-11-05",
@@ -86,7 +86,7 @@
     },
     "/pakistan/": {
       "published": "2026-11-07",
-      "modified": "2026-11-12"
+      "modified": "2026-11-17"
     },
     "/privacy/": {
       "published": "2026-11-05",
@@ -102,11 +102,11 @@
     },
     "/services/ai-automations/": {
       "published": "2026-11-06",
-      "modified": "2026-11-07"
+      "modified": "2026-11-17"
     },
     "/services/ai/": {
       "published": "2026-11-05",
-      "modified": "2026-11-07"
+      "modified": "2026-11-17"
     },
     "/services/growth/": {
       "published": "2026-11-05",
@@ -118,11 +118,11 @@
     },
     "/services/mobile-and-web-apps/": {
       "published": "2026-11-06",
-      "modified": "2026-11-07"
+      "modified": "2026-11-17"
     },
     "/services/software/": {
       "published": "2026-11-05",
-      "modified": "2026-11-07"
+      "modified": "2026-11-17"
     },
     "/studio/": {
       "published": "2026-11-05",
@@ -138,11 +138,31 @@
     },
     "/work/": {
       "published": "2026-11-05",
-      "modified": "2026-11-12"
+      "modified": "2026-11-17"
+    },
+    "/work/apps/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
+    },
+    "/work/arezio/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
     },
     "/work/auto-vendi/": {
       "published": "2026-11-05",
       "modified": "2026-11-07"
+    },
+    "/work/belius/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
+    },
+    "/work/earlybird-finds/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
+    },
+    "/work/els/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
     },
     "/work/growth/": {
       "published": "2026-11-12",
@@ -151,6 +171,14 @@
     "/work/harp/": {
       "published": "2026-11-05",
       "modified": "2026-11-07"
+    },
+    "/work/my-inner-circle/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
+    },
+    "/work/prymo-sports/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
     },
     "/work/quality-inspection-platform/": {
       "published": "2026-11-05",
@@ -164,13 +192,29 @@
       "published": "2026-11-05",
       "modified": "2026-11-07"
     },
+    "/work/seek/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
+    },
     "/work/skylock/": {
       "published": "2026-11-05",
       "modified": "2026-11-07"
     },
+    "/work/snapestate/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
+    },
+    "/work/sociepro-ai/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
+    },
     "/work/tree-planting-robot/": {
       "published": "2026-11-05",
       "modified": "2026-11-07"
+    },
+    "/work/u-grade/": {
+      "published": "2026-11-17",
+      "modified": "2026-11-17"
     }
   },
   "clips": {
@@ -180,7 +224,7 @@
     "harp-interaction": "2026-11-05T12:06:07+05:00",
     "harp-mobility": "2026-11-05T12:06:07+05:00",
     "nerc-arena": "2026-11-05T12:06:07+05:00",
-    "quality-dashboard": "2026-11-12T12:00:00+05:00",
+    "quality-dashboard": "2026-11-12T13:50:18+05:00",
     "scenescribe-outdoors": "2026-11-05T12:06:07+05:00",
     "skylock-tracking": "2026-11-05T20:59:20+05:00"
   }

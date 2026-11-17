@@ -1,0 +1,77 @@
+---
+// An app on a grid of apps (owner, 17 Nov 2026): its lead screen from the
+// store, whole, in a frame the grid gives every card (AppGrid.astro), with its
+// name, what it does and where it runs. The whole card opens the case study.
+// Like the photographs, the screen rests in black and white and takes its
+// colour on hover, on focus and, on a phone, as it crosses the middle of the
+// screen. The words come first, so a screen reader hears the name before the
+// picture, whose alt text is its caption; the picture still shows on top.
+import { Picture } from 'astro:assets';
+import InputTag from './InputTag.astro';
+import { kindLine, platforms, type Work } from '../lib/content';
+import { photoColour } from '../lib/media';
+
+interface Props {
+  app: Work;
+  sizes?: string;
+}
+const { app, sizes = '(min-width: 1300px) 200px, (min-width: 1000px) 17vw, (min-width: 600px) 28vw, 44vw' } = Astro.props;
+const d = app.data;
+const lead = d.photos[0];
+const img = photoColour(lead.id);
+const widths = [160, 240, 320, 400, 480, 640].filter((w) => w < img.width).concat(img.width);
+---
+<a class="acard" href={`/work/${app.id}/`} data-tone-group data-inputs={d.inputs.join('')}>
+  <span class="acard__body">
+    <span class="legend soft">{kindLine(app)}</span>
+    <span class="acard__name">{d.name}</span>
+    <span class="small acard__does">{d.does}</span>
+    <span class="legend-small soft">{platforms(d.store!)}</span>
+    <InputTag inputs={d.inputs} />
+  </span>
+  <span class="acard__frame" data-tone="photo">
+    <Picture src={img} alt={lead.caption} widths={widths} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="jpg" quality={70} loading="lazy" decoding="async" />
+  </span>
+</a>
+
+<style>
+  .acard {
+    --cut: var(--chamfer-m);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    container-type: inline-size;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--line);
+    padding: 1px;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+    transition: background-color var(--state-time) var(--state-ease);
+  }
+  .acard[hidden] { display: none; }
+  .acard:hover, .acard:focus-visible { background: var(--ink); outline: none; }
+  /* The grid sets the frame's shape (--ar, src/styles/ratios.css); the screen
+     sits whole inside it, never cut to fit (owner, 6 Nov 2026). */
+  .acard__frame {
+    order: -1;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--ar, 0.46);
+    max-height: calc(var(--fit-h) - 220px);
+    background: var(--surface-sunken);
+    clip-path: polygon(calc(var(--cut) - 0.5px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.5px));
+  }
+  .acard__frame :global(picture) { display: block; width: 100%; height: 100%; }
+  .acard__frame :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .acard__body { flex: 1; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-4); background: var(--surface); }
+  .acard__name { font-family: var(--font-display); font-weight: 650; font-size: 18px; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
+  .acard:hover .acard__name, .acard:focus-visible .acard__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+  .acard__does { color: var(--ink-soft); }
+  .acard__body :global(.itag__text) { font-family: var(--font-legend); font-size: 12.5px; line-height: 1.3; color: var(--ink-soft); }
+  /* A narrow card keeps the pins, and the words for screen readers only. */
+  @container (max-width: 239.98px) {
+    .acard__body :global(.itag__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+</style>

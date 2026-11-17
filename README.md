@@ -59,6 +59,16 @@ Sentences about how WhiteHat works (the three commitments, "What we do not do", 
 
 Copy `content/work/harp.md` to a new file, change every field, and add its photographs (below). The build tells you if a field is missing or wrong. Add a system diagram in `src/diagrams/index.ts` if there is no photograph, drawn only from facts.
 
+### Add an app
+
+Apps live in the stores are on `/work/apps/`. Only an app whose listing answers today goes on the site.
+
+1. Copy `content/work/prymo-sports.md` to `content/work/<id>.md`. Put its App Store id (the number after `id` in its address) and its Google Play package (after `?id=`) under `store`, the company that publishes it if it is a company, and today's date as `checked`. Write what it does from its listing, in our words, with no download counts, ratings or reviews.
+2. Look at its store screenshots and choose a few, by their place in the listing. Run `npm run media:apps -- <id> 2 3 4 5` (add `--ipad` for its iPad screens). They land in `media-src/apps/` as `<id>-2` and so on: list those ids under `photos`, the first as the lead, each with alt text and a caption.
+3. Add `<id>: { stack: null, year: null, result: null, tested: null }` under `projects` in `content/facts.yaml`, and the id to the `evidence` of the practice it shows.
+4. A smaller app goes on the register instead: one entry in `content/apps.yaml`.
+5. Run `npm run check:stores` before each deploy that touches the apps. When a listing has gone, take that store off the app's file, or the app off the site.
+
 ### Add a guide
 
 Copy `content/guides/stm32-vs-esp32.md`. A guide answers one question buyers really search for, from work on this site: the short answer first, then the working, the questions people ask next and the sources. It claims nothing the case studies do not already say. A guide whose answer comes from public records rather than our work, like `verify-a-company-in-pakistan.md`, names no work, practice or input and says where its answer comes from in `basis`. Run `npm run build`; it dates the page from git, and `npm run check:seo` tells you if anything is missing. `docs/SEO.md` has the rules and the keyword map.

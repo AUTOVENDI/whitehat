@@ -19,7 +19,7 @@ import WhatsAppGlyph from './WhatsAppGlyph.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { ACTIONS, STUDIO_NAV } from '../lib/site';
 import { office, telHref, whatsappHref } from '../lib/facts';
-import { allServices, allWork, allGrowth, growthCount, kindLine } from '../lib/content';
+import { allServices, allProjects, allApps, allListedApps, allGrowth, growthCount, kindLine } from '../lib/content';
 import { photoColour } from '../lib/media';
 
 interface Props {
@@ -29,8 +29,13 @@ const { quiet = false } = Astro.props;
 const path = Astro.url.pathname;
 const contact = office();
 const services = await allServices();
-const work = await allWork();
-// Growth work closes the Work menu: its own page, not a project (owner, 12 Nov 2026).
+const work = await allProjects();
+// The apps have one row, to their own page (owner, 17 Nov 2026): ten more rows
+// would bury the machines. Growth work closes the menu: its own page, not a
+// project (owner, 12 Nov 2026).
+const apps = await allApps();
+// Phone apps only: a web app on the register is not on a store.
+const appsLive = apps.length + (await allListedApps()).filter((l) => l.data.ios || l.data.play).length;
 const growthTotal = growthCount(await allGrowth());
 const current =(href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 
@@ -41,6 +46,14 @@ const previews = await Promise.all(
     if (!lead) return { id: w.id, src: null, alt: '' };
     const img = await getImage({ src: photoColour(lead.id), width: 520, format: 'webp', quality: 68 });
     return { id: w.id, src: img.src, alt: '' };
+  }),
+);
+// The apps row shows three phone screens side by side, each whole.
+const appScreens = await Promise.all(
+  apps.slice(0, 3).map(async (a) => {
+    const src = photoColour(a.data.photos[0].id);
+    const img = await getImage({ src, width: 180, format: 'webp', quality: 68 });
+    return { src: img.src, width: 180, height: Math.round((180 * src.height) / src.width) };
   }),
 );
 ---
@@ -112,6 +125,16 @@ const previews = await Promise.all(
                       </a>
                     </li>
                   ))}
+                  {apps.length > 0 && (
+                    <li>
+                      <a class="mega__row" href="/work/apps/" data-mega-row="apps">
+                        <span class="mega__text">
+                          <span class="mega__name">Apps in the stores</span>
+                          <span class="mega__sub">{appsLive} phone apps, live on the App Store and Google Play</span>
+                        </span>
+                      </a>
+                    </li>
+                  )}
                   {growthTotal > 0 && (
                     <li>
                       <a class="mega__row" href="/work/growth/" data-mega-row="growth-work">
@@ -144,6 +167,16 @@ const previews = await Promise.all(
                     </div>
                   );
                 })}
+                {apps.length > 0 && (
+                  <div class="mega__pane" data-mega-pane="apps" hidden>
+                    <div class="mega__photo mega__phones">
+                      {appScreens.map((s) => <img src={s.src} alt="" width={s.width} height={s.height} loading="lazy" decoding="async" />)}
+                    </div>
+                    <p class="mega__panetitle">Apps in the stores</p>
+                    <p class="mega__panetext">{apps.map((a) => a.data.name).slice(0, 4).join(', ')} and more, each with what it does, where it runs and a link to the store.</p>
+                    <a class="mega__go" href="/work/apps/">All the apps</a>
+                  </div>
+                )}
                 {growthTotal > 0 && (
                   <div class="mega__pane" data-mega-pane="growth-work" hidden>
                     <MiniDemo kind="growth" class="mega__photo" />
@@ -418,6 +451,9 @@ const previews = await Promise.all(
   /* The whole photograph, at its own shape, on a dark mat: cropped to the frame,
      a full-height robot showed only its middle (owner, 6 Nov 2026). */
   img.mega__photo { object-fit: contain; background: var(--grey-900); }
+  /* Three phone screens, whole, side by side in the same 16:9 box. */
+  .mega__phones { display: flex; justify-content: center; gap: var(--space-2); padding: var(--space-2); background: var(--grey-900); }
+  .mega__phones img { height: 100%; width: auto; min-width: 0; }
   .mega__panetitle { font-family: var(--font-display); font-weight: 650; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
   .mega__panetext { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
   .mega__go { display: inline-flex; align-items: center; min-height: 40px; margin-top: auto; font-size: 15px; font-weight: 600; }

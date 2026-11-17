@@ -16,7 +16,8 @@ import ServiceScene from '../../components/scenes/ServiceScene.astro';
 import GrowthSummary from '../../components/GrowthSummary.astro';
 import { ACTIONS, INPUTS } from '../../lib/site';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { allServices, allWork, allGuides, allGrowth, growthCount, type Service } from '../../lib/content';
+import AppGrid from '../../components/AppGrid.astro';
+import { allServices, allWork, allGuides, allGrowth, growthCount, isApp, type Service } from '../../lib/content';
 import { claim, commitment } from '../../lib/facts';
 import { serviceNode, faqNode, serviceId } from '../../lib/seo';
 import type { IconName } from '../../lib/icons';
@@ -33,7 +34,11 @@ const { service, next } = Astro.props;
 const s = service.data;
 const input = INPUTS.find((i) => i.key === s.letter)!;
 const work = await allWork();
-const evidence = s.evidence.map((id) => work.find((w) => w.id === id)).filter((w) => w !== undefined);
+const evidenceAll = s.evidence.map((id) => work.find((w) => w.id === id)).filter((w) => w !== undefined);
+// Machines in the work grid; apps in their own grid of phone screens (owner,
+// 17 Nov 2026), since a phone's narrow screen in a packed row is a sliver.
+const evidence = evidenceAll.filter((w) => !isApp(w));
+const evidenceApps = evidenceAll.filter(isApp);
 // One project gets its system drawn beside it, so the row shows how it works.
 const loneDiagram = evidence.length === 1 ? evidence[0].data.diagram : undefined;
 // Growth's evidence is its own portfolio (owner, 12 Nov 2026), on /work/growth/.
@@ -173,6 +178,13 @@ const shownFaqs = faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.
           {loneDiagram && <Board id={loneDiagram} />}
         </div>
       )}
+      {evidenceApps.length > 0 && (
+        <div class="evapps">
+          <h3 class="h2">Apps in the stores</h3>
+          <AppGrid apps={evidenceApps} />
+          <p class="evlink"><a href="/work/apps/">All the apps, with their store links</a></p>
+        </div>
+      )}
       {s.measured && (
         <div class="measured">
           <h3 class="h3">How it is measured</h3>
@@ -299,6 +311,9 @@ const shownFaqs = faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.
     .ev--one > :global(.wcard) { width: calc(var(--ar) * clamp(220px, calc(var(--fit-h) - 205px), 560px) + 2px); }
   }
   .measured { margin-top: var(--space-7); display: grid; gap: var(--space-3); }
+  /* Every practice with apps also has machines above them. */
+  .evapps { display: grid; gap: var(--space-5); margin-top: var(--space-7); }
+  .evapps .h2 { margin: 0; }
   .evlink { margin-top: var(--space-4); }
   .evlink a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; font-size: 19px; }
 

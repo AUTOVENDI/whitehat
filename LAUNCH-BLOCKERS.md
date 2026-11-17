@@ -16,7 +16,8 @@ Each of these simply appears on the site once it is added to `content/facts.yaml
 - Each engineer's LinkedIn profile, and a line on the work they lead
 - Customer quotes
 - Growth work: share the folders for marketing plans for agencies and marketing proposals and funnels with anyone who has the link, so their files can be listed
-- Year, measured result and what was tested, for 6 projects
+- Year, measured result and what was tested, for 16 projects
+- What each of the 10 apps in the stores is built with (frameworks, back end, AI service), for its spec plate
 - Dates and conditions for 8 clips in the log
 - What HARP stands for (the two old sites disagree)
 - What runs on HARP's Raspberry Pi 5, and what on its laptop

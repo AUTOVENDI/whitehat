@@ -9,6 +9,10 @@ export interface Tool {
   work: string[];
 }
 
+/** The apps whose Figma files are in our design records (owner's "Deployment
+ *  App Details" and design library, 17 Nov 2026). U-Grade has none on record. */
+const FIGMA = ['prymo-sports', 'belius', 'els', 'earlybird-finds', 'my-inner-circle', 'sociepro-ai', 'arezio', 'snapestate', 'seek'];
+
 export const TOOLS: { input: InputKey; title: string; tools: Tool[] }[] = [
   {
     input: 'A',
@@ -36,6 +40,9 @@ export const TOOLS: { input: InputKey; title: string; tools: Tool[] }[] = [
       { name: 'Supabase', work: ['quality-inspection-platform'] },
       { name: 'Recharts', work: ['quality-inspection-platform'] },
       { name: 'PySide6', work: ['skylock'] },
+      { name: 'Figma', work: FIGMA },
+      { name: "eBay's API", work: ['earlybird-finds'] },
+      { name: 'Stripe', work: ['arezio'] },
     ],
   },
   {

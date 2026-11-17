@@ -1,0 +1,85 @@
+---
+// An app on /work/apps/ (owner, 17 Nov 2026): its lead screen whole, at its own
+// shape, beside what it does, where it runs, who publishes it and a link to
+// each store, so a reader can check it is live without leaving the page.
+// Pointing anywhere on it turns the screen to colour.
+import { Picture } from 'astro:assets';
+import InputTag from './InputTag.astro';
+import StoreLinks from './StoreLinks.astro';
+import { ACTIONS } from '../lib/site';
+import { kindLine, platforms, storeLinks, type Work } from '../lib/content';
+import { photoColour } from '../lib/media';
+
+interface Props {
+  app: Work;
+}
+const { app } = Astro.props;
+const d = app.data;
+const s = d.store!;
+const lead = d.photos[0];
+const img = photoColour(lead.id);
+const wide = img.width > img.height;
+const widths = [160, 240, 320, 400, 480, 640].filter((w) => w < img.width).concat(img.width);
+---
+<article class:list={['arow', { 'arow--wide': wide }]} id={app.id} data-tone-group aria-labelledby={`${app.id}-name`}>
+  <div class="arow__shot" data-tone="photo">
+    <Picture src={img} alt={lead.alt} widths={widths} sizes={wide ? '(min-width: 700px) 300px, 100vw' : '(min-width: 700px) 190px, 112px'} formats={['avif', 'webp']} fallbackFormat="jpg" quality={70} loading="lazy" decoding="async" />
+  </div>
+  <div class="arow__head">
+    <p class="legend soft">{kindLine(app)}</p>
+    <h3 class="arow__name" id={`${app.id}-name`}><a href={`/work/${app.id}/`}>{d.name}</a></h3>
+    <dl class="pairs arow__facts">
+      <dt>Runs on</dt><dd>{platforms(s)}</dd>
+      {s.publisher && <><dt>Published by</dt><dd>{s.publisher}</dd></>}
+    </dl>
+    <InputTag inputs={d.inputs} />
+  </div>
+  <div class="arow__rest">
+    <p class="arow__summary">{d.summary}</p>
+    <StoreLinks links={storeLinks(s)} name={d.name} />
+    <p><a class="arow__more" href={`/work/${app.id}/`}>{ACTIONS.caseStudy}<span class="vh">: {d.name}</span></a></p>
+  </div>
+</article>
+
+<style>
+  /* The screen beside the name and the facts. What it does and where to get it
+     run under both on a phone, and under the facts beside the screen on a
+     wider one. */
+  .arow {
+    --cut: var(--chamfer-m);
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-areas: 'shot head' 'rest rest';
+    gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .arow__shot { grid-area: shot; }
+  .arow__head { grid-area: head; }
+  .arow__rest { grid-area: rest; }
+  @media (min-width: 700px) {
+    .arow { grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'shot head' 'shot rest'; column-gap: var(--space-5); padding: var(--space-5); }
+    .arow--wide { grid-template-columns: 300px minmax(0, 1fr); }
+  }
+  /* A tablet's landscape screen takes the width on a phone, above the words. */
+  @media (max-width: 699.98px) { .arow--wide { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'shot' 'head' 'rest'; } }
+  .arow__shot { overflow: hidden; background: var(--surface-sunken); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
+  /* Whole, at its own shape, and never taller than the screen. */
+  .arow__shot :global(picture) { display: block; }
+  .arow__shot :global(img) { display: block; width: 100%; height: auto; max-height: calc(var(--fit-h) - 40px); object-fit: contain; }
+  .arow__head, .arow__rest { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+  .arow__head > *, .arow__rest > * { margin: 0; }
+  .arow__name { font-family: var(--font-display); font-weight: 650; font-size: clamp(20px, 1vw + 12px, 26px); line-height: 1.15; letter-spacing: -0.012em; }
+  .arow__name a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; }
+  .arow__name a:hover { text-decoration-thickness: 4px; }
+  .arow__summary { max-width: 34em; }
+  .arow__facts { font-size: 15px; }
+  /* Beside a phone's screen on a phone, each label sits over its value. */
+  @media (max-width: 699.98px) {
+    .arow__facts { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .arow__facts dd { margin-bottom: var(--space-2); overflow-wrap: anywhere; }
+  }
+  .arow__more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+</style>

@@ -49,6 +49,10 @@ const unshared = fs.existsSync(growthDir)
 if (unshared.length) add(`Growth work: share the folders for ${unshared.join(' and ').toLowerCase()} with anyone who has the link, so their files can be listed`, 'content/growth');
 const measured = missing((p) => ('result' in p && empty(p.result)) || ('tested' in p && empty(p.tested)) || ('year' in p && empty(p.year)));
 if (measured.length) add(`Year, measured result and what was tested, for ${measured.length} projects`, 'projects');
+// Apps in the stores (owner, 17 Nov 2026): the stores never say what an app is
+// built with, so the spec plate waits for the owner.
+const stackless = missing((x) => 'stack' in x && empty(x.stack));
+if (stackless.length) add(`What each of the ${stackless.length} apps in the stores is built with (frameworks, back end, AI service), for its spec plate`, 'projects');
 const undated = Object.values(f.log).filter((l) => empty(l.date)).length;
 if (undated) add(`Dates and conditions for ${undated} clips in the log`, 'log');
 const p = f.projects;

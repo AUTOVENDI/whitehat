@@ -1,0 +1,49 @@
+# Live apps we built that have no case study of their own (owner, 17 Nov
+# 2026). From the "Deployment App Details" document, each checked live on its
+# store or at its address on 17 Nov 2026. Apps that have left the stores are
+# not listed: `npm run check:stores` checks every entry here and every app's
+# case study, and fails when a listing has gone.
+#
+# Each `what` says only what the listing says the app does, in our words.
+- id: focus-adhd
+  name: Focus ADHD
+  order: 1
+  sector: Productivity
+  what: A task list with reward points, a calendar and priorities, and a community, for people with ADHD.
+  ios: '6618147158'
+  checked: 2026-11-17
+- id: ap-remind
+  name: AP Remind
+  order: 2
+  sector: Personal finance
+  what: Bills by vendor, amount and due date, with reminders, paid and overdue status, and payment history reports to download or print.
+  ios: '6514279606'
+  checked: 2026-11-17
+- id: think-true-cost
+  name: Think True Cost
+  order: 3
+  sector: Personal finance
+  what: An estimate of what an item will cost on the day you plan to buy it, with savings goals and spending tracking.
+  play: com.lostopportunity
+  checked: 2026-11-17
+- id: convy
+  name: Convy
+  order: 4
+  sector: Grocery delivery
+  what: Groceries and snacks from brands around the world, delivered from morning to night in south-east London.
+  play: com.convy2024
+  checked: 2026-11-17
+- id: adajungblut
+  name: Adajungblut
+  order: 5
+  sector: Wellbeing
+  what: Chakra numerology from a birth date, with courses and guided meditations.
+  ios: '6471604465'
+  checked: 2026-11-17
+- id: last-mile-tech
+  name: Last Mile Tech
+  order: 6
+  sector: Delivery
+  what: A web app for managing last-mile delivery on a map, behind a sign-in. Only its sign-in page is public.
+  web: https://lastmile.asiatech.com.mx/
+  checked: 2026-11-17

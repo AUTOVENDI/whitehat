@@ -1,0 +1,40 @@
+---
+// Where an app is live: one link per store, to the listing itself (owner,
+// 17 Nov 2026). Plain links, outlined, 48 px: the actions on this site are
+// fixed, and getting someone else's app is not one of them. A listing that has
+// gone is taken off the content file, so every link here answers
+// (`npm run check:stores`).
+import type { StoreLink } from '../lib/content';
+
+interface Props {
+  links: StoreLink[];
+  /** The app's name, for screen readers: "App Store: Prymo Sports". */
+  name: string;
+  class?: string;
+}
+const { links, name, class: className } = Astro.props;
+const label = (l: StoreLink) => (l.store === 'Web' ? 'Open the web app' : l.store);
+---
+<ul class:list={['stores', className]} role="list">
+  {links.map((l) => (
+    <li><a class="stores__link" href={l.url} data-store={l.store}>{label(l)}<span class="vh">: {name}</span></a></li>
+  ))}
+</ul>
+
+<style>
+  .stores { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; }
+  .stores__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: border-color var(--state-time) var(--state-ease);
+  }
+  .stores__link:hover { border-color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; }
+  .stores__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+</style>

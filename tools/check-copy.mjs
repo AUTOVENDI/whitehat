@@ -21,8 +21,20 @@ I LinkedIn Clutch FBR SECP IDTA API IoT Fusion SolidWorks Prusa Slicer Python C+
 Hardware Software Growth Step Input Output Rev Inputs Type Sector Built Does Result Year Email Phone City Address Hours Tested Conditions Project Papers Sources Next`.split(/\s+/));
 // The facts file names people and places, and their names are proper nouns too.
 const facts = parse(fs.readFileSync('content/facts.yaml', 'utf8'));
-for (const name of [...(facts.people ?? []).map((p) => p.name), ...(facts.offices ?? []).map((o) => o.city)]) {
-  if (name) for (const w of words(name)) PROPER.add(w);
+// So are the names of the work and of the apps in the stores, their publishers
+// (owner, 17 Nov 2026), and the stores and services their pages name.
+const front = (file) => parse(fs.readFileSync(file, 'utf8').split(/^---$/m)[1] ?? '') ?? {};
+const work = fs.readdirSync('content/work').filter((f) => f.endsWith('.md')).map((f) => front(`content/work/${f}`));
+const listedApps = fs.existsSync('content/apps.yaml') ? parse(fs.readFileSync('content/apps.yaml', 'utf8')) ?? [] : [];
+for (const w of `App Store Google Play iPad PSA OAuth Figma Stripe Threads Instagram Connecticut Switzerland Zurich London Kevin Harper Mateo Swiss`.split(/\s+/)) PROPER.add(w);
+for (const name of [
+  ...(facts.people ?? []).map((p) => p.name),
+  ...(facts.offices ?? []).map((o) => o.city),
+  ...work.map((w) => w.name),
+  ...work.map((w) => w.store?.publisher),
+  ...listedApps.map((a) => a.name),
+]) {
+  if (name) for (const w of words(name)) PROPER.add(w.replace(/[,.]$/, ''));
 }
 
 function words(s) {
@@ -37,7 +49,8 @@ function titleCaseWords(text) {
   for (const sentence of sentences) {
     const ws = words(sentence).slice(1);
     for (const raw of ws) {
-      const w = raw.replace(/^[("'‘“]+|[)"'.,:;?’”]+$/g, '');
+      // A possessive is still the name: "Arezio's" is Arezio.
+      const w = raw.replace(/^[("'‘“]+|[)"'.,:;?’”]+$/g, '').replace(/['’]s$/, '');
       if (!/^[A-Z]/.test(w)) continue;
       if (PROPER.has(w)) continue;
       if (/^[A-Z0-9-]+s?$/.test(w)) continue; // acronyms, their plurals and part numbers

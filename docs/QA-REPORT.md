@@ -2,6 +2,34 @@
 
 The evidence for every gate in brief section 9, run against the production build on 6 November 2026, after version 2. To reproduce: `npm run check` (all automated gates, eight to thirteen minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
 
+## Apps in the stores, 17 November 2026
+
+Ten app case studies, the apps page `/work/apps/` with a register of six more, and the apps wired into the work index, the Work menu, the footer, the home page, three practices, the Pakistan page and search (`docs/DECISIONS.md`): 54 pages, 50 indexable. Every store listing was checked live the same day (`npm run check:stores`: 21 listings and one web app answer).
+
+| Gate | Result |
+|---|---|
+| Build and types | Pass. 0 errors, 0 warnings. |
+| Copy lint | Pass on all 54 pages. |
+| Links | Pass. 12,258 internal references resolve; all 13 redirect targets are real pages. |
+| Search | Pass. 50 indexable pages, deepest 2 clicks from home, 230 images and 23 videos in the sitemap, 26 feed items. Each app's graph describes a `MobileApplication` with the same store links the page shows. |
+| Lime share | Pass. The new pages run from 3.95% (Prymo Sports) to 4.47% (ELS) at 1440 px, and 2.95% (the apps page) to 3.96% at 390 px. |
+| Accessibility, behaviour and layout | Pass. 461 of 461 browser tests, in 9.6 minutes. New in `tests/apps.spec.ts`: every listing on the apps page and on each case study links the store id in its file, the spec plate says where it runs and when it was checked, every screen in the file is on its page, the graph matches, no app page prints a store figure, the machines' grid and the menu are as they were, and the home page and the apps practice show the apps. |
+| Lighthouse | Pass. Performance 100 for home and AI automations on phone and desktop, and for the work index and HARP on desktop; 96 for the work index and HARP on a phone (the work index measured 100 on the run before). Accessibility, best practices and SEO 100 on all eight. |
+
+Checked by hand: each app's description against its App Store and Google Play listing, each screenshot's alt text against the screen at full size (U-Grade's small print reads "This is an AI-generated condition estimate, not an official grade from PSA or any third-party grading company"), the ten case studies, the apps page and the Work menu at 1536 by 730, and the apps page and two case studies on a 390 px phone.
+
+Found and fixed on the way:
+
+- A phone's screen is 0.46 as wide as it is tall, narrower than the slimmest photograph shape (0.56), so it would have stood taller than the screen. Photographs gained a phone shape.
+- Astro's picture drops an empty `alt` (the growth work hit this too), so each app tile's picture carries its caption, after the words in reading order.
+- The Work menu said 16 phone apps; one of the 16 is a web app.
+- On a 1280 by 600 laptop Arezio's long title and store links pushed its screen 5 px below the fold. An app's screen now sits at the top of its hero.
+- On a 320 px phone the apps page scrolled 23 px sideways: "Published by" and a long company name could not sit side by side beside a screen. On a phone each label now sits over its value.
+- "ELS" made two links 43 px wide, the jump link and the row's heading. Both now keep 48 px.
+- The work index's longer lead pushed the first project 16 px below a phone's first screen. The lead is back to its old length.
+- The dark mode accessibility test ran six pages through axe in 60 s alongside three other workers, ran out of time and then hung in teardown for 83 minutes, which made that run 1.7 hours. It passes in 20 s on its own and now has 150 s.
+- Headings with an app's name in the possessive ("Arezio's") failed the sentence case lint, and U-Grade's page said "centering". Both fixed.
+
 ## Growth work and the quality platform recording, 12 November 2026
 
 The growth team's portfolio went in as `/work/growth/` (89 files from four of the six folders the owner sent; the other two are private) and the owner's screen recording of the quality platform went onto its case study, the log and the guide on moving inspection off paper (`docs/DECISIONS.md`): 43 pages, 39 indexable. Every gate in `npm run check` passed: types, copy lint on all 43 pages, 8,792 internal links, the search gate (145 images and 23 videos in the sitemap), lime share (the growth work page is 1.96% at 1440 px and 1.27% at 390 px), 388 of 388 browser tests, including the new `tests/growth.spec.ts` and the fit tests at 1536 by 730 and on phones, and Lighthouse 95 to 100 for performance and 100 for accessibility, best practices and SEO.
