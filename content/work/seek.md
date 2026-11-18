@@ -15,6 +15,13 @@ does: Shows places on a map and by category, and lets friends plan tours togethe
 facts: seek
 design:
   - file: wjou2LtQ0DyiLYFdVgG5Au
+    screens:
+      - id: seek-design-1
+        alt: "Seek's home screen in the design file. A map of the streets around the person, with photographs of places pinned on it, a search for gems and hidden places, and the tabs below."
+        caption: "The map, as drawn before the store pictures were made from it."
+      - id: seek-design-2
+        alt: "Explore places. Categories with photographs, eats, old houses, beaches and historical, then the most visited places, one with a photograph of a river under trees and a button to view it."
+        caption: "Exploring by category, as drawn."
 store:
   ios: '6470000911'
   checked: 2026-11-17

@@ -81,7 +81,12 @@
     { "id": "snapestate-design-1", "src": "design/snapestate-design-1.png", "origin": "https://www.figma.com/design/XU7eHnwyYZ8e6dTslOdEhF" },
     { "id": "snapestate-design-2", "src": "design/snapestate-design-2.png", "origin": "https://www.figma.com/design/XU7eHnwyYZ8e6dTslOdEhF" },
     { "id": "sociepro-ai-design-1", "src": "design/sociepro-ai-design-1.png", "origin": "https://www.figma.com/design/YeW64xfIPwFNV4OrD8hrst" },
-    { "id": "sociepro-ai-design-2", "src": "design/sociepro-ai-design-2.png", "origin": "https://www.figma.com/design/YeW64xfIPwFNV4OrD8hrst" }
+    { "id": "sociepro-ai-design-2", "src": "design/sociepro-ai-design-2.png", "origin": "https://www.figma.com/design/YeW64xfIPwFNV4OrD8hrst" },
+    { "id": "prymo-sports-design-1", "src": "design/prymo-sports-design-1.png", "origin": "https://www.figma.com/design/AzEtXOBgac9bslYuMBRsBS" },
+    { "id": "prymo-sports-design-2", "src": "design/prymo-sports-design-2.png", "origin": "https://www.figma.com/design/AzEtXOBgac9bslYuMBRsBS" },
+    { "id": "prymo-sports-design-3", "src": "design/prymo-sports-design-3.png", "origin": "https://www.figma.com/design/AzEtXOBgac9bslYuMBRsBS" },
+    { "id": "seek-design-1", "src": "design/seek-design-1.png", "origin": "https://www.figma.com/design/wjou2LtQ0DyiLYFdVgG5Au" },
+    { "id": "seek-design-2", "src": "design/seek-design-2.png", "origin": "https://www.figma.com/design/wjou2LtQ0DyiLYFdVgG5Au" }
   ],
   "clips": [
     { "id": "skylock-tracking", "src": "video/skylock-tracking.mp4", "start": 26, "duration": 21, "posterAt": 4.5, "crop": "1728:932:96:52", "width": 960, "origin": "https://www.whitehatdesignstudio.com/assets/SKYLOCK-CN0ACqkM.mp4" },

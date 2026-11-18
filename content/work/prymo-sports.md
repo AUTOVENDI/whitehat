@@ -15,6 +15,16 @@ does: Turns a spoken or typed training log into a structured entry, follows each
 facts: prymo-sports
 design:
   - file: AzEtXOBgac9bslYuMBRsBS
+    screens:
+      - id: prymo-sports-design-1
+        alt: "My Performance in the design file, the whole scrolling page. Tabs for strength, power, speed and endurance, a back squat line chart over a month, total sets, reps and weight, exercises completed by month as bars, the four challenge areas, total challenge attempts and a challenge performance chart."
+        caption: "An athlete's performance, the whole page as drawn."
+      - id: prymo-sports-design-2
+        alt: "Endurance, in the design file. Four packs to choose from: running, rowing, stationary bike and assault bike."
+        caption: "Endurance challenges, one pack for each machine."
+      - id: prymo-sports-design-3
+        alt: "Running challenges, active. The 1 km time trial open, with its format, description and coach tip, four levels from bronze under 6:00 to platinum under 4:00, and a button to submit it, then the 5 km, 10 km, half marathon and marathon challenges."
+        caption: "A challenge, its coach tip and the times for each level."
 store:
   ios: '6754243768'
   play: com.proformance

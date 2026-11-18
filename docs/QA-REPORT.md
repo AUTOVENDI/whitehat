@@ -4,7 +4,7 @@ The evidence for every gate in brief section 9, run against the production build
 
 ## Design screens from Figma, 18 November 2026
 
-Every app now says "designed and built" and links its Figma file, and seven case studies show 15 frames from their design files under "From the design file" (`docs/DECISIONS.md`). Every gate in `npm run check` passed on the production build: build and types, copy lint on all 54 pages, links, the search gate, lime share, 461 of 461 browser tests in 8.0 minutes and Lighthouse. `tests/apps.spec.ts` now checks that each design screen is on its page with the sample data note and the file's link, and that each was saved from its own file. `npm run check:stores` passed the same day: every listing and all 16 design files answer.
+Every app now says "designed and built" and links its Figma file, and nine case studies show 20 frames from their design files (Prymo Sports and Seek added after the owner asked) under "From the design file" (`docs/DECISIONS.md`). Every gate in `npm run check` passed on the production build: build and types, copy lint on all 54 pages, links, the search gate, lime share, 461 of 461 browser tests in 8.0 minutes and Lighthouse. `tests/apps.spec.ts` now checks that each design screen is on its page with the sample data note and the file's link, and that each was saved from its own file. `npm run check:stores` passed the same day: every listing and all 16 design files answer.
 
 Checked by hand: each frame against the file it came from, the section at 1536 by 730 and on a 390 px phone.
 
