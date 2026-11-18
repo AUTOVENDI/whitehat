@@ -13,6 +13,15 @@ builtWith:
   - child profiles with assigned tools
 does: Builds picture schedules, First/Then charts and token boards from built-in activities or the device's camera, and tells social stories through three characters.
 facts: els
+design:
+  - file: yYzzXbxQv51hxQ5thrrS95
+    screens:
+      - id: els-design-1
+        alt: The first page of a social story in the design file. Kevin, a cartoon boy in pyjamas, reads a list at the kitchen counter beside Richie, his pet rhino, under the title Kevin Gets Ready for School.
+        caption: A social story begins, drawn for the iPad.
+      - id: els-design-2
+        alt: A page of the same story. Kevin in bed with Richie, a clock on the wall, and a line underneath in which Kevin says his name, introduces Richie, his pet rhino, and says they are going on a new adventure today.
+        caption: Each page is one picture and one line of the story.
 store:
   ios: '6502673666'
   play: com.exceptionallearning

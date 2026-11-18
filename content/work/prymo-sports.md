@@ -13,6 +13,8 @@ builtWith:
   - English, German, Portuguese and Spanish
 does: Turns a spoken or typed training log into a structured entry, follows each skill across sessions and runs a club's classes and attendance.
 facts: prymo-sports
+design:
+  - file: AzEtXOBgac9bslYuMBRsBS
 store:
   ios: '6754243768'
   play: com.proformance

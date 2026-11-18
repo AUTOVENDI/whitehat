@@ -7,7 +7,7 @@ import { Picture } from 'astro:assets';
 import InputTag from './InputTag.astro';
 import StoreLinks from './StoreLinks.astro';
 import { ACTIONS } from '../lib/site';
-import { kindLine, platforms, storeLinks, type Work } from '../lib/content';
+import { kindLine, platforms, storeLinks, designLinks, type Work } from '../lib/content';
 import { photoColour } from '../lib/media';
 
 interface Props {
@@ -36,7 +36,7 @@ const widths = [160, 240, 320, 400, 480, 640].filter((w) => w < img.width).conca
   </div>
   <div class="arow__rest">
     <p class="arow__summary">{d.summary}</p>
-    <StoreLinks links={storeLinks(s)} name={d.name} />
+    <StoreLinks links={[...storeLinks(s), ...designLinks(d.design)]} name={d.name} />
     <p><a class="arow__more" href={`/work/${app.id}/`}>{ACTIONS.caseStudy}<span class="vh">: {d.name}</span></a></p>
   </div>
 </article>

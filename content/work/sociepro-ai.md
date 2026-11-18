@@ -13,6 +13,15 @@ builtWith:
   - review before publishing in regulated fields
 does: Writes posts from a professional's own answers about their market and clients, holds risky drafts for review and posts what is approved.
 facts: sociepro-ai
+design:
+  - file: YeW64xfIPwFNV4OrD8hrst
+    screens:
+      - id: sociepro-ai-design-1
+        alt: Connect your accounts, in the design file. Facebook, Instagram, Twitter, Threads, LinkedIn, TikTok, Reddit and Nextdoor, each with a link to join it.
+        caption: Joining social accounts, as the design drew it.
+      - id: sociepro-ai-design-2
+        alt: "Notifications. Under today and yesterday, each says a post has been scheduled for tomorrow at 9:00 AM."
+        caption: Word when a post is scheduled.
 store:
   play: com.aisocialapp
   publisher: SociePro LLC

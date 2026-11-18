@@ -13,6 +13,21 @@ builtWith:
   - English, French, German and Italian
 does: Lets renters find and book a car by place and date with the total, fees and deposit shown first, and lets hosts answer requests and manage their bookings.
 facts: belius
+design:
+  - file: zA2yG2RUiyMyvGZfIuErdj
+    label: all sides
+    screens:
+      - id: belius-design-1
+        alt: "Belius' home screen in the design file. A search for cars to rent, boxes for the place, the date and the time, and popular cars below, each with its price for a day and its specification."
+        caption: "The renter's home screen. Place, date and time first."
+      - id: belius-design-2
+        alt: The booking screen. A Mercedes SL 63 and its specification, boxes for the pickup and drop-off times, the terms to agree to, and Next.
+        caption: Booking a car. The times, then the terms.
+      - id: belius-design-3
+        alt: Registration. Continue with Google, Facebook or Apple, with an email address or with a phone number.
+        caption: Signing up, five ways.
+  - file: ul3Rpcb87QhCvFo5M2jm4a
+    label: host side
 store:
   ios: '6740988066'
   play: com.belius

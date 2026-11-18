@@ -2,6 +2,14 @@
 
 The evidence for every gate in brief section 9, run against the production build on 6 November 2026, after version 2. To reproduce: `npm run check` (all automated gates, eight to thirteen minutes) and `npm run check:launch` (launch readiness). Raw results are written to `reports/`.
 
+## Design screens from Figma, 18 November 2026
+
+Every app now says "designed and built" and links its Figma file, and seven case studies show 15 frames from their design files under "From the design file" (`docs/DECISIONS.md`). Every gate in `npm run check` passed on the production build: build and types, copy lint on all 54 pages, links, the search gate, lime share, 461 of 461 browser tests in 8.0 minutes and Lighthouse. `tests/apps.spec.ts` now checks that each design screen is on its page with the sample data note and the file's link, and that each was saved from its own file. `npm run check:stores` passed the same day: every listing and all 16 design files answer.
+
+Checked by hand: each frame against the file it came from, the section at 1536 by 730 and on a 390 px phone.
+
+Found and fixed on the way: Belius' booking frame, drawn to scroll, is 0.33 wide to 1 tall and stood 731 px on a 730 px screen; the Photo component gained a long shape. An alt text quoted the story's "Hi!", which the copy lint refuses; it now describes the line instead.
+
 ## Apps in the stores, 17 November 2026
 
 Ten app case studies, the apps page `/work/apps/` with a register of six more, and the apps wired into the work index, the Work menu, the footer, the home page, three practices, the Pakistan page and search (`docs/DECISIONS.md`): 54 pages, 50 indexable. Every store listing was checked live the same day (`npm run check:stores`: 21 listings and one web app answer).

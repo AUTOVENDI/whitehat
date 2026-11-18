@@ -15,7 +15,7 @@ import ClosingBand from '../../components/ClosingBand.astro';
 import Faq from '../../components/Faq.astro';
 import StoreLinks from '../../components/StoreLinks.astro';
 import { ACTIONS } from '../../lib/site';
-import { allWork, allLog, allGuides, allServices, specRows, workFacts, kindLine, storeLinks, storesText, type Work } from '../../lib/content';
+import { allWork, allLog, allGuides, allServices, specRows, workFacts, kindLine, storeLinks, storesText, designLinks, type Work } from '../../lib/content';
 import { articleNode, faqNode } from '../../lib/seo';
 import { pageDates, longDate } from '../../lib/dates';
 import { clipNodes } from '../../lib/video';
@@ -42,6 +42,15 @@ const [lead, ...rest] = d.photos;
 const howShot = app && !d.diagram ? rest[0] : undefined;
 const more = howShot ? rest.slice(1) : rest;
 const links = app ? storeLinks(app) : [];
+// Its design files in Figma, open to view (owner, 17 Nov 2026: "all the apps
+// were designed by us").
+const designs = designLinks(d.design);
+// Frames from those files, as they are drawn there.
+const drawn = d.design.flatMap((f) => f.screens);
+const sources = [
+  ...d.sources,
+  ...designs.map((l) => ({ label: `${d.name}, the design file in Figma${l.label ? `, ${l.label}` : ''}`, url: l.url })),
+];
 const shapeOf = (id: string) => photo(id).width / photo(id).height;
 const path = `/work/${work.id}/`;
 const site = Astro.site!;
@@ -97,8 +106,8 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
         <p class="itagline"><InputTag inputs={d.inputs} /></p>
         {app && (
           <div class="chero__stores">
-            <p class="legend soft">Live on {storesText(app)}</p>
-            <StoreLinks links={links} name={d.name} />
+            <p class="legend soft">Live on {storesText(app)}{designs.length > 0 && '. Designed in Figma, open to view'}</p>
+            <StoreLinks links={[...links, ...designs]} name={d.name} />
           </div>
         )}
       </div>
@@ -169,6 +178,23 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
     </section>
   )}
 
+  {drawn.length > 0 && (
+    <section class="band band--sunk drawn" data-theme="white" aria-labelledby="design-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <h2 id="design-title" class="display-l">From the design file.</h2>
+          <p class="lead">Screens as we drew them in Figma, each one whole. The names, photographs and figures in them are sample data. Point at one to see it in colour, or open the file.</p>
+        </div>
+        <div class:list={['screens', { 'screens--wide': shapeOf(drawn[0].id) >= 1 }]}>
+          {drawn.map((p) => <Photo id={p.id} alt={p.alt} caption={p.caption} cut="m" sizes={shapeOf(p.id) < 1 ? '(min-width: 1100px) 240px, (min-width: 600px) 30vw, 46vw' : '(min-width: 1100px) 420px, (min-width: 600px) 46vw, 100vw'} />)}
+        </div>
+        <div class="drawn__links">
+          <StoreLinks links={designs} name={d.name} />
+        </div>
+      </div>
+    </section>
+  )}
+
   {!app && more.length > 0 && (
     <section class="band band--tight" data-theme="white" aria-label="More photographs">
       <div class:list={['wrap', 'gallery', { 'gallery--one': more.length === 1 }]}>
@@ -234,7 +260,7 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
       <div>
         <h2 class="h2">Sources</h2>
         <ul class="facts__list legend">
-          {d.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}
+          {sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}
         </ul>
         <p class="legend soft facts__dates">
           Published <time datetime={dates.published}>{longDate(dates.published)}</time>{dates.modified !== dates.published && <>, updated <time datetime={dates.modified}>{longDate(dates.modified)}</time></>}.
@@ -334,6 +360,10 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
   @media (min-width: 600px) { .screens { grid-template-columns: repeat(auto-fill, minmax(170px, 240px)); gap: var(--space-6) var(--space-5); } }
   .screens--wide { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 600px) { .screens--wide { grid-template-columns: repeat(auto-fill, minmax(280px, 420px)); } }
+  /* The design file's screens follow the store's on the same ground, a rule
+     between them. */
+  .band--sunk + .drawn { border-top: 1px solid var(--line); }
+  .drawn__links { margin-top: var(--space-6); }
 
   .gallery { display: grid; gap: var(--space-6); }
   @media (min-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -364,6 +394,6 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
   .next__link:hover .display-l { text-decoration-thickness: 5px; }
 
   @media print {
-    .film, .next, .gallery, .screens, .how__shot, .chero__media { display: none; }
+    .film, .next, .gallery, .screens, .how__shot, .chero__media, .drawn__links { display: none; }
   }
 </style>

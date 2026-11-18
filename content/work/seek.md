@@ -13,6 +13,8 @@ builtWith:
   - in-app chat
 does: Shows places on a map and by category, and lets friends plan tours together and talk them over in the app.
 facts: seek
+design:
+  - file: wjou2LtQ0DyiLYFdVgG5Au
 store:
   ios: '6470000911'
   checked: 2026-11-17

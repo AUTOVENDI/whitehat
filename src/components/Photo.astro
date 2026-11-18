@@ -28,12 +28,13 @@ const widths = [...candidates, img.width];
 // Never show a photograph much wider than its source: small sources stay small.
 const sizeClass = img.width <= 600 ? 'photo--s' : img.width <= 1100 ? 'photo--m' : 'photo--l';
 // The strict content policy allows no inline style, so the ratio reaches the CSS
-// as one of five shapes. Each holds the narrowest ratio it stands for: a width
+// as one of six shapes. Each holds the narrowest ratio it stands for: a width
 // worked out from it can only leave a photograph shorter than the limit.
 // Never cut off (owner, 6 Nov 2026): every photograph shows at its own shape.
-// A phone's screen (about 0.46) is narrower than any photograph.
+// A phone's screen (about 0.46) is narrower than any photograph, and a long
+// screen from a design file, drawn to scroll, narrower still (down to 0.3).
 const ratio = img.width / img.height;
-const shape = ratio < 0.56 ? 'photo--phone' : ratio < 0.7 ? 'photo--slim' : ratio < 0.9 ? 'photo--tall' : ratio < 1.3 ? 'photo--square' : 'photo--wide';
+const shape = ratio < 0.42 ? 'photo--long' : ratio < 0.56 ? 'photo--phone' : ratio < 0.7 ? 'photo--slim' : ratio < 0.9 ? 'photo--tall' : ratio < 1.3 ? 'photo--square' : 'photo--wide';
 ---
 <figure class:list={['photo', sizeClass, shape, className]} data-tone="photo">
   <div class:list={['photo__frame', cut !== 'none' && `cut-${cut}`]}>
@@ -56,6 +57,7 @@ const shape = ratio < 0.56 ? 'photo--phone' : ratio < 0.7 ? 'photo--slim' : rati
 
 <style>
   .photo { --r: 1.5; display: grid; gap: var(--space-2); max-width: min(var(--photo-max, 100%), calc(var(--fit-h) * var(--r))); }
+  .photo--long { --r: 0.3; }
   .photo--phone { --r: 0.44; }
   .photo--slim { --r: 0.56; }
   .photo--tall { --r: 0.75; }

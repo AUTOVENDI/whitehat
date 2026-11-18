@@ -10,7 +10,7 @@ import PageHero from '../../components/PageHero.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import AppRow from '../../components/AppRow.astro';
 import StoreLinks from '../../components/StoreLinks.astro';
-import { allApps, allListedApps, storeLinks, dayText } from '../../lib/content';
+import { allApps, allListedApps, storeLinks, designLinks, dayText } from '../../lib/content';
 import { itemListNode } from '../../lib/seo';
 
 const apps = await allApps();
@@ -53,6 +53,7 @@ const where = (l: { ios?: string; play?: string; web?: string }) => (l.web ? 'We
       <h2 id="read-title" class="h2">Reading this page</h2>
       <ul class="aread__list">
         <li>Each app is shown as its store listing shows it today, with a link to the listing, so you can check it yourself.</li>
+        <li>We designed every one of them as well as building it. Where an app's design file in Figma is open to view, the link to it is beside the app.</li>
         <li>Downloads, ratings and revenue are our clients' figures, and we do not publish them.</li>
         <li>The names and figures on the screenshots are each listing's own examples.</li>
         <li>We have built apps that are no longer in the stores. They are not listed here.</li>
@@ -85,7 +86,7 @@ const where = (l: { ios?: string; play?: string; web?: string }) => (l.web ? 'We
               <h3 class="also__name">{l.data.name}</h3>
               <p class="legend soft">{l.data.sector}. {where(l.data)}.</p>
               <p class="also__what">{l.data.what}</p>
-              <StoreLinks links={storeLinks(l.data)} name={l.data.name} />
+              <StoreLinks links={[...storeLinks(l.data), ...(l.data.design ? designLinks([{ file: l.data.design }]) : [])]} name={l.data.name} />
             </li>
           ))}
         </ul>

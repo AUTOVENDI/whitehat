@@ -66,7 +66,22 @@
     { "id": "seek-2", "src": "apps/seek-2.jpg", "width": 800, "origin": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/0f/36/c50f36f6-d507-8f9a-958c-7f618008a08f/IOS_Mockup_2.png" },
     { "id": "seek-6", "src": "apps/seek-6.jpg", "width": 800, "origin": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/92/56/ad/9256ad4c-1887-4ead-e4da-172ab3205a86/IOS_Mockup_10.png" },
     { "id": "seek-4", "src": "apps/seek-4.jpg", "width": 800, "origin": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6d/17/48/6d1748e1-4e56-f49c-9b7d-bca277634240/IOS_Mockup_9.png" },
-    { "id": "seek-3", "src": "apps/seek-3.jpg", "width": 800, "origin": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fb/0b/9c/fb0b9c33-92b8-eaaa-1c78-54801c14cda8/IOS_Mockup_3.png" }
+    { "id": "seek-3", "src": "apps/seek-3.jpg", "width": 800, "origin": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fb/0b/9c/fb0b9c33-92b8-eaaa-1c78-54801c14cda8/IOS_Mockup_3.png" },
+    { "id": "arezio-design-1", "src": "design/arezio-design-1.png", "origin": "https://www.figma.com/design/ZA0kXjrflMzT6amesz8Z2k" },
+    { "id": "arezio-design-2", "src": "design/arezio-design-2.png", "origin": "https://www.figma.com/design/ZA0kXjrflMzT6amesz8Z2k" },
+    { "id": "belius-design-1", "src": "design/belius-design-1.png", "origin": "https://www.figma.com/design/zA2yG2RUiyMyvGZfIuErdj" },
+    { "id": "belius-design-2", "src": "design/belius-design-2.png", "origin": "https://www.figma.com/design/zA2yG2RUiyMyvGZfIuErdj" },
+    { "id": "belius-design-3", "src": "design/belius-design-3.png", "origin": "https://www.figma.com/design/zA2yG2RUiyMyvGZfIuErdj" },
+    { "id": "earlybird-finds-design-1", "src": "design/earlybird-finds-design-1.png", "origin": "https://www.figma.com/design/pMwTN9a1dfyNo94gA8sQXk" },
+    { "id": "earlybird-finds-design-2", "src": "design/earlybird-finds-design-2.png", "origin": "https://www.figma.com/design/pMwTN9a1dfyNo94gA8sQXk" },
+    { "id": "els-design-1", "src": "design/els-design-1.png", "origin": "https://www.figma.com/design/yYzzXbxQv51hxQ5thrrS95" },
+    { "id": "els-design-2", "src": "design/els-design-2.png", "origin": "https://www.figma.com/design/yYzzXbxQv51hxQ5thrrS95" },
+    { "id": "my-inner-circle-design-1", "src": "design/my-inner-circle-design-1.png", "origin": "https://www.figma.com/design/BxVOTLxARMdADTeuBkZ088" },
+    { "id": "my-inner-circle-design-2", "src": "design/my-inner-circle-design-2.png", "origin": "https://www.figma.com/design/BxVOTLxARMdADTeuBkZ088" },
+    { "id": "snapestate-design-1", "src": "design/snapestate-design-1.png", "origin": "https://www.figma.com/design/XU7eHnwyYZ8e6dTslOdEhF" },
+    { "id": "snapestate-design-2", "src": "design/snapestate-design-2.png", "origin": "https://www.figma.com/design/XU7eHnwyYZ8e6dTslOdEhF" },
+    { "id": "sociepro-ai-design-1", "src": "design/sociepro-ai-design-1.png", "origin": "https://www.figma.com/design/YeW64xfIPwFNV4OrD8hrst" },
+    { "id": "sociepro-ai-design-2", "src": "design/sociepro-ai-design-2.png", "origin": "https://www.figma.com/design/YeW64xfIPwFNV4OrD8hrst" }
   ],
   "clips": [
     { "id": "skylock-tracking", "src": "video/skylock-tracking.mp4", "start": 26, "duration": 21, "posterAt": 4.5, "crop": "1728:932:96:52", "width": 960, "origin": "https://www.whitehatdesignstudio.com/assets/SKYLOCK-CN0ACqkM.mp4" },

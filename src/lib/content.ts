@@ -41,8 +41,16 @@ export async function allListedApps() {
 }
 
 export interface StoreLink {
-  store: 'App Store' | 'Google Play' | 'Web';
+  store: 'App Store' | 'Google Play' | 'Web' | 'Figma';
   url: string;
+  /** What a design file holds, when an app has more than one. */
+  label?: string;
+}
+export const figmaUrl = (key: string) => `https://www.figma.com/design/${key}`;
+/** An app's design files, as links (owner, 17 Nov 2026: "all the apps were
+ *  designed by us"). */
+export function designLinks(files: { file: string; label?: string }[]): StoreLink[] {
+  return files.map((f) => ({ store: 'Figma' as const, url: figmaUrl(f.file), label: f.label }));
 }
 /** A listing's address. Apple's form without a country sends each visitor to
  *  their own storefront. */
@@ -132,7 +140,8 @@ export function specRows(w: Work) {
   const s = w.data.store;
   return [
     { label: 'Type', value: KIND_LABEL[w.data.kind] },
-    { label: 'Built by', value: 'WhiteHat Design Studio' },
+    // Every app was designed by us as well (owner, 17 Nov 2026).
+    { label: w.data.kind === 'app' ? 'Designed and built by' : 'Built by', value: 'WhiteHat Design Studio' },
     { label: 'Sector', value: w.data.sector },
     { label: 'Inputs', value: inputsText(w.data.inputs) },
     { label: 'Built with', value: sentence(w.data.builtWith.join(', ')) },

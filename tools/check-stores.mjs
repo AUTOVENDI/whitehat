@@ -4,7 +4,8 @@
 // listings (content/work, `store`) and each app on the register
 // (content/apps.yaml) must still answer. An App Store id is looked up in
 // Apple's public lookup across a few storefronts; a Google Play package must
-// open its listing; a web app must answer.
+// open its listing; a web app must answer; and every design file the pages
+// link must still open in Figma for anyone with the link.
 //
 // A listing that has gone fails the check: take that store off the app's file
 // (or the app off the site), then update `checked`. When everything passes it
@@ -57,14 +58,23 @@ async function web(url) {
   const r = await get(url);
   return { ok: r.status >= 200 && r.status < 400, note: `HTTP ${r.status}` };
 }
+// A design file the page links must open for anyone: Figma's oEmbed answers
+// only for a file shared with anyone who has the link.
+async function figma(key) {
+  const r = await get(`https://www.figma.com/api/oembed?url=${encodeURIComponent(`https://www.figma.com/design/${key}`)}`);
+  try {
+    if (r.status === 200) return { ok: true, note: `"${JSON.parse(r.text).title}", open to view` };
+  } catch {}
+  return { ok: false, note: `HTTP ${r.status}: no longer open to anyone with the link` };
+}
 
 const apps = [];
 for (const f of fs.readdirSync(path.join(root, 'content/work')).filter((x) => x.endsWith('.md'))) {
   const data = parse(fs.readFileSync(path.join(root, 'content/work', f), 'utf8').split(/^---$/m)[1]);
-  if (data.store) apps.push({ where: `content/work/${f}`, name: data.name, ...data.store });
+  if (data.store) apps.push({ where: `content/work/${f}`, name: data.name, ...data.store, design: (data.design ?? []).map((d) => d.file) });
 }
 for (const a of parse(fs.readFileSync(path.join(root, 'content/apps.yaml'), 'utf8')) ?? []) {
-  apps.push({ where: 'content/apps.yaml', ...a });
+  apps.push({ where: 'content/apps.yaml', ...a, design: a.design ? [a.design] : [] });
 }
 
 let failed = 0;
@@ -73,6 +83,7 @@ for (const a of apps) {
     ...(a.ios ? [['App Store', appStore(a.ios)]] : []),
     ...(a.play ? [['Google Play', play(a.play)]] : []),
     ...(a.web ? [['Web', web(a.web)]] : []),
+    ...a.design.map((key) => ['Figma', figma(key)]),
   ];
   for (const [store, pending] of checks) {
     const r = await pending;

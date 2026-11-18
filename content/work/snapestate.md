@@ -13,6 +13,15 @@ builtWith:
   - an App Store subscription
 does: Helps take a straight, well framed photograph of a room, then crops it and corrects its colour and light.
 facts: snapestate
+design:
+  - file: XU7eHnwyYZ8e6dTslOdEhF
+    screens:
+      - id: snapestate-design-1
+        alt: The camera in the design file. A living room in the viewfinder, with the last photograph, the shutter and a switch below.
+        caption: The camera, with a room in the viewfinder.
+      - id: snapestate-design-2
+        alt: Guidelines before a photograph. Turn on all the lights, open the shutters and curtains, turn off screens, tidy the room, and hold the phone about 1.2 metres up.
+        caption: Five things to do before the shot.
 store:
   ios: '6504443108'
   publisher: Caumont Immobilier
@@ -63,7 +72,7 @@ sources:
   - label: WhiteHat Design Studio, design files and release records
 seo:
   title: SnapEstate property photo editing app
-  description: A phone app for photographing and editing property listings, with framing guides, a level, crops, presets and light controls. Built by WhiteHat Design Studio.
+  description: A phone app for photographing and editing property listings, with framing guides, a level, crops, presets and light controls. Designed and built by WhiteHat.
 ---
 
 SnapEstate is a phone app for photographing and editing property listings, and WhiteHat Design Studio designed and built it for Caumont Immobilier. It works in two stages: getting the shot straight, then getting the light right.

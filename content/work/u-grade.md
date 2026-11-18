@@ -52,7 +52,7 @@ notClaimed:
   - The listing does not say which AI model makes the estimate, and neither do we.
 questions:
   - q: What is U-Grade?
-    a: U-Grade is a phone app for trading card collectors, built by WhiteHat Design Studio. It estimates a card's grade from photographs of its front and back, then shows how many copies have been graded at each grade and what they sell for on eBay.
+    a: U-Grade is a phone app for trading card collectors, designed and built by WhiteHat Design Studio. It estimates a card's grade from photographs of its front and back, then shows how many copies have been graded at each grade and what they sell for on eBay.
   - q: Is U-Grade's estimate an official grade?
     a: No. The app shows it as an AI-generated condition estimate, not an official grade from PSA or any third-party grading company.
   - q: What does the estimate look at?
@@ -69,10 +69,10 @@ sources:
   - label: WhiteHat Design Studio, release records
 seo:
   title: U-Grade AI trading card grade estimates
-  description: An app that estimates a trading card's grade from photographs, with PSA population figures and eBay sales beside it. Built by WhiteHat Design Studio.
+  description: An app that estimates a trading card's grade from photographs, with PSA population figures and eBay sales beside it. Designed and built by WhiteHat.
 ---
 
-U-Grade is a phone app WhiteHat Design Studio built for trading card collectors. Sending a card to a grading company costs money and takes time. U-Grade gives the collector an estimate before they spend either.
+U-Grade is a phone app WhiteHat Design Studio designed and built for trading card collectors. Sending a card to a grading company costs money and takes time. U-Grade gives the collector an estimate before they spend either.
 
 The collector photographs the front and the back of the card. The app estimates the grade from its centring, corners, edges and surface, and says on the same screen that this is an AI-generated condition estimate, not an official grade. Beside it sit the card's PSA population figures and its recent eBay sales and live listings, so the decision to send it for grading is made with the numbers in front of the collector.
 

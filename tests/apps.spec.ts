@@ -14,16 +14,33 @@ const apps = fs
   .map((f) => ({ id: f.replace(/\.md$/, ''), ...front(f) }))
   .filter((w) => w.kind === 'app')
   .sort((a, b) => a.order - b.order);
-const listed = parse(fs.readFileSync('content/apps.yaml', 'utf8')) as { id: string; name: string; ios?: string; play?: string; web?: string }[];
+const listed = parse(fs.readFileSync('content/apps.yaml', 'utf8')) as { id: string; name: string; ios?: string; play?: string; web?: string; design?: string }[];
 const iosUrl = (id: string) => `https://apps.apple.com/app/id${id}`;
 const playUrl = (pkg: string) => `https://play.google.com/store/apps/details?id=${pkg}`;
+const figmaUrl = (key: string) => `https://www.figma.com/design/${key}`;
 const linksOf = (s: { ios?: string; play?: string; web?: string }) => [...(s.ios ? [iosUrl(s.ios)] : []), ...(s.play ? [playUrl(s.play)] : []), ...(s.web ? [s.web] : [])];
+// Every app was designed by us too (owner, 17 Nov 2026): its design files follow its listings.
+const allLinksOf = (a: { store: Record<string, string>; design?: { file: string }[] }) => [...linksOf(a.store), ...(a.design ?? []).map((d) => figmaUrl(d.file))];
 // A store figure: "5K+ downloads", "4.8 stars", "120 ratings".
 const STORE_FIGURE = /\b\d[\d.,]*\s*[KMk]?\+?\s*(downloads|installs|ratings|reviews|stars)\b/i;
 
 test('there are app case studies, each with a live store listing on file', () => {
   expect(apps.length).toBeGreaterThanOrEqual(10);
   for (const a of apps) expect(a.store.ios || a.store.play, a.id).toBeTruthy();
+  // Every app but U-Grade has its design file on record.
+  expect(apps.filter((a) => !(a.design ?? []).length).map((a) => a.id)).toEqual(['u-grade']);
+  // Each design screen was saved from its file and made into a master like a photograph.
+  const config = JSON.parse(fs.readFileSync('tools/media.config.json', 'utf8')) as { photos: { id: string; src: string; origin: string }[] };
+  for (const a of apps) {
+    for (const d of a.design ?? []) {
+      for (const s of d.screens ?? []) {
+        const entry = config.photos.find((p) => p.id === s.id);
+        expect(entry?.src, s.id).toBe(`design/${s.id}.png`);
+        expect(entry?.origin, s.id).toBe(figmaUrl(d.file));
+        expect(fs.existsSync(`src/assets/photos-colour/${s.id}.jpg`), s.id).toBe(true);
+      }
+    }
+  }
 });
 
 test.describe('the apps page', () => {
@@ -34,11 +51,11 @@ test.describe('the apps page', () => {
     for (const a of apps) {
       const row = page.locator(`.arow#${a.id}`);
       await expect(row.locator('h3 a')).toHaveAttribute('href', `/work/${a.id}/`);
-      expect(await row.locator('.stores__link').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), a.id).toEqual(linksOf(a.store));
+      expect(await row.locator('.stores__link').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), a.id).toEqual(allLinksOf(a));
     }
     await expect(page.locator('.also__item')).toHaveCount(listed.length);
     for (const l of listed) {
-      expect(await page.locator(`.also__item#${l.id} .stores__link`).evaluateAll((els) => els.map((e) => e.getAttribute('href'))), l.id).toEqual(linksOf(l));
+      expect(await page.locator(`.also__item#${l.id} .stores__link`).evaluateAll((els) => els.map((e) => e.getAttribute('href'))), l.id).toEqual([...linksOf(l), ...(l.design ? [figmaUrl(l.design)] : [])]);
     }
   });
 
@@ -55,14 +72,26 @@ test.describe('an app case study', () => {
     test(`${a.id} links its listings, says where it runs and shows its screens`, async ({ page }) => {
       await page.goto(`/work/${a.id}/`);
       const hero = page.locator('.chero');
-      expect(await hero.locator('.stores__link').evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(linksOf(a.store));
+      expect(await hero.locator('.stores__link').evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(allLinksOf(a));
       const plate = page.locator('.spec');
+      await expect(plate).toContainText('Designed and built by');
       await expect(plate).toContainText('Runs on');
       await expect(plate).toContainText(/checked \d{1,2} [A-Z][a-z]+ \d{4}/);
       if (a.store.publisher) await expect(plate).toContainText(a.store.publisher);
-      // Every screen the file names is on the page: the lead, one beside the steps, the rest in the gallery.
-      await expect(page.locator('main .photo img')).toHaveCount(a.photos.length);
+      // Every screen the file names is on the page: the lead, one beside the steps, the rest in the
+      // gallery, and the frames from its design file under their own heading.
+      const drawn = (a.design ?? []).flatMap((d: { screens?: { id: string }[] }) => d.screens ?? []);
+      await expect(page.locator('main .photo img')).toHaveCount(a.photos.length + drawn.length);
       await expect(page.locator('#screens-title')).toHaveText('Screens from the store.');
+      if (drawn.length) {
+        const section = page.locator('section[aria-labelledby="design-title"]');
+        await expect(section.locator('h2')).toHaveText('From the design file.');
+        await expect(section).toContainText('sample data');
+        await expect(section.locator('.photo img')).toHaveCount(drawn.length);
+        expect(await section.locator('.stores__link').evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(a.design.map((d: { file: string }) => figmaUrl(d.file)));
+      } else {
+        await expect(page.locator('#design-title')).toHaveCount(0);
+      }
       // The graph describes the app with the same listings.
       const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
       const node = graph['@graph'].find((n: { '@type': string }) => n['@type'] === 'Article').about;

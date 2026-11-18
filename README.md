@@ -63,11 +63,12 @@ Copy `content/work/harp.md` to a new file, change every field, and add its photo
 
 Apps live in the stores are on `/work/apps/`. Only an app whose listing answers today goes on the site.
 
-1. Copy `content/work/prymo-sports.md` to `content/work/<id>.md`. Put its App Store id (the number after `id` in its address) and its Google Play package (after `?id=`) under `store`, the company that publishes it if it is a company, and today's date as `checked`. Write what it does from its listing, in our words, with no download counts, ratings or reviews.
+1. Copy `content/work/prymo-sports.md` to `content/work/<id>.md`. Put its App Store id (the number after `id` in its address) and its Google Play package (after `?id=`) under `store`, the company that publishes it if it is a company, and today's date as `checked`. Write what it does from its listing, in our words, with no download counts, ratings or reviews. Put the key of its Figma design file (the part after `figma.com/design/`) under `design`; the file must be shared with anyone who has the link.
 2. Look at its store screenshots and choose a few, by their place in the listing. Run `npm run media:apps -- <id> 2 3 4 5` (add `--ipad` for its iPad screens). They land in `media-src/apps/` as `<id>-2` and so on: list those ids under `photos`, the first as the lead, each with alt text and a caption.
-3. Add `<id>: { stack: null, year: null, result: null, tested: null }` under `projects` in `content/facts.yaml`, and the id to the `evidence` of the practice it shows.
-4. A smaller app goes on the register instead: one entry in `content/apps.yaml`.
-5. Run `npm run check:stores` before each deploy that touches the apps. When a listing has gone, take that store off the app's file, or the app off the site.
+3. For "From the design file", open the Figma file in a browser, zoom until one frame fills most of the window's height, and save that part of the screen as `media-src/design/<id>-design-<n>.png`, cropped to the frame. Add a line for it in `tools/media.config.json` with the file's address as `origin`, run `npm run media`, and list it under that file's `screens` in the app's `design`, with alt text and a caption. Choose frames the store's screenshots do not already show, with no stranger's face large in them and no placeholder text.
+4. Add `<id>: { stack: null, year: null, result: null, tested: null }` under `projects` in `content/facts.yaml`, and the id to the `evidence` of the practice it shows.
+5. A smaller app goes on the register instead: one entry in `content/apps.yaml`.
+6. Run `npm run check:stores` before each deploy that touches the apps. When a listing has gone, take that store off the app's file, or the app off the site.
 
 ### Add a guide
 

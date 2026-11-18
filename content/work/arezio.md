@@ -13,6 +13,15 @@ builtWith:
   - reporting and moderation
 does: Shows every friend's birthday in one calendar, lets friends back each other's wishes, and pays out supported amounts through Stripe.
 facts: arezio
+design:
+  - file: ZA0kXjrflMzT6amesz8Z2k
+    screens:
+      - id: arezio-design-1
+        alt: "A friend's wishes in the design file. Cards to swipe through, the front one a red quilted handbag with a line about why she likes it."
+        caption: "A friend's wishes, one card at a time."
+      - id: arezio-design-2
+        alt: A welcome screen. A drawing of a man reading birthday messages on his phone at a table with a cake, and a paragraph asking people to share their birthday wishes.
+        caption: The welcome, drawn for the first run.
 store:
   ios: '6498234808'
   ipad: true

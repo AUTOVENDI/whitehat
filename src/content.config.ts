@@ -11,6 +11,9 @@ const input = z.enum(['A', 'B', 'C', 'D']);
 const appStoreId = z.string().regex(/^\d+$/);
 /** A Google Play package, as in play.google.com/store/apps/details?id=<package>. */
 const playPackage = z.string().regex(/^[A-Za-z0-9_.]+$/);
+/** A Figma file key, as in figma.com/design/<key>. The file must be open to
+ *  anyone with the link: `npm run check:stores` asks Figma. */
+const figmaKey = z.string().regex(/^[A-Za-z0-9]{16,}$/);
 
 /** Where an app is live (owner, 17 Nov 2026: "especially the ones live across
  *  the stores"). Only a listing that answers today goes here: `npm run
@@ -51,6 +54,20 @@ const work = defineCollection({
     kind: z.enum(['case-study', 'prototype', 'research', 'competition', 'app']),
     /** An app's live store listings. Required for kind app, and only for it. */
     store: store.optional(),
+    /** The app's design files in Figma (owner, 17 Nov 2026: "all the apps were
+     *  designed by us"), linked from the page. `label` says what each holds
+     *  when there is more than one. `screens` are frames from the file, saved
+     *  whole as they are drawn there (media-src/design, ids as for photos),
+     *  shown under "From the design file". */
+    design: z
+      .array(
+        z.object({
+          file: figmaKey,
+          label: z.string().optional(),
+          screens: z.array(z.object({ id: z.string(), alt: z.string(), caption: z.string() })).default([]),
+        }),
+      )
+      .default([]),
     order: z.number(),
     /** One sentence: what it does. Used in lists and the meta description. */
     summary: z.string(),
@@ -106,6 +123,8 @@ const apps = defineCollection({
       play: playPackage.optional(),
       /** A web app's address. */
       web: z.url().optional(),
+      /** Its design file in Figma. */
+      design: figmaKey.optional(),
       checked: z.coerce.date(),
     })
     .refine((a) => a.ios || a.play || a.web, 'an app needs a live listing or address'),

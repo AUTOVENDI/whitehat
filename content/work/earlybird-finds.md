@@ -13,6 +13,15 @@ builtWith:
   - an eBay fee calculator
 does: Watches eBay for new listings that match saved searches, sends a notification for each one, and works out eBay's fees before a sale.
 facts: earlybird-finds
+design:
+  - file: pMwTN9a1dfyNo94gA8sQXk
+    screens:
+      - id: earlybird-finds-design-1
+        alt: "A search alert's results in the design file. eBay listings, each with a photograph, the time left, its condition, the Buy It Now and auction prices and the shipping."
+        caption: What a saved search finds, with both prices.
+      - id: earlybird-finds-design-2
+        alt: Sign in. The early bird, boxes for a username or email and a password, Sign In, Skip, and a link to sign up.
+        caption: Signing in, or skipping it.
 store:
   ios: '6499446918'
   play: com.earlybirdapp
@@ -71,7 +80,7 @@ sources:
   - label: WhiteHat Design Studio, design files and release records
 seo:
   title: EarlyBird Finds eBay alerts app
-  description: A phone app that watches eBay for new listings matching saved searches and sends an alert for each, with an eBay fee calculator. Built by WhiteHat.
+  description: A phone app that watches eBay for new listings matching saved searches and sends an alert for each, with an eBay fee calculator. Designed and built by WhiteHat.
 ---
 
 EarlyBird Finds is a phone app WhiteHat Design Studio designed and built for Cyber Birdy LLC, for the shopper who wants to see a new listing first. It watches eBay for them and sends a notification when a new listing matches a search they saved.

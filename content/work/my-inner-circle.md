@@ -13,6 +13,15 @@ builtWith:
   - a moderated community feed
 does: Keeps a young person's contacts, documents, crisis lines, resources and guides in one private app, with a feed only its own team can post to.
 facts: my-inner-circle
+design:
+  - file: BxVOTLxARMdADTeuBkZ088
+    screens:
+      - id: my-inner-circle-design-1
+        alt: "My Inner Circle's home screen as first drawn. A welcome, then four tiles: contacts, personal documents, resources and daily feeds."
+        caption: The home screen as first drawn, with four tiles.
+      - id: my-inner-circle-design-2
+        alt: An audio player in the design file. A recording called Professional Path, its waveform, the time played and a play button.
+        caption: A recording playing, from the files in the design.
 store:
   ios: '6670621733'
   play: com.myinnercirclee
