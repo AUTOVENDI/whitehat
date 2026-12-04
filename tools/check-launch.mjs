@@ -71,7 +71,9 @@ if (!f.media.clipCaptions) add('Captions for the clips, so their sound can come 
 if (!f.media.shotListDone) add("New photographs from the brand book's shot list", 'media');
 const other = ['clutch', 'github', 'youtube'].filter((k) => empty(f.profiles[k]));
 if (other.length) add('Clutch, GitHub and YouTube profile links', 'profiles');
-if (empty(f.search?.googleVerification) && empty(f.search?.bingVerification)) add('Google Search Console and Bing Webmaster Tools verification (docs/SEO.md), unless you verify by DNS', 'search');
+// Search Console and Bing Webmaster Tools verify the site outside the facts
+// file (Bing by import from Search Console, 4 Dec 2026), so empty
+// verification codes are not a gap (docs/DECISIONS.md).
 
 fs.mkdirSync('reports', { recursive: true });
 fs.writeFileSync('reports/launch.json', JSON.stringify({ needed, detail }, null, 2));

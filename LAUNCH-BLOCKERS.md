@@ -30,4 +30,3 @@ Each of these simply appears on the site once it is added to `content/facts.yaml
 - Captions for the clips, so their sound can come back
 - New photographs from the brand book's shot list
 - Clutch, GitHub and YouTube profile links
-- Google Search Console and Bing Webmaster Tools verification (docs/SEO.md), unless you verify by DNS
