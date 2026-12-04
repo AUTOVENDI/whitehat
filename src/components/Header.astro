@@ -58,7 +58,9 @@ const appScreens = await Promise.all(
 );
 ---
 <header class="site-header" data-theme="white" data-header>
-  <div class="wrap site-header__inner">
+  {/* data-nosnippet: Bing and Google never quote the menu as a page's summary
+      (Bing did, 4 Dec 2026). The links are still followed. */}
+  <div class="wrap site-header__inner" data-nosnippet>
     <a class="site-header__logo" href="/" aria-label="WhiteHat Design Studio, home">
       <img class="logo-ink" src="/brand/whitehat-logo-one-ink.svg" alt="" width="200" height="52" />
       <img class="logo-white" src="/brand/whitehat-logo-on-black.svg" alt="" width="200" height="52" loading="lazy" />
@@ -251,7 +253,7 @@ const appScreens = await Promise.all(
   <span class="site-header__progress" aria-hidden="true"></span>
 
   <div class="site-menu" id="site-menu" data-menu hidden>
-    <div class="wrap site-menu__inner">
+    <div class="wrap site-menu__inner" data-nosnippet>
       <nav aria-label="Main">
         <ul role="list" class="site-menu__links">
           <li><a href="/">Home</a></li>

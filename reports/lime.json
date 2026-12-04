@@ -21,7 +21,7 @@
     "height": 3131,
     "share": 0.16,
     "black": 2.64,
-    "white": 94.33
+    "white": 94.34
   },
   {
     "page": "/capability-statement/",
@@ -61,7 +61,7 @@
     "height": 4669,
     "share": 5.25,
     "black": 2.58,
-    "white": 89.11
+    "white": 89.12
   },
   {
     "page": "/guides/digital-quality-inspection/",
@@ -228,7 +228,7 @@
     "width": 1440,
     "height": 9158,
     "share": 3.09,
-    "black": 9.07,
+    "black": 9.06,
     "white": 81.84
   },
   {
@@ -261,7 +261,7 @@
     "height": 6973,
     "share": 7.04,
     "black": 42.33,
-    "white": 47.3
+    "white": 47.31
   },
   {
     "page": "/terms/",
@@ -285,7 +285,7 @@
     "height": 6124,
     "share": 4.02,
     "black": 6.44,
-    "white": 84.06
+    "white": 84.07
   },
   {
     "page": "/work/arezio/",
@@ -317,7 +317,7 @@
     "height": 7007,
     "share": 3.52,
     "black": 6.67,
-    "white": 86.67
+    "white": 86.68
   },
   {
     "page": "/work/els/",
@@ -354,10 +354,10 @@
   {
     "page": "/work/prymo-sports/",
     "width": 1440,
-    "height": 6273,
-    "share": 3.93,
-    "black": 9.97,
-    "white": 82.92
+    "height": 7533,
+    "share": 3.27,
+    "black": 11.96,
+    "white": 81.74
   },
   {
     "page": "/work/quality-inspection-platform/",
@@ -386,10 +386,10 @@
   {
     "page": "/work/seek/",
     "width": 1440,
-    "height": 5687,
-    "share": 4.33,
-    "black": 2.59,
-    "white": 86.21
+    "height": 6713,
+    "share": 3.66,
+    "black": 2.5,
+    "white": 87.54
   },
   {
     "page": "/work/skylock/",
@@ -453,7 +453,7 @@
     "height": 4317,
     "share": 0,
     "black": 2.4,
-    "white": 90.63
+    "white": 90.64
   },
   {
     "page": "/capability-statement/",
@@ -461,7 +461,7 @@
     "height": 3385,
     "share": 0.78,
     "black": 1.65,
-    "white": 93.54
+    "white": 93.55
   },
   {
     "page": "/capability-statement/sent/",
@@ -477,7 +477,7 @@
     "height": 4065,
     "share": 0.35,
     "black": 1.5,
-    "white": 93.89
+    "white": 93.9
   },
   {
     "page": "/contact/sent/",
@@ -485,7 +485,7 @@
     "height": 2522,
     "share": 0,
     "black": 3.92,
-    "white": 91.93
+    "white": 91.94
   },
   {
     "page": "/guides/",
@@ -493,7 +493,7 @@
     "height": 6965,
     "share": 4.73,
     "black": 3.09,
-    "white": 85.53
+    "white": 85.54
   },
   {
     "page": "/guides/digital-quality-inspection/",
@@ -517,7 +517,7 @@
     "height": 9451,
     "share": 3.49,
     "black": 3.73,
-    "white": 83.01
+    "white": 83.02
   },
   {
     "page": "/guides/prototype-to-product/",
@@ -557,7 +557,7 @@
     "height": 9809,
     "share": 3.37,
     "black": 4.51,
-    "white": 76.99
+    "white": 77
   },
   {
     "page": "/guides/what-to-automate-with-ai/",
@@ -645,7 +645,7 @@
     "height": 14605,
     "share": 2.77,
     "black": 7.72,
-    "white": 77.24
+    "white": 77.25
   },
   {
     "page": "/services/growth/",
@@ -701,7 +701,7 @@
     "height": 3841,
     "share": 0,
     "black": 2.15,
-    "white": 92.01
+    "white": 92.02
   },
   {
     "page": "/work/",
@@ -709,7 +709,7 @@
     "height": 13767,
     "share": 2.4,
     "black": 10.28,
-    "white": 68.87
+    "white": 68.88
   },
   {
     "page": "/work/apps/",
@@ -781,15 +781,15 @@
     "height": 10651,
     "share": 3.1,
     "black": 9.96,
-    "white": 79.56
+    "white": 79.57
   },
   {
     "page": "/work/prymo-sports/",
     "width": 390,
-    "height": 10018,
-    "share": 3.3,
-    "black": 14.5,
-    "white": 76.08
+    "height": 11858,
+    "share": 2.78,
+    "black": 17.86,
+    "white": 73.52
   },
   {
     "page": "/work/quality-inspection-platform/",
@@ -818,10 +818,10 @@
   {
     "page": "/work/seek/",
     "width": 390,
-    "height": 8445,
-    "share": 3.91,
-    "black": 3.29,
-    "white": 79.95
+    "height": 9337,
+    "share": 3.54,
+    "black": 3.31,
+    "white": 80.74
   },
   {
     "page": "/work/skylock/",
@@ -837,7 +837,7 @@
     "height": 9702,
     "share": 3.4,
     "black": 3.77,
-    "white": 84.81
+    "white": 84.82
   },
   {
     "page": "/work/sociepro-ai/",

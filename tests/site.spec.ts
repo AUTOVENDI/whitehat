@@ -456,7 +456,14 @@ test('what the owner confirmed is on the live site', async ({ page }) => {
 });
 
 test('old URLs redirect permanently', async ({ request }) => {
-  for (const [from, to] of [['/project_details.html', '/work/'], ['/index.html', '/'], ['/assets/SKYLOCK-CN0ACqkM.mp4', '/work/skylock/']]) {
+  for (const [from, to] of [
+    ['/project_details.html', '/work/'],
+    ['/project_details', '/work/'],
+    ['/project_details/', '/work/'],
+    ['/portfolio/', '/work/'],
+    ['/index.html', '/'],
+    ['/assets/SKYLOCK-CN0ACqkM.mp4', '/work/skylock/'],
+  ]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect(res.status()).toBe(301);
     expect(res.headers()['location']).toBe(to);
