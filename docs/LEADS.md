@@ -9,14 +9,7 @@ Steps 1 to 3 were done on 16 December 2026: a Hobby account in the EU region, th
 1. Make a free Umami Cloud account (Hobby plan). Choose the **EU** data region at sign-up: it cannot be changed later.
 2. Add the website `www.whitehatdesignstudio.com`. Copy its Website ID (Settings, Websites, the site).
 3. In `content/facts.yaml`, put the ID in `analytics.umamiWebsiteId` and `the European Union` in `analytics.region`, then build and deploy. The privacy notice switches to the counting text by itself.
-4. The same day, prove Umami sees the visitor and not Vercel. From one computer, run each line twice with the real ID, keeping the same browser name. Umami counts them as the event "Proxy test", not as page views:
-
-   ```
-   curl -4 -sS -X POST https://gateway.umami.is/api/send -H "Content-Type: application/json" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -d "{\"type\":\"event\",\"payload\":{\"website\":\"ID\",\"hostname\":\"www.whitehatdesignstudio.com\",\"url\":\"/proxy-test/direct\",\"name\":\"Proxy test\",\"title\":\"Proxy test\",\"language\":\"en-GB\",\"screen\":\"1536x864\"}}"
-   curl -4 -sS -X POST https://www.whitehatdesignstudio.com/u/send.json -H "Content-Type: application/json" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -d "{\"type\":\"event\",\"payload\":{\"website\":\"ID\",\"hostname\":\"www.whitehatdesignstudio.com\",\"url\":\"/proxy-test/proxy\",\"name\":\"Proxy test\",\"title\":\"Proxy test\",\"language\":\"en-GB\",\"screen\":\"1536x864\"}}"
-   ```
-
-   Pass: both answer with the same `sessionId`, and a page opened in a browser shows in Umami's live view with Pakistan as the country. Fail: different IDs, or another country. Then change `ENDPOINT` in `src/scripts/track.ts` to `https://gateway.umami.is/api/send` and add that origin to `connect-src` in `tools/postbuild-headers.mjs` (record it in `docs/DECISIONS.md`).
+4. Done on 16 December 2026: through a rewrite on this site, Umami saw Vercel and not the visitor, so the site posts straight to Umami (`docs/DECISIONS.md`). Once a week for the first month, open a page of the live site and see it in Umami's live view with your own country. Umami moved its endpoint once without notice (June 2026): if the live view stays empty, read Umami's tracker documentation and change `ENDPOINT` in `src/scripts/track.ts` and the origin in `tools/postbuild-headers.mjs` together.
 5. Hobby keeps six months and has no second login. Write the numbers down in the monthly review.
 
 ## 2. Never lose an enquiry (this week)

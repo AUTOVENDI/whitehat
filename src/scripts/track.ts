@@ -1,15 +1,17 @@
 // Counting visits and a few actions with Umami Cloud (owner, 16 Dec 2026). No
 // cookies, nothing kept in the browser and no one else's script: the page
-// posts Umami's documented JSON to an address on this site, which vercel.json
-// passes on to Umami. Off until the website ID is in content/facts.yaml, and
-// only on the live site, so previews, localhost and the tests send nothing.
-// Never when the browser sends Global Privacy Control or the visitor turned
-// counting off on the privacy page.
+// posts Umami's documented JSON straight to Umami's collection endpoint. Off
+// until the website ID is in content/facts.yaml, and only on the live site, so
+// previews, localhost and the tests send nothing. Never when the browser sends
+// Global Privacy Control or the visitor turned counting off on the privacy page.
 
 type Data = Record<string, string | number | boolean>;
 
-/** Where events go: this site, rewritten to https://gateway.umami.is/api/send. */
-const ENDPOINT = '/u/send.json';
+/** Where events go. Straight to Umami, not through a Vercel rewrite: through
+ *  one, Umami saw Vercel's address and not the visitor's country (16 Dec
+ *  2026, docs/DECISIONS.md). Its origin is in connect-src, from
+ *  tools/postbuild-headers.mjs: change both together. */
+const ENDPOINT = 'https://gateway.umami.is/api/send';
 /** The visitor's own off switch, set on the privacy page. */
 export const OFF_KEY = 'wh-count-off';
 /** Campaign tags are the only part of an address that is ever sent. */

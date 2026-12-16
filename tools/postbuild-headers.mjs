@@ -3,14 +3,19 @@
 // Both forms post to Web3Forms: with JavaScript by fetch, without it directly.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { parse } from 'yaml';
 
 const forms = 'https://api.web3forms.com';
 // The one inline script: the theme, set before first paint so a dark page never
 // flashes white. BaseLayout inlines this file, and this is its hash.
 const boot = crypto.createHash('sha256').update(fs.readFileSync('src/scripts/boot.inline.js', 'utf8').trim()).digest('base64');
 
-// Counting posts to this site's own /u/send.json, which vercel.json rewrites
-// to Umami Cloud, so no analytics origin is needed here.
+// Counting (src/scripts/track.ts) posts straight to Umami Cloud, so its origin
+// joins connect-src while a website ID is in content/facts.yaml, and not
+// otherwise. Change it here and in track.ts together.
+const facts = parse(fs.readFileSync('content/facts.yaml', 'utf8'));
+const counting = facts.analytics?.umamiWebsiteId ? ' https://gateway.umami.is' : '';
+
 export function csp() {
   return [
     "default-src 'self'",
@@ -18,7 +23,7 @@ export function csp() {
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    `connect-src 'self' ${forms}`,
+    `connect-src 'self' ${forms}${counting}`,
     "media-src 'self'",
     "manifest-src 'self'",
     "frame-src 'none'",

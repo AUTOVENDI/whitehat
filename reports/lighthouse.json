@@ -48,23 +48,21 @@
     "path": "/services/ai-automations/",
     "form": "mobile",
     "scores": {
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
     },
     "metrics": {
       "lcp": "1.4 s",
-      "tbt": "130 ms",
+      "tbt": "0 ms",
       "cls": "0",
       "fcp": "1.4 s"
     },
     "failing": [
       "first-contentful-paint (0.97)",
-      "total-blocking-time (0.96)",
-      "max-potential-fid (0.03)",
-      "mainthread-work-breakdown (0)",
       "cache-insight (0.5)",
+      "forced-reflow-insight (0)",
       "network-dependency-tree-insight (0)",
       "render-blocking-insight (0)"
     ],
@@ -103,13 +101,15 @@
     },
     "metrics": {
       "lcp": "2.7 s",
-      "tbt": "0 ms",
+      "tbt": "90 ms",
       "cls": "0",
       "fcp": "1.4 s"
     },
     "failing": [
       "first-contentful-paint (0.97)",
       "largest-contentful-paint (0.86)",
+      "total-blocking-time (0.99)",
+      "max-potential-fid (0.03)",
       "interactive (0.97)",
       "cache-insight (0.5)",
       "image-delivery-insight (0.5)",
@@ -151,14 +151,14 @@
       "seo": 100
     },
     "metrics": {
-      "lcp": "2.9 s",
+      "lcp": "3.0 s",
       "tbt": "0 ms",
       "cls": "0",
       "fcp": "1.2 s"
     },
     "failing": [
       "first-contentful-paint (0.99)",
-      "largest-contentful-paint (0.81)",
+      "largest-contentful-paint (0.79)",
       "interactive (0.96)",
       "cache-insight (0.5)",
       "image-delivery-insight (0)",

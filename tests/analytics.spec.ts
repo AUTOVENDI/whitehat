@@ -1,12 +1,20 @@
 // Counting with Umami (src/scripts/track.ts): what a page sends, and when it
-// sends nothing. The build has no website ID yet, so these tests give it one
-// and serve the build under the live address inside the test browser: the
-// real host rule runs, every post to /u/send.json is answered here, and
-// nothing leaves the machine.
+// sends nothing. These tests serve the build under the live address inside
+// the test browser, with a test website ID in place of the real one: the real
+// host rule and the real content security policy run, every post to Umami is
+// answered here, and nothing leaves the machine.
+import fs from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
+import { parse } from 'yaml';
 
 const LIVE = 'https://www.whitehatdesignstudio.com';
+const UMAMI = 'https://gateway.umami.is/api/send';
 const ID = '6f0c8a52-3d4b-4c1e-9a7f-2b5d8e1c4a90';
+/** Umami answers any site's posts (read 16 Dec 2026), and the page reads its reply. */
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' };
+
+const facts = parse(fs.readFileSync('content/facts.yaml', 'utf8'));
+test.skip(!facts.analytics?.umamiWebsiteId, 'Counting is off: no Umami website ID in content/facts.yaml, so the policy does not let a page reach Umami.');
 
 interface Sent {
   body: { type: string; payload: Record<string, unknown> & { name?: string; data?: Record<string, unknown> } };
@@ -16,13 +24,14 @@ interface Sent {
 /** Serve the build at `origin` with a website ID set, and keep what is counted. */
 async function serve(page: Page, baseURL: string, origin = LIVE) {
   const sent: Sent[] = [];
-  await page.route(`${origin}/**`, async (route) => {
+  await page.route(UMAMI, async (route) => {
     const req = route.request();
-    const url = new URL(req.url());
-    if (url.pathname === '/u/send.json') {
-      sent.push({ body: req.postDataJSON(), headers: await req.allHeaders() });
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ cache: 'cache-token', sessionId: 's', visitId: 'v' }) });
-    }
+    if (req.method() !== 'POST') return route.fulfill({ status: 204, headers: CORS });
+    sent.push({ body: req.postDataJSON(), headers: await req.allHeaders() });
+    return route.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify({ cache: 'cache-token', sessionId: 's', visitId: 'v' }) });
+  });
+  await page.route(`${origin}/**`, async (route) => {
+    const url = new URL(route.request().url());
     const res = await route.fetch({ url: `${baseURL}${url.pathname}${url.search}`, maxRedirects: 0 });
     const headers = { ...res.headers() };
     delete headers['content-encoding'];
@@ -44,6 +53,11 @@ const stayOnPage = (page: Page) => page.evaluate(() => window.addEventListener('
 const settle = (page: Page) => page.waitForLoadState('load').then(() => page.waitForTimeout(400));
 
 test.use({ reducedMotion: 'reduce' });
+
+test('the content security policy lets a page reach Umami, and nothing else new', async ({ request }) => {
+  const csp = (await request.get('/')).headers()['content-security-policy'];
+  expect(csp).toContain("connect-src 'self' https://api.web3forms.com https://gateway.umami.is;");
+});
 
 test('one page view per load, with the ID, the page and no cookie', async ({ page, baseURL }) => {
   const sent = await serve(page, baseURL!);
