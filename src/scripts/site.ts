@@ -1,35 +1,33 @@
-// Runs on every page: the header action, the menus, the phone menu, search
-// and click tracking.
-import { track } from './track';
+// Runs on every page: counting, the WhatsApp first line, the header action,
+// the menus, the phone menu, search and click tracking.
+import { campaignTags, countPageView, track } from './track';
 import './theme';
 
-// Queue events until the analytics script (if configured) has loaded.
-window.plausible =
-  window.plausible ||
-  Object.assign((...args: unknown[]) => {
-    (window.plausible!.q = window.plausible!.q || []).push(args);
-  }, {});
+// ---- Counting ----------------------------------------------------------------
+// One page view per page load (track.ts says when nothing is sent).
+countPageView();
 
-// ---- Analytics -----------------------------------------------------------
-// Privacy-friendly, cookieless, and off until the owner sets
-// PUBLIC_PLAUSIBLE_DOMAIN. Never loaded when the browser sends Global Privacy
-// Control or the visitor has turned it off on the privacy page.
-const root = document.documentElement;
-const domain = root.dataset.analyticsDomain;
-const optedOut = (() => {
-  try {
-    return localStorage.getItem('plausible_ignore') === 'true';
-  } catch {
-    return false;
+// A visitor who arrived from a tagged link keeps the tags on the way to the
+// form, so the brief says which post or profile brought them. Nothing is
+// stored: the tags ride on the links to the contact page.
+const tags = campaignTags();
+if (tags) {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="/contact/"]')) {
+    const u = new URL(a.href);
+    if (u.pathname !== '/contact/' || u.search.includes('utm_')) continue;
+    a.href = `${u.pathname}${u.search ? `${u.search}&` : '?'}${tags}${u.hash}`;
   }
-})();
-const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-if (domain && root.dataset.analyticsSrc && !optedOut && !gpc) {
-  const s = document.createElement('script');
-  s.defer = true;
-  s.dataset.domain = domain;
-  s.src = root.dataset.analyticsSrc;
-  document.head.append(s);
+}
+
+// ---- WhatsApp ------------------------------------------------------------------
+// The typed first line names the page, so the engineer who answers knows what
+// the visitor was reading. Without JavaScript the link keeps the general line.
+const pageName = document.documentElement.dataset.pageName;
+if (pageName) {
+  const line = `Hello WhiteHat Design Studio, I am on your page "${pageName}" and would like to talk to an engineer about my project.`;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]')) {
+    a.href = `https://wa.me/${new URL(a.href).pathname.slice(1)}?text=${encodeURIComponent(line)}`;
+  }
 }
 
 // ---- Header action -------------------------------------------------------
@@ -182,9 +180,21 @@ if (document.querySelector('[data-palette]')) {
 }
 
 // ---- Tracking ------------------------------------------------------------
+// Which way people chose to get in touch, and which links took them elsewhere.
+// The names are fixed in docs/DECISIONS.md and the privacy notice.
 document.addEventListener('click', (e) => {
-  const el = (e.target as Element).closest<HTMLElement>('[data-track]');
+  const el = (e.target as Element).closest<HTMLElement>('a[href], [data-track]');
   if (!el) return;
-  const name = el.dataset.track === 'whatsapp' ? 'WhatsApp' : 'Talk to an engineer';
-  track(name, { place: el.dataset.trackPlace || 'page', page: location.pathname });
+  const place = el.dataset.trackPlace || 'page';
+  if (el.dataset.track === 'whatsapp') return track('WhatsApp', { place });
+  if (el.dataset.track === 'talk') return track('Talk to an engineer', { place });
+  if (!(el instanceof HTMLAnchorElement)) return;
+  if (el.protocol === 'tel:') return track('Phone click', { place });
+  if (el.protocol === 'mailto:') return track('Email click', { place });
+  if (el.hostname === 'wa.me') return track('WhatsApp', { place });
+  if (el.host === location.host) {
+    if (el.pathname === '/contact/') track('Talk to an engineer', { place });
+    return;
+  }
+  if (el.protocol === 'https:' || el.protocol === 'http:') track('Outbound', { host: el.hostname });
 });

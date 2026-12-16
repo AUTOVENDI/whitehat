@@ -71,6 +71,8 @@ if (!f.media.clipCaptions) add('Captions for the clips, so their sound can come 
 if (!f.media.shotListDone) add("New photographs from the brand book's shot list", 'media');
 const other = ['clutch', 'github', 'youtube'].filter((k) => empty(f.profiles[k]));
 if (other.length) add('Clutch, GitHub and YouTube profile links', 'profiles');
+if (empty(f.analytics?.umamiWebsiteId)) add('Umami website ID, to count visits without cookies (docs/LEADS.md)', 'analytics.umamiWebsiteId');
+else if (empty(f.analytics?.region)) add('Umami data region, for the privacy notice', 'analytics.region');
 // Search Console and Bing Webmaster Tools verify the site outside the facts
 // file (Bing by import from Search Console, 4 Dec 2026), so empty
 // verification codes are not a gap (docs/DECISIONS.md).

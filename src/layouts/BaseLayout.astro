@@ -72,8 +72,9 @@ const graph = noindex
     ]);
 const verify = path === '/' ? facts.search : null;
 
-const analyticsDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
-const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.tagged-events.js';
+// Counting (src/scripts/track.ts): the Umami website ID, and the one host that
+// counts, so a preview or a local copy of the build never does.
+const umami = facts.analytics.umamiWebsiteId;
 ---
 <!doctype html>
 <html
@@ -81,8 +82,9 @@ const analyticsSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
   data-mode="light"
   data-accent={accent}
   data-review={reviewMode ? '1' : undefined}
-  data-analytics-domain={analyticsDomain || undefined}
-  data-analytics-src={analyticsDomain ? analyticsSrc : undefined}
+  data-umami={known(umami) ? umami : undefined}
+  data-umami-host={known(umami) ? site.hostname : undefined}
+  data-page-name={fullTitle ? undefined : title}
 >
   <head>
     <meta charset="utf-8" />

@@ -79,11 +79,24 @@ search:
   # site, and it unlocks nothing. tools/indexnow.mjs uses it after each deploy.
   indexNowKey: 7b4e925d0242810207ad7efd64527832
 
-# Web3Forms delivers both forms to the inbox this key was created with
-# (owner, 6 Nov 2026). The key is public by design: it sits in every form's
-# HTML and only says which inbox to use. It unlocks nothing.
+# Web3Forms delivers both forms to the inbox this key sends to:
+# contact@whitehatdesignstudio.com, since 16 Dec 2026 (docs/DECISIONS.md). Its
+# form keeps submissions 30 days, as legal.processors says. The key of 6 Nov
+# 2026, b39f1c96-6889-4169-9215-7789cc0cde8c, still delivers to the Gmail
+# inbox it was made with: it is the way back. A key is public by design: it
+# sits in every form's HTML and only says which inbox to use. It unlocks nothing.
 forms:
-  web3formsKey: b39f1c96-6889-4169-9215-7789cc0cde8c
+  web3formsKey: ff1b19a5-8392-4db1-be01-ae08bc77e6b5
+
+# Counting visits with Umami Cloud, free and without cookies (owner, 16 Dec
+# 2026; docs/DECISIONS.md). The website ID is public by design, like the form
+# key: it only says which site a visit belongs to. Empty means nothing is
+# counted. From Umami: Settings, Websites, the site, Website ID.
+analytics:
+  umamiWebsiteId: 19c2dadb-06db-4ca3-9a6a-0a137880367f
+  # The data region chosen when the Umami account was made, as the privacy
+  # notice says it: "the European Union" or "the United States".
+  region: the European Union
 
 # Where security reports go (shown in /.well-known/security.txt).
 securityContact: null
@@ -163,8 +176,8 @@ claims:
 
 # For the privacy notice and terms.
 legal:
-  # Who carries what people send. Add the host once one is chosen.
-  processors: Forms are delivered by Web3Forms, which passes what you type on to our inbox. Web3Forms says it does not store submissions and that its servers are in the United States.
+  # Who carries what people send.
+  processors: Forms are delivered by Web3Forms, which emails what you type to our inbox and keeps a copy on its servers in the United States for 30 days. The website is hosted by Vercel.
   # The law that governs the website terms. Left empty, the terms do not name one.
   governingLaw: null
 

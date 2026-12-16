@@ -110,6 +110,12 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/u/send.json",
+      "destination": "https://gateway.umami.is/api/send"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

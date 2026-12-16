@@ -1,6 +1,7 @@
 ---
 // Privacy notice. It describes what this site actually does: two forms, host
-// logs, and optional cookieless analytics. No cookies are set.
+// logs, and counting with Umami once its website ID is in content/facts.yaml
+// (src/scripts/track.ts). No cookies are set.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Claim from '../components/Claim.astro';
@@ -10,7 +11,8 @@ import { formatDate, BUILD_DATE } from '../lib/site';
 const contact = office();
 const line = legalLine();
 const l = facts.legal;
-const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
+const a = facts.analytics;
+const analytics = known(a.umamiWebsiteId);
 ---
 <BaseLayout
   title="Privacy notice"
@@ -28,11 +30,12 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
 
         <h2>What we collect, and why</h2>
         <h3>When you send a brief or request the capability statement</h3>
-        <p>We receive what you type: your brief or request, your email address, and anything optional you add, such as your name, company, role, country, phone number and the inputs you ticked. We use it to reply to you and, if you want to work with us, to prepare a proposal. The lawful basis is our legitimate interest in answering enquiries about our work, and taking steps at your request before a contract.</p>
+        <p>We receive what you type: your brief or request, your email address, and anything optional you add, such as your name, company, role, country, phone number, how you found us and the inputs you ticked. We use it to reply to you and, if you want to work with us, to prepare a proposal. The lawful basis is our legitimate interest in answering enquiries about our work, and taking steps at your request before a contract.</p>
+        <p>With what you type, the form sends the address of the page it is on, so we know what you were reading. Unless your browser sends Global Privacy Control{analytics && <> or you turned counting off below</>}, it also sends the page you came from on this site, or only the name of another website that sent you, and the campaign tags in the page's address, such as the post that linked to us. These go only to our inbox, with your brief. Web3Forms also shows us the IP address the form was sent from.</p>
         <p>The form also holds a box that people never see. It helps filter automated spam without a captcha.</p>
 
         <h3>When you message us on WhatsApp</h3>
-        <p>We receive your message and your phone number, and we use them to reply. WhatsApp carries the conversation under its own privacy policy. If search cannot find what you asked and you choose to ask an engineer, your question opens in WhatsApp for you to send.</p>
+        <p>We receive your message and your phone number, and we use them to reply. WhatsApp carries the conversation under its own privacy policy. The first line is typed for you and names the page you were on; you can change it before you send. If search cannot find what you asked and you choose to ask an engineer, your question opens in WhatsApp for you to send.</p>
 
         <h3>When you search this website</h3>
         <p>Search runs in your browser. What you type is not sent to us or to anyone else.</p>
@@ -43,7 +46,8 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
         {analytics ? (
           <>
             <h3>Counting visits</h3>
-            <p>We count visits with Plausible Analytics, which sets no cookies, stores nothing on your device and does not track you across sites. It records which pages were viewed, where visitors came from and a few events, such as a brief being sent. Your address is used only to tell visits apart for a day and is not stored. The lawful basis is our legitimate interest in knowing which pages are useful.</p>
+            <p>We count visits with Umami, which sets no cookies, stores nothing on your device and does not follow you to other websites. When a page opens, your browser sends Umami the page's address without anything you typed, the name of the website that sent you, the page title, your screen size and your language. Umami works out your country from your connection's address, and makes a code from that address, your browser and a value that changes every month, so that two visits can be told apart without knowing who made them. It does not keep the address itself.{known(a.region) && <> Umami keeps the counts in {a.region} for six months.</>}</p>
+            <p>We also count a few actions, never what you type: a brief or request being sent, starting to type a brief, and presses on WhatsApp, the phone number, the email address, the buttons that lead to the form and links to other websites. We use the totals to learn which pages help people, and we never join them to a brief or to anything that says who you are. The lawful basis is our legitimate interest in knowing which pages are useful.</p>
             <p>You can turn this off for this browser at any time. If your browser sends Global Privacy Control, visits are not counted at all.</p>
             <p><button type="button" class="btn btn--outline" data-analytics-off hidden>Stop counting my visits</button></p>
             <p class="small soft" data-analytics-state aria-live="polite"></p>
@@ -56,7 +60,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
         )}
 
         <h2>Cookies and your browser</h2>
-        <p>This website sets no cookies. If you choose dark mode or pause the motion, that choice is kept in your browser so the next page remembers it.{analytics ? <> If you turn analytics off, that choice is kept the same way.</> : null} It stays on your device and never reaches us, and nothing else is stored.</p>
+        <p>This website sets no cookies. If you choose dark mode or pause the motion, that choice is kept in your browser so the next page remembers it.{analytics ? <> If you turn counting off, that choice is kept the same way.</> : null} It stays on your device and never reaches us, and nothing else is stored.</p>
 
         <h2>Who else receives it</h2>
         <p>Only the engineers who reply, and the service providers that carry your message to them and host this website.{known(l.processors) && <> {l.processors}</>} We do not sell personal data, and we do not use it for advertising.</p>
@@ -79,10 +83,11 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
 </BaseLayout>
 
 <script>
+  import { OFF_KEY } from '../scripts/track';
   const button = document.querySelector<HTMLButtonElement>('[data-analytics-off]');
   const state = document.querySelector<HTMLElement>('[data-analytics-state]');
   const read = () => {
-    try { return localStorage.getItem('plausible_ignore') === 'true'; } catch { return false; }
+    try { return localStorage.getItem(OFF_KEY) === 'true'; } catch { return false; }
   };
   const render = () => {
     if (!button || !state) return;
@@ -93,8 +98,8 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
   };
   button?.addEventListener('click', () => {
     try {
-      if (read()) localStorage.removeItem('plausible_ignore');
-      else localStorage.setItem('plausible_ignore', 'true');
+      if (read()) localStorage.removeItem(OFF_KEY);
+      else localStorage.setItem(OFF_KEY, 'true');
     } catch {
       if (state) state.textContent = 'Your browser blocks site storage, so this choice cannot be saved. Global Privacy Control in your browser settings stops counting everywhere.';
       return;

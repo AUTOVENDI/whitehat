@@ -139,11 +139,11 @@ Other tools: `npm run shots` (screenshots of every page), `npm run build:mono` (
 
 The output in `dist/` is fully static and runs on any host. Both forms post straight to Web3Forms, so there is no server to run and no secret to set. Deploying publicly and changing DNS are decisions for the owner: see `LAUNCH-BLOCKERS.md`.
 
-Optional settings: `PUBLIC_PLAUSIBLE_DOMAIN` turns on cookieless analytics, and `SITE_URL` sets the canonical address if it is not https://www.whitehatdesignstudio.com. `.env.example` lists them.
+Optional setting: `SITE_URL` sets the canonical address if it is not https://www.whitehatdesignstudio.com. `.env.example` lists it. Counting visits is switched on by the Umami website ID in `content/facts.yaml` (`analytics`), and counts only on that address: the page posts to `/u/send.json`, which `vercel.json` passes to Umami Cloud, so only Vercel counts.
 
 - **Netlify.** Connect the repository. `netlify.toml` sets the build and the publish folder. Headers and redirects come from `dist/_headers` and `dist/_redirects`.
 - **Cloudflare Pages.** Build command `npm run build`, output `dist`.
-- **Vercel.** Reads `vercel.json` (regenerate it with `node tools/write-vercel.mjs` after changing redirects or headers). The Hobby plan is for non-commercial use only.
+- **Vercel.** Reads `vercel.json` (regenerate it with `node tools/write-vercel.mjs` after changing redirects, headers or the counting rewrite). The Hobby plan is for non-commercial use only.
 - **Anything else.** Serve `dist/` with `dist/404.html` for unknown paths, copy the redirects from `tools/redirects.mjs` as 301s, and send the headers from `dist/_headers`.
 
 After deploying, send one real brief with and without JavaScript. For search, follow "What only you can do" in `docs/SEO.md`: Search Console, Bing Webmaster Tools and the redirect setting. Each production deploy on Vercel then tells Bing what changed, through `.github/workflows/indexnow.yml`. The return to the thank-you page after a plain form only works on the live domain.

@@ -34,6 +34,9 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
   <input type="hidden" name="subject" value={capability ? 'Capability statement request from the website' : 'New brief from the website'} />
   <input type="hidden" name="from_name" value="WhiteHat Design Studio website" />
   <input type="hidden" name="redirect" value={thanks} />
+  {/* Where the brief came from, named as the email shows it. "Sent from" works
+      without JavaScript; brief-form.ts adds "Previous page" and "Campaign". */}
+  <input type="hidden" name="Sent from" value={Astro.url.pathname} />
   <div class="bform__errors" data-error-summary tabindex="-1" hidden>
     <p class="bform__errors-title">Some details need fixing</p>
     <ul data-error-list></ul>
@@ -125,6 +128,10 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
         <p class="field__hint" id="f-phone-hint">Only if you would rather an engineer called you.</p>
         <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-phone-hint f-phone-error" />
         <p class="field__error" id="f-phone-error" data-error hidden></p>
+      </div>
+      <div class="field" data-field="found">
+        <label class="field__label" for="f-found">How did you find us? (optional)</label>
+        <input class="input" id="f-found" name="How they found us" type="text" maxlength="200" />
       </div>
     </div>
   </details>

@@ -20,6 +20,12 @@ const config = {
     { source: '/', has: asksForMarkdown, destination: '/index.md', permanent: false },
     { source: '/:path((?!.*\\.).+)/', has: asksForMarkdown, destination: '/:path/index.md', permanent: false },
   ],
+  // Counting (src/scripts/track.ts): the page posts to its own site, and Vercel
+  // passes the post to Umami Cloud's collection endpoint, so no third-party
+  // origin joins the content security policy. The path has a file extension,
+  // so trailingSlash leaves it alone. Only Vercel has this; the other hosts'
+  // files do not proxy, and the script counts only on the live site.
+  rewrites: [{ source: '/u/send.json', destination: 'https://gateway.umami.is/api/send' }],
   headers: [
     { source: '/(.*)', headers: Object.entries({ ...securityHeaders, ...discoveryHeaders }).map(([key, value]) => ({ key, value })) },
     { source: '/_astro/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },

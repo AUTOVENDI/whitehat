@@ -3,7 +3,19 @@
 // thank-you page. With it, the checks run first and the form is sent without
 // leaving the page, so a failure keeps what was typed.
 import { validate } from '../lib/form-checks';
-import { track } from './track';
+import { campaignTags, countingOff, track } from './track';
+
+/** The page before this one: a path on this site, or only the name of the
+ *  website that sent the visitor. Never a query, which could hold a brief. */
+function previousPage() {
+  try {
+    const r = new URL(document.referrer);
+    if (r.host !== location.host) return r.hostname;
+    return r.pathname === location.pathname ? '' : r.pathname;
+  } catch {
+    return '';
+  }
+}
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]')) {
   const kind = form.dataset.kind === 'capability' ? 'capability' : 'brief';
@@ -24,6 +36,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
   const brief = params.get('brief');
   const briefField = form.querySelector<HTMLTextAreaElement>('[data-field="brief"] textarea');
   if (brief && briefField && !briefField.value) briefField.value = brief.slice(0, 1000);
+  // Counted once per page load, never what was typed.
+  briefField?.addEventListener('input', () => track('Brief started'), { once: true });
 
   const fieldFor = (name: string) => form.querySelector<HTMLElement>(`[data-field="${name}"]`);
 
@@ -96,6 +110,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
     submit.disabled = true;
     status.textContent = kind === 'capability' ? 'Sending your request.' : 'Sending your brief.';
     data.delete('redirect'); // Only the plain form without JavaScript redirects.
+    // Where the visitor came from, for the engineer who replies. Left out when
+    // the browser asks not to be followed or counting is turned off.
+    if (!countingOff()) {
+      const previous = previousPage();
+      const campaign = campaignTags();
+      if (previous) data.set('Previous page', previous);
+      if (campaign) data.set('Campaign', campaign);
+    }
     try {
       // JSON gets a JSON answer. A form-encoded post gets an HTML page back.
       const res = await fetch(form.action, {

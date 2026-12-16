@@ -44,6 +44,7 @@ const schema = z.object({
   profiles: z.object({ linkedin: text, instagram: text, facebook: text, clutch: text, github: text, youtube: text }),
   search: z.object({ googleVerification: text, bingVerification: text, indexNowKey: z.string().min(8) }),
   forms: z.object({ web3formsKey: z.string().min(1) }),
+  analytics: z.object({ umamiWebsiteId: z.uuid().nullable(), region: text }),
   securityContact: text,
   commitments: z.record(z.string(), confirmable.extend({ title: z.string() })),
   claims: z.record(z.string(), confirmable),

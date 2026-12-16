@@ -16,7 +16,7 @@ const dir = process.env.OUT_DIR || 'dist';
 const PROPER = new Set(`WhatsApp Instagram Facebook Web3Forms WhiteHat Design Studio HARP Auto Vendi AUTOVENDI II SceneScribe ReFlex NERC National Engineering Robotics Contest
 Raspberry Pi STM32 ESP32 AI Y A B C D SKYLOCK Ultralytics Kalman TensorRT PySide6 UK United Kingdom Pakistan England Wales Scotland Northern Ireland Excel PDF React TypeScript Tailwind CSS
 Node.js Express PostgreSQL Supabase Recharts Android YOLOv8 YOLO SLAM Gazebo MobileNetV2 TensorFlow Lite EMG TPU QTR-8A PID Wi-Fi NDA ISO PEC
-NTN e-PADS VAT Companies House WCAG Multiverse Security Jr Plausible Analytics Global Privacy Control GPC ICRAI COMPECC September April November
+NTN e-PADS VAT Companies House WCAG Multiverse Security Jr Plausible Analytics Umami Vercel European Union Global Privacy Control GPC ICRAI COMPECC September April November
 I LinkedIn Clutch FBR SECP IDTA API IoT Fusion SolidWorks Prusa Slicer Python C++ AA ICO Gerber STEP CAD JavaScript Kinect Linux NoIR OK
 Hardware Software Growth Step Input Output Rev Inputs Type Sector Built Does Result Year Email Phone City Address Hours Tested Conditions Project Papers Sources Next`.split(/\s+/));
 // The facts file names people and places, and their names are proper nouns too.

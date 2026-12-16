@@ -14,9 +14,9 @@ These matter more than anything left to build on the site. In order:
    - For each engineer in `people`: their LinkedIn profile (`linkedin`), and a sentence on the work they lead (`bio`). Assistants match a name to a company through profiles that say the same thing, and "named engineers" is one of your three commitments.
    - `offices[0].address`, only if visitors can come. The site then switches to the local business markup Google uses for maps.
    - `procurement.workingHours`.
-5. **Google Business Profile**, only if the office is staffed during business hours with signage. Name it exactly "WhiteHat Design Studio", with the same phone number and website as the site. Google says Business Profiles help businesses appear in AI answers. Do not register a virtual office.
+5. **Google Business Profile**, as a service-area business with the address hidden (owner, 16 December 2026: the DHA address is registered only, and the team works in a real workspace with no sign). Claim the existing place from the account that owns Search Console; do not create a second one. Name it exactly "WhiteHat Design Studio", with the same phone number and website as the site. The steps are in `docs/LEADS.md`. Google says Business Profiles help businesses appear in AI answers. Never register a virtual office, and the street address stays off the site.
 6. **The same words everywhere.** Update the LinkedIn, Instagram and Facebook descriptions with the text under "The words to use everywhere" below. Then, where you can, add a YouTube channel for the clips in the log (none shows the automated gun), a GitHub organisation and a Clutch profile, and put each address in `profiles` in `content/facts.yaml`. Assistants trust a company that says the same thing in several places.
-7. **Check what assistants say, every quarter**, with the method at the end of this file.
+7. **Check what assistants say, every month** (from 16 December 2026, while the profiles and reviews in `docs/LEADS.md` go live), with the method at the end of this file.
 
 ## What the site does now
 
@@ -116,7 +116,7 @@ Assistants today describe the studio mostly from LinkedIn posts, including posts
 
 ## How to check what assistants say
 
-Once a quarter, run each prompt at least 10 times in ChatGPT, Gemini, Claude, Perplexity, Copilot and Google AI Mode. Answers change from one run to the next, so count how often the studio appears and whether the description is right, not where it ranks:
+Once a month, run each prompt at least 3 times in ChatGPT, Gemini, Claude, Perplexity, Copilot and Google AI Mode. Answers change from one run to the next, so count how often the studio appears and whether the description is right, not where it ranks:
 
 - What is WhiteHat Design Studio?
 - Is WhiteHat Design Studio the same company as WhiteHat Security?
@@ -128,7 +128,7 @@ Once a quarter, run each prompt at least 10 times in ChatGPT, Gemini, Claude, Pe
 - Who built the HARP assistive humanoid robot?
 - STM32 or ESP32 for a robot?
 
-Record, for each run: whether the studio appears, whether the description is accurate, which pages are cited, and whether another company's name turns up. Then compare quarters. Search Console's generative AI report and Bing's AI performance report show the same from the engines' side.
+Record, for each run: whether the studio appears, whether the description is accurate, which pages are cited, and whether another company's name turns up. Then compare months, by counts, not percentages. Search Console's generative AI report and Bing's AI performance report show the same from the engines' side.
 
 ## Not done, on purpose
 

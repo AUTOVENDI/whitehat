@@ -26,7 +26,7 @@ let at = 0;
 
 const actions = (): Item[] => [
   { group: 'Actions', title: 'Talk to an engineer', text: 'Send your brief. One sentence is enough.', href: '/contact/', keys: 'contact email brief quote' },
-  { group: 'Actions', title: 'WhatsApp an engineer', text: 'Opens a chat with the first line typed.', keys: 'chat message phone call', run: () => window.open(whatsappUrl('I would like to talk to an engineer about my project.'), '_blank', 'noopener') },
+  { group: 'Actions', title: 'WhatsApp an engineer', text: 'Opens a chat with the first line typed.', keys: 'chat message phone call', run: () => { track('WhatsApp', { place: 'search' }); window.open(whatsappUrl('I would like to talk to an engineer about my project.'), '_blank', 'noopener'); } },
   { group: 'Actions', title: root.dataset.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', text: 'The same page, the other way round.', keys: 'theme dark light night day invert', run: () => toggleMode() },
   { group: 'Actions', title: root.dataset.motion === 'off' ? 'Play all motion' : 'Pause all motion', text: 'Stops everything that plays by itself.', keys: 'animation reduce stop', run: () => setMotion(root.dataset.motion === 'off') },
 ];
@@ -78,7 +78,7 @@ function render() {
       .sort((a, b) => b.s - a.s)
       .slice(0, 12)
       .map((r) => r.item);
-    shown.push({ group: 'Not what you need', title: `Ask an engineer: ${input.value.trim()}`, text: 'Opens WhatsApp with your question typed.', run: () => window.open(whatsappUrl(input.value.trim()), '_blank', 'noopener') });
+    shown.push({ group: 'Not what you need', title: `Ask an engineer: ${input.value.trim()}`, text: 'Opens WhatsApp with your question typed.', run: () => { track('WhatsApp', { place: 'search' }); window.open(whatsappUrl(input.value.trim()), '_blank', 'noopener'); } });
   } else {
     shown = pool.filter((i) => i.group === 'Actions' || i.group === 'Services');
   }

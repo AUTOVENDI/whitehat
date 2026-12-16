@@ -5,7 +5,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const API = 'https://api.web3forms.com/submit';
-const KEY = 'b39f1c96-6889-4169-9215-7789cc0cde8c';
+const KEY = 'ff1b19a5-8392-4db1-be01-ae08bc77e6b5';
 
 /** Answer Web3Forms' endpoint, and keep what the page sent to it. */
 async function stub(page: Page, status = 200, body: object = { success: true, body: { message: 'Email sent successfully!' } }) {
@@ -184,6 +184,47 @@ test.describe('without JavaScript', () => {
       expect(fields.get('access_key')).toBe(KEY);
       expect(fields.get('email')).toBe('nojs@example.com');
       expect(fields.has('botcheck')).toBe(false);
+      // The page it was sent from travels without JavaScript too.
+      expect(fields.get('Sent from')).toBe(path);
     });
   }
+});
+
+test('a brief says which page it was sent from, the page before, and the campaign', async ({ page, baseURL }) => {
+  const sent = await stub(page);
+  await page.goto('/contact/?utm_source=linkedin&utm_medium=social&utm_campaign=dec&brief=Count%20bags', { referer: `${baseURL}/work/?x=private` });
+  await page.locator('#f-email').fill('engineer@example.com');
+  await page.locator('details.bform__more summary').click();
+  await page.locator('#f-found').fill('A post on LinkedIn');
+  await page.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page).toHaveURL(/\/contact\/sent\/$/);
+  expect(sent[0]).toMatchObject({
+    'Sent from': '/contact/',
+    'Previous page': '/work/',
+    Campaign: 'utm_source=linkedin&utm_medium=social&utm_campaign=dec',
+    'How they found us': 'A post on LinkedIn',
+  });
+});
+
+test('another website that sent the visitor is named by its host only', async ({ page }) => {
+  const sent = await stub(page);
+  await page.goto('/contact/', { referer: 'https://www.example.org/some/page?q=secret' });
+  await page.locator('#f-brief').fill('Our line needs a vision check.');
+  await page.locator('#f-email').fill('engineer@example.com');
+  await page.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page).toHaveURL(/\/contact\/sent\/$/);
+  expect(sent[0]['Previous page']).toBe('www.example.org');
+});
+
+test('under Global Privacy Control a brief carries only the page it was sent from', async ({ page, baseURL }) => {
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true }));
+  const sent = await stub(page);
+  await page.goto('/contact/?utm_source=linkedin', { referer: `${baseURL}/work/` });
+  await page.locator('#f-brief').fill('Our line needs a vision check.');
+  await page.locator('#f-email').fill('engineer@example.com');
+  await page.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page).toHaveURL(/\/contact\/sent\/$/);
+  expect(sent[0]['Sent from']).toBe('/contact/');
+  expect(sent[0]).not.toHaveProperty('Previous page');
+  expect(sent[0]).not.toHaveProperty('Campaign');
 });
