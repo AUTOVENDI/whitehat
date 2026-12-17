@@ -49,6 +49,7 @@ export const getStaticPaths = (async () => {
     { slug: 'capability-statement', title: 'Request the capability statement.', legend: 'For institutional teams' },
     { slug: 'procurement', title: 'For procurement teams.', legend: 'Checkable company facts' },
     { slug: 'handover-checklist', title: 'What to ask for at handover.', legend: 'A checklist for any supplier' },
+    { slug: 'brief-template', title: 'What to put in a brief.', legend: 'A template for any engineering brief' },
     { slug: 'input-check', title: 'Which input puts your product at risk?', legend: 'Four plain questions' },
     { slug: 'log', title: 'The log.', legend: 'Test clips from the bench and the field' },
     { slug: 'privacy', title: 'Privacy notice', legend: 'No cookies' },

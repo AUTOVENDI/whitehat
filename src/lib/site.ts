@@ -95,6 +95,7 @@ export const FOOTER_GROUPS = [
       { label: 'The log', href: '/log/' },
       { label: 'Guides', href: '/guides/' },
       { label: 'Handover checklist', href: '/handover-checklist/' },
+      { label: 'Brief template', href: '/brief-template/' },
       { label: 'Weak input check', href: '/input-check/' },
     ],
   },

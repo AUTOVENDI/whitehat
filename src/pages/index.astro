@@ -17,7 +17,7 @@ import Process from '../components/Process.astro';
 import ToolsBoard from '../components/ToolsBoard.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
-import ClosingBand from '../components/ClosingBand.astro';
+import BriefBand from '../components/BriefBand.astro';
 import { ACTIONS } from '../lib/site';
 import { allWork, allApps, specRows, anyTested } from '../lib/content';
 import { basedIn, commitments, claim } from '../lib/facts';
@@ -71,7 +71,7 @@ const icons = ['person', 'test-log', 'handover'] as const;
   <HeroGate
     labelledby="hero-title"
     title={['For when it all', 'has to work.']}
-    lead="We design hardware, software, AI and growth as one system, so nothing falls between suppliers."
+    lead={`WhiteHat Design Studio, in ${basedIn()}, designs hardware, software, AI and growth as one system.`}
     lens
     wiring={[
       { input: 'A', label: 'Boards and firmware' },
@@ -233,9 +233,7 @@ const icons = ['person', 'test-log', 'handover'] as const;
     </section>
   )}
 
-  <div id="contact">
-    <ClosingBand />
-  </div>
+  <BriefBand id="contact" />
 </BaseLayout>
 
 <style>

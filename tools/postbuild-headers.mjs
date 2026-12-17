@@ -51,5 +51,15 @@ export const discoveryHeaders = {
   Link: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap-index.xml>; rel="sitemap"; type="application/xml"',
 };
 
+// How long a browser may keep each kind of file, the same on every host.
+// Hashed names under /_astro/ never change, so they keep for a year; fonts and
+// media keep for 30 calendar days; social cards for one.
+export const cacheRules = [
+  { path: '/_astro/*', value: 'public, max-age=31536000, immutable' },
+  { path: '/fonts/*', value: 'public, max-age=2592000' },
+  { path: '/media/*', value: 'public, max-age=2592000' },
+  { path: '/og/*', value: 'public, max-age=86400' },
+];
+
 // Served for machines, not as search results.
 export const noindexPaths = ['/llms.txt', '/llms-full.txt', '/search.json'];

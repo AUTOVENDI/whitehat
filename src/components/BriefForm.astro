@@ -6,16 +6,26 @@
 // With JavaScript, checks run in the browser first and the form is sent
 // without leaving the page, so a failure keeps what was typed. Field names are
 // what the email shows.
+//
+// The short form (`compact`, the leads plan's release 2) sits where the reader
+// already is: the brief and the email show, the rest folds, and the page's own
+// practice is ticked. A page holds one form, so the field ids stay unique.
 import { ACTIONS } from '../lib/site';
-import { facts, office } from '../lib/facts';
-import { allServices } from '../lib/content';
+import { facts, office, telHref, whatsappHref } from '../lib/facts';
 import Icon from './Icon.astro';
+import NeedSwitches from './NeedSwitches.astro';
 
 interface Props {
   kind?: 'brief' | 'capability';
+  /** The short form: the brief and the email, the rest folded. */
+  compact?: boolean;
+  /** The practice to tick at the start: the page's own. */
+  need?: string;
 }
-const { kind = 'brief' } = Astro.props;
+const { kind = 'brief', compact = false, need } = Astro.props;
 const capability = kind === 'capability';
+const brief = !capability;
+const o = office();
 const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/sent/', Astro.site).href;
 // WebMCP's declarative attributes (developer.chrome.com/docs/ai/webmcp): an AI
 // agent in the browser can fill the form for the person using it. There is no
@@ -24,12 +34,19 @@ const thanks = new URL(capability ? '/capability-statement/sent/' : '/contact/se
 const agentTool = capability
   ? { toolname: 'request_capability_statement', tooldescription: 'Ask WhiteHat Design Studio for its capability statement. For institutional and procurement teams: give the organisation, a name and a work email, and the statement is sent by email.' }
   : { toolname: 'send_brief', tooldescription: 'Send a brief to an engineer at WhiteHat Design Studio, an engineering design studio for hardware, software, AI and growth. Say what has to work, in a sentence or more, and give a work email. An engineer replies.' };
-const services = await allServices();
-// The first practice under each input takes that input's prefill.
-const firstOf = new Map<string, string>();
-for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.letter, s.id);
 ---
-<form class="bform" method="post" action="https://api.web3forms.com/submit" data-brief-form data-kind={kind} data-email={office().email} {...agentTool}>
+<form
+  class:list={['bform', { 'bform--compact': compact }]}
+  method="post"
+  action="https://api.web3forms.com/submit"
+  data-brief-form
+  data-kind={kind}
+  data-email={o.email}
+  data-phone={o.phone}
+  data-tel={telHref(o.phone)}
+  data-whatsapp={whatsappHref()}
+  {...agentTool}
+>
   <input type="hidden" name="access_key" value={facts.forms.web3formsKey} />
   <input type="hidden" name="subject" value={capability ? 'Capability statement request from the website' : 'New brief from the website'} />
   <input type="hidden" name="from_name" value="WhiteHat Design Studio website" />
@@ -42,11 +59,11 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
     <ul data-error-list></ul>
   </div>
 
-  {!capability && (
+  {brief && (
     <div class="field" data-field="brief">
       <label class="field__label" for="f-brief">What has to work?</label>
-      <p class="field__hint" id="f-brief-hint">One sentence is enough.</p>
-      <textarea class="textarea bform__brief" id="f-brief" name="message" rows="5" required maxlength="5000" aria-describedby="f-brief-hint f-brief-error"></textarea>
+      <p class="field__hint" id="f-brief-hint">One sentence is enough. For more, the <a href="/brief-template/">brief template</a> lists what to cover.</p>
+      <textarea class="textarea bform__brief" id="f-brief" name="message" rows={compact ? 4 : 5} required maxlength="5000" aria-describedby="f-brief-hint f-brief-error"></textarea>
       <p class="field__error" id="f-brief-error" data-error hidden></p>
     </div>
   )}
@@ -59,46 +76,41 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
     </div>
   )}
 
-  <div class="bform__pair">
+  {compact ? (
     <div class="field" data-field="email">
       <label class="field__label" for="f-email">Work email</label>
       <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" spellcheck="false" aria-describedby="f-email-error" />
       <p class="field__error" id="f-email-error" data-error hidden></p>
     </div>
-    <div class="field" data-field="name">
-      <label class="field__label" for="f-name">{capability ? 'Your name' : 'Your name (optional)'}</label>
-      <input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required={capability} aria-describedby="f-name-error" />
-      <p class="field__error" id="f-name-error" data-error hidden></p>
-    </div>
-  </div>
-
-  {!capability && (
-    <fieldset class="bform__inputs">
-      <legend class="field__label">What do you need? (optional)</legend>
-      <div class="bform__switches">
-        {services.map((s) => (
-          <label class="cswitch">
-            <input
-              type="checkbox"
-              name={`Need: ${s.data.name}`}
-              value="Yes"
-              data-need={s.id}
-              data-input-box={firstOf.get(s.data.letter) === s.id ? s.data.letter : undefined}
-            />
-            <span class="cswitch__face">
-              <span class="legend cswitch__pin" aria-hidden="true">{s.data.letter}</span>
-              <span class="cswitch__name">{s.data.name}</span>
-            </span>
-          </label>
-        ))}
+  ) : (
+    <div class="bform__pair">
+      <div class="field" data-field="email">
+        <label class="field__label" for="f-email">Work email</label>
+        <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" spellcheck="false" aria-describedby="f-email-error" />
+        <p class="field__error" id="f-email-error" data-error hidden></p>
       </div>
-    </fieldset>
+      <div class="field" data-field="name">
+        <label class="field__label" for="f-name">{capability ? 'Your name' : 'Your name (optional)'}</label>
+        <input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required={capability} aria-describedby="f-name-error" />
+        <p class="field__error" id="f-name-error" data-error hidden></p>
+      </div>
+    </div>
   )}
+
+  {brief && !compact && <NeedSwitches need={need} />}
 
   <details class="bform__more" open={capability}>
     <summary class="bform__more-q"><span>{capability ? 'About the request' : 'More details (optional)'}</span><span class="bform__more-icon"><Icon name="plus" /></span></summary>
     <div class="bform__more-body">
-      {!capability && (
+      {compact && <NeedSwitches need={need} />}
+      {compact && (
+        <div class="field" data-field="name">
+          <label class="field__label" for="f-name">Your name (optional)</label>
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="120" aria-describedby="f-name-error" />
+          <p class="field__error" id="f-name-error" data-error hidden></p>
+        </div>
+      )}
+      {brief && (
         <div class="field" data-field="company">
           <label class="field__label" for="f-company">Company (optional)</label>
           <input class="input" id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" />
@@ -129,6 +141,31 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
         <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-phone-hint f-phone-error" />
         <p class="field__error" id="f-phone-error" data-error hidden></p>
       </div>
+      {brief && (
+        <div class="field" data-field="link">
+          <label class="field__label" for="f-link">A link to a file or folder (optional)</label>
+          <p class="field__hint" id="f-link-hint">A drawing, a specification or a shared folder. Check that it opens for someone outside your company.</p>
+          <input class="input" id="f-link" name="Link" type="text" inputmode="url" maxlength="500" spellcheck="false" aria-describedby="f-link-hint f-link-error" />
+          <p class="field__error" id="f-link-error" data-error hidden></p>
+        </div>
+      )}
+      {brief && (
+        <div class="field" data-field="when">
+          <label class="field__label" for="f-when">When is it needed? (optional)</label>
+          <p class="field__hint" id="f-when-hint">A date or a rough time is fine.</p>
+          <input class="input" id="f-when" name="Needed by" type="text" maxlength="120" aria-describedby="f-when-hint f-when-error" />
+          <p class="field__error" id="f-when-error" data-error hidden></p>
+        </div>
+      )}
+      {brief && (
+        <div class="field" data-field="nda">
+          <label class="bcheck">
+            <input type="checkbox" name="NDA first" value="Yes" />
+            <span class="bcheck__box" aria-hidden="true"><Icon name="check" size={20} /></span>
+            <span>Send me your NDA before I share details</span>
+          </label>
+        </div>
+      )}
       <div class="field" data-field="found">
         <label class="field__label" for="f-found">How did you find us? (optional)</label>
         <input class="input" id="f-found" name="How they found us" type="text" maxlength="200" />
@@ -157,6 +194,7 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
   .bform__pair { display: grid; gap: var(--space-5); }
   @media (min-width: 600px) { .bform__pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .bform__brief { min-height: 160px; font-size: 19px; }
+  .bform--compact .bform__brief { min-height: 128px; }
   .bform__errors {
     padding: var(--space-4) var(--space-5);
     border: 2px solid var(--fault);
@@ -167,33 +205,6 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
   .bform__errors ul { margin: 0; padding-left: 1.2em; }
   .bform__errors a { display: inline-block; padding-block: 4px; }
 
-  .bform__inputs { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2); }
-  .bform__inputs legend { padding: 0; margin-bottom: var(--space-2); }
-  .bform__switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-  @media (min-width: 600px) { .bform__switches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .cswitch { position: relative; display: block; cursor: pointer; }
-  .cswitch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .cswitch__face {
-    position: relative;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 56px;
-    padding: 8px 12px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    line-height: 1.2;
-    transition: background-color var(--state-time) var(--state-ease);
-  }
-  .cswitch:hover .cswitch__face { border-color: var(--ink); }
-  /* Switched on: a lime fill holding black text, with its 2 px edge. */
-  .cswitch input:checked + .cswitch__face { border: 2px solid var(--action-edge); padding: 7px 11px; background: var(--lime); color: var(--on-lime); }
-  .cswitch input:checked + .cswitch__face .cswitch__pin { color: inherit; }
-  .cswitch input:focus-visible + .cswitch__face { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .cswitch__pin { color: var(--ink-soft); }
-  .cswitch__name { font-weight: 600; }
-
   .bform__more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .bform__more-q { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 48px; cursor: pointer; font-weight: 600; list-style: none; }
   .bform__more-q::-webkit-details-marker { display: none; }
@@ -201,6 +212,14 @@ for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.le
   .bform__more-icon { flex: none; transition: transform var(--state-time) var(--state-ease); }
   .bform__more[open] .bform__more-icon { transform: rotate(45deg); }
   .bform__more-body { display: grid; gap: var(--space-5); padding-bottom: var(--space-5); }
+
+  /* A box that is ticked is switched on: a lime fill with a black tick and its
+     2 px edge, like the practice switches. */
+  .bcheck { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 48px; cursor: pointer; font-weight: 600; }
+  .bcheck input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .bcheck__box { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--ink); background: var(--surface); color: transparent; transition: background-color var(--state-time) var(--state-ease); }
+  .bcheck input:checked + .bcheck__box { border-color: var(--action-edge); background: var(--lime); color: var(--on-lime); }
+  .bcheck input:focus-visible + .bcheck__box { outline: 2px solid var(--focus); outline-offset: 2px; }
 
   .bform__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .bform__submit { display: grid; gap: var(--space-3); justify-items: start; }

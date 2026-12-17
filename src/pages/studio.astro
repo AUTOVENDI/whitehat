@@ -8,7 +8,8 @@ import OfficePlate from '../components/OfficePlate.astro';
 import Claim from '../components/Claim.astro';
 import { ACTIONS } from '../lib/site';
 import SpecPlate from '../components/SpecPlate.astro';
-import { basedIn, commitments, facts, office, known } from '../lib/facts';
+import Quote from '../components/Quote.astro';
+import { basedIn, commitments, facts, office, known, quotes } from '../lib/facts';
 import { faqNode, orgId } from '../lib/seo';
 
 const promised = commitments();
@@ -101,6 +102,15 @@ const notConnected = {
     </section>
   )}
 
+  {quotes().length > 0 && (
+    <section class="band band--sunk" data-theme="white" aria-labelledby="quotes-title">
+      <div class="wrap quotes">
+        <h2 id="quotes-title" class="h1">What clients say</h2>
+        {quotes().map((q) => <Quote q={q} />)}
+      </div>
+    </section>
+  )}
+
   <section class="band" data-theme="white" aria-labelledby="offices-title">
     <div class="wrap">
       <h2 id="offices-title" class="h1">Where we are</h2>
@@ -152,6 +162,7 @@ const notConnected = {
 </BaseLayout>
 
 <style>
+  .quotes { display: grid; gap: var(--space-7); }
   .glance { display: grid; gap: var(--space-5); }
   @media (min-width: 1024px) { .glance { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: start; } }
   .glance__plate { max-width: 680px; min-width: 0; }

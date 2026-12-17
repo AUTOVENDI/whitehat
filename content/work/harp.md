@@ -55,7 +55,7 @@ sources:
     url: https://www.techxpert.io/portfolio
 seo:
   title: HARP assistive humanoid robot
-  description: A humanoid robot built around a Raspberry Pi 5 that navigates a mapped building, tracks faces and holds a conversation with an onboard language model.
+  description: HARP, a humanoid robot by WhiteHat Design Studio, navigates a mapped building, tracks faces and holds a conversation with an onboard language model.
 ---
 
 HARP is an assistive humanoid robot designed and built by WhiteHat Design Studio. It is a platform for reception, guidance and research into how people and robots work together. It is modular, built to be set up for different settings.

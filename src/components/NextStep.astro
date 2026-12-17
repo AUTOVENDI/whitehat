@@ -1,0 +1,33 @@
+---
+// One step inside a case study or a guide, where the reading stops (the leads
+// plan, release 2): the practices behind it, an outlined "Talk to an engineer"
+// that opens the form with the first of them ticked, and the reply time.
+// Outlined, so the lime stays with the closing band at the foot of the page.
+// Its rules are in src/styles/global.css, to save a request on every case study.
+import Claim from './Claim.astro';
+import { ACTIONS } from '../lib/site';
+
+interface Props {
+  title: string;
+  practices: { id: string; name: string }[];
+  /** Where it sits, for click counts. */
+  place: string;
+}
+const { title, practices, place } = Astro.props;
+const need = practices[0]?.id;
+const joiner = (i: number) => (i === 0 ? '' : i === practices.length - 1 ? ' and ' : ', ');
+---
+<div class="nstep">
+  <h3 class="nstep__title">{title}</h3>
+  {practices.length > 0 && (
+    <p>
+      {practices.length === 1 ? 'The practice behind it is ' : 'The practices behind it are '}
+      {practices.map((p, i) => <>{joiner(i)}<a href={`/services/${p.id}/`}>{p.name}</a></>)}.
+    </p>
+  )}
+  <div class="nstep__act">
+    <a class="btn btn--outline" href={need ? `/contact/?need=${need}` : '/contact/'} data-track="talk" data-track-place={place}>{ACTIONS.talk}</a>
+    <Claim id="reply-time" class="small soft" />
+  </div>
+</div>
+

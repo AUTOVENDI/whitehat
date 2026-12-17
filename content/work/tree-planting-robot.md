@@ -48,7 +48,7 @@ sources:
     url: https://www.techxpert.io/portfolio
 seo:
   title: Tree-planting competition robot
-  description: A competition robot that follows a line grid with a QTR-8A array and PID control, and places tree-marked blocks with its own mechanism.
+  description: A competition robot by WhiteHat Design Studio for NERC that follows a line grid with a QTR-8A array and PID control and places tree-marked blocks.
 ---
 
 The tree-planting robot is a competition robot WhiteHat Design Studio built for the National Engineering Robotics Contest. The contest set a planting course: a walled arena, a grid of black lines and blocks marked as trees. The robot had to find its way around the grid and put each block where it belonged.

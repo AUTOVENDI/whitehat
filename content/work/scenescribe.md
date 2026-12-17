@@ -46,7 +46,7 @@ sources:
     url: https://www.techxpert.io/portfolio
 seo:
   title: SceneScribe wearable scene assistant
-  description: A headset and cane prototype that answers a spoken question about what is in front of the wearer, using a camera, vision-language models and a chain of agents.
+  description: SceneScribe, a headset and cane prototype by WhiteHat Design Studio, answers a spoken question about what is in front of the wearer.
 ---
 
 SceneScribe is a wearable assistant for people with visual impairments, built by WhiteHat Design Studio as a prototype. A description is only useful if it answers the question that was asked. Someone at a shelf wants to know which chocolates are there, not a paragraph about the shop. SceneScribe keeps its answers short by putting the wearer's question first: the agents read the image through that question, and only what matters comes back.

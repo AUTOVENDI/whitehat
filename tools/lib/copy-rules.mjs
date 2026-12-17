@@ -23,5 +23,28 @@ export function findBanned(text) {
 
 export const WRONG_NAME = /White Hat|Whitehat|\bWHDS\b|\bWH\b/;
 export const DASH = /[—–]/;
-/** The UK entity and domain are off the site for now (owner, 6 Nov 2026). */
-export const UK_ENTITY = /\bUK\b|United Kingdom|\.co\.uk|\+44\b|Companies House/;
+/**
+ * The UK entity and domain are off the site for now (owner, 6 Nov 2026). The
+ * UK may be named as a market (owner, 16 Dec 2026), never as the studio's
+ * entity, office, address, domain or phone. So this fails the old company's
+ * marks and any phrase that places the studio in the UK, and lets "buyers in
+ * the UK" or "UK time" through. A net, not a proof: read what it lets pass.
+ */
+const UK_PLACE = String.raw`(?:the\s+)?(?:UK|U\.K\.|United\s+Kingdom|Great\s+Britain|Britain|England|Scotland|Wales|Northern\s+Ireland|London|Hayes)`;
+export const UK_ENTITY = new RegExp(
+  [
+    String.raw`\.co\.uk\b`,
+    String.raw`\+\s?44\b`,
+    String.raw`Companies\s+House`,
+    // The old company, by name and number (content/facts.yaml before 6 Nov 2026).
+    String.raw`\bWhiteHat\s+Design\s+(?:Limited|Ltd)\b`,
+    String.raw`\b17358494\b`,
+    String.raw`\bEngland\s+and\s+Wales\b`,
+    // The UK as the studio's own: "UK office", "British subsidiary", "UK-registered".
+    String.raw`\b(?:UK|British|English|London)[\s-]+(?:entity|entities|company|companies|office|offices|address|branch|subsidiary|arm|studio|team|phone|number|registration|registered|incorporated|ltd|limited|llp)\b`,
+    // "Based in London", "our office in the UK", "registered in England".
+    String.raw`\b(?:office|offices|based|registered|incorporated|headquartered|head\s+office|address|branch|studio|entity|located|presence)\s+(?:in|at)\s+${UK_PLACE}\b`,
+    String.raw`\bour\s+(?:UK|British|English|London)\b`,
+  ].join('|'),
+  'i',
+);

@@ -2,7 +2,7 @@
 // words the reader sees. Without JavaScript the browser's own required and
 // email checks run instead.
 
-export const LIMITS = { brief: 5000, name: 120, company: 160, email: 254, phone: 40, purpose: 2000 };
+export const LIMITS = { brief: 5000, name: 120, company: 160, email: 254, phone: 40, purpose: 2000, link: 500, when: 120 };
 
 type Get = (name: string) => FormDataEntryValue | null;
 
@@ -36,5 +36,7 @@ export function validate(kind: 'brief' | 'capability', get: Get): Record<string,
   if (name.length > LIMITS.name) errors.name = 'Keep your name under 120 characters.';
   if (company.length > LIMITS.company) errors.company = 'Keep the organisation name under 160 characters.';
   if (phone && !/^[+()\d\s.-]{6,40}$/.test(phone)) errors.phone = 'Use digits, spaces and a leading + only, or leave the phone number empty.';
+  if (oneLine(get('Link')).length > LIMITS.link) errors.link = 'Keep the link under 500 characters, or send it when an engineer replies.';
+  if (oneLine(get('Needed by')).length > LIMITS.when) errors.when = 'Keep this under 120 characters.';
   return errors;
 }

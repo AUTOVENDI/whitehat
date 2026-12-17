@@ -12,12 +12,15 @@ import Photo from '../../components/Photo.astro';
 import Board from '../../components/Board.astro';
 import Clip from '../../components/Clip.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
+import NextStep from '../../components/NextStep.astro';
+import Quote from '../../components/Quote.astro';
 import Faq from '../../components/Faq.astro';
 import StoreLinks from '../../components/StoreLinks.astro';
 import { ACTIONS } from '../../lib/site';
 import { allWork, allLog, allGuides, allServices, specRows, workFacts, kindLine, storeLinks, storesText, designLinks, type Work } from '../../lib/content';
 import { articleNode, faqNode } from '../../lib/seo';
 import { pageDates, longDate } from '../../lib/dates';
+import { quotes } from '../../lib/facts';
 import { clipNodes } from '../../lib/video';
 import { photo } from '../../lib/media';
 
@@ -61,6 +64,8 @@ if (!dates) throw new Error(`No dates for ${path}: run node tools/page-dates.mjs
 const ask = d.ask ?? d.name;
 const guides = (await allGuides()).filter((g) => g.data.work.includes(work.id));
 const practices = (await allServices()).filter((s) => s.data.evidence.includes(work.id));
+// The client's own words, only with their written permission (content/facts.yaml).
+const said = quotes(work.id);
 const pageUrl = new URL(path, site).href;
 const system = app
   ? {
@@ -126,6 +131,8 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
       <div class="story__text">
         <h2 id="story-title" class="h1">What is {ask}?</h2>
         <div class="prose"><Content /></div>
+        {said.length > 0 && <div class="story__said">{said.map((q) => <Quote q={q} />)}</div>}
+        <NextStep title="Have a project like this?" practices={practices.map((p) => ({ id: p.id, name: p.data.name }))} place="case-study" />
       </div>
       <aside class="story__spec">
         <SpecPlate rows={specRows(work)} />
@@ -288,7 +295,7 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
     </div>
   </nav>
 
-  <ClosingBand />
+  <ClosingBand title="Building something like this?" text="Tell us what has to work. One sentence is enough, and an engineer will reply." need={practices[0]?.id} />
 </BaseLayout>
 
 <style>
@@ -325,6 +332,7 @@ const images = [...d.photos.map((p) => photo(p.id).src), `/og/work-${work.id}.pn
   }
 
   .story { display: grid; gap: var(--space-7); align-items: start; }
+  .story__said { display: grid; gap: var(--space-6); margin-top: var(--space-7); }
   .story__text { display: grid; gap: var(--space-5); min-width: 0; }
   .story__text .h1 { margin: 0; }
   @media (min-width: 1100px) {

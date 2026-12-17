@@ -95,7 +95,7 @@ test('a capability statement request goes with its own subject', async ({ page }
   });
 });
 
-test('when Web3Forms refuses, the text stays in the form and the reader gets the email address', async ({ page }) => {
+test('when Web3Forms refuses, the text stays in the form and the reader gets every other way in', async ({ page }) => {
   await stub(page, 400, { success: false, body: { message: 'Invalid form' } });
   await page.goto('/contact/');
   await page.locator('#f-brief').fill('Keep this text safe.');
@@ -104,6 +104,8 @@ test('when Web3Forms refuses, the text stays in the form and the reader gets the
   const status = page.locator('[data-status]');
   await expect(status).toContainText('Your text is still in the form.');
   await expect(status.getByRole('link', { name: 'contact@whitehatdesignstudio.com' })).toHaveAttribute('href', 'mailto:contact@whitehatdesignstudio.com');
+  await expect(status.getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', /^https:\/\/wa\.me\/923112721007\?text=/);
+  await expect(status.getByRole('link', { name: '+92 311 2721007' })).toHaveAttribute('href', 'tel:+923112721007');
   await expect(page.locator('#f-brief')).toHaveValue('Keep this text safe.');
   await expect(page.getByRole('button', { name: 'Send your brief' })).toBeEnabled();
 });
@@ -156,6 +158,8 @@ test.describe('without JavaScript', () => {
   for (const [path, button, thanks] of [
     ['/contact/', 'Send your brief', '/contact/sent/'],
     ['/capability-statement/', 'Request the capability statement', '/capability-statement/sent/'],
+    // The short form, on a practice page, with that practice ticked.
+    ['/services/hardware/', 'Send your brief', '/contact/sent/'],
   ]) {
     test(`the plain form posts to Web3Forms and comes back to the thank-you page: ${path}`, async ({ page, baseURL }) => {
       let posted = '';
@@ -171,7 +175,7 @@ test.describe('without JavaScript', () => {
       await expect(form.locator('input[name="access_key"]')).toHaveValue(KEY);
       // Web3Forms only follows an absolute address on the site's own domain.
       await expect(form.locator('input[name="redirect"]')).toHaveValue(`https://www.whitehatdesignstudio.com${thanks}`);
-      if (path === '/contact/') {
+      if (button === 'Send your brief') {
         await page.locator('#f-brief').fill('Sent without JavaScript: the dashboard must read the PLC.');
       } else {
         await page.locator('#f-company').fill('An institution');
@@ -186,6 +190,7 @@ test.describe('without JavaScript', () => {
       expect(fields.has('botcheck')).toBe(false);
       // The page it was sent from travels without JavaScript too.
       expect(fields.get('Sent from')).toBe(path);
+      if (path === '/services/hardware/') expect(fields.get('Need: Hardware')).toBe('Yes');
     });
   }
 });
@@ -227,4 +232,80 @@ test('under Global Privacy Control a brief carries only the page it was sent fro
   expect(sent[0]['Sent from']).toBe('/contact/');
   expect(sent[0]).not.toHaveProperty('Previous page');
   expect(sent[0]).not.toHaveProperty('Campaign');
+});
+
+test('the short form on the home page sends from the home page and lands on the thank-you page', async ({ page }) => {
+  const sent = await stub(page);
+  await page.goto('/');
+  const form = page.locator('#contact form[data-brief-form]');
+  await form.locator('#f-brief').fill('A robot has to find its way down a hospital corridor.');
+  await form.locator('#f-email').fill('engineer@example.com');
+  // The rest is folded until it is wanted.
+  await expect(form.locator('#f-name')).toBeHidden();
+  await form.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page).toHaveURL(/\/contact\/sent\/$/);
+  expect(sent[0]).toMatchObject({ 'Sent from': '/', message: 'A robot has to find its way down a hospital corridor.', email: 'engineer@example.com' });
+  expect(Object.keys(sent[0]).filter((k) => k.startsWith('Need: '))).toEqual([]);
+});
+
+test('the short form on a practice page has that practice ticked', async ({ page }) => {
+  const sent = await stub(page);
+  await page.goto('/services/hardware/');
+  const form = page.locator('form[data-brief-form]');
+  await expect(form).toHaveCount(1);
+  await form.locator('#f-brief').fill('A board has to read four load cells.');
+  await form.locator('#f-email').fill('engineer@example.com');
+  await form.locator('details.bform__more summary').click();
+  await expect(form.locator('[data-need="hardware"]')).toBeChecked();
+  await form.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page).toHaveURL(/\/contact\/sent\/$/);
+  expect(sent[0]).toMatchObject({ 'Sent from': '/services/hardware/', 'Need: Hardware': 'Yes' });
+  expect(Object.keys(sent[0]).filter((k) => k.startsWith('Need: '))).toEqual(['Need: Hardware']);
+});
+
+test('the optional details go with the brief: a link, when it is needed, and the NDA first', async ({ page }) => {
+  const sent = await stub(page);
+  await page.goto('/contact/');
+  await page.locator('#f-brief').fill('A board has to read four load cells.');
+  await page.locator('#f-email').fill('engineer@example.com');
+  await page.locator('details.bform__more summary').click();
+  await page.locator('#f-link').fill('https://drive.example.com/folder');
+  await page.locator('#f-when').fill('Before the trade show in March');
+  await page.getByText('Send me your NDA before I share details').click();
+  await page.getByRole('button', { name: 'Send your brief' }).click();
+  await expect(page).toHaveURL(/\/contact\/sent\/$/);
+  expect(sent[0]).toMatchObject({ Link: 'https://drive.example.com/folder', 'Needed by': 'Before the trade show in March', 'NDA first': 'Yes' });
+});
+
+test('the thank-you page says what happens now, offers WhatsApp, and says nothing to search', async ({ page }) => {
+  await page.goto('/contact/sent/');
+  await expect(page.getByRole('heading', { name: 'What happens now' })).toBeVisible();
+  await expect(page.locator('.sent [data-claim="nda"]')).toBeVisible();
+  await expect(page.locator('main').getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+});
+
+// The brief template (the leads plan, 3.8): linked under the form's first field,
+// printed or copied as text, and nothing asked for or kept.
+test('the brief template copies its headings as text and keeps nothing', async ({ page, context }) => {
+  await page.goto('/contact/');
+  await expect(page.locator('#f-brief-hint a[href="/brief-template/"]')).toHaveText('brief template');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/brief-template/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What to put in a brief.');
+  // Nothing to fill in on the page itself (the site search sits in the header).
+  await expect(page.locator('main').locator('form, input, textarea')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Print the template' })).toBeVisible();
+  await page.getByRole('button', { name: 'Copy as text' }).click();
+  await expect(page.locator('[data-copied]')).toHaveText('Copied. Paste it into an email or a document.');
+  // Windows hands clipboard text back with CRLF line ends.
+  const text = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
+  expect(text).toMatch(/^Engineering brief\n\n1\. What it has to do\n/);
+  for (const h of ['2. Where it will run', '3. How many you need', '4. What exists already', '5. When you need it, and why', '6. The standard to meet', '7. What you do not know yet']) {
+    expect(text).toContain(h);
+  }
+  expect(text).toContain('- Dust, water, vibration and light');
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k !== 'wh-motion' && k !== 'wh-mode'))).toEqual([]);
+  expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([]);
 });

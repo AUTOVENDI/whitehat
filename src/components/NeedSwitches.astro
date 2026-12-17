@@ -1,0 +1,67 @@
+---
+// The practices a brief can tick, under their input letters. A ticked one tells
+// the engineer which practice the brief is for, and a page can tick its own
+// before the reader starts (it works without JavaScript). The gate and the
+// weak input check tick by input letter, through brief-form.ts.
+import { allServices } from '../lib/content';
+
+interface Props {
+  /** The practice to tick at the start: the page's own. */
+  need?: string;
+}
+const { need } = Astro.props;
+const services = await allServices();
+// The first practice under each input takes that input's prefill.
+const firstOf = new Map<string, string>();
+for (const s of services) if (!firstOf.has(s.data.letter)) firstOf.set(s.data.letter, s.id);
+---
+<fieldset class="bform__inputs">
+  <legend class="field__label">What do you need? (optional)</legend>
+  <div class="bform__switches">
+    {services.map((s) => (
+      <label class="cswitch">
+        <input
+          type="checkbox"
+          name={`Need: ${s.data.name}`}
+          value="Yes"
+          data-need={s.id}
+          data-input-box={firstOf.get(s.data.letter) === s.id ? s.data.letter : undefined}
+          checked={s.id === need}
+        />
+        <span class="cswitch__face">
+          <span class="legend cswitch__pin" aria-hidden="true">{s.data.letter}</span>
+          <span class="cswitch__name">{s.data.name}</span>
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  .bform__inputs { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2); }
+  .bform__inputs legend { padding: 0; margin-bottom: var(--space-2); }
+  .bform__switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  @media (min-width: 600px) { .bform__switches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cswitch { position: relative; display: block; cursor: pointer; }
+  .cswitch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cswitch__face {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 56px;
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    line-height: 1.2;
+    transition: background-color var(--state-time) var(--state-ease);
+  }
+  .cswitch:hover .cswitch__face { border-color: var(--ink); }
+  /* Switched on: a lime fill holding black text, with its 2 px edge. */
+  .cswitch input:checked + .cswitch__face { border: 2px solid var(--action-edge); padding: 7px 11px; background: var(--lime); color: var(--on-lime); }
+  .cswitch input:checked + .cswitch__face .cswitch__pin { color: inherit; }
+  .cswitch input:focus-visible + .cswitch__face { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .cswitch__pin { color: var(--ink-soft); }
+  .cswitch__name { font-weight: 600; }
+</style>

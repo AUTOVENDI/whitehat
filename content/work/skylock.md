@@ -52,7 +52,7 @@ sources:
   - label: TechXpert engineering portfolio, SKYLOCK, 2026
 seo:
   title: SKYLOCK drone detection and tracking
-  description: A ground control station that finds drones in live video with YOLO26 and TensorRT, predicts their path with a Kalman filter and keeps a gimbal camera on them.
+  description: SKYLOCK, a ground control station by WhiteHat Design Studio, finds drones in live video with YOLO26 and TensorRT and keeps a gimbal camera on them.
 ---
 
 SKYLOCK is a drone detection and tracking system designed and built by WhiteHat Design Studio. It keeps a camera on a drone. Video from the camera on the gimbal reaches the ground control station, a detection model finds the drone in each frame, and the gimbal turns to keep it in view while the operator watches the console.

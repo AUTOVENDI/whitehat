@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import Faq from '../components/Faq.astro';
-import ClosingBand from '../components/ClosingBand.astro';
+import BriefBand from '../components/BriefBand.astro';
 import { ACTIONS } from '../lib/site';
 import { allWork } from '../lib/content';
 import { basedIn, claim } from '../lib/facts';
@@ -18,6 +18,8 @@ const where = basedIn();
 
 const rows = [
   { looking: 'A robotics company', build: 'Robots and autonomous platforms: mobile bases, navigation and the onboard computers that run them.', proof: [['HARP', '/work/harp/'], ['Auto Vendi', '/work/auto-vendi/']], practice: '/services/hardware/' },
+  { looking: 'A product design and development company', build: 'Machines and the software around them, designed and built by one team: the mechanics, the electronics, the firmware, the app and the AI.', proof: [['Auto Vendi', '/work/auto-vendi/'], ['HARP', '/work/harp/'], ['SceneScribe', '/work/scenescribe/']], practice: '/services/hardware/' },
+  { looking: 'A prototype development company', build: 'Working prototypes that prove the riskiest part first, from a prosthetic hand that grips on muscle signals to a headset that answers questions about what is in front of you.', proof: [['ReFlex', '/work/reflex/'], ['SceneScribe', '/work/scenescribe/']], practice: '/services/hardware/' },
   { looking: 'An embedded systems company', build: 'Firmware on STM32 and ESP32 for control, sensing and communications.', proof: [['SKYLOCK', '/work/skylock/'], ['SceneScribe', '/work/scenescribe/']], practice: '/services/hardware/' },
   { looking: 'An IoT company', build: 'Small connected devices and what they talk to.', proof: [['SceneScribe', '/work/scenescribe/']], practice: '/services/hardware/' },
   { looking: 'An AI or computer vision company', build: 'Real-time computer vision, detection and tracking, and models that run on the device.', proof: [['SKYLOCK', '/work/skylock/'], ['ReFlex', '/work/reflex/']], practice: '/services/ai/' },
@@ -117,7 +119,7 @@ const site = Astro.site!;
     </div>
   </section>
 
-  <ClosingBand />
+  <BriefBand />
 </BaseLayout>
 
 <style>

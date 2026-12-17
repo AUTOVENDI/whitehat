@@ -201,6 +201,12 @@ export function projectFacts(id: string): Record<string, unknown> {
   return facts.projects[id] ?? {};
 }
 
+/** Clients' own words that may be shown: only with written permission, never
+ *  in review builds without it. With a project id, only that project's. */
+export function quotes(project?: string) {
+  return facts.quotes.filter((q) => q.permission === true && (project === undefined || q.project === project));
+}
+
 /** The registered details line, or null until the registered name is known. */
 export function legalLine(): string | null {
   const c = facts.company;

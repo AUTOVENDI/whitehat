@@ -150,7 +150,7 @@ export function writeLlms(dir, site, pages, order) {
   const named = (...urls) => urls.map((u) => pages.find((p) => p.url === u)).filter(Boolean);
   const companyPages = named('/', '/studio/', '/pakistan/', '/how-we-work/', '/procurement/', '/contact/', '/capability-statement/');
   const indexes = named('/services/', '/work/', '/guides/', '/log/');
-  const tools = named('/handover-checklist/', '/input-check/');
+  const tools = named('/handover-checklist/', '/brief-template/', '/input-check/');
   const legal = named('/privacy/', '/terms/', '/accessibility/');
   const lines = [
     '# WhiteHat Design Studio',

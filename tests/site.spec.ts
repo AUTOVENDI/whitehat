@@ -160,6 +160,11 @@ test('header action: outlined while another lime element is on screen, lime othe
   await expect(action).toHaveAttribute('data-state', 'quiet');
   await page.evaluate(() => window.scrollTo(0, document.querySelector('#about')!.getBoundingClientRect().top + window.scrollY));
   await expect(action).toHaveAttribute('data-state', 'lime');
+  // The home page closes with the short form: its send button is the lime one.
+  await page.evaluate(() => document.querySelector('#contact [data-submit]')!.scrollIntoView({ block: 'center' }));
+  await expect(action).toHaveAttribute('data-state', 'quiet');
+  // A page that closes with the lime band steps back for the band.
+  await page.goto('/work/');
   await page.evaluate(() => document.querySelector('[data-theme="lime"]')!.scrollIntoView());
   await expect(action).toHaveAttribute('data-state', 'quiet');
 });
@@ -408,15 +413,17 @@ test('phone menu opens, traps the page and closes with Escape', async ({ page })
 
 const WHATSAPP = new RegExp('^https://wa\\.me/923112721007\\?text=');
 
-test('WhatsApp: in the header on every width but the narrowest, on the band, on contact and in the phone menu', async ({ page }) => {
+test('WhatsApp: in the header on every width but the narrowest, beside the short form, on the band, on contact and in the phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/work/');
+  await expect(page.locator('.band-cta').getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', WHATSAPP);
   await page.goto('/');
   const header = page.locator('.site-header .tool--wa');
   await expect(header).toBeVisible();
   await expect(header).toHaveAttribute('href', WHATSAPP);
   await expect(header).toHaveAttribute('aria-label', 'WhatsApp an engineer');
   await expect(header).toContainText('WhatsApp');
-  await expect(page.locator('.band-cta').getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', WHATSAPP);
+  await expect(page.locator('.bband').getByRole('link', { name: 'WhatsApp an engineer' })).toHaveAttribute('href', WHATSAPP);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(header).toBeVisible();
   await expect(header.locator('span')).toBeHidden();
@@ -500,6 +507,25 @@ test('vercel.json sends the same headers as the build', async ({ request }) => {
   const sent = (await request.get('/')).headers();
   for (const { key, value } of all.headers as { key: string; value: string }[]) {
     expect(value, `${key} in vercel.json`).toBe(sent[key.toLowerCase()]);
+  }
+});
+
+// Fonts, media and social cards kept only /_astro/'s cache time on Vercel until
+// 17 Dec 2026: one list now writes both files, and this compares what each serves.
+test('vercel.json caches each kind of file as long as the build does', async ({ request }) => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const dist = process.env.OUT_DIR || 'dist';
+  for (const dir of ['_astro', 'fonts', 'media', 'og']) {
+    // The first file at any depth: the clips sit one folder down, in /media/clips/.
+    const file = readdirSync(`${dist}/${dir}`, { recursive: true, withFileTypes: true }).find((e) => e.isFile());
+    expect(file, `a file in /${dir}/`).toBeTruthy();
+    const where = `${file!.parentPath}/${file!.name}`.replace(/\\/g, '/').split(`/${dir}/`).pop();
+    const sent = (await request.get(`/${dir}/${where}`)).headers()['cache-control'];
+    expect(sent, `the build's cache time for /${dir}/`).toBeTruthy();
+    const rule = vercel.headers.find((h: { source: string }) => h.source === `/${dir}/(.*)`);
+    expect(rule, `vercel.json has a rule for /${dir}/`).toBeTruthy();
+    expect(rule.headers.find((x: { key: string }) => x.key === 'Cache-Control')?.value, `/${dir}/ on Vercel`).toBe(sent);
   }
 });
 

@@ -50,7 +50,7 @@ sources:
     url: https://www.techxpert.io/portfolio
 seo:
   title: ReFlex prosthetic hand prototype
-  description: A prosthetic hand prototype that moves on EMG muscle signals, picks a grip with a palm camera and a model on a Raspberry Pi 5, and stops on encoder feedback.
+  description: ReFlex, a prosthetic hand prototype by WhiteHat Design Studio, moves on EMG muscle signals and picks a grip with a palm camera and a model on a Raspberry Pi 5.
 ---
 
 ReFlex is a research prototype of a prosthetic hand, designed and built by WhiteHat Design Studio. The hard part of a hand is not any one input. It is coordinating three: what the wearer intends, what the object in front of them is, and where each finger actually is. ReFlex connects the mechanical design, the electronics and the control software into one working loop on the bench.

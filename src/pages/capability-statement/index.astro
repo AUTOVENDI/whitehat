@@ -1,9 +1,14 @@
 ---
 // Capability statement: a request form only (brief section 6). The
-// statement itself covers institutional work that is not on this site.
+// statement itself covers institutional work that is not on this site. The
+// reply time and the contact plate sit beside the form (the leads plan,
+// release 2), as on the contact page.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import BriefForm from '../../components/BriefForm.astro';
+import OfficePlate from '../../components/OfficePlate.astro';
+import Claim from '../../components/Claim.astro';
+import { office } from '../../lib/facts';
 ---
 <BaseLayout
   title="Request the capability statement"
@@ -17,8 +22,25 @@ import BriefForm from '../../components/BriefForm.astro';
     size="short"
   />
   <section class="band" data-theme="white" aria-label="Request form">
-    <div class="wrap">
-      <BriefForm kind="capability" />
+    <div class="wrap cap">
+      <div class="cap__form">
+        <BriefForm kind="capability" />
+      </div>
+      <aside class="cap__aside" aria-labelledby="cap-direct-title">
+        <h2 id="cap-direct-title" class="h3">Or write to us directly</h2>
+        <Claim id="reply-time" />
+        <OfficePlate office={office()} />
+        <p class="small"><a href="/procurement/">Company facts for procurement teams</a></p>
+      </aside>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .cap { display: grid; gap: var(--space-8); align-items: start; }
+  @media (min-width: 1024px) { .cap { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+  .cap__form { min-width: 0; }
+  .cap__aside { display: grid; gap: var(--space-4); }
+  .cap__aside > * { margin: 0; }
+  .cap__aside a { display: inline-flex; align-items: center; min-height: 48px; }
+</style>

@@ -1,0 +1,17 @@
+---
+// A client's own words (the leads plan, 3.11). Only quotes in
+// content/facts.yaml with permission: true reach a page, through quotes() in
+// src/lib/facts.ts, so an empty list renders nothing. The words go through the
+// copy lint like ours. Never a star, a score or review markup. Its rules are in
+// src/styles/global.css: a component stylesheet would load on every page that
+// imports it, quotes or none.
+interface Props {
+  q: { text: string; name: string; role: string; company: string; country: string };
+}
+const { q } = Astro.props;
+---
+<figure class="quote" data-quote>
+  <blockquote class="quote__text"><p>{q.text}</p></blockquote>
+  <figcaption class="quote__who">{q.name}, {q.role}, {q.company}, {q.country}</figcaption>
+</figure>
+

@@ -12,6 +12,7 @@ import Clip from '../../components/Clip.astro';
 import Faq from '../../components/Faq.astro';
 import InputTag from '../../components/InputTag.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
+import NextStep from '../../components/NextStep.astro';
 import { allGuides, allLog, allServices, allWork, type Guide } from '../../lib/content';
 import { articleNode, faqNode } from '../../lib/seo';
 import { pageDates, longDate } from '../../lib/dates';
@@ -89,7 +90,7 @@ const byline = author ? `By ${author.name}, ${author.role}, WhiteHat Design Stud
 
     <section class="band gband" data-theme="white" aria-label="The full answer">
       <div class="wrap gbody">
-        <div class="prose gbody__text"><Content /></div>
+        <div class="prose gbody__text"><Content /><NextStep title="Have a question this guide does not answer?" practices={services.map((s) => ({ id: s.id, name: s.data.name }))} place="guide" /></div>
         <aside class="gbody__aside" aria-labelledby="from-title">
           <div class="plate"><div class="plate__in gfrom">
             <h2 id="from-title" class="legend soft">Where the answer comes from</h2>
@@ -161,7 +162,7 @@ const byline = author ? `By ${author.name}, ${author.role}, WhiteHat Design Stud
     </section>
   </article>
 
-  <ClosingBand />
+  <ClosingBand need={services[0]?.id} />
 </BaseLayout>
 
 <style>

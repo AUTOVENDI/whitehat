@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import { redirects } from './redirects.mjs';
-import { securityHeaders, discoveryHeaders, noindexPaths } from './postbuild-headers.mjs';
+import { securityHeaders, discoveryHeaders, noindexPaths, cacheRules } from './postbuild-headers.mjs';
 import { readPages, writeLlms, writeMarkdown, writeRobots, writeSitemap } from './lib/machine-files.mjs';
 
 const out = path.resolve(process.env.OUT_DIR || 'dist');
@@ -18,18 +18,7 @@ const headers = [
   '/*',
   ...Object.entries({ ...securityHeaders, ...discoveryHeaders }).map(([k, v]) => `  ${k}: ${v}`),
   '',
-  '/_astro/*',
-  '  Cache-Control: public, max-age=31536000, immutable',
-  '',
-  '/fonts/*',
-  '  Cache-Control: public, max-age=2592000',
-  '',
-  '/media/*',
-  '  Cache-Control: public, max-age=2592000',
-  '',
-  '/og/*',
-  '  Cache-Control: public, max-age=86400',
-  '',
+  ...cacheRules.flatMap((r) => [r.path, `  Cache-Control: ${r.value}`, '']),
   '/*.md',
   '  Content-Type: text/markdown; charset=utf-8',
   '  X-Robots-Tag: noindex',

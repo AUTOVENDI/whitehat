@@ -1,19 +1,63 @@
 ---
+// The thank-you page is the next step (the leads plan, release 2): what
+// happens now, in confirmed claims only, WhatsApp for anyone in a hurry, and
+// what to read while the brief is with an engineer. No canonical and no
+// structured data: the page is not for search.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Claim from '../../../components/Claim.astro';
+import WhatsAppButton from '../../../components/WhatsAppButton.astro';
 import { ACTIONS } from '../../../lib/site';
+import { claim } from '../../../lib/facts';
+
+// How the work starts, in the studio's own confirmed words.
+const steps = ['nda', 'pass-criteria', 'one-lead', 'ip'].filter((id) => claim(id));
+const reads = [
+  { href: '/work/', label: ACTIONS.work, line: 'The machines, software and apps we have designed and built.' },
+  { href: '/log/', label: 'Watch clips from the log', line: 'Short clips of the work running, with what each one tested.' },
+  { href: '/handover-checklist/', label: 'What to ask any supplier for at handover', line: 'A printable list, whoever builds your product.' },
+  { href: '/capability-statement/', label: ACTIONS.capability, line: 'For institutional and procurement teams.' },
+];
 ---
 <BaseLayout title="Brief sent" description="Your brief is with an engineer at WhiteHat Design Studio." noindex quietHeader>
   <PageHero title="Your brief is with an engineer." lead="Thank you. An engineer will read it and reply to the email address you gave." size="short">
     <Claim id="reply-time" class="lead" />
-    <div class="cluster">
-      <a class="btn btn--outline" href="/work/">{ACTIONS.work}</a>
-      <a class="sent__link" href="/log/">Watch clips from the log</a>
-    </div>
+    <p>In a hurry? WhatsApp reaches the same engineers.</p>
+    <div class="cluster"><WhatsAppButton place="sent" /></div>
   </PageHero>
+
+  <section class="band" data-theme="white" aria-labelledby="next-title">
+    <div class="wrap sent">
+      <div class="sent__col">
+        <h2 id="next-title" class="h1">What happens now</h2>
+        <ol class="sent__steps">
+          <li>An engineer reads your brief and replies.</li>
+          {steps.map((id) => <Claim id={id} as="li" />)}
+        </ol>
+      </div>
+      <div class="sent__col">
+        <h2 class="h1">While you wait</h2>
+        <ul class="sent__reads" role="list">
+          {reads.map((r) => (
+            <li>
+              <a href={r.href}>{r.label}</a>
+              <span class="small soft">{r.line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .sent__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .sent { display: grid; gap: var(--space-7); }
+  @media (min-width: 1024px) { .sent { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); } }
+  .sent__col { display: grid; gap: var(--space-5); align-content: start; }
+  .sent__col .h1 { margin: 0; }
+  .sent__steps { display: grid; gap: var(--space-3); margin: 0; padding-left: 1.4em; max-width: 34em; }
+  .sent__steps > * { margin: 0; }
+  .sent__reads { display: grid; gap: var(--space-2); margin: 0; padding: 0; }
+  .sent__reads li { display: grid; gap: var(--space-1); padding-block: var(--space-2); border-top: 1px solid var(--line); }
+  .sent__reads a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; font-size: 19px; }
 </style>

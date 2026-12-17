@@ -4,7 +4,7 @@
 // not do, and the questions buyers ask. The hero gate has one switch: this input.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroGate from '../../components/HeroGate.astro';
-import ClosingBand from '../../components/ClosingBand.astro';
+import BriefBand from '../../components/BriefBand.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Claim from '../../components/Claim.astro';
@@ -265,7 +265,7 @@ const shownFaqs = faqs.filter((f) => !f.unconfirmed).map((f) => ({ q: f.q, a: f.
     </div>
   </nav>
 
-  <ClosingBand />
+  <BriefBand need={service.id} />
 </BaseLayout>
 
 <style>

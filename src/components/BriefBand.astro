@@ -1,0 +1,49 @@
+---
+// The short brief form where the reader already is (the leads plan, release 2):
+// on the home page, /pakistan/ and the practice pages it takes the place of the
+// closing band. The brief and the email show, the rest folds, and the page's
+// practice is ticked. The reply time, the NDA and WhatsApp sit beside it. Its
+// send button is the lime button on screen, so the header action steps back
+// while it shows, and the band's lime ground is not needed.
+import BriefForm from './BriefForm.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import Claim from './Claim.astro';
+
+interface Props {
+  /** The practice the form ticks: the page's own. */
+  need?: string;
+  title?: string;
+  text?: string;
+  /** An anchor for links to this section. */
+  id?: string;
+}
+const { need, title = 'Tell us what has to work.', text = 'One sentence is enough. An engineer will reply.', id } = Astro.props;
+---
+<section class="band band--sunk bband" data-theme="white" id={id} aria-labelledby="bband-title">
+  <div class="wrap bband__grid">
+    <div class="bband__head">
+      <h2 id="bband-title" class="display-l">{title}</h2>
+      <p class="lead">{text}</p>
+      <div class="bband__promise">
+        <Claim id="reply-time" />
+        <Claim id="nda" />
+      </div>
+      <div class="cluster"><WhatsAppButton place="form" /></div>
+    </div>
+    <div class="bband__form">
+      <BriefForm compact need={need} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .bband__grid { display: grid; gap: var(--space-6); }
+  .bband__head { display: grid; gap: var(--space-4); align-content: start; justify-items: start; min-width: 0; }
+  .bband__head > * { margin: 0; }
+  .bband__promise { display: grid; gap: var(--space-2); max-width: 34em; }
+  .bband__promise > * { margin: 0; }
+  .bband__form { min-width: 0; }
+  @media (min-width: 1024px) {
+    .bband__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  }
+</style>

@@ -19,7 +19,7 @@ function previousPage() {
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]')) {
   const kind = form.dataset.kind === 'capability' ? 'capability' : 'brief';
-  const contactEmail = form.dataset.email!;
+  const { email: contactEmail = '', phone = '', tel = '', whatsapp = '' } = form.dataset;
   form.noValidate = true;
   const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
   const list = form.querySelector<HTMLUListElement>('[data-error-list]')!;
@@ -89,11 +89,22 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
     summary.focus();
   }
 
-  /** A failure message that keeps the reader moving: their text stays in the form. */
-  function fail(text: string) {
+  /** A failure message that keeps the reader moving: their text stays in the
+   *  form, and every other way to reach an engineer is one press away. */
+  function fail(reason: string) {
+    const link = (href: string, text: string) => Object.assign(document.createElement('a'), { href, textContent: text });
+    const chat = link(whatsapp, 'WhatsApp an engineer');
+    chat.target = '_blank';
+    chat.rel = 'noopener';
+    chat.dataset.track = 'whatsapp';
+    chat.dataset.trackPlace = 'form-failed';
     status.replaceChildren(
-      document.createTextNode(text),
-      Object.assign(document.createElement('a'), { href: `mailto:${contactEmail}`, textContent: contactEmail }),
+      document.createTextNode(`${reason} Or reach an engineer another way: email `),
+      link(`mailto:${contactEmail}`, contactEmail),
+      document.createTextNode(', '),
+      chat,
+      document.createTextNode(' or call '),
+      link(tel, phone),
       document.createTextNode('.'),
     );
   }
@@ -142,11 +153,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-brief-form]
       }
       fail(
         res.status === 429
-          ? 'This was not sent: several forms came from your connection in the last few minutes. Your text is still in the form. Try again in a few minutes, or email '
-          : 'The form could not send this just now. Your text is still in the form. Please try again, or email ',
+          ? 'This was not sent: several forms came from your connection in the last few minutes. Your text is still in the form. Try again in a few minutes.'
+          : 'The form could not send this just now. Your text is still in the form. Please try again.',
       );
     } catch {
-      fail('No connection. Your text is still in the form. Try again when you are back online, or email ');
+      fail('No connection. Your text is still in the form. Try again when you are back online.');
     } finally {
       submit.disabled = false;
     }

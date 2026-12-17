@@ -52,7 +52,7 @@ sources:
     url: https://www.techxpert.io/portfolio
 seo:
   title: Auto Vendi autonomous delivery robot
-  description: A delivery robot that takes orders from a phone app, maps its route with visual SLAM, avoids obstacles and brings a locked compartment to the person.
+  description: Auto Vendi, a delivery robot by WhiteHat Design Studio, maps its route with visual SLAM, avoids obstacles and brings a locked compartment to the person.
 ---
 
 Auto Vendi is an autonomous delivery robot designed and built by WhiteHat Design Studio. A delivery robot fails in the gaps. The robot can drive perfectly and still be useless if the app cannot tell it where to go, or if the compartment will not release for the right person. Auto Vendi joins three inputs in one prototype: A, the robot and its lock; B, the app that takes the order and releases the lock; C, the mapping and detection that get it there.

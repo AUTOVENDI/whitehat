@@ -1,13 +1,27 @@
 ---
+// After a capability statement request: the reply time and the contact plate
+// (the leads plan, release 2). Not for search.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import OfficePlate from '../../../components/OfficePlate.astro';
+import Claim from '../../../components/Claim.astro';
+import { office } from '../../../lib/facts';
 ---
 <BaseLayout title="Request sent" description="Your request for the WhiteHat Design Studio capability statement has been sent." noindex>
   <PageHero title="Your request is in." lead="Thank you. We will reply to the email address you gave." size="short">
+    <Claim id="reply-time" class="lead" />
     <p><a class="sent__link" href="/procurement/">Company facts for procurement teams</a></p>
   </PageHero>
+  <section class="band" data-theme="white" aria-labelledby="sent-direct-title">
+    <div class="wrap sent__direct">
+      <h2 id="sent-direct-title" class="h3">If you need us sooner</h2>
+      <OfficePlate office={office()} />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .sent__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .sent__direct { display: grid; gap: var(--space-4); max-width: 560px; }
+  .sent__direct > * { margin: 0; }
 </style>

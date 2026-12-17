@@ -65,7 +65,7 @@ sources:
   - label: WhiteHat Design Studio, screen recording of the platform, 5 September 2026
 seo:
   title: Quality inspection system for factories
-  description: A factory system that logs defects where they are found, sorts items into accepted, rework or rejected, and shows live dashboards with Excel and PDF exports.
+  description: "A factory quality system by WhiteHat Design Studio: defects logged where they are found, items sorted into accepted, rework or rejected, and live dashboards."
 ---
 
 The quality inspection platform is a system WhiteHat Design Studio built for logging defects on a factory floor. Quality data is only useful if it is recorded where the defect is found, by the person who found it, and reaches the manager before the shift ends. This system puts inspection on the floor and the picture on the manager's screen.

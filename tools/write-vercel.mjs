@@ -3,7 +3,7 @@
 // gets, so the hosts never drift apart. Run after changing either list.
 import fs from 'node:fs';
 import { redirects } from './redirects.mjs';
-import { securityHeaders, discoveryHeaders, noindexPaths } from './postbuild-headers.mjs';
+import { securityHeaders, discoveryHeaders, noindexPaths, cacheRules } from './postbuild-headers.mjs';
 
 const asksForMarkdown = [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }];
 
@@ -22,7 +22,8 @@ const config = {
   ],
   headers: [
     { source: '/(.*)', headers: Object.entries({ ...securityHeaders, ...discoveryHeaders }).map(([key, value]) => ({ key, value })) },
-    { source: '/_astro/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    // The same cache rules as _headers (they once reached only /_astro/ here).
+    ...cacheRules.map((r) => ({ source: r.path.replace(/\*$/, '(.*)'), headers: [{ key: 'Cache-Control', value: r.value }] })),
     {
       source: '/(.*)\\.md',
       headers: [

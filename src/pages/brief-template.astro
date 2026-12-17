@@ -1,0 +1,134 @@
+---
+// An open brief template (the leads plan, 3.8): the headings a studio asks
+// about first, to print or to copy as text. Nothing on the page asks for an
+// email, and nothing is stored or sent. General guidance, like the handover
+// checklist: it makes no claim about WhiteHat.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+
+const parts = [
+  {
+    title: 'What it has to do',
+    line: 'One line for each thing it must do. Give every number its unit and the condition it holds under.',
+    asks: ['What must it do, and how well?', 'How will anyone know it works: what is the test?', 'Which lines are musts, and which would be good to have?'],
+  },
+  {
+    title: 'Where it will run',
+    line: 'The place, and what the place does to a machine.',
+    asks: ['Indoors or outdoors, and the range of temperature', 'Dust, water, vibration and light', 'The power and the network it can count on', 'The people around it, and who will use it'],
+  },
+  {
+    title: 'How many you need',
+    line: 'One prototype, a pilot batch and a production run are different jobs.',
+    asks: ['Which of these you need first', 'Roughly how many of each, and when'],
+  },
+  {
+    title: 'What exists already',
+    line: 'Anything that changes where the work starts.',
+    asks: ['Drawings, a prototype, code or data', 'Parts or suppliers you have to keep', 'What has been tried, and what went wrong'],
+  },
+  {
+    title: 'When you need it, and why',
+    line: 'A date tied to an event is planned differently from a hope.',
+    asks: ['The date', 'What it is tied to: a show, a pilot, a season or a contract'],
+  },
+  {
+    title: 'The standard to meet',
+    line: 'Rules that can decide the design.',
+    asks: ['Safety, radio or data rules where it will be used or sold', 'Your own organisation\'s rules, if it has any'],
+  },
+  {
+    title: 'What you do not know yet',
+    line: 'Anything above you could not answer. Write it here instead of guessing.',
+    asks: [],
+  },
+];
+---
+<BaseLayout
+  title="Engineering brief template"
+  description="The headings of an engineering brief a studio can quote from: what it must do, where it runs, how many, what exists, when, and the standard to meet."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Brief template', path: '/brief-template/' }]}
+>
+  <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: 'Brief template', path: '/brief-template/' }]}
+    hat="wide"
+    title="What to put in a brief."
+    lead="Seven headings, in the order a studio asks. Fill in what you know, mark what you do not, and send it as it is. Print it, or copy it as text into an email or a document. The page asks for nothing and keeps nothing."
+    size="short"
+  >
+    <p class="cluster">
+      <button type="button" class="btn btn--outline" data-print hidden>Print the template</button>
+      <button type="button" class="btn btn--outline" data-copy hidden>Copy as text</button>
+    </p>
+    <p class="small soft" data-copied aria-live="polite"></p>
+  </PageHero>
+
+  <section class="band" data-theme="white" aria-label="The template">
+    <div class="wrap"><div class="tpl" data-template>
+      <ol class="tpl__parts" role="list">
+        {parts.map((p, i) => (
+          <li class="tpl__part">
+            <h2 class="tpl__title"><span class="legend tpl__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span> <span class="h2">{p.title}</span></h2>
+            <p class="tpl__line">{p.line}</p>
+            {p.asks.length > 0 && <ul class="tpl__asks">{p.asks.map((a) => <li>{a}</li>)}</ul>}
+            <div class="tpl__space" aria-hidden="true"></div>
+          </li>
+        ))}
+      </ol>
+      <p class="tpl__end small soft">whitehatdesignstudio.com/brief-template, rev 1.0. Free to copy. How to fill it in: <a href="/guides/write-a-hardware-brief/">how to write a hardware brief</a>.</p>
+    </div></div>
+  </section>
+
+  <ClosingBand />
+</BaseLayout>
+
+<script>
+  const print = document.querySelector<HTMLButtonElement>('[data-print]');
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const said = document.querySelector<HTMLElement>('[data-copied]');
+  if (print) {
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+  }
+  // The headings and their questions as plain text, with room to answer.
+  const asText = () =>
+    [
+      'Engineering brief',
+      '',
+      ...Array.from(document.querySelectorAll<HTMLElement>('.tpl__part')).flatMap((part, i) => [
+        `${i + 1}. ${part.querySelector('.tpl__title .h2')?.textContent?.trim() ?? ''}`,
+        part.querySelector('.tpl__line')?.textContent?.trim() ?? '',
+        ...Array.from(part.querySelectorAll('.tpl__asks li')).map((li) => `- ${li.textContent?.trim()}`),
+        '',
+        '',
+      ]),
+    ].join('\n');
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(asText());
+        if (said) said.textContent = 'Copied. Paste it into an email or a document.';
+      } catch {
+        if (said) said.textContent = 'Your browser did not allow the copy. Select the text and copy it instead.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .tpl { display: grid; gap: var(--space-7); max-width: 980px; }
+  .tpl__parts { margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+  .tpl__part { display: grid; gap: var(--space-3); padding-top: var(--space-4); border-top: 2px solid var(--ink); }
+  .tpl__title { display: flex; align-items: baseline; gap: var(--space-3); margin: 0; }
+  .tpl__num { color: var(--ink-soft); }
+  .tpl__line { max-width: 40em; margin: 0; }
+  .tpl__asks { margin: 0; padding-left: 1.2em; max-width: 40em; color: var(--ink-soft); }
+  .tpl__asks li + li { margin-top: var(--space-2); }
+  /* Room to write by hand, on paper only. */
+  .tpl__space { display: none; }
+  @media print {
+    .tpl__part { break-inside: avoid-page; }
+    .tpl__space { display: block; height: 30mm; border-bottom: 1px solid var(--line); }
+  }
+</style>

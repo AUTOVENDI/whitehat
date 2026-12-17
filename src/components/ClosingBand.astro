@@ -1,22 +1,27 @@
 ---
 // The one lime ground on the site (brief section 4): the final call to
 // action, black type, a black button with a white label, and WhatsApp beside
-// it. One per page at most, never on contact or legal pages.
+// it. One per page at most, never on contact or legal pages. A page can give
+// its own words and its practice, which the form then has ticked. The home
+// page, /pakistan/ and the practice pages close with the short form instead
+// (BriefBand.astro).
 import WhatsAppButton from './WhatsAppButton.astro';
 import { ACTIONS } from '../lib/site';
 
 interface Props {
   title?: string;
   text?: string;
+  /** The practice the form should tick: the page's own. */
+  need?: string;
 }
-const { title = 'Tell us what has to work.', text = 'One sentence is enough. An engineer will reply.' } = Astro.props;
+const { title = 'Tell us what has to work.', text = 'One sentence is enough. An engineer will reply.', need } = Astro.props;
 ---
 <section class="band-cta" data-theme="lime" data-lime aria-labelledby="band-title">
   <div class="wrap band-cta__inner">
     <h2 id="band-title" class="h1">{title}</h2>
     <p class="lead">{text}</p>
     <div class="cluster band-cta__actions">
-      <a class="btn btn--action" href="/contact/" data-track="talk" data-track-place="band">{ACTIONS.talk}</a>
+      <a class="btn btn--action" href={need ? `/contact/?need=${need}` : '/contact/'} data-track="talk" data-track-place="band">{ACTIONS.talk}</a>
       <WhatsAppButton place="band" />
     </div>
   </div>

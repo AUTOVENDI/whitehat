@@ -140,6 +140,11 @@ for (const p of indexable) {
   const has = (t) => graph.some((n) => types(n).includes(t));
   if (!has('Organization')) fail(url, 'json-ld', 'no Organization');
   if (!has('WebSite')) fail(url, 'json-ld', 'no WebSite');
+  // No stars, ever: a client's words show as words, never as review or rating
+  // markup (the leads plan, 3.11).
+  if (/"@type":\s*"(?:Review|AggregateRating|Rating)"|"(?:review|reviews|aggregateRating|reviewRating|ratingValue)":/.test(blocks[0] || '')) {
+    fail(url, 'json-ld', 'review or rating markup');
+  }
   const page = byId.get(`${full}#webpage`);
   if (!page) fail(url, 'json-ld', 'no WebPage with this page as its @id');
   else {

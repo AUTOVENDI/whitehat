@@ -15,7 +15,7 @@ The full brief is `WEBSITE-BRIEF.md`. Re-read it at the start of each phase. The
 - Name: WhiteHat Design Studio on first mention and in every page title, then WhiteHat. Never White Hat or Whitehat. Keep "Hardware, software, AI and growth" near the name.
 - Actions, word for word: Talk to an engineer. See the work. Send your brief. Read the case study. Request the capability statement. WhatsApp an engineer.
 - Six practices behind four inputs: Hardware (A), Software and Mobile and web applications (B), AI and AI automations (C), Growth (D). The two new ones make no claim the work does not already show.
-- The UK entity and its domain are off the site for now (owner, 6 Nov 2026): WhiteHat is based in Pakistan, and `contact@whitehatdesignstudio.com` is the one email address. Everything the owner could confirm is confirmed; do not bring back permission or review questions.
+- The UK entity and its domain are off the site for now (owner, 6 Nov 2026): WhiteHat is based in Pakistan, and `contact@whitehatdesignstudio.com` is the one email address. The UK may be named as a market, never as the studio's entity, office, address or phone (owner, 16 Dec 2026). Everything the owner could confirm is confirmed; do not bring back permission or review questions.
 - Bovine Sense is off the site (owner, 6 Nov 2026). Do not bring it back from the TechXpert portfolio.
 - SKYLOCK is the lead case study (owner, 5 Nov 2026), shown as the drone detection and tracking system, from WhiteHat's own tracking recording. The automated gun appears nowhere: no footage, still or poster that shows it, and no weapon specifications. Other defence work stays in the capability statement on request. No emotion recognition or gender classification claims.
 

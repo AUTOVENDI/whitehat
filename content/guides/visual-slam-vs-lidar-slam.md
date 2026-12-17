@@ -4,8 +4,8 @@ name: Visual SLAM vs LiDAR SLAM
 order: 4
 answer: >-
   SLAM lets a robot build a map and work out where it is on that map at the
-  same time. Visual SLAM does it with cameras, which cost less and see detail
-  but need light and texture. LiDAR SLAM does it with a laser scanner, which
+  same time. Visual SLAM, often written vSLAM, does it with cameras, which
+  cost less and see detail but need light and texture. LiDAR SLAM does it with a laser scanner, which
   measures distance directly but costs more and can miss glass.
 inputs: [A, C]
 services: [hardware, ai]
@@ -17,6 +17,8 @@ photo:
 diagram: auto-vendi
 clip: autovendi-corridor
 faqs:
+  - q: What is vSLAM?
+    a: vSLAM is short for visual SLAM, simultaneous localisation and mapping done with cameras. ORB-SLAM3 is one example, and works with one camera, a stereo pair or a depth camera.
   - q: What is the difference between visual odometry and SLAM?
     a: Visual odometry estimates how the robot moved between one camera frame and the next. Small errors add up, so it drifts. SLAM keeps a map as well, and corrects the drift when it recognises a place it has seen before.
   - q: Can a robot use cameras and LiDAR together?
@@ -38,7 +40,7 @@ sources:
     url: https://docs.ultralytics.com/models/yolov8/
 seo:
   title: Visual SLAM vs LiDAR SLAM for robots
-  description: How an indoor robot maps a building and finds itself in it, where cameras and laser scanners each fail, and how our delivery robot does it.
+  description: "Visual SLAM (vSLAM) or LiDAR SLAM for an indoor robot: where cameras and laser scanners each fail, how to choose, and how our delivery robot does it."
 ---
 
 ## What SLAM does
@@ -49,7 +51,7 @@ Visual odometry is one part of the job. It estimates how the robot moved from on
 
 ## Cameras or a laser scanner
 
-| What matters | Visual SLAM | LiDAR SLAM |
+| What matters | Visual SLAM (vSLAM) | LiDAR SLAM |
 |---|---|---|
 | Sensor | Cameras: one, a stereo pair or a depth camera | A laser scanner |
 | Sensor cost | Lower | Higher |
@@ -76,14 +78,14 @@ If your building has glass doors, glass walls or a glazed lobby, plan for it bef
 
 ## How our robots do it
 
-Auto Vendi uses visual SLAM. It builds the map as it moves, plans its route and avoids obstacles as they appear, and YOLOv8 object detection runs alongside the mapping. Gazebo simulation is part of how it was built. Its published tests are indoors, in corridors and a lobby.
+Auto Vendi uses visual SLAM. It builds the map as it moves, plans its route and avoids obstacles as they appear, and YOLOv8 object detection runs alongside the mapping. Gazebo simulation is part of how it was built. Its published tests are indoors, in corridors and a lobby: watch [the corridor test in the log](/log/#autovendi-corridor).
 
 HARP drives itself on a predefined map, using visual odometry and SLAM, and a gamepad takes over when an operator needs it.
 
 ## How to choose
 
 - **Glass, mirrors or dark spaces:** LiDAR, or LiDAR with cameras.
-- **A tight budget in a well-lit, textured building:** cameras.
+- **A tight budget in a well-lit, textured building:** cameras, with vSLAM.
 - **The robot has to recognise objects anyway:** cameras are already on board, and they can do both jobs.
 
 Then take the robot to the real building on its worst day: low light, people walking past, every door open. Simulation finds the faults in your logic. Only the building finds the faults in your assumptions.
