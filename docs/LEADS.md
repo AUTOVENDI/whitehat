@@ -46,7 +46,7 @@ Nothing on Upwork links to the site: its terms count a website that shows an ema
 
 ## 4. The words for every profile
 
-Paste these exactly. A profile that says something different from the site confuses the assistants that read both. Fields that need a fact the site does not have yet (smallest project, rate band) stay empty or say "undisclosed" until the owner gives them.
+Paste these exactly. A profile that says something different from the site confuses the assistants that read both. The facts below that the site does not show are the owner's own answers of 18 December 2026. A field with no fact here stays empty or says "undisclosed".
 
 - **Name:** WhiteHat Design Studio
 - **One line:** Engineering design studio for hardware, software, AI and growth, based in Islamabad, Pakistan.
@@ -55,7 +55,11 @@ Paste these exactly. A profile that says something different from the site confu
 - **Services:** Hardware; Software; Mobile and web applications; AI; AI automations; Growth.
 - **What it is not:** not a cybersecurity firm, a training provider, a graphic design agency or a games studio.
 - **Phone and WhatsApp:** +92 311 2721007. **Email:** contact@whitehatdesignstudio.com
-- **Founded:** 2025. **Team size:** 2 to 9 people (both from the owner, 18 December 2026). **Smallest project and hourly rate:** undisclosed.
+- **Founded:** 2025. **Team size:** 2 to 9 people. **Founders:** four partners, the four engineers the site names. **Projects a year:** 5 to 15.
+- **Hourly rate:** under $25 ("< $25" on Clutch and GoodFirms, "< $30" on TechBehemoths). **Smallest project:** undisclosed ("N/A" on Clutch).
+- **Service split, where a profile asks:** five lines at 20% each, the closest each directory offers to IoT, AI (computer vision), mobile apps (iPhone and Android), engineering or product design (electrical and mechanical) and software (embedded).
+- **Industry and clients, where a profile asks:** consumer products, 100%. Clients starting to scale, the smallest size band. No client is named.
+- **Address, where a profile insists on one:** the institutional address the owner chose on 18 December 2026, with 2 to 5 people there. The site still prints no street address.
 - **Tagline, where a profile asks for one:** For when it all has to work.
 - **Website:** https://www.whitehatdesignstudio.com with that profile's tag.
 - **Logo:** the square logo from the brand kit, as supplied. **Portfolio:** the published case studies, never a client of another agency, never the automated gun.
@@ -64,7 +68,7 @@ Paste these exactly. A profile that says something different from the site confu
 
 - **Google Business Profile, as a service-area business.** Claim the existing place ("WHITEHAT DESIGN STUDIO (PVT) Limited", filed as "Association / Organization") from the Google account that owns Search Console. Correct it before verifying: name "WhiteHat Design Studio"; primary category "Research and product development"; the real workspace as the address, hidden; service areas Islamabad and Rawalpindi and any city you really travel to; the phone; the website with `utm_source=google`; hours as truly kept. If Google asks for a video: one unbroken take of 30 seconds or more at the workspace (the street or sector marker, the door being unlocked, the benches, robots and boards, then the certificate of incorporation or a bill in the studio's name), no faces, no bank or ID numbers, nothing that shows the automated gun. After verifying: a few true extra categories, the services, the description, about ten real colour photographs, two or three short clips, a second owner after 7 days. Then put the Maps link in `profiles` once the schema has a key for it.
 - **Reviews from the 1 to 3 direct clients.** Only clients who hired WhiteHat directly: never a client of TechXpert or another agency, staff, family, a supplier or a partner. Ask every one, not only the pleased ones; offer nothing; suggest no wording. Clutch first, then Google once the profile is verified. Then ask the same client in writing whether their words may be quoted on the site with name, role, company and country. Answer every review.
-- **Free directory profiles, from section 4, then stop:** Clutch (also creates The Manifest), TechBehemoths (claim with contact@), GoodFirms, DesignRush, ensun, SuperbCompanies. Decline every paid tier and every sales call. A profile goes into `profiles` in `content/facts.yaml` only once it is live and says the same as the site.
+- **Free directory profiles, from section 4, then stop:** Clutch (also creates The Manifest), TechBehemoths (claim with contact@), GoodFirms, DesignRush, ensun, SuperbCompanies. Decline every paid tier and every sales call. A profile goes into `profiles` in `content/facts.yaml` only once it is live and says the same as the site. Clutch, TechBehemoths and GoodFirms were submitted on 18 December 2026 from the ahyan Google account, on their free plans, and each waits for the directory's own review before it is published. None has a portfolio item yet. DesignRush, ensun and SuperbCompanies are still to do.
 - **YouTube.** A channel named WhiteHat Design Studio with the log clips you clear, one per video, titled with what it shows and the studio's name, linked to its case study with a tag. SKYLOCK as tracking only.
 - **LinkedIn, the founder's own profile.** Twice a week: one build or test note with a real clip or photograph, one lesson for buyers from a guide, the link in the first comment with its tag. All engineers list the company page as their employer. Defence work stays off the feed.
 - **An hour each:** apply to NVIDIA Inception (say "programme member", nothing more); ask each direct client to credit the studio on their product page; ask the pages that already describe the work (NERC, ICRAI 2024, COMPECC) to link the studio; once the Business Profile is verified, import it into Bing Places; give the Facebook page a username; remove the Gumtree UK listing and correct the SignalHire one.
