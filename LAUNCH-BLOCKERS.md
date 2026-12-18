@@ -1,10 +1,10 @@
 # What launch needs
 
-Everything is confirmed. The mailbox `contact@whitehatdesignstudio.com` exists and the site deploys to Vercel from github.com/AUTOVENDI/whitehat, both done by the owner on 6 November 2026. One thing is left.
+Everything is confirmed. The mailbox `contact@whitehatdesignstudio.com` exists and the site deploys to Vercel from github.com/AUTOVENDI/whitehat, both done by the owner on 6 November 2026. Nothing is left.
 
-| # | What | Who |
+| # | What | Done |
 |---|---|---|
-| 1 | **Send one test brief from your own browser.** Open the contact page, fill it in and press Send your brief. It should land on the thank-you page, and the email should reach the inbox you created the Web3Forms key with. The automated tests stand in for Web3Forms, and Cloudflare stops automated browsers from sending for real, so this one has to be a person. | You |
+| 1 | **One test brief from a normal browser.** | 18 December 2026: sent from the live contact page in the owner's Edge from a long-used Gmail address. It landed on the thank-you page, reached contact@ (the ahyan@ mailbox) within seconds with "Sent from: /contact/" and the sender as Reply-To, and a reply from contact@ reached the Gmail inbox, not spam. Still worth doing once: the same from a phone on mobile data. |
 
 ## Not needed for launch
 
