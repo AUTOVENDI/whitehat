@@ -454,7 +454,7 @@ test('the footer carries the contact details and the social profiles', async ({ 
 
 test('what the owner confirmed is on the live site', async ({ page }) => {
   await page.goto('/contact/');
-  await expect(page.locator('main')).toContainText('An engineer replies within 2 calendar days.');
+  await expect(page.locator('main')).toContainText('An engineer replies the same day.');
   await page.goto('/studio/');
   await expect(page.locator('main')).toContainText('Named engineers');
   await page.goto('/work/reflex/');

@@ -121,7 +121,7 @@ commitments:
 # Other sentences about how WhiteHat works.
 claims:
   reply-time:
-    text: An engineer replies within 2 calendar days.
+    text: An engineer replies the same day.
     confirmed: true
   nda:
     text: We sign your NDA before you send drawings, code or data. If you do not have one, we send ours.

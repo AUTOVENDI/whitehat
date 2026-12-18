@@ -37,15 +37,15 @@
     "height": 2595,
     "share": 0.48,
     "black": 2.8,
-    "white": 94.61
+    "white": 94.62
   },
   {
     "page": "/capability-statement/sent/",
     "width": 1440,
     "height": 2037,
     "share": 0.24,
-    "black": 3.04,
-    "white": 94.86
+    "black": 3.03,
+    "white": 94.88
   },
   {
     "page": "/contact/",
@@ -53,15 +53,15 @@
     "height": 2394,
     "share": 0.18,
     "black": 2.79,
-    "white": 94.62
+    "white": 94.63
   },
   {
     "page": "/contact/sent/",
     "width": 1440,
     "height": 2274,
     "share": 0,
-    "black": 3.44,
-    "white": 93.95
+    "black": 3.43,
+    "white": 93.97
   },
   {
     "page": "/guides/",
@@ -85,7 +85,7 @@
     "height": 5362,
     "share": 4.58,
     "black": 2.88,
-    "white": 86.29
+    "white": 86.3
   },
   {
     "page": "/guides/how-drone-detection-works/",
@@ -101,7 +101,7 @@
     "height": 5666,
     "share": 4.35,
     "black": 2.77,
-    "white": 86.67
+    "white": 86.68
   },
   {
     "page": "/guides/stm32-vs-esp32/",
@@ -125,7 +125,7 @@
     "height": 5377,
     "share": 4.58,
     "black": 2.73,
-    "white": 87.28
+    "white": 87.29
   },
   {
     "page": "/guides/visual-slam-vs-lidar-slam/",
@@ -165,7 +165,7 @@
     "height": 5038,
     "share": 4.87,
     "black": 2.06,
-    "white": 90.18
+    "white": 90.19
   },
   {
     "page": "/handover-checklist/",
@@ -237,7 +237,7 @@
     "height": 9437,
     "share": 0.53,
     "black": 6.93,
-    "white": 89.35
+    "white": 89.36
   },
   {
     "page": "/services/ai/",
@@ -260,8 +260,8 @@
     "width": 1440,
     "height": 9939,
     "share": 0.47,
-    "black": 8.4,
-    "white": 85.28
+    "black": 8.41,
+    "white": 85.29
   },
   {
     "page": "/services/mobile-and-web-apps/",
@@ -277,7 +277,7 @@
     "height": 8956,
     "share": 0.49,
     "black": 5.49,
-    "white": 88.53
+    "white": 88.54
   },
   {
     "page": "/studio/",
@@ -357,7 +357,7 @@
     "height": 6655,
     "share": 4.12,
     "black": 3.52,
-    "white": 83.37
+    "white": 83.38
   },
   {
     "page": "/work/growth/",
@@ -397,7 +397,7 @@
     "height": 6499,
     "share": 4.21,
     "black": 3.61,
-    "white": 88.56
+    "white": 88.57
   },
   {
     "page": "/work/reflex/",
@@ -421,7 +421,7 @@
     "height": 7022,
     "share": 3.89,
     "black": 2.45,
-    "white": 87.55
+    "white": 87.56
   },
   {
     "page": "/work/skylock/",
@@ -429,7 +429,7 @@
     "height": 6660,
     "share": 4.11,
     "black": 3.41,
-    "white": 83.65
+    "white": 83.66
   },
   {
     "page": "/work/snapestate/",
@@ -461,7 +461,7 @@
     "height": 6446,
     "share": 4.24,
     "black": 7.31,
-    "white": 84.45
+    "white": 84.46
   },
   {
     "page": "/",
@@ -477,7 +477,7 @@
     "height": 2647,
     "share": 0.61,
     "black": 1.62,
-    "white": 90.95
+    "white": 90.94
   },
   {
     "page": "/accessibility/",
@@ -501,31 +501,31 @@
     "height": 4082,
     "share": 0.65,
     "black": 1.53,
-    "white": 93.83
+    "white": 93.85
   },
   {
     "page": "/capability-statement/sent/",
     "width": 390,
     "height": 3036,
     "share": 0,
-    "black": 3.22,
-    "white": 93.04
+    "black": 3.21,
+    "white": 93.08
   },
   {
     "page": "/contact/",
     "width": 390,
     "height": 4134,
     "share": 0.34,
-    "black": 1.48,
-    "white": 93.86
+    "black": 1.47,
+    "white": 93.89
   },
   {
     "page": "/contact/sent/",
     "width": 390,
     "height": 3712,
     "share": 0,
-    "black": 3.5,
-    "white": 91.44
+    "black": 3.49,
+    "white": 91.48
   },
   {
     "page": "/guides/",
@@ -541,7 +541,7 @@
     "height": 8655,
     "share": 3.83,
     "black": 3.68,
-    "white": 85.19
+    "white": 85.2
   },
   {
     "page": "/guides/edge-ai-vs-cloud-ai/",
@@ -549,7 +549,7 @@
     "height": 8354,
     "share": 3.95,
     "black": 3.72,
-    "white": 82.34
+    "white": 82.35
   },
   {
     "page": "/guides/how-drone-detection-works/",
@@ -557,7 +557,7 @@
     "height": 9823,
     "share": 3.36,
     "black": 3.67,
-    "white": 83.37
+    "white": 83.38
   },
   {
     "page": "/guides/prototype-to-product/",
@@ -573,7 +573,7 @@
     "height": 8574,
     "share": 3.85,
     "black": 3.12,
-    "white": 86.23
+    "white": 86.24
   },
   {
     "page": "/guides/verify-a-company-in-pakistan/",
@@ -581,7 +581,7 @@
     "height": 7125,
     "share": 4.63,
     "black": 3.1,
-    "white": 85.69
+    "white": 85.7
   },
   {
     "page": "/guides/vision-model-lab-to-field/",
@@ -589,7 +589,7 @@
     "height": 8583,
     "share": 3.85,
     "black": 4.22,
-    "white": 80.67
+    "white": 80.68
   },
   {
     "page": "/guides/visual-slam-vs-lidar-slam/",
@@ -597,7 +597,7 @@
     "height": 10247,
     "share": 3.22,
     "black": 4.43,
-    "white": 77.55
+    "white": 77.56
   },
   {
     "page": "/guides/what-to-automate-with-ai/",
@@ -605,7 +605,7 @@
     "height": 8234,
     "share": 4.01,
     "black": 3.1,
-    "white": 86.29
+    "white": 86.3
   },
   {
     "page": "/guides/who-owns-the-work-in-pakistan/",
@@ -613,7 +613,7 @@
     "height": 8321,
     "share": 3.97,
     "black": 3.2,
-    "white": 85.39
+    "white": 85.4
   },
   {
     "page": "/guides/why-device-apps-fail-on-android/",
@@ -621,7 +621,7 @@
     "height": 10928,
     "share": 3.02,
     "black": 3.66,
-    "white": 82.5
+    "white": 82.51
   },
   {
     "page": "/guides/write-a-hardware-brief/",
@@ -629,7 +629,7 @@
     "height": 7283,
     "share": 4.53,
     "black": 2.98,
-    "white": 85.83
+    "white": 85.84
   },
   {
     "page": "/handover-checklist/",
@@ -669,7 +669,7 @@
     "height": 9956,
     "share": 0.31,
     "black": 5.97,
-    "white": 83.1
+    "white": 83.11
   },
   {
     "page": "/privacy/",
@@ -701,7 +701,7 @@
     "height": 13319,
     "share": 0.74,
     "black": 5.88,
-    "white": 86.08
+    "white": 86.09
   },
   {
     "page": "/services/ai/",
@@ -716,7 +716,7 @@
     "width": 390,
     "height": 12850,
     "share": 0.85,
-    "black": 4.23,
+    "black": 4.22,
     "white": 88.7
   },
   {
@@ -789,7 +789,7 @@
     "height": 10274,
     "share": 3.15,
     "black": 12.41,
-    "white": 76.61
+    "white": 76.62
   },
   {
     "page": "/work/auto-vendi/",
@@ -797,7 +797,7 @@
     "height": 10796,
     "share": 3,
     "black": 6.64,
-    "white": 70.36
+    "white": 70.37
   },
   {
     "page": "/work/belius/",
@@ -813,7 +813,7 @@
     "height": 10772,
     "share": 3,
     "black": 9.73,
-    "white": 80.95
+    "white": 80.96
   },
   {
     "page": "/work/els/",
@@ -821,7 +821,7 @@
     "height": 10472,
     "share": 3.08,
     "black": 5.08,
-    "white": 78.76
+    "white": 78.77
   },
   {
     "page": "/work/growth/",
@@ -837,7 +837,7 @@
     "height": 11992,
     "share": 2.7,
     "black": 9.25,
-    "white": 66.26
+    "white": 66.27
   },
   {
     "page": "/work/my-inner-circle/",
@@ -853,7 +853,7 @@
     "height": 12196,
     "share": 2.66,
     "black": 17.47,
-    "white": 74.04
+    "white": 74.05
   },
   {
     "page": "/work/quality-inspection-platform/",
@@ -861,7 +861,7 @@
     "height": 9259,
     "share": 3.49,
     "black": 4.55,
-    "white": 84.64
+    "white": 84.65
   },
   {
     "page": "/work/reflex/",
@@ -869,7 +869,7 @@
     "height": 8620,
     "share": 3.75,
     "black": 4.05,
-    "white": 82.8
+    "white": 82.81
   },
   {
     "page": "/work/scenescribe/",
@@ -877,7 +877,7 @@
     "height": 9148,
     "share": 3.54,
     "black": 5.37,
-    "white": 80.75
+    "white": 80.76
   },
   {
     "page": "/work/seek/",
@@ -885,7 +885,7 @@
     "height": 9675,
     "share": 3.34,
     "black": 3.32,
-    "white": 81.16
+    "white": 81.17
   },
   {
     "page": "/work/skylock/",
@@ -893,7 +893,7 @@
     "height": 8839,
     "share": 3.66,
     "black": 4.12,
-    "white": 82.2
+    "white": 82.21
   },
   {
     "page": "/work/snapestate/",
@@ -909,7 +909,7 @@
     "height": 10453,
     "share": 3.09,
     "black": 13.55,
-    "white": 77.33
+    "white": 77.34
   },
   {
     "page": "/work/tree-planting-robot/",
@@ -917,7 +917,7 @@
     "height": 8612,
     "share": 3.76,
     "black": 5.82,
-    "white": 78.29
+    "white": 78.3
   },
   {
     "page": "/work/u-grade/",
@@ -925,6 +925,6 @@
     "height": 9547,
     "share": 3.39,
     "black": 11.79,
-    "white": 76.76
+    "white": 76.77
   }
 ]

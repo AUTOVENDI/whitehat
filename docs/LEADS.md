@@ -30,7 +30,7 @@ One Google Sheet, one row per enquiry from any channel, filled the day it arrive
 
 ### The first reply
 
-Inside the promised time ("An engineer replies within 2 calendar days"), from a named engineer:
+Inside the promised time ("An engineer replies the same day"), from a named engineer:
 
 > Thank you for your brief. I am [name], [role] at WhiteHat Design Studio, and I will look after it.
 >
@@ -46,15 +46,17 @@ Nothing on Upwork links to the site: its terms count a website that shows an ema
 
 ## 4. The words for every profile
 
-Paste these exactly. A profile that says something different from the site confuses the assistants that read both. Fields that need a fact the site does not have yet (founding year, team size band, smallest project, rate band) stay empty or say "undisclosed" until the owner gives them.
+Paste these exactly. A profile that says something different from the site confuses the assistants that read both. Fields that need a fact the site does not have yet (smallest project, rate band) stay empty or say "undisclosed" until the owner gives them.
 
 - **Name:** WhiteHat Design Studio
 - **One line:** Engineering design studio for hardware, software, AI and growth, based in Islamabad, Pakistan.
 - **Short description:** WhiteHat Design Studio is an engineering design studio based in Islamabad, Pakistan. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer.
-- **Longer description:** WhiteHat Design Studio is an engineering design studio based in Islamabad, Pakistan. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer. Our work includes a drone detection and tracking system, robots, factory software, AI systems and phone apps in the App Store and Google Play. We sign your NDA before you send drawings, code or data, and an engineer replies within 2 calendar days. See the work running at whitehatdesignstudio.com.
+- **Longer description:** WhiteHat Design Studio is an engineering design studio based in Islamabad, Pakistan. We design and build hardware, software and AI systems and take them to market with digital marketing, so one accountable team owns the result from circuit board to customer. Our work includes a drone detection and tracking system, robots, factory software, AI systems and phone apps in the App Store and Google Play. We sign your NDA before you send drawings, code or data, and an engineer replies the same day. See the work running at whitehatdesignstudio.com.
 - **Services:** Hardware; Software; Mobile and web applications; AI; AI automations; Growth.
 - **What it is not:** not a cybersecurity firm, a training provider, a graphic design agency or a games studio.
 - **Phone and WhatsApp:** +92 311 2721007. **Email:** contact@whitehatdesignstudio.com
+- **Founded:** 2025. **Team size:** 2 to 9 people (both from the owner, 18 December 2026). **Smallest project and hourly rate:** undisclosed.
+- **Tagline, where a profile asks for one:** For when it all has to work.
 - **Website:** https://www.whitehatdesignstudio.com with that profile's tag.
 - **Logo:** the square logo from the brand kit, as supplied. **Portfolio:** the published case studies, never a client of another agency, never the automated gun.
 
